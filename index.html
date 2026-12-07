@@ -8,13 +8,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>生化学</title>
   <link rel="stylesheet" href="style.css?v=all-topics-participant-detail-leucine-fork-static-frame-titles-blue-reaction-hover-shared-mdh2-study-related-gothic-numerals-notes-typography">
-  <script src="data.js?v=adjacent-shuttles" defer></script>
+  <script src="data.js?v=adjacent-shuttles-exam-coverage" defer></script>
   <script src="atlas.js?v=grouped-oxidative-phosphorylation-shared-glycolysis-local-junctions-participant-detail-compact-lipids-thiolase-layout-leucine-fork-urea-nags-layout-restore-mdh2-smooth-folate" defer></script>
   <script src="zoom.js?v=pinch-gesture" defer></script>
   <script src="lecture-access.js" defer></script>
-  <script src="review/lecture.js?v=all-topics" defer></script>
+  <script src="review/lecture.js?v=exam-linked-priorities" defer></script>
   <script src="study-search.js?v=full-exam-audit-study-related" defer></script>
-  <script src="app.js?v=grouped-oxidative-phosphorylation-shared-glycolysis-participant-detail-compact-lipids-full-exam-audit-leucine-fork-static-frame-titles-urea-nags-layout-shared-mdh2-study-related-map-top-link-removed-notes-typography" defer></script>
+  <script src="app.js?v=grouped-oxidative-phosphorylation-shared-glycolysis-participant-detail-compact-lipids-full-exam-audit-leucine-fork-static-frame-titles-urea-nags-layout-shared-mdh2-study-related-map-top-link-removed-notes-typography-exam-coverage-core-coverage" defer></script>
 </head>
 <body class="figure-app">
   <header class="topbar atlas-header">
@@ -40,6 +40,10 @@
             <details id="atlas-topic-menu">
               <summary>講義項目から探す</summary>
               <ul id="atlas-topic-list" class="atlas-menu"></ul>
+            </details>
+            <details id="core-study" hidden>
+              <summary>★5の学習範囲</summary>
+              <ul id="core-study-list" class="atlas-menu"></ul>
             </details>
             <details id="atlas-priority" hidden>
               <summary>学習優先度順</summary>
@@ -70,7 +74,7 @@
                 <div><dt>加重出題率 <var>P</var></dt><dd>項目を直接問う設問が1問以上ある試験の重みの合計 ÷ 確認済み全試験の重みの合計。<var>P</var> は0〜1。</dd></div>
                 <div><dt>試験の重み</dt><dd>本試験・追試験とも、最新年度から順に1.00、0.95、0.90、0.85、0.80。6年度目以降は、最新年度との差を <var>d</var> 年として 0.8<sup><var>d</var>−3</sup>。</dd></div>
                 <div><dt>出題の点数</dt><dd>70 × <var>P</var>。プール問題にその項目を直接問う設問があれば30点を加算。</dd></div>
-                <div><dt>表示する★</dt><dd>出題評価と基礎評価の高い方。出題集計がない項目は基礎評価を使います。出題評価は丸め前の値で、表の上から最初に該当する段階を採用します。</dd></div>
+                <div><dt>表示する★</dt><dd>直接出題がある項目は出題評価と基礎評価の高い方。本試験の各年度と確認済みの再試験で解答欄の60%以上をカバーできるよう、出題された項目を★5に追加。2026年度の試験対策共有メモで重点とされたフェロトーシスも含む。具体的な関連設問がある補足は★2。直接・関連の設問がともに確認できない項目は★1。出題評価は丸め前の値を使います。</dd></div>
               </dl>
               <table class="atlas-guide-goals">
                 <caption>★の判定</caption>
@@ -79,12 +83,12 @@
                   <tr><th scope="row">★5</th><td>加重出題率35%以上</td><td>—</td></tr>
                   <tr><th scope="row">★4</th><td>加重出題率25%以上、または40点以上</td><td>他の項目の前提となる主経路や主要な反応・手法</td></tr>
                   <tr><th scope="row">★3</th><td>20点以上</td><td>基礎を押さえた後に仕組みや結果の読み方を広げる項目</td></tr>
-                  <tr><th scope="row">★2</th><td>5点以上</td><td>基本手法を学んだ後に扱う個別の手法・研究例</td></tr>
-                  <tr><th scope="row">★1</th><td>上記の条件を満たさない</td><td>さらに範囲を広げる際に扱う細部</td></tr>
+                  <tr><th scope="row">★2</th><td>5点以上</td><td>直接出題の各論、または設問とのつながりを確認した補足</td></tr>
+                  <tr><th scope="row">★1</th><td>上記の条件を満たさない</td><td>直接出題と関連設問が未確認の項目</td></tr>
                 </tbody>
               </table>
               <table class="atlas-guide-goals">
-                <caption>累積学習範囲と成績目標（目安）</caption>
+                <caption>累積学習範囲と成績目標（到達未検証）</caption>
                 <thead><tr><th scope="col">学習範囲</th><th scope="col">目標</th></tr></thead>
                 <tbody>
                   <tr><td>★5</td><td>可の下限</td></tr>
@@ -94,6 +98,7 @@
                   <tr><td>全項目</td><td>優上</td></tr>
                 </tbody>
               </table>
+              <p id="core-study-coverage" hidden></p>
             </div>
           </details>
         </div>
@@ -111,7 +116,7 @@
     <section id="lecture-review" class="detail" aria-labelledby="lecture-review-title" hidden>
       <div class="path-scroll lecture-reading">
         <h2 id="lecture-review-title" tabindex="-1">講義の復習</h2>
-        <p class="lecture-priority-guide"><span>★5 加重出題率35%以上</span><span>★4 優先して復習</span><span>★3 標準</span><span>★2 各論</span><span>★1 補足</span></p>
+        <p class="lecture-priority-guide"><span>★5 優先して学ぶ範囲</span><span>★4 優先して復習</span><span>★3 標準</span><span>★2 各論</span><span>★1 補足</span></p>
         <div id="lecture-review-groups" class="lecture-review-groups"></div>
       </div>
     </section>

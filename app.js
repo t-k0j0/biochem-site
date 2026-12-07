@@ -252,13 +252,14 @@ const stepZooms = [];
 let stepOrigin;
 let currentReaction = "";
 let importanceData = {};
-fetch("importance.json?v=full-exam-audit").then((response) => response.ok ? response.json() : {})
-  .then(({ items }) => {
+fetch("importance.json?v=core-coverage").then((response) => response.ok ? response.json() : {})
+  .then(({ items, coreCoverage }) => {
     importanceData = items || {};
     const badge = get("detail").querySelector(".path-heading .importance");
     if (badge) badge.replaceWith(importanceBadge(selected));
     if (importanceData[selected]?.examAuditComplete) get("detail").querySelector(".exam-evidence")?.remove();
     showAtlasImportance();
+    if (coreCoverage) showCoreStudy(coreCoverage);
     renderLectureReview();
     const chapterIntro = get("detail").querySelector(".lecture-chapter-intro");
     if (chapterIntro) fillLecturePriority(chapterIntro, selected);
@@ -8568,6 +8569,11 @@ function stepContent(path, index) {
       ? {refs: path.refs.filter(ref => ref.doc !== 7)}
       : path.id === "nuc" ? {refs: path.refs.filter(ref => ref.doc !== 22 || ref.pages !== "2-6")}
       : path;
+  if (step.id === "urea-deficiency-findings") {
+    const source = element("p");
+    source.append(externalLink("肝移植後の尿素産生の回復を報告した原著", "https://pubmed.ncbi.nlm.nih.gov/9724471/"));
+    notes.append(source);
+  }
   if (slideRefs.refs.length) notes.append(element("h3", "参照スライド"));
   if (["R00702-9", "R02872-10"].includes(step.id)) {
     notes.append(element("p", "講義の生合成図では、ファルネシル二リン酸からスクアレンへの変換を1本の矢印で示している。プレスクアレン二リン酸を経る2段階は発展内容である。"));
@@ -8785,6 +8791,23 @@ let courseSearchIndex;
 let methodSearchIndex;
 let lastSearch = 0;
 
+function loadMethodSearchIndex() {
+  const { labRecord, labMethodScope, labMethodUrl } = window.studySearch;
+  methodSearchIndex ??= fetch("lab/methods.json?v=exam-coverage")
+    .then(response => {
+      if (!response.ok) return [];
+      return response.json().then(({ methods }) => methods.map(method => ({
+        id: method.id,
+        record: labRecord(method),
+        title: method.title,
+        destination: { course: "実験手法", note: "顕微鏡の補足",
+          reference: "講義の研究例・補足" }[labMethodScope(method.id)],
+        select: () => { location.href = labMethodUrl(method.id); },
+      })));
+    }).catch(() => []);
+  return methodSearchIndex;
+}
+
 function buildCourseSearchIndex() {
   const { makeRecord } = window.studySearch;
   const records = [];
@@ -8839,7 +8862,7 @@ function buildCourseSearchIndex() {
 }
 
 async function search() {
-  const { tokens, score, labRecord, labMethodScope, labMethodUrl } = window.studySearch;
+  const { tokens, score } = window.studySearch;
   const query = tokens(get("search").value);
   const matches = get("matches");
   const request = ++lastSearch;
@@ -8868,18 +8891,7 @@ async function search() {
   }
   const course = best(courseSearchIndex, 26);
   show(course);
-  methodSearchIndex ??= fetch("lab/methods.json")
-    .then(response => {
-      if (!response.ok) return [];
-      return response.json().then(({ methods }) => methods.map(method => ({
-        record: labRecord(method),
-        title: method.title,
-        destination: { course: "実験手法", note: "顕微鏡の補足",
-          reference: "講義の研究例・補足" }[labMethodScope(method.id)],
-        select: () => { location.href = labMethodUrl(method.id); },
-      })));
-    }).catch(() => []);
-  const methods = best(await methodSearchIndex, 6);
+  const methods = best(await loadMethodSearchIndex(), 6);
   if (request !== lastSearch) return;
   if (methods.length) show([...course, ...methods].sort((a, b) => b.score - a.score));
   if (!matches.childElementCount) matches.append(element("p", "一致する項目がありません。別の用語で検索してください。"));
@@ -9022,6 +9034,32 @@ function showAtlasImportance() {
     list.append(row);
   }
   get("atlas-priority").hidden = paths.length === 0;
+}
+
+async function showCoreStudy({ main, retake }) {
+  const summary = get("core-study-coverage");
+  const range = exams => {
+    const percentages = exams.map(({ covered, total }) => covered * 100 / total);
+    return `${Math.min(...percentages).toFixed(1)}〜${Math.max(...percentages).toFixed(1)}%`;
+  };
+  summary.textContent = `★5がカバーした解答欄は、本試験5回で各年${range(main)}、確認済みの再試験4回で${range(retake)}。`;
+  summary.hidden = false;
+  const methods = new Map((await loadMethodSearchIndex()).map(method => [method.id, method.title]));
+  const entries = Object.entries(importanceData)
+    .filter(([, rating]) => rating.studyStars === 5)
+    .sort(([, a], [, b]) => b.rate - a.rate);
+  for (const [id] of entries) {
+    const path = byId.get(id);
+    const title = lectureChapters.get(id)?.[0] ?? path?.title ?? methods.get(id);
+    if (!title) continue;
+    const row = element("li");
+    const link = element("a", title);
+    link.href = path ? `#${id}` : window.studySearch.labMethodUrl(id);
+    link.addEventListener("click", () => { get("core-study").open = false; });
+    row.append(link);
+    get("core-study-list").append(row);
+  }
+  get("core-study").hidden = !get("core-study-list").childElementCount;
 }
 
 function atlasCompoundId(id) {
