@@ -315,8 +315,7 @@ a .atlas-urea-nitrogen { fill: var(--link); text-decoration: underline; pointer-
 .atlas-related[data-related-to="control"] .atlas-related-heading { grid-row: span 3; }
 .atlas-related[data-related-to="control"] .atlas-link { font-size: 16px; line-height: 1.25; padding-block: 0; }
 .atlas-related[data-related-to="control"] .atlas-star { line-height: 1.25; padding-block: 1px; }
-.atlas-related[data-related-to="ox"] { width: 790px; flex-wrap: wrap; justify-content: flex-end; row-gap: 2px; }
-.atlas-related[data-related-to="ox"] .atlas-star { display: none; }
+.atlas-related[data-related-to="ox"] { width: 1060px; justify-content: flex-end; }
 .atlas-related .atlas-link { pointer-events: auto; white-space: nowrap; }
 .atlas-related .atlas-star { font-size: 14px; }
 .atlas-related .atlas-star:empty { display: none; }

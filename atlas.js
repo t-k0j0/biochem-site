@@ -4,8 +4,8 @@
 const atlasFedClearance = 250;
 const atlasUpperSpacing = 120;
 const atlasSize = {width:7220,height:4055};
-const atlasRespirationFrame = ["ox",2020,3255,3148,4045];
-const atlasLowerRowTop = atlasRespirationFrame[2];
+const atlasRespirationTop = 2254;
+const atlasRespirationFrame = ["ox",2660,atlasRespirationTop,3788,atlasRespirationTop+790];
 const atlasYeastTop = 1105;
 const atlasYeastFrame = ["yeast-fermentation",-662,atlasYeastTop,-24,atlasYeastTop+734];
 const atlasRespirationRows = [
@@ -33,8 +33,8 @@ const atlasRespirationNodes = atlasRespirationRows.flatMap(([, ,from,to],index) 
   return [[...from,left+180,y],[...to,right-180,y]];
 });
 const atlasShuttleFrames = [
-  ["shuttles",3190,atlasLowerRowTop,3996,atlasLowerRowTop+759],
-  ["shuttles",4038,atlasLowerRowTop,4904,atlasLowerRowTop+759],
+  ["shuttles",3830,atlasRespirationTop,4636,atlasRespirationTop+759],
+  ["shuttles",4678,atlasRespirationTop,5544,atlasRespirationTop+759],
 ];
 const atlasBranchedChainFrame = ["isoleucine-valine-degradation",390,3020,1680,3570];
 const atlasIsoleucineY = 3155;
@@ -867,7 +867,7 @@ const atlasAspartateShuttle = {
     "アスパラギン酸／Glu交換\n（SLC25A12/13）","アスパラギン酸\nアミノ基転移酵素（GOT1）"],
 };
 const atlasGlycerolShuttle = {
-  center:[(atlasShuttleFrames[0][1]+atlasShuttleFrames[0][3])/2,atlasLowerRowTop+380],
+  center:[(atlasShuttleFrames[0][1]+atlasShuttleFrames[0][3])/2,atlasShuttleFrames[0][2]+380],
   radius:251,startAngle:45,
   clockwise:false,labelWidth:192,
   nodes:["gps-dhap-cyt","gps-g3p-cyt","gps-g3p-ims","gps-dhap-ims"],
