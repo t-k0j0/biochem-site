@@ -252,7 +252,7 @@ const stepZooms = [];
 let stepOrigin;
 let currentReaction = "";
 let importanceData = {};
-fetch("importance.json?v=2026-exam-focus").then((response) => response.ok ? response.json() : {})
+fetch("importance.json?v=2026-exam-focus-supplement-priority").then((response) => response.ok ? response.json() : {})
   .then(({ items, coreCoverage }) => {
     importanceData = items || {};
     const badge = get("detail").querySelector(".path-heading .importance");
@@ -288,12 +288,43 @@ const stageRoute = (path, index) => `${path.id}/${stepKey(path.steps[index], ind
 
 const atlasExamSteps = new Map(Object.entries(atlasExamScope).map(([id,entry]) =>
   [id,new Set(entry.steps.split(" "))]));
+// Priority topics with a detail page and no dedicated frame on the overview map.
+const additionalStudySteps = new Map(Object.entries({
+  "lipid-digestion": "emulsion R02250-pancreatic-tag R02688-pancreatic-dag mixed-micelle R01368-mgat R02251-intestinal-dgat chylomicron",
+  ferroptosis: "pufa-remodeling ferro-acsl4 ferro-pufa-pe peroxidation ferro-fenton ferro-enzyme-vs-auto gsh-supply gpx4 ferro-control",
+  "glutamate-amino-acids": "glu-aa-arginase glu-aa-oat glu-aa-prodh glu-aa-p5c glu-aa-aldh4 glu-aa-gls glu-aa-hal glu-aa-uroc glu-aa-amdhd glu-aa-ftcd glu-aa-glud",
+  "trna-aminoacylation": "trna-recognition ilers-ile-activate ilers-val-activate ilers-ile-transfer ilers-val-transfer ilers-val-edit",
+  "phosphoinositide-isomer-cycles": "pip-vps34 pip-mtm-pi3p pip-sac1 pip-pikfyve pip-fig4 pip-mtmr3 pip-class-ii pip-inpp4 pip-tpip pip-pip4k pip-ocrl pip-4-phosphatases pip-ship",
+  "protein-posttranslational-modifications": "ptm-phosphorylation ptm-acetylation ptm-methylation ptm-hydroxylation ptm-n-glycosylation ptm-o-glycosylation ptm-myristoylation ptm-farnesylation ptm-ubiquitination ptm-cleavage ptm-disulfide",
+  "metabolic-overview": "nutrient-energy-capture nutrient-carbon-hubs nutrient-carbon-direction nutrient-essential-amino-acids nutrient-protein-turnover",
+  "ubiquitin-proteasome": "ub-e1 ub-e2 ub-lys ub-linkages ub-19s-recognition ub-rpn11 ub-atpase ub-20s",
+}).map(([id, steps]) => [id, new Set(steps.split(" "))]));
 const atlasExamPathways = atlasPathways.filter(path => atlasExamSteps.has(path.id));
 const isAtlasExamStep = (path,index) => atlasExamSteps.get(path.id)?.has(stepKey(path.steps[index],index)) ?? false;
 const examIndices = path => [...path.steps.keys()].filter(index => isAtlasExamStep(path,index));
-const isAtlasSupplement = (path,index) => atlasPathways.includes(path) &&
-  !isLectureReview(path.id,index >= 0 ? stageRoute(path,index) : undefined) &&
-  (index >= 0 ? !isAtlasExamStep(path,index) : !atlasExamSteps.has(path.id));
+function isAtlasSupplement(path, index) {
+  if (!atlasPathways.includes(path) || isLectureReview(path.id, index >= 0 ? stageRoute(path, index) : undefined)) {
+    return false;
+  }
+  const studySteps = atlasExamSteps.get(path.id) ?? additionalStudySteps.get(path.id);
+  return index >= 0 ? !studySteps?.has(stepKey(path.steps[index], index)) : !studySteps;
+}
+
+function supplementStars(path, index = -1) {
+  if (index < 0 && !isAtlasSupplement(path, -1)) return 1;
+  const id = index >= 0 ? stageRoute(path, index) : path.id;
+  const rating = importanceData[id];
+  const stars = rating?.studyStars ?? rating?.stars;
+  return stars === 2 ? 2 : 1;
+}
+
+function supplementRelatedLinks(links) {
+  return links.filter(link => {
+    const rating = importanceData[link.id];
+    const stars = rating?.studyStars ?? rating?.stars;
+    return stars === 1 || stars === 2;
+  });
+}
 
 const atlasMapEdges = atlasEdges.filter(([, ,id,step]) => {
   if (!atlasExamSteps.has(id)) return false;
@@ -2065,8 +2096,10 @@ function select(id, lecture = false) {
     addRelated("尿素サイクル異常症の検査所見を比較", "#urea/urea-deficiency-findings");
   }
   const exam = atlasExamScope[path.id];
-  const used = exam ? examIndices(path) : [...path.steps.keys()];
-  const supplementalSteps = exam && path.steps.some((step,index) => isAtlasSupplement(path,index));
+  const additionalSteps = additionalStudySteps.get(id);
+  const used = exam ? examIndices(path) : [...path.steps.keys()].filter(index =>
+    !additionalSteps || additionalSteps.has(stepKey(path.steps[index], index)));
+  const supplementalSteps = !supplemental && path.steps.some((step,index) => isAtlasSupplement(path,index));
   if (supplementalSteps) {
     addRelated("この経路の発展", "#advanced/" + path.id);
   }
@@ -2075,7 +2108,7 @@ function select(id, lecture = false) {
       exam.pool?.length && "2025年度プール " + exam.pool.map(n => "第"+n+"問").join("・")].filter(Boolean);
     scroll.append(element("p",sources.join(" ／ "),"exam-evidence"));
   }
-  const figure = exam ? flowFigure(path,used) : pathwayFigure(path);
+  const figure = exam || additionalSteps ? flowFigure(path,used) : pathwayFigure(path);
   if (atlasCellLectureIds.has(id)) figure.prepend(drawCellLecture(id));
   if (exam) {
     const cycle = {
@@ -2099,7 +2132,8 @@ function select(id, lecture = false) {
   if (id === "gly") {
     addRelated("解糖系の連続図", "glycolysis-review.html");
   }
-  const related = window.studySearch.relatedStudySection(relatedLinks, importanceData);
+  const related = window.studySearch.relatedStudySection(
+    supplemental ? supplementRelatedLinks(relatedLinks) : relatedLinks, importanceData);
   if (related) scroll.prepend(related);
   if (path.steps.length > 1) {
     const stages = element("select");
@@ -6526,7 +6560,7 @@ function renderReaction(path, index, advanced, ...items) {
   header.append(title, nav);
   if (supplemental || advanced) {
     const label = element("span", "発展資料の優先度 ", "reaction-study-priority");
-    label.append(lecturePriority(1));
+    label.append(lecturePriority(advanced ? 1 : supplementStars(path, index)));
     header.append(label);
   } else {
     const label = element("span", "", "reaction-study-priority");
@@ -8144,7 +8178,9 @@ function stepContent(path, index) {
     : reactionLabLinks[path.id + "/" + step.id] ?? reactionLabLinks[step.id];
   const links = (labs ?? []).map(([id, label]) => labStudyLink(id, label));
   if (related) links.unshift(pathwayStudyLink(...related));
-  const relatedSection = window.studySearch.relatedStudySection(links.filter(Boolean), importanceData);
+  const relatedLinks = links.filter(Boolean);
+  const relatedSection = window.studySearch.relatedStudySection(
+    isAtlasSupplement(path, index) ? supplementRelatedLinks(relatedLinks) : relatedLinks, importanceData);
   if (relatedSection) items.push(relatedSection);
   const oxSlidePages = path.id === "ox" ? {
     "ox-yield": ["37", "40"], "concept-1": ["11-12", "44"], "concept-2": ["11-13"],
@@ -8840,8 +8876,7 @@ function buildCourseSearchIndex() {
     records.push({
       record: makeRecord(path.id, [path.title, path.id], [path.summary, path.location, path.group]),
       title: path.title, destination: isAtlasSupplement(path,-1) ? "発展" : "代謝経路図",
-      select: () => navigate(isAtlasSupplement(path,-1) ? "advanced/"+path.id
-        : circularPathIds.has(path.id) ? path.id : "map/"+path.id),
+      select: () => navigate(isAtlasSupplement(path,-1) ? "advanced/"+path.id : atlasTopicRoute(path.id)),
     });
     for (const [i, step] of path.steps.entries()) {
       if (isLectureReview(path.id, stageRoute(path, i))) continue;
@@ -8970,12 +9005,15 @@ const atlasTopicTitles = {
 };
 const atlasTopicTitle = path => atlasTopicTitles[path.id] || path.title;
 const atlasLectureNumber = path => path.refs?.[0]?.doc ?? Infinity;
+const atlasTopicRoute = id => circularPathIds.has(id) || additionalStudySteps.has(id) ? id : "map/" + id;
 const atlasLectureTopics = [...atlasExamPathways].sort((a,b) =>
   atlasLectureNumber(a) - atlasLectureNumber(b));
-for (const path of atlasLectureTopics) {
+const listedAtlasTopics = [...atlasLectureTopics, ...[...additionalStudySteps.keys()].map(id => byId.get(id))]
+  .sort((a,b) => atlasLectureNumber(a) - atlasLectureNumber(b));
+for (const path of listedAtlasTopics) {
   const row = element("li");
   const link = element("a", atlasTopicTitle(path));
-  link.href = "#map/" + path.id;
+  link.href = "#" + (additionalStudySteps.has(path.id) ? path.id : "map/" + path.id);
   link.addEventListener("click", () => { get("atlas-topic-menu").open = false; });
   const badge = element("span", "", "atlas-star");
   badge.dataset.headingPriority = path.id;
@@ -9004,7 +9042,7 @@ const atlasReactionNotes = {
 
 function atlasLink(label, fragment) {
   const link = element("a", label);
-  link.href = (circularPathIds.has(fragment) ? "#" : "#map/") + fragment;
+  link.href = "#" + atlasTopicRoute(fragment);
   return link;
 }
 
@@ -9021,7 +9059,7 @@ function showAtlasImportance() {
     badge.setAttribute("aria-label",description);
   }
   const paths = Object.entries(importanceData)
-    .filter(([id]) => atlasExamSteps.has(id))
+    .filter(([id]) => atlasExamSteps.has(id) || additionalStudySteps.has(id))
     .sort(([, a], [, b]) => b.studyStars - a.studyStars || (b.rate ?? 0) - (a.rate ?? 0));
   for (const [id, rating] of paths) {
     const stars = rating.studyStars ?? rating.stars;
@@ -10994,7 +11032,8 @@ function renderAtlasSupplements(pathId, focusHeading = true) {
   const content = get("atlas-supplements-content");
   content.replaceChildren();
   const path = byId.get(pathId);
-  heading.textContent = path ? "発展 · " + path.title : "発展";
+  const supplementTitle = entry => isAtlasSupplement(entry, -1) ? entry.title : entry.title + "の補足";
+  heading.textContent = path ? "発展 · " + supplementTitle(path) : "発展";
   const link = (label, route, stars) => {
     const item = element("a");
     item.href = "#"+route;
@@ -11005,15 +11044,15 @@ function renderAtlasSupplements(pathId, focusHeading = true) {
   const list = element("ul", "", "lecture-topic-list");
   if (path) {
     content.append(link("発展一覧へ戻る","advanced"));
-    if (importanceData[path.id]) content.append(importanceBadge(path.id, "項目全体の学習優先度"));
-    if (!atlasExamSteps.has(path.id)) content.append(link("経路図と講義資料",path.id));
+    if (isAtlasSupplement(path, -1)) content.append(link("経路図と講義資料", path.id, supplementStars(path)));
     path.steps.forEach((step,index) => {
       if (!isAtlasSupplement(path,index)) return;
       const item = element("li");
-      item.append(link(step.title, stageRoute(path,index), 1));
+      item.append(link(step.title, stageRoute(path,index), supplementStars(path, index)));
       list.append(item);
     });
-    const related = window.studySearch.relatedStudySection(studyLinksForPath(path.id), importanceData);
+    const related = window.studySearch.relatedStudySection(
+      supplementRelatedLinks(studyLinksForPath(path.id)), importanceData);
     content.append(list);
     if (related) content.append(related);
   } else {
@@ -11022,8 +11061,7 @@ function renderAtlasSupplements(pathId, focusHeading = true) {
       for (const entry of atlasPathways) {
         if (entry.group !== groupName || !entry.steps.some((step,index) => isAtlasSupplement(entry,index))) continue;
         const row = element("li");
-        const stars = importanceData[entry.id]?.studyStars;
-        row.append(link(entry.title, "advanced/" + entry.id, stars));
+        row.append(link(supplementTitle(entry), "advanced/" + entry.id, supplementStars(entry)));
         rows.append(row);
       }
       if (rows.childElementCount) content.append(element("h3",groupName),rows);
@@ -11086,6 +11124,17 @@ function routeFromHash() {
       routeFromHash();
       return;
     }
+    if (additionalStudySteps.has(slug)) {
+      history.replaceState(history.state, "", "#" + (step >= 0 ? stageRoute(target, step) : slug));
+      routeFromHash();
+      return;
+    }
+  }
+  if (id === "advanced" && additionalStudySteps.has(slug) &&
+      !byId.get(slug).steps.some((step, index) => isAtlasSupplement(byId.get(slug), index))) {
+    history.replaceState(history.state, "", "#" + slug);
+    routeFromHash();
+    return;
   }
   const compound = id === "compound" && Object.hasOwn(data.compounds, slug) ? "compound/" + slug : "";
   const to = path?.id || compound;

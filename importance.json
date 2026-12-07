@@ -13129,7 +13129,7 @@
       "studyReason": "確認済みの過去問・プール問題に、直接または具体的に関連する設問は見つからなかった。"
     },
     "phosphoinositide-isomer-cycles": {
-      "stars": 1,
+      "stars": 3,
       "rate": 0.0,
       "years": [
         2015,
@@ -13145,12 +13145,14 @@
         2025
       ],
       "poolYear": 2025,
-      "inPool": false,
+      "inPool": true,
       "examRefs": "",
-      "poolQuestions": [],
+      "poolQuestions": [
+        49
+      ],
       "examAuditComplete": true,
-      "studyStars": 1,
-      "studyReason": "確認済みの過去問・プール問題に、直接または具体的に関連する設問は見つからなかった。"
+      "studyStars": 3,
+      "studyReason": "2025年度プール第49問に対応するホスホイノシチドの相互変換。"
     },
     "phospholipid-acyl-selection": {
       "stars": 1,
