@@ -112,13 +112,13 @@ const atlasAminoNodes = [
   ["leu-acetyl-coa","C00024","アセチルCoA",1205,1975],
   ["folate-glycine","C00037","グリシン",4500,1425],
   ["folate-serine","C00065","L-セリン",4500,1545],
-  ["folate-homocysteine","C00155","L-ホモシステイン",5110,1470],
+  ["folate-homocysteine","C00155","L-ホモシステイン",5140,1440],
   ["dhf","C00415","ジヒドロ葉酸",4510,1668],
   ["thf","C00101","テトラヒドロ葉酸（THF）",0,0],
   ["methylene-thf","C00143","5,10-メチレンTHF",0,0],
   ["methyl-thf","C00440","5-メチルTHF",0,0],
-  ["methionine","C00073","L-メチオニン",5280,1548],
-  ["sam","C00019","SAM",5280,1740],
+  ["methionine","C00073","L-メチオニン",5160,1658],
+  ["sam","C00019","SAM",5435,1658],
 ];
 const atlasMembraneX = 6090;
 const atlasMembraneY = 2349;
@@ -523,7 +523,7 @@ const atlasLipidEdges = [
     "M6183 1002 L6320 1002",0,0,"",false,{end:false}],
   ["palmitate","palmitoyl-outer","beta","R01280-1","M6245 2117 H5887",
     5955,2010,"アシルCoAシンテターゼ",false,
-    {centerLabel:true,principalPartners:true,partnerPosition:.70,partnerReach:38,partnerSide:"default"}],
+    {centerLabel:true,principalPartners:true,partnerPosition:.79,partnerReach:38,partnerSpread:56,partnerSide:"default"}],
   ["beta-ketoacyl","coa","beta","R03991-5","M2765 2117 L2312 2142",
     2535,2028,"β-ケトチオラーゼ",false,
     {centerLabel:true,principalPartners:true,partnerSide:"default",partnerPosition:.47,partnerReach:38,
@@ -630,8 +630,8 @@ const atlasFolateEdges = [
     {ring:"folate",principalPartners:true,inputs:[],outputs:[]}],
   ["folate-homocysteine","thf","folate-sulfur","folate-methionine","",0,0,"",false,{end:false}],
   ["methyl-thf","methionine","folate-sulfur","folate-methionine","",0,0,""],
-  atlasVerticalEdge("methionine","sam","folate-sulfur","folate-mat",
-    "メチオニンアデノシル\nトランスフェラーゼ（MAT）",false,{labelRise:24,principalPartners:true,partnerReach:27}),
+  atlasHorizontalEdge("methionine","sam","folate-sulfur","folate-mat",
+    "メチオニンアデノシル\nトランスフェラーゼ（MAT）",false,{labelRise:107,partnerReach:50,partnerSpread:42}),
 ];
 
 const atlasNucleotideEdges = [
@@ -935,19 +935,30 @@ Object.values(atlasRings).forEach(placeAtlasRing);
     false,{centerLabel:true,principalPartners:true,partnerPosition:.14,partnerSpread:36,partnerReach:62}]);
   // Draw the amino acids on the outside of the folate cycle.
   const serineJunction = atlasRingJunctions.get("thf/methylene-thf");
-  const methylJunction = atlasRingJunctions.get("methyl-thf/thf");
+  // Use separate contacts on the outside of the same ring arc.
+  const [cx,cy] = atlasFolateRing.center;
+  const onFolateRing = degrees => {
+    const angle = degrees*Math.PI/180;
+    return [cx+atlasFolateRing.radius*Math.cos(angle),cy+atlasFolateRing.radius*Math.sin(angle)];
+  };
+  const [mergeX,mergeY] = onFolateRing(25);
+  const [branchX,branchY] = onFolateRing(41);
+  const [,,,homocysteineX,homocysteineY] = atlasNodesByKey.get("folate-homocysteine");
+  const [,,,methionineX,methionineY] = atlasNodesByKey.get("methionine");
+  const endX = methionineX-76;
+  const endY = methionineY-8;
   const branches = new Map([
     ["folate-serine/methylene-thf",`M4575 1537 L${serineJunction}`],
     ["thf/folate-glycine",`M${serineJunction} L4575 1417`],
-    ["folate-homocysteine/thf",`M5035 1490 L5008 1542 L${methylJunction}`],
+    ["folate-homocysteine/thf",
+      `M${homocysteineX-75} ${homocysteineY+12} C${homocysteineX-94} ${homocysteineY+69} ${mergeX+23} ${mergeY-33} ${mergeX} ${mergeY}`],
+    ["methyl-thf/methionine",
+      `M${branchX} ${branchY} C${branchX+24} ${branchY+42} ${endX-66} ${endY} ${endX} ${endY}`],
   ]);
   for (const edge of atlasFolateEdges) {
     const d = branches.get(edge[0]+"/"+edge[1]);
     if (d) edge[4] = d;
   }
-  const [,,,methionineX,methionineY] = atlasNodesByKey.get("methionine");
-  atlasEdges.find(([from,to]) => from==="methyl-thf" && to==="methionine")[4] =
-    `M${methylJunction} L${methionineX-67} ${methionineY-23}`;
 }
 atlasEdges.find(([from,to]) => from==="coa" && to==="citrate")[4] =
   `M2195 2211 L${atlasRingJunctions.get("oaa/citrate")}`;

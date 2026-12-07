@@ -902,10 +902,7 @@ function drawAtlasOverviewDiagrams(svg) {
     if (!atlasExamSteps.has(id)) return;
     const group = svgElement("g",{class:"atlas-overview-diagram",role:"group","aria-label":title,
       "data-topic":id});
-    const link = svgElement("a",{href:"#"+id,class:"atlas-summary atlas-overview-detail",
-      "aria-label":title+"の解説を開く"});
-    link.append(markAtlasHeading(label(x,y,title,"atlas-summary-title"),id));
-    group.append(link);
+    group.append(markAtlasHeading(label(x,y,title,"atlas-summary-title"),id));
     svg.append(group);
     return group;
   }
@@ -1223,19 +1220,12 @@ function markAtlasHeading(title, id) {
   return title;
 }
 
-const atlasHeadingViews = new Map();
-const atlasHeadingCounts = new Map();
-function atlasHeadingLink(id,label,x,y,{left,right,top},additionalPriority) {
-  const count = (atlasHeadingCounts.get(id) || 0)+1;
-  atlasHeadingCounts.set(id,count);
-  const route = id+"/heading-"+count;
-  atlasHeadingViews.set(route,{left,right,top});
-  const link = svgElement("a",{href:"#map/"+route,class:"atlas-heading-link"});
+function atlasFrameHeading(id,label,x,y) {
   const title = svgElement("text",{x,y,class:"atlas-heading","data-topic":id});
   title.textContent = label;
-  link.append(markAtlasHeading(title,id));
-  if (additionalPriority) markAtlasHeading(title,additionalPriority);
-  return link;
+  markAtlasHeading(title,id);
+  if (id === "gly") markAtlasHeading(title,"neo");
+  return title;
 }
 
 function atlasCitrateBalance() {
@@ -1318,13 +1308,7 @@ function drawMap() {
     svg.append(atlasTopicFrame(id,[left,top,right,bottom]));
   }
   for (const [id,label,x,y] of atlasPathwayHeadings) {
-    const frame = atlasCoreFrames.find(([topic,left,top,right,bottom]) =>
-      topic===id && x>=left && x<=right && y>=top && y<=bottom);
-    const left = frame?.[1] ?? x-24;
-    const right = frame?.[3] ?? x+640;
-    svg.append(atlasHeadingLink(id,label,x,y,{
-      left:atlasGraph.coreLeft+left,right:atlasGraph.coreLeft+right,top:frame?.[2] ?? y-32,
-    },id === "gly" ? "neo" : undefined));
+    svg.append(atlasFrameHeading(id,label,x,y));
   }
   for (const [id,x,y,...lines] of atlasPyruvatePathConditions) {
     const caption = svgElement("text",{x,y,class:"atlas-summary","data-topic":id,"data-condition":id});
@@ -10381,8 +10365,8 @@ function drawAtlasWorld() {
   const dimensions = {width:atlasGraph.width,height:atlasGraph.height};
   const headings = svgElement("svg",{...dimensions,class:"atlas-network-layer",role:"group","aria-label":"全体図の関連経路"});
   for (const {id,bounds} of atlasNetworkFrames) headings.append(atlasTopicFrame(id,bounds));
-  for (const {id,bounds:[left,top,right],heading:{label,x,y}} of atlasNetworkFrames) {
-    headings.append(atlasHeadingLink(id,label,x,y,{left,right,top}));
+  for (const {id,heading:{label,x,y}} of atlasNetworkFrames) {
+    headings.append(atlasFrameHeading(id,label,x,y));
   }
   const wires = svgElement("svg", {...dimensions,class:"atlas-network-layer atlas-wires",id:"atlas-wire-layer"});
   const items = svgElement("svg", {...dimensions,class:"atlas-network-layer atlas-items",id:"atlas-item-layer"});
@@ -10797,11 +10781,12 @@ returnButton.addEventListener("click", () => {
 
 function focusAtlas(route) {
   clearAtlasPreview();
-  const [kind, key] = route.split("/");
+  const [kind, segment] = route.split("/");
+  // Treat bookmarks from the former frame titles as pathway links.
+  const key = /^heading-\d+$/.test(segment || "") ? undefined : segment;
   const pathId = kind;
   atlasPathSelection(byId.has(pathId) ? pathId : undefined);
   const occurrence = kind === "occurrence" && /^\d+$/.test(key || "") ? atlasOccurrences[Number(key)] : undefined;
-  const headingView = atlasHeadingViews.get(route);
   atlasWorld.dataset.compoundMatch = occurrence?.id || "";
   atlasWorld.querySelectorAll("[data-compound-id]").forEach(node => {
     node.classList.toggle("is-compound-match",node.dataset.compoundId === occurrence?.id);
@@ -10810,10 +10795,6 @@ function focusAtlas(route) {
 
   if (history.state?.atlasCamera) {
     atlasZoom.focus(history.state.atlasCamera);
-  } else if (headingView && !atlasAminoCarbonFocus[pathId]) {
-    const {left,right,top} = headingView;
-    const width = Math.max(620,right-left+52);
-    atlasZoom.focus({left:Math.max(0,(left+right-width)/2),top:Math.max(0,top-22),width});
   } else if (occurrence) {
     atlasZoom.focus({left:Math.max(0,occurrence.x-330),top:Math.max(0,occurrence.y-220),width:660});
   } else if (kind === "node" && atlasCore.has(key)) {
@@ -10882,7 +10863,7 @@ function focusAtlas(route) {
       x:atlasGraph.coreLeft+(shuttleLeft+shuttleRight)/2, y:(shuttleTop+shuttleBottom)/2,
       span:shuttleRight-shuttleLeft+48, minHeight:shuttleBottom-shuttleTop+48, centered:true,
     } : undefined;
-    const aminoBounds = (!key || headingView) && (atlasAminoCarbonFocus[pathId] ||
+    const aminoBounds = !key && (atlasAminoCarbonFocus[pathId] ||
       atlasAminoPanels.find(([id]) => id===pathId)?.slice(2));
     const [aminoLeft,aminoTop,aminoRight,aminoBottom] = aminoBounds || [];
     const aminoFocus = aminoBounds && {

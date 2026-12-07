@@ -280,8 +280,6 @@ h1 { font-size: 1.54rem; font-weight: normal; white-space: nowrap; }
 [data-atlas-group="nucleic"] { --atlas-frame-fill: #eaf7f4; --atlas-frame-border: #539b91; }
 [data-atlas-group="regulation"] { --atlas-frame-fill: #f4f4f3; --atlas-frame-border: #81898b; }
 .atlas-heading { fill: #293e4e; font-size: 21px; font-weight: 700; }
-.atlas-heading-link .atlas-heading { fill: var(--link); pointer-events: bounding-box; cursor: pointer; }
-.atlas-heading-link:is(:hover, :focus-visible) .atlas-heading { text-decoration: underline; }
 .atlas-heading-stars { fill: #684508; font-size: 18px; font-weight: 700; }
 .atlas-urea-nitrogen { fill: #293e4e; font-size: 16px; font-weight: 700; }
 a .atlas-urea-nitrogen { fill: var(--link); text-decoration: underline; pointer-events: auto; }
@@ -993,11 +991,6 @@ a.cofactor-edge [data-reaction-label] { pointer-events: visiblePainted; fill: va
 .atlas-graph-wire.is-selected .atlas-wire-stroke { opacity: 1; }
 #atlas-world:not(.atlas-close-view) .atlas-wire-stroke { opacity: .12; }
 .atlas-summary { pointer-events: bounding-box; }
-.atlas-overview-detail .atlas-summary-title {
-  fill: var(--link);
-  text-decoration: underline;
-}
-.atlas-summary:hover .atlas-summary-title, .atlas-summary:focus-visible .atlas-summary-title { fill:var(--link); text-decoration:underline; }
 .atlas-overview-caption { fill: #293e4e; font-size: 18px; font-weight: 700; }
 .atlas-overview-case-frame { fill: #f7fafc; stroke: #91a6b9; stroke-width: 1.5; }
 .atlas-overview-case-divider { fill: none; stroke: #c9d5de; }
