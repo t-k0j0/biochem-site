@@ -365,6 +365,11 @@ a .atlas-urea-nitrogen { fill: var(--link); text-decoration: underline; pointer-
 }
 .map-scale-controls, .map-scale-presets { display: flex; align-items: center; }
 .map-scale-controls { border-radius: .65rem; background: #fff; }
+#map-controls input[type="range"] {
+  inline-size: clamp(7rem, 16vw, 13rem);
+  margin-inline: .35rem;
+  accent-color: var(--link);
+}
 .map-scale-presets { gap: .1rem; }
 .map-zoom-controls button {
   min-inline-size: 44px;
@@ -623,6 +628,8 @@ dialog::backdrop { background: #20283270; }
   .workspace { height: calc(100dvh - 106px); }
   .path-heading { padding: 8px 12px; }
   .map-heading { padding-inline: 12px; }
+  #map-controls { display: none; }
+  .map-footer { padding: 0; border-top: 0; }
   .zoom-controls button { padding: .35rem; font-size: .86rem; }
   .map-heading { flex-wrap: wrap; gap: 0 .45rem; }
   .dialog-content { padding: 10px; }

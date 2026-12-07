@@ -2,6 +2,7 @@
 
 const FigureZoom = (() => {
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+  const maxScale = 4;
 
   // Track pointers without capturing taps on the controls inside the artwork.
   function gestures(surface, { pan, zoom, shouldPan = () => true }) {
@@ -107,7 +108,7 @@ const FigureZoom = (() => {
     return () => controller.abort();
   }
 
-  function controls(container, { fit, scale, change, grouped }) {
+  function controls(container, { fit, fitScale, scale, change, grouped, scaleSlider }) {
     const output = document.createElement("output");
     output.setAttribute("aria-label", "倍率");
     function control(text, label, action) {
@@ -122,10 +123,25 @@ const FigureZoom = (() => {
     const zoomIn = control("＋", "拡大", () => change(scale() * 1.25));
     const fitWidth = control("幅に合わせる", "幅に合わせる", fit);
     const actualSize = control("原寸", "原寸", () => change(1));
+    let slider;
+    const sliderSteps = 1000;
     if (grouped) {
       const scaleControls = document.createElement("div");
       scaleControls.className = "map-scale-controls";
-      scaleControls.append(zoomOut, output, zoomIn);
+      scaleControls.append(zoomOut);
+      if (scaleSlider) {
+        slider = document.createElement("input");
+        slider.type = "range";
+        slider.min = "0";
+        slider.max = String(sliderSteps);
+        slider.setAttribute("aria-label", "地図の拡大率");
+        slider.addEventListener("input", () => {
+          const min = fitScale();
+          change(min * (maxScale / min) ** (slider.valueAsNumber / sliderSteps));
+        });
+        scaleControls.append(slider);
+      }
+      scaleControls.append(output, zoomIn);
       const presets = document.createElement("div");
       presets.className = "map-scale-presets";
       presets.append(fitWidth, actualSize);
@@ -133,11 +149,18 @@ const FigureZoom = (() => {
     } else {
       container.append(zoomOut, fitWidth, actualSize, zoomIn, output);
     }
-    return (value) => { output.value = Math.round(value * 100) + "%"; };
+    return (value) => {
+      output.value = Math.round(value * 100) + "%";
+      if (slider) {
+        const min = fitScale();
+        slider.valueAsNumber = Math.round(sliderSteps * Math.log(value / min) / Math.log(maxScale / min));
+        slider.setAttribute("aria-valuetext", output.value);
+      }
+    };
   }
 
   function attach(viewport, stage, artwork, toolbar, {
-    width, height, groupedControls = false, preserveVerticalOnFit = false, continuous = false,
+    width, height, groupedControls = false, scaleSlider = false, preserveVerticalOnFit = false, continuous = false,
   }) {
     let scale = 1;
     let fitted = true;
@@ -172,7 +195,7 @@ const FigureZoom = (() => {
       const oldRect = artwork.getBoundingClientRect();
       const x = (from.x - oldRect.left) / scale;
       const y = (from.y - oldRect.top) / scale;
-      resize(clamp(value, fitScale(), 4));
+      resize(clamp(value, fitScale(), maxScale));
       const rect = artwork.getBoundingClientRect();
       const dy = rect.top + y * scale - to.y;
       viewport.scrollBy(rect.left + x * scale - to.x, pageScroll ? 0 : dy);
@@ -187,7 +210,7 @@ const FigureZoom = (() => {
     function focus({ left, top, width: targetWidth, scale: targetScale }) {
       if (!viewport.clientWidth) return;
       fitted = false;
-      resize(clamp(targetScale ?? viewport.clientWidth / targetWidth, fitScale(), 4));
+      resize(clamp(targetScale ?? viewport.clientWidth / targetWidth, fitScale(), maxScale));
       previousWidth = viewport.clientWidth;
       previousHeight = viewport.clientHeight;
       viewport.scrollTo(left * scale, top * scale);
@@ -204,7 +227,7 @@ const FigureZoom = (() => {
     }
     const display = controls(toolbar, {
       fit: pageScroll ? fitSeriesWidth : preserveVerticalOnFit ? fitMapWidth : fit,
-      scale: () => scale, change, grouped: groupedControls,
+      fitScale, scale: () => scale, change, grouped: groupedControls, scaleSlider,
     });
     const observer = new ResizeObserver(() => {
       if (!viewport.clientWidth) return;
