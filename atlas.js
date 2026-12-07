@@ -42,7 +42,11 @@ const atlasValineY = 3415;
 const atlasPropionylX = 1540;
 const atlasBranchedAcetylX = 1338;
 const atlasBranchedAcetylY = 3288;
+const atlasAmineLeft = -950;
+const atlasAmineTop = 3012;
+const atlasCatecholamineY = atlasAmineTop+184;
 const atlasTyrosineX = 1095;
+const atlasDopaX = atlasAmineLeft+1127;
 const atlasCoreShift = {
   sugar:440+atlasFedClearance+atlasUpperSpacing,
 };
@@ -62,9 +66,11 @@ const atlasAminoPanels = [
   ["leucine-degradation","ロイシンの分解",930,1060,1316,2110],
   [atlasBranchedChainFrame[0],"イソロイシンとバリンの分解",...atlasBranchedChainFrame.slice(1)],
   ["phenylalanine-tyrosine","フェニルアラニン・チロシンの分解",930,2270,1680,2740],
+  ["biogenic-amines","生理活性アミンの合成",atlasAmineLeft,atlasAmineTop,atlasAmineLeft+1315,atlasAmineTop+725],
   ["folate-sulfur","葉酸の一炭素代謝とメチオニンの再生",4410,1272,5540,1848],
 ];
 const atlasAminoCarbonFocus = {
+  "biogenic-amines":[atlasAmineLeft,2558,atlasAmineLeft+1315,atlasAmineTop+725],
   "leucine-degradation":[908,1490,2635,3130],
   "isoleucine-valine-degradation":[370,2790,2300,3580],
   "phenylalanine-tyrosine":[910,2055,2640,3130],
@@ -85,6 +91,19 @@ const atlasAminoNodes = [
   ["phenylpyruvate","C00166","フェニルピルビン酸",1490,2400],
   ["tyr","C00082","L-チロシン",atlasTyrosineX,2630],
   ["fumarylacetoacetate","C01061","4-フマリルアセト酢酸",1500,2630],
+  ["dopa","C00355","L-DOPA",atlasDopaX,atlasCatecholamineY],
+  ["dopamine","C03758","ドーパミン",atlasDopaX-332,atlasCatecholamineY],
+  ["noradrenaline","C00547","ノルアドレナリン",atlasDopaX-664,atlasCatecholamineY],
+  ["adrenaline","C00788","アドレナリン",atlasDopaX-996,atlasCatecholamineY],
+  ...[
+    ["trp","C00078","L-トリプトファン",162,394],
+    ["hydroxytrp","C00643","5-ヒドロキシトリプトファン",494,394],
+    ["serotonin","C00780","セロトニン",826,394],
+    ["his","C00135","L-ヒスチジン",162,600],
+    ["histamine","C00388","ヒスタミン",494,600],
+    ["glutamate-gaba","C00025","L-グルタミン酸",826,600],
+    ["gaba","C00334","GABA",1158,600],
+  ].map(([key,id,label,x,y]) => [key,id,label,atlasAmineLeft+x,atlasAmineTop+y]),
   ...atlasBranchedChainNodes,
   ["leu","C00123","L-ロイシン",1080,1160],
   ["leu-keto","C00233","α-ケトイソカプロン酸",1080,1370],
@@ -540,6 +559,21 @@ const atlasLipidEdges = [
       outputs:[{compound:"C00249",count:"2"}]}),
 ];
 
+const atlasAmineSpacing = {labelRise:89,partnerReach:58};
+const atlasAmineEdges = [
+  ["tyr","dopa","biogenic-amines","tyrosine-hydroxylation",
+    `M${atlasTyrosineX} 2706 V2748 H902 V2998 H${atlasDopaX} V${atlasCatecholamineY-55}`,
+    atlasDopaX-114,atlasAmineTop+45,"チロシン水酸化酵素",false,
+    {centerLabel:true,principalPartners:true,partnerFromEnd:73,partnerReach:52,partnerSide:"opposite",
+      inputs:["C00272","C00007"]}],
+  atlasHorizontalEdge("dopa","dopamine","biogenic-amines","dopa-decarboxylation","芳香族L-アミノ酸\nデカルボキシラーゼ",false,{...atlasAmineSpacing,outputs:["C00011"]}),
+  atlasHorizontalEdge("dopamine","noradrenaline","biogenic-amines","dopamine-hydroxylation","ドーパミンβ-水酸化酵素",false,{...atlasAmineSpacing,inputs:["C00072"], outputs:["C05422"]}),
+  atlasHorizontalEdge("noradrenaline","adrenaline","biogenic-amines","pnmt","PNMT",false,{...atlasAmineSpacing,inputs:["C00019"], outputs:["C00021"]}),
+  atlasHorizontalEdge("trp","hydroxytrp","biogenic-amines","tryptophan-hydroxylation","トリプトファン水酸化酵素",false,{...atlasAmineSpacing,inputs:["C00272","C00007"]}),
+  atlasHorizontalEdge("hydroxytrp","serotonin","biogenic-amines","htp-decarboxylation","芳香族L-アミノ酸\nデカルボキシラーゼ",false,{...atlasAmineSpacing,outputs:["C00011"]}),
+  atlasHorizontalEdge("his","histamine","biogenic-amines","histamine-decarboxylation","ヒスチジン\nデカルボキシラーゼ",false,{...atlasAmineSpacing,outputs:["C00011"]}),
+  atlasHorizontalEdge("glutamate-gaba","gaba","biogenic-amines","gaba-decarboxylation","グルタミン酸\nデカルボキシラーゼ",false,{...atlasAmineSpacing,outputs:["C00011"]}),
+];
 const atlasBranchedChainSpacing = {partnerReach:73,partnerSpread:44,labelRise:75};
 const atlasBranchedChainEdges = [
   ["ile","isoleucine-valine-degradation"],
@@ -672,7 +706,7 @@ const atlasEdges = [
     {principalPartners:true,partnerSide:"opposite",partnerPosition:.26,labelOffset:104,labelRise:6,
       inputs:["C00272","C00007"]}),
   atlasHorizontalEdge("phe","phenylpyruvate","phenylalanine-tyrosine","pku-phenylpyruvate","アミノ基転移酵素",false),
-  ...atlasBranchedChainEdges,...atlasAminoCarbonEdges,...atlasFolateEdges,...atlasLipidEdges,
+  ...atlasAmineEdges,...atlasBranchedChainEdges,...atlasAminoCarbonEdges,...atlasFolateEdges,...atlasLipidEdges,
   ["glutamate","n-acetylglutamate","urea","urea-nags","M443 1632 V1780",360,1646,"NAGS",false,
     {principalPartners:true,partnerSide:"opposite",partnerPosition:.86,partnerReach:24,inputs:["C00024"],outputs:["C00010"]}],
   atlasVerticalEdge("yeast-pyruvate","yeast-acetaldehyde","yeast-fermentation","yeast-pdc","ピルビン酸脱炭酸酵素",false,
@@ -1126,6 +1160,8 @@ const atlasExamScope = {
     steps:"lipo-particle lipo-vldl-idl lipo-idl-ldl lipo-hdl-abca1 lipo-lcat lipo-hdl-srbi"},
   "steroid-hormones": {pool:[41,50], exam:"2025本 2-13",
     steps:"steroid-hormone-receptor steroid-hormone-sex-hormones"},
+  "biogenic-amines": {pool:[51,52],
+    steps:"tyrosine-hydroxylation dopa-decarboxylation dopamine-hydroxylation pnmt tryptophan-hydroxylation htp-decarboxylation histamine-decarboxylation gaba-decarboxylation"},
   cancer: {pool:[23], exam:"2025再 3",
     steps:"concept-1 cancer-ldh concept-2 cancer-gls cancer-glud concept-3"},
 };
