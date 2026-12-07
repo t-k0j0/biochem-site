@@ -276,14 +276,14 @@
       : `${rating.rate.toFixed(1)}%${complete ? "" : "（確認分）"}`;
     const pool = rating.poolQuestions?.length
       ? rating.poolQuestions.map(number => `第${number}問`).join("・")
-      : { true: "収録あり", false: "収録なし" }[rating.inPool] ?? "該当設問の確認なし";
+      : { true: "該当あり", false: "該当なし" }[rating.inPool] ?? "該当設問の確認なし";
     return [
       rating.currentExamReason && `2026年度の重点　${rating.currentExamReason}`,
       `${complete ? "出題評価" : "確認分の出題評価"} ★${rating.stars}`,
       `加重出題率 ${rate}（${dateRange}の過去問）`,
       rating.examRefs ? `過去問の設問番号 ${rating.examRefs}`
         : complete && "過去問 該当設問なし（照合範囲内）",
-      `${rating.poolYear}年度プール ${pool}`,
+      `${rating.poolYear}年度プールの直接出題 ${pool}`,
     ].filter(Boolean);
   }
   window.studySearch = {

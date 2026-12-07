@@ -252,7 +252,7 @@ const stepZooms = [];
 let stepOrigin;
 let currentReaction = "";
 let importanceData = {};
-fetch("importance.json?v=2026-exam-focus-supplement-priority").then((response) => response.ok ? response.json() : {})
+fetch("importance.json?v=2026-exam-focus-supplement-priority-amine-priority").then((response) => response.ok ? response.json() : {})
   .then(({ items, coreCoverage }) => {
     importanceData = items || {};
     const badge = get("detail").querySelector(".path-heading .importance");
