@@ -1,0 +1,204 @@
+"use strict";
+
+const FigureZoom = (() => {
+  const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+
+  // Track pointers without capturing taps on the controls inside the artwork.
+  function gestures(surface, { pan, zoom, shouldPan = () => true }) {
+    const points = new Map();
+    let start;
+    let moved = false;
+    let suppressUntil = 0;
+    const measure = () => {
+      const [first, second] = points.values();
+      return second ? {
+        x: (first.x + second.x) / 2,
+        y: (first.y + second.y) / 2,
+        distance: Math.hypot(first.x - second.x, first.y - second.y),
+      } : first;
+    };
+    surface.addEventListener("pointerdown", (event) => {
+      if (event.button !== 0 || points.size >= 2) return;
+      if (!points.size) {
+        moved = false;
+        suppressUntil = 0;
+      }
+      points.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      start = measure();
+    });
+    const controller = new AbortController();
+    const listener = { signal: controller.signal };
+    window.addEventListener("pointermove", (event) => {
+      if (!points.has(event.pointerId)) return;
+      points.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      const next = measure();
+      const dx = next.x - start.x;
+      const dy = next.y - start.y;
+      if (next.distance && start.distance) {
+        zoom(next.distance / start.distance, start, next);
+      } else {
+        if (!moved && Math.hypot(dx, dy) < 6) return;
+        if (shouldPan(event)) pan(dx, dy, event);
+      }
+      moved = true;
+      start = next;
+    }, listener);
+    function end(event) {
+      if (!points.delete(event.pointerId)) return;
+      if (moved) suppressUntil = performance.now() + 420;
+      start = measure();
+    }
+    window.addEventListener("pointerup", end, listener);
+    window.addEventListener("pointercancel", end, listener);
+    window.addEventListener("blur", () => points.clear(), listener);
+    surface.addEventListener("click", (event) => {
+      if (event.detail && performance.now() < suppressUntil) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      }
+    }, true);
+    return () => controller.abort();
+  }
+
+  function controls(container, { fit, scale, change, grouped }) {
+    const output = document.createElement("output");
+    output.setAttribute("aria-label", "倍率");
+    function control(text, label, action) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = text;
+      button.setAttribute("aria-label", label);
+      button.addEventListener("click", action);
+      return button;
+    }
+    const zoomOut = control("−", "縮小", () => change(scale() / 1.25));
+    const zoomIn = control("＋", "拡大", () => change(scale() * 1.25));
+    const fitWidth = control("幅に合わせる", "幅に合わせる", fit);
+    const actualSize = control("原寸", "原寸", () => change(1));
+    if (grouped) {
+      const scaleControls = document.createElement("div");
+      scaleControls.className = "map-scale-controls";
+      scaleControls.append(zoomOut, output, zoomIn);
+      const presets = document.createElement("div");
+      presets.className = "map-scale-presets";
+      presets.append(fitWidth, actualSize);
+      container.append(scaleControls, presets);
+    } else {
+      container.append(zoomOut, fitWidth, actualSize, zoomIn, output);
+    }
+    return (value) => { output.value = Math.round(value * 100) + "%"; };
+  }
+
+  function attach(viewport, stage, artwork, toolbar, {
+    width, height, groupedControls = false, preserveVerticalOnFit = false, continuous = false,
+  }) {
+    let scale = 1;
+    let fitted = true;
+    let previousWidth = 0;
+    let previousHeight = 0;
+    const reactionScroll = viewport.closest(".advanced-content, .course-mechanism")
+      ?.closest(".reaction-content, .lecture-chapter-scroll");
+    const pageScroll = continuous ? reactionScroll : null;
+    const fitScale = () => Math.min(viewport.clientWidth / width, 1);
+    const center = () => {
+      const rect = viewport.getBoundingClientRect();
+      if (pageScroll) {
+        const page = pageScroll.getBoundingClientRect();
+        const top = Math.max(rect.top, page.top);
+        const bottom = Math.max(top, Math.min(rect.bottom, page.bottom));
+        return { x: rect.left + viewport.clientWidth / 2, y: (top + bottom) / 2 };
+      }
+      return { x: rect.left + viewport.clientWidth / 2, y: rect.top + viewport.clientHeight / 2 };
+    };
+    function resize(value) {
+      scale = value;
+      const stageHeight = Math.ceil(height() * scale) + "px";
+      artwork.style.transform = "scale(" + scale + ")";
+      stage.style.width = Math.ceil(width * scale) + "px";
+      stage.style.height = stageHeight;
+      if (reactionScroll) viewport.style.setProperty("--figure-stage-height", stageHeight);
+      display(scale);
+    }
+    function change(value, from = center(), to = from) {
+      if (!viewport.clientWidth) return;
+      fitted = false;
+      const oldRect = artwork.getBoundingClientRect();
+      const x = (from.x - oldRect.left) / scale;
+      const y = (from.y - oldRect.top) / scale;
+      resize(clamp(value, fitScale(), 4));
+      const rect = artwork.getBoundingClientRect();
+      const dy = rect.top + y * scale - to.y;
+      viewport.scrollBy(rect.left + x * scale - to.x, pageScroll ? 0 : dy);
+      if (pageScroll) pageScroll.scrollBy(0, dy);
+    }
+    function fit() {
+      if (!viewport.clientWidth) return;
+      fitted = true;
+      resize(fitScale());
+      viewport.scrollTo(0, 0);
+    }
+    function focus({ left, top, width: targetWidth, scale: targetScale }) {
+      if (!viewport.clientWidth) return;
+      fitted = false;
+      resize(clamp(targetScale ?? viewport.clientWidth / targetWidth, fitScale(), 4));
+      previousWidth = viewport.clientWidth;
+      previousHeight = viewport.clientHeight;
+      viewport.scrollTo(left * scale, top * scale);
+    }
+    function fitMapWidth() {
+      const top = viewport.scrollTop / scale;
+      fit();
+      viewport.scrollTop = top * scale;
+    }
+    function fitSeriesWidth() {
+      change(fitScale());
+      fitted = true;
+      viewport.scrollLeft = 0;
+    }
+    const display = controls(toolbar, {
+      fit: pageScroll ? fitSeriesWidth : preserveVerticalOnFit ? fitMapWidth : fit,
+      scale: () => scale, change, grouped: groupedControls,
+    });
+    const observer = new ResizeObserver(() => {
+      if (!viewport.clientWidth) return;
+      if (fitted) resize(fitScale());
+      else {
+        const left = viewport.scrollLeft + (previousWidth || viewport.clientWidth) / 2;
+        const top = viewport.scrollTop + (previousHeight || viewport.clientHeight) / 2;
+        const oldScale = scale;
+        resize(Math.max(scale, fitScale()));
+        viewport.scrollTo(left * scale / oldScale - viewport.clientWidth / 2,
+          top * scale / oldScale - viewport.clientHeight / 2);
+      }
+      previousWidth = viewport.clientWidth;
+      previousHeight = viewport.clientHeight;
+    });
+    observer.observe(viewport);
+    observer.observe(artwork);
+    const gesture = gestures(viewport, {
+      pan: (dx, dy, event) => {
+        if (pageScroll) {
+          viewport.scrollBy(-dx, 0);
+          pageScroll.scrollBy(0, -dy);
+          return;
+        }
+        if (reactionScroll && event.pointerType === "touch" && Math.abs(dy) > Math.abs(dx) &&
+          viewport.scrollHeight <= viewport.clientHeight + 1) {
+          reactionScroll.scrollBy(0, -dy);
+          return;
+        }
+        viewport.scrollBy(-dx, -dy);
+      },
+      zoom: (factor, from, to) => change(scale * factor, from, to),
+    });
+    viewport.addEventListener("wheel", (event) => {
+      if (!event.ctrlKey || !event.cancelable) return;
+      event.preventDefault();
+      change(scale * Math.exp(clamp(-event.deltaY * .004, -.4, .4)),
+        { x: event.clientX, y: event.clientY });
+    }, { passive: false });
+    fit();
+    return { fit, focus, scale: () => scale, disconnect() { observer.disconnect(); gesture(); } };
+  }
+  return { attach, gestures };
+})();

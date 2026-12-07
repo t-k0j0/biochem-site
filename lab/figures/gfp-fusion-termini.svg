@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 258" font-family="sans-serif" font-size="17" fill="#20272e">
+  <title>GFPの付加位置と小胞体様の網目状パターン</title>
+  <rect width="500" height="258" fill="#f6f7f8"/>
+  <path d="M250 16 V241" stroke="#c3cbd2"/>
+  <g text-anchor="middle">
+    <text x="125" y="34">C末端にGFP</text>
+    <text x="375" y="34">N末端にGFP</text>
+    <rect x="36" y="52" width="117" height="32" fill="#e6edf6" stroke="#577c9d"/>
+    <rect x="153" y="52" width="61" height="32" fill="#d9f0e1" stroke="#398456"/>
+    <text x="94" y="74">タンパク質A</text><text x="184" y="74">GFP</text>
+    <rect x="286" y="52" width="61" height="32" fill="#d9f0e1" stroke="#398456"/>
+    <rect x="347" y="52" width="117" height="32" fill="#e6edf6" stroke="#577c9d"/>
+    <text x="316" y="74">GFP</text><text x="405" y="74">タンパク質A</text>
+    <ellipse cx="125" cy="156" rx="76" ry="46" fill="#28473e"/>
+    <ellipse cx="375" cy="156" rx="76" ry="46" fill="#55765d"/>
+    <ellipse cx="125" cy="156" rx="23" ry="17" fill="#203530"/>
+    <ellipse cx="375" cy="156" rx="23" ry="17" fill="#203530"/>
+    <path d="M66 154 Q90 113 112 137 Q126 113 157 130 L179 152 Q177 179 148 178 Q129 199 106 177 Q74 180 66 154 Z M66 154 L103 145 M112 137 L106 177 M157 130 L148 178 M151 146 L179 152 M151 163 L175 169 M77 164 L100 164" fill="none" stroke="#a3efae" stroke-width="2"/>
+    <text x="125" y="227">小胞体様の網目状</text>
+    <text x="375" y="227">網目状パターンが消失</text>
+  </g>
+</svg>

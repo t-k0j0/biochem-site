@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27;; style-src &#x27;self&#x27;; img-src &#x27;self&#x27;; font-src &#x27;self&#x27;; connect-src &#x27;self&#x27;; frame-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
+  <link rel="icon" href="structures/C00031.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>生化学</title>
+  <link rel="stylesheet" href="style.css?v=all-topics-participant-detail-leucine-fork-map-heading-links-blue-reaction-hover-shared-mdh2-study-related">
+  <script src="data.js?v=adjacent-shuttles" defer></script>
+  <script src="atlas.js?v=grouped-oxidative-phosphorylation-shared-glycolysis-local-junctions-participant-detail-compact-lipids-thiolase-layout-leucine-fork-urea-nags-layout-restore-mdh2" defer></script>
+  <script src="zoom.js?v=explicit-focus" defer></script>
+  <script src="lecture-access.js" defer></script>
+  <script src="review/lecture.js?v=all-topics" defer></script>
+  <script src="study-search.js?v=full-exam-audit-study-related" defer></script>
+  <script src="app.js?v=grouped-oxidative-phosphorylation-shared-glycolysis-participant-detail-compact-lipids-full-exam-audit-leucine-fork-map-heading-links-urea-nags-layout-shared-mdh2-study-related" defer></script>
+</head>
+<body class="figure-app">
+  <header class="topbar atlas-header">
+    <div class="brand">
+      <h1>生化学</h1>
+    </div>
+    <nav class="site-nav" aria-label="学習ページ">
+      <a id="map-nav-link" href="./" aria-current="page">代謝経路図</a>
+      <a id="review-nav-link" href="#review">講義の復習</a>
+      <a href="lab.html">実験手法</a>
+      <a id="advanced-nav-link" href="#advanced">発展</a>
+    </nav>
+    <div class="toolbar">
+      <label class="search"><input id="search" type="search" autocomplete="off" placeholder="反応・代謝物・講義を検索" aria-label="反応・経路・代謝物・講義の復習を検索" aria-controls="matches"></label>
+      <div id="matches" class="matches" hidden></div>
+    </div>
+  </header>
+  <main class="workspace">
+    <section id="overview" class="map-section" aria-label="代謝経路の全体図">
+      <div class="map-canvas">
+        <div class="map-heading">
+          <nav class="atlas-navigation" aria-label="代謝図内の移動">
+            <a id="atlas-pathways-link" href="#map/top">全体図の先頭</a>
+            <details id="atlas-topic-menu">
+              <summary>講義項目から探す</summary>
+              <ul id="atlas-topic-list" class="atlas-menu"></ul>
+            </details>
+            <details id="atlas-priority" hidden>
+              <summary>学習優先度順</summary>
+              <ul id="atlas-priority-list" class="atlas-menu"></ul>
+            </details>
+          </nav>
+          <details class="map-guide" id="atlas-guide">
+            <summary>図の見方・重要度</summary>
+            <div class="map-guide-content">
+              <h2 id="atlas-frame-legend-title">経路の枠</h2>
+              <ul id="atlas-frame-legend" class="atlas-frame-legend" aria-labelledby="atlas-frame-legend-title"></ul>
+              <h2>記号と反応の例</h2>
+              <dl class="atlas-guide-examples">
+                <div><dt>複数箇所に出る化合物・経路の接点（赤枠）</dt><dd><svg id="atlas-guide-compound" viewBox="0 0 130 119" aria-label="ピルビン酸の構造式と赤枠"></svg></dd></div>
+                <div><dt>1段階の反応</dt><dd data-guide-flow="reaction"><span>ヘキソキナーゼ</span><span>グルコース → グルコース6-リン酸</span></dd></div>
+                <div><dt>可逆反応</dt><dd data-guide-flow="reversible"><span>フマラーゼ</span><span>フマル酸 ↔ リンゴ酸</span></dd></div>
+                <div><dt>複数段階の省略</dt><dd data-guide-flow="summary"><span class="atlas-pathway-label">分解（3段階）</span><span>イソバレリルCoA → HMG-CoA</span></dd></div>
+                <div><dt>枠をまたぐ共有分子</dt><dd><span class="atlas-guide-shared"><span data-atlas-group="sugar">リボース5-リン酸（ペントースリン酸経路）</span><span aria-hidden="true">→</span><span data-atlas-group="nucleic">プリン新規合成</span></span><span>離れた枠では同じ化合物を両方に表示します。例は尿素回路とクエン酸回路のフマル酸です。</span></dd></div>
+                <div><dt>複数の基質が入る反応</dt><dd data-guide-flow="merge"><span>オルニチン ＋ カルバモイルリン酸 → シトルリン</span></dd></div>
+                <div><dt>複数の生成物ができる反応</dt><dd data-guide-flow="branch"><span>アルギニン → オルニチン ＋ 尿素</span></dd></div>
+                <div><dt>交差（接続なし）</dt><dd data-guide-flow="crossing"><span>円弧でまたいだ先へ、それぞれの矢印をたどれます。</span></dd></div>
+                <div><dt>活性化・抑制</dt><dd data-guide-flow="signal"><span>Gαs／Gαi とアデニル酸シクラーゼ</span></dd></div>
+                <div><dt>関連項目</dt><dd><span>経路の枠から、疾患や検査所見などの補足を開けます。尿素回路なら、OTC欠損で尿中オロト酸が増える理由が読めます。</span></dd></div>
+              </dl>
+              <h2>学習優先度の算出基準</h2>
+              <dl class="atlas-guide-actions">
+                <div><dt>集計対象</dt><dd>2015〜2025年度の確認済み本試験11回・追試験8回と、2025年度版プール問題76問</dd></div>
+                <div><dt>加重出題率 <var>P</var></dt><dd>項目を直接問う設問が1問以上ある試験の重みの合計 ÷ 確認済み全試験の重みの合計。<var>P</var> は0〜1。</dd></div>
+                <div><dt>試験の重み</dt><dd>本試験・追試験とも、最新年度から順に1.00、0.95、0.90、0.85、0.80。6年度目以降は、最新年度との差を <var>d</var> 年として 0.8<sup><var>d</var>−3</sup>。</dd></div>
+                <div><dt>出題の点数</dt><dd>70 × <var>P</var>。プール問題にその項目を直接問う設問があれば30点を加算。</dd></div>
+                <div><dt>表示する★</dt><dd>出題評価と基礎評価の高い方。出題集計がない項目は基礎評価を使います。出題評価は丸め前の値で、表の上から最初に該当する段階を採用します。</dd></div>
+              </dl>
+              <table class="atlas-guide-goals">
+                <caption>★の判定</caption>
+                <thead><tr><th scope="col">段階</th><th scope="col">出題評価</th><th scope="col">基礎評価</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">★5</th><td>加重出題率35%以上</td><td>—</td></tr>
+                  <tr><th scope="row">★4</th><td>加重出題率25%以上、または40点以上</td><td>他の項目の前提となる主経路や主要な反応・手法</td></tr>
+                  <tr><th scope="row">★3</th><td>20点以上</td><td>基礎を押さえた後に仕組みや結果の読み方を広げる項目</td></tr>
+                  <tr><th scope="row">★2</th><td>5点以上</td><td>基本手法を学んだ後に扱う個別の手法・研究例</td></tr>
+                  <tr><th scope="row">★1</th><td>上記の条件を満たさない</td><td>さらに範囲を広げる際に扱う細部</td></tr>
+                </tbody>
+              </table>
+              <table class="atlas-guide-goals">
+                <caption>累積学習範囲と成績目標（目安）</caption>
+                <thead><tr><th scope="col">学習範囲</th><th scope="col">目標</th></tr></thead>
+                <tbody>
+                  <tr><td>★5</td><td>可の下限</td></tr>
+                  <tr><td>★5〜4</td><td>安定した可</td></tr>
+                  <tr><td>★5〜3</td><td>良</td></tr>
+                  <tr><td>★5〜2</td><td>優</td></tr>
+                  <tr><td>全項目</td><td>優上</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+        <div id="viewport" class="viewport figure-viewport">
+          <div id="diagram" class="diagram figure-stage"></div>
+        </div>
+        <div class="map-footer">
+          <aside id="atlas-reaction-context" aria-label="反応プレビュー" hidden>
+            <strong id="atlas-reaction-name"></strong>
+          </aside>
+          <div id="map-controls" class="figure-controls map-zoom-controls" role="group" aria-label="拡大縮小"></div>
+        </div>
+      </div>
+    </section>
+    <section id="lecture-review" class="detail" aria-labelledby="lecture-review-title" hidden>
+      <div class="path-scroll lecture-reading">
+        <h2 id="lecture-review-title" tabindex="-1">講義の復習</h2>
+        <p class="lecture-priority-guide"><span>★5 加重出題率35%以上</span><span>★4 優先して復習</span><span>★3 標準</span><span>★2 各論</span><span>★1 補足</span></p>
+        <div id="lecture-review-groups" class="lecture-review-groups"></div>
+      </div>
+    </section>
+    <section id="atlas-supplements" class="detail" aria-labelledby="atlas-supplements-title" hidden>
+      <div class="path-scroll lecture-reading supplemental-path">
+        <h2 id="atlas-supplements-title" tabindex="-1">発展</h2>
+        <div id="atlas-supplements-content"></div>
+      </div>
+    </section>
+    <article id="detail" class="detail" aria-label="学習項目の詳細" hidden></article>
+    <article id="reaction-view" class="detail reaction-view" aria-labelledby="reaction-title" hidden></article>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-top"><h2 id="dialog-title"></h2><button id="close" aria-label="閉じる">×</button></div>
+    <div id="dialog-content" class="dialog-content"></div>
+  </dialog>
+</body>
+</html>

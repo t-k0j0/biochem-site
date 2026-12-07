@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 332" role="img">
+<title>ピークを分子のどの核から出たかに結び付ける。計測したスペクトル。核を割り当てたピーク。</title>
+<rect x="0" y="0" width="720" height="332" rx="0" fill="#f8f7f2" stroke="none" stroke-width="1.6"/><g font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" text-anchor="middle" fill="#1d3240">
+<path d="M130 221 V72 M130 221 H596" fill="none" stroke="#44646e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M135 214 H218 L225 162 L229 214 H316 L324 114 L330 214 H426 L435 143 L441 214 H489 L495 180 L499 214 H590" fill="none" stroke="#226669" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="325" cy="112" rx="8" ry="8" fill="none" stroke="#9b513d" stroke-width="1.5"/><ellipse cx="435" cy="143" rx="8" ry="8" fill="none" stroke="#9b513d" stroke-width="1.5"/><text x="326" y="87" fill="#1d3240" text-anchor="middle" font-size="18">核A</text><text x="438" y="115" fill="#1d3240" text-anchor="middle" font-size="18">核B</text><text x="366" y="266" fill="#1d3240" text-anchor="middle" font-size="22">スペクトルのピークを核に割り当てる</text>
+</g>
+</svg>

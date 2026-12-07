@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 248" font-family="sans-serif" font-size="17" fill="#20272e">
+  <title>同じ反復配列に対する短いリードと長いリードの比較</title>
+  <rect width="500" height="248" fill="#f6f7f8"/>
+  <g text-anchor="middle">
+    <text x="88" y="33">左の固有配列</text><text x="250" y="33">同じ並びの反復</text><text x="412" y="33">右の固有配列</text>
+    <rect x="36" y="44" width="104" height="35" fill="#e4eef8" stroke="#286193"/>
+    <rect x="140" y="44" width="55" height="35" fill="#f3e6c5" stroke="#977247"/>
+    <rect x="195" y="44" width="55" height="35" fill="#f3e6c5" stroke="#977247"/>
+    <rect x="250" y="44" width="55" height="35" fill="#f3e6c5" stroke="#977247"/>
+    <rect x="305" y="44" width="55" height="35" fill="#f3e6c5" stroke="#977247"/>
+    <rect x="360" y="44" width="104" height="35" fill="#e4eef8" stroke="#286193"/>
+    <path d="M167 81 V108 M222 81 V108 M277 81 V108 M332 81 V108" stroke="#c8b991"/>
+    <path d="M147 112 H187 M202 112 H242 M257 112 H297 M312 112 H352" stroke="#95652c" stroke-width="5" stroke-linecap="round"/>
+    <text x="250" y="145">短いリード　反復内の複数箇所に合う</text>
+    <path d="M94 79 V180 M406 79 V180" stroke="#9bbab0"/>
+    <path d="M94 184 H406" stroke="#1c785c" stroke-width="5" stroke-linecap="round"/>
+    <text x="250" y="218">長いリード　両側の固有配列に届く</text>
+  </g>
+</svg>

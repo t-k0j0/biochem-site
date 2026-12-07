@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 275" font-family="sans-serif" font-size="17" fill="#20272e">
+  <title>PCRの変性、アニーリング、伸長の繰り返し</title>
+  <rect width="510" height="275" fill="#f6f7f8"/>
+  <g text-anchor="middle">
+    <text x="87" y="97">変性</text><text x="255" y="97">アニーリング</text><text x="423" y="97">伸長</text>
+    <text x="87" y="193" font-size="15">二本鎖が離れる</text>
+    <text x="255" y="193" font-size="15">プライマーが結合</text>
+    <text x="423" y="193" font-size="15">新生鎖が伸びる</text>
+    <text x="255" y="36">生成した二本鎖を次の周期で鋳型にする</text>
+  </g>
+  <path d="M39 119 H135 M39 157 H135 M207 119 H303 M207 157 H303 M375 119 H471 M375 157 H471" fill="none" stroke="#21578c" stroke-width="4" stroke-linecap="round"/>
+  <path d="M270 129 H303 M207 147 H240 M375 129 H471 M375 147 H471" fill="none" stroke="#ad5e23" stroke-width="4" stroke-linecap="round"/>
+  <path d="M155 138 H185 M323 138 H353 M423 73 V54 H87 V73" fill="none" stroke="#53616f" stroke-width="2"/>
+  <path d="M185 133 L193 138 L185 143 Z M353 133 L361 138 L353 143 Z M82 70 L87 78 L92 70 Z" fill="#53616f"/>
+  <path d="M129 234 H158" stroke="#21578c" stroke-width="4"/>
+  <path d="M247 234 H276" stroke="#ad5e23" stroke-width="4"/>
+  <text x="166" y="240" font-size="15">鋳型鎖</text><text x="285" y="240" font-size="15">プライマー・新生鎖</text>
+</svg>

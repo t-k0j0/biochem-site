@@ -1,0 +1,73 @@
+@font-face {
+  font-family: "Chemistry Japanese";
+  src: local("MS-PGothic"), local("MS PGothic");
+  unicode-range: U+2E80-2FFF, U+3000-30FF, U+31F0-31FF, U+3400-9FFF, U+F900-FAFF, U+FF00-FFEF;
+}
+
+html{scrollbar-gutter:stable;overflow-anchor:none}
+html:has(#citation-dialog[open]){overflow:hidden}
+body{--minimum-review-clearance:176px;margin:16px;padding-bottom:max(var(--minimum-review-clearance),var(--review-controls-clearance,0px),var(--review-jump-clearance,0px));background:white;color:#181818;font-family:"Chemistry Japanese","Times New Roman","MS PGothic",serif}
+body:has(#review-jump){--minimum-review-clearance:208px}
+h1{font-size:26px;text-rendering:geometricPrecision;margin:0 0 14px;font-weight:normal}svg{display:block}#figure{display:block;width:100%;height:auto}
+#figure[data-pan="ready"]{cursor:grab}
+#figure[data-pan="active"]{cursor:grabbing;user-select:none}
+.title-outlines{display:block;line-height:32px}.title-outlines svg{display:inline-block;max-width:100%;height:auto;vertical-align:top;overflow:visible}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#zoom-tools{position:fixed;right:16px;bottom:16px;z-index:100;display:grid;gap:8px;box-sizing:border-box;width:318px;max-width:calc(100% - 32px);padding:10px 12px;background:rgba(255,255,255,.96);border:1px solid #b8b8b8;border-radius:8px;box-shadow:0 2px 14px #0002}
+#review-navigation{display:contents}
+#review-more{display:none}
+#review-sources{max-width:68ch;margin:30px 0 0;padding:16px 0 0;border-top:1px solid #b8b8b8}
+#review-sources h2{font-size:21px;font-weight:normal;margin:0}
+#review-sources ul{margin:12px 0 0;padding-left:24px;line-height:1.6}
+#review-sources a{color:#17498e}
+.buttons,.slider{display:flex;min-width:0;gap:8px;align-items:center}.buttons{justify-content:flex-end}
+button,#figure-download{min-width:0;padding:5px 9px;background:white;color:inherit;border:1px solid #a0a0a0;border-radius:4px;cursor:pointer}
+button svg{max-width:100%;height:auto}
+#figure-download{display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:38px;font:18px "Chemistry Japanese","Times New Roman","MS PGothic",serif;text-decoration:none;white-space:nowrap}
+#figure-download .title-outlines{line-height:24px}
+#figure-download .title-outlines svg{height:24px;width:auto}
+select{width:100%;min-width:0;padding:4px 6px;font:18px "Chemistry Japanese","Times New Roman","MS PGothic",serif;color:inherit;background:white;border:1px solid #a0a0a0;border-radius:4px}
+.jump{position:relative}.jump.outlined select{appearance:none;padding-right:28px;color:transparent}
+.jump.outlined select optgroup,.jump.outlined select option{color:#181818}
+.jump .title-outlines{position:absolute;left:8px;top:50%;transform:translateY(-50%);pointer-events:none;line-height:21px}
+.jump .title-outlines svg{height:21px;width:auto}
+.jump.outlined::after{content:"";position:absolute;right:12px;top:50%;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.section-action{font:18px "Chemistry Japanese","Times New Roman","MS PGothic",serif}
+.section-action .title-outlines{line-height:21px}
+.section-action .title-outlines svg{height:21px;width:auto}
+.inset-navigation{display:flex;gap:8px;min-width:0}
+.inset-navigation:not(:has(button:not([hidden]))){display:none}
+.inset-navigation button{flex:1}
+button:focus-visible,input:focus-visible,select:focus-visible,#figure-download:focus-visible{outline:2px solid #2563eb;outline-offset:3px}
+input[type=range]{min-width:0;min-height:24px;flex:1;cursor:pointer}output{font:22px "Times New Roman",serif;min-width:5ch;text-align:right}
+.share{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;min-width:0}
+.share .section-action .title-outlines svg{height:19px}
+#copy-status{font-size:14px}
+#view-dialog,#citation-dialog{box-sizing:border-box;width:min(90%,560px);padding:16px;border:1px solid #b8b8b8;border-radius:8px;font:16px "Chemistry Japanese","Times New Roman","MS PGothic",serif}
+#view-dialog input{box-sizing:border-box;width:100%;margin:8px 0;font:inherit}
+#view-dialog label .title-outlines{line-height:22px}
+#view-dialog label .title-outlines svg{height:22px;width:auto}
+#citation-dialog[open]{display:flex;flex-direction:column;gap:10px;max-height:calc(100% - 24px);overflow:hidden}
+#citation-dialog h2{flex:none;margin:0;font-size:19px;font-weight:normal;overflow-wrap:anywhere}
+#citation-dialog h2 .title-outlines,#source-heading .title-outlines{line-height:25px}
+#citation-dialog h2 .title-outlines svg,#source-heading .title-outlines svg{height:25px;width:auto}
+#citation-dialog ul{min-height:0;margin:0;padding:2px 4px 4px 20px;overflow:auto;overscroll-behavior:contain;line-height:1.5;overflow-wrap:anywhere}
+#citation-dialog form{flex:none;margin:0}
+#citation-dialog a{color:#17498e}
+#citation-dialog .source-locator{display:block;color:#454545}
+.zoom-step{flex:0 0 34px;padding:0;min-height:31px;font:24px/1 "Times New Roman",serif}
+.zoom-step[aria-disabled="true"]{opacity:.45;cursor:default}
+@media(max-width:360px),(max-height:460px){
+  #zoom-tools{right:10px;bottom:10px;max-width:calc(100% - 20px);padding-inline:10px}
+  .buttons{justify-content:flex-start;flex-wrap:wrap;gap:4px}
+  .buttons :is(button,#figure-download){min-height:38px;padding-inline:4px}
+  #fit>svg,#full>svg{height:20px;width:auto}
+  #review-more{display:block;flex:0 0 38px;margin-inline-start:auto;padding:0;font:24px/1 "Times New Roman",serif}
+  #zoom-tools:not([data-expanded]) :is(#review-navigation,#review-share){display:none}
+  #review-navigation{display:grid;gap:8px;padding:4px;max-height:min(36vh,172px);overflow:auto;overscroll-behavior:contain}
+  .slider label{display:none}
+}
+
+#figure { touch-action: none; cursor: grab; }
+#figure:active { cursor: grabbing; }
+#zoom-tools .buttons button { min-height: 44px; min-width: 44px; }

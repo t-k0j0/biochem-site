@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27;; style-src &#x27;self&#x27;; img-src &#x27;self&#x27;; font-src &#x27;self&#x27;; connect-src &#x27;self&#x27;; frame-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
+  <link rel="icon" href="structures/C00031.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>実験手法｜生化学</title>
+  <link rel="stylesheet" href="style.css?v=all-topics-study-related">
+  <script src="lecture-access.js" defer></script>
+  <script src="study-search.js?v=full-exam-audit-study-related" defer></script>
+  <script src="lab/app.js?v=full-exam-audit-study-related" defer></script>
+</head>
+<body class="lab-page">
+  <header class="topbar atlas-header">
+    <div class="brand"><h1>生化学</h1></div>
+    <nav class="site-nav" aria-label="学習ページ">
+      <a href="./">代謝経路図</a>
+      <a href="./#review">講義の復習</a>
+      <a href="lab.html" aria-current="page">実験手法</a>
+      <a href="./#advanced">発展</a>
+    </nav>
+    <div class="toolbar" role="search">
+      <label class="search"><input id="lab-search" type="search" autocomplete="off" placeholder="実験手法を検索" aria-label="実験手法を検索" aria-controls="lab-search-results"></label>
+      <nav id="lab-search-results" class="matches lab-search-results" aria-label="実験手法の検索候補" hidden></nav>
+    </div>
+  </header>
+  <div class="lab-document-layout">
+    <aside class="lab-toc-rail" aria-label="本文内の移動">
+      <button id="lab-toc-open" type="button" aria-label="目次を開く" title="目次を開く" aria-haspopup="dialog" aria-controls="lab-toc" aria-expanded="false" disabled></button>
+    </aside>
+    <main id="lab-content" class="lab-main">
+      <p role="status">実験手法を読み込み中</p>
+    </main>
+  </div>
+  <dialog id="lab-toc" class="lab-drawer" aria-labelledby="lab-toc-title">
+    <div class="lab-drawer-header">
+      <h2 id="lab-toc-title">実験手法の目次</h2>
+      <button id="lab-toc-close" type="button">閉じる</button>
+    </div>
+    <div class="lab-drawer-body" id="lab-toc-body">
+      <nav id="lab-toc-results" aria-label="実験手法の章"></nav>
+    </div>
+  </dialog>
+</body>
+</html>

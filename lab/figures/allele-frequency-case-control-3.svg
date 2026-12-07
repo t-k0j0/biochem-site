@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 332" role="img">
+<title>症例と対照のオッズを比べる。4つのアレルの合計。Gのアレルオッズ比。</title>
+<rect x="0" y="0" width="720" height="332" rx="0" fill="#f8f7f2" stroke="none" stroke-width="1.6"/><g font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif" text-anchor="middle" fill="#1d3240">
+<text x="191" y="96" fill="#1d3240" text-anchor="middle" font-size="20">症例のG/T</text><text x="191" y="149" fill="#1d3240" text-anchor="middle" font-size="27">120 ÷ 80</text><text x="191" y="197" fill="#1d3240" text-anchor="middle" font-size="20">対照のG/T</text><text x="191" y="248" fill="#1d3240" text-anchor="middle" font-size="27">100 ÷ 100</text><path d="M309 170 L384 170" fill="none" stroke="#226669" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M372.0 165.0 L384 170 L372.0 175.0" fill="none" stroke="#226669" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/><text x="528" y="147" fill="#1d3240" text-anchor="middle" font-size="23">オッズ比</text><text x="528" y="198" fill="#1d3240" text-anchor="middle" font-size="36">1.5</text><text x="528" y="256" fill="#1d3240" text-anchor="middle" font-size="17">例に示した全体の個数から算出</text>
+</g>
+</svg>
