@@ -686,7 +686,9 @@ dialog::backdrop { background: #20283270; }
 .importance { color: #60420e; }
 .compound-map text { font-family: inherit; }
 .lab-page {
-  --lab-drawer-width: min(27rem, calc(100vw - 42px));
+  --lab-toc-button-width: 44px;
+  --lab-toc-rail-width: calc(var(--lab-toc-button-width) + 6px);
+  --lab-drawer-width: min(27rem, calc(100vw - var(--lab-toc-rail-width)));
   --lab-drawer-duration: 240ms;
   --lab-drawer-easing: cubic-bezier(.22, .7, .23, 1);
 }
@@ -704,7 +706,7 @@ dialog::backdrop { background: #20283270; }
 }
 .lab-search-results a + a { border-top: 1px solid var(--line); }
 .lab-search-results a:is(:hover, :focus-visible) { background: #edf4fc; }
-.lab-document-layout { display: grid; grid-template-columns: 2.6rem minmax(0, 980px); max-width: 1080px; margin-inline: auto; }
+.lab-document-layout { display: grid; grid-template-columns: var(--lab-toc-rail-width) minmax(0, 980px); max-width: 1080px; margin-inline: auto; }
 .lab-toc-rail { grid-column: 1; }
 .lab-main { grid-column: 2; }
 .lab-toc-rail button {
@@ -714,12 +716,14 @@ dialog::backdrop { background: #20283270; }
   left: 0;
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 56px;
-  padding: 0;
+  align-content: center;
+  gap: .65rem;
+  width: var(--lab-toc-button-width);
+  min-height: 86px;
+  padding: .8rem 0;
   border: 1px solid #c4cdd6;
   border-left: 0;
-  border-radius: 0 .45rem .45rem 0;
+  border-radius: 0 .65rem .65rem 0;
   background: #f7f9fb;
   color: var(--link);
   box-shadow: 1px 1px 4px #17273715;
@@ -733,6 +737,11 @@ dialog::backdrop { background: #20283270; }
   border-width: 2px 2px 0 0;
   transform: rotate(45deg);
   transition: transform var(--lab-drawer-duration) var(--lab-drawer-easing);
+}
+.lab-toc-rail button span {
+  writing-mode: vertical-rl;
+  font-weight: 700;
+  letter-spacing: .12em;
 }
 .lab-toc-rail button:hover { background: #e8eef4; }
 .lab-toc-rail button:focus-visible { outline-offset: -3px; }
@@ -923,7 +932,6 @@ dialog::backdrop { background: #20283270; }
 .circular-pathway .cycle-reaction .cycle-path-label { fill: white; stroke: var(--line); pointer-events: none; }
 .circular-pathway .cycle-reaction:is(:hover, :focus-visible) .cycle-enzyme { fill: #004d8a; }
 @media (max-width: 520px) {
-  .lab-document-layout { grid-template-columns: 2.25rem minmax(0, 1fr); }
   .lab-main { padding-inline-start: .5rem; }
 }
 
