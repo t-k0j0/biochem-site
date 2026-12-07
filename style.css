@@ -1,4 +1,11 @@
 @font-face {
+  font-family: "Study Numerals";
+  src: local("Hiragino Mincho ProN W3"), local("HiraMinProN-W3"), local("Yu Mincho"),
+       local("YuMincho-Regular"), local("Times New Roman"), local("TimesNewRomanPSMT");
+  unicode-range: U+0030-0039, U+00B2-00B3, U+00B9, U+2070, U+2074-2079, U+2080-2089, U+FF10-FF19;
+}
+
+@font-face {
   font-family: "Chemistry Japanese";
   src: local("MS-PGothic"), local("MS PGothic");
   unicode-range: U+2E80-2FFF, U+3000-30FF, U+31F0-31FF, U+3400-9FFF, U+F900-FAFF, U+FF00-FFEF;
@@ -6,7 +13,7 @@
 
 :root {
   color-scheme: light;
-  font-family: "Chemistry Japanese", "Times New Roman", "MS PGothic", serif;
+  font-family: "Study Numerals", "Chemistry Japanese", "MS PGothic", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
   color: #171a1f;
   background: #fff;
   --line: #d4d8dc;
@@ -58,7 +65,7 @@ h1 { font-size: 1.54rem; font-weight: normal; white-space: nowrap; }
   border-color: #ccc;
   background: #f3f3f3;
   color: #242424;
-  font-family: "Segoe UI", system-ui, sans-serif;
+  font-family: "Study Numerals", "Segoe UI", system-ui, sans-serif;
   font-size: .875rem;
 }
 .atlas-header .brand h1 { font-size: 1rem; font-weight: 650; }
@@ -364,7 +371,7 @@ a .atlas-urea-nitrogen { fill: var(--link); text-decoration: underline; pointer-
   border: 1px solid #dbe5f0;
   border-radius: .9rem;
   background: #f0f5fa;
-  font: 600 .82rem -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
+  font: 600 .82rem "Study Numerals", -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
   color: #1d3f62;
 }
 .map-scale-controls, .map-scale-presets { display: flex; align-items: center; }
@@ -685,7 +692,7 @@ dialog::backdrop { background: #20283270; }
   --lab-drawer-width: min(27rem, calc(100vw - 42px));
   --lab-drawer-duration: 240ms;
   --lab-drawer-easing: cubic-bezier(.22, .7, .23, 1);
-  font-family: system-ui, "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-family: "Study Numerals", system-ui, "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
 }
 .lab-page .atlas-header { position: sticky; top: 0; z-index: 9; font-family: inherit; }
 .lab-search-results { overscroll-behavior: contain; }
@@ -807,7 +814,7 @@ dialog::backdrop { background: #20283270; }
   flex-wrap: wrap;
   flex: 0 0 100%;
   align-items: stretch;
-  font-family: "Segoe UI", system-ui, sans-serif;
+  font-family: "Study Numerals", "Segoe UI", system-ui, sans-serif;
 }
 .reaction-tabs a { min-height: 44px; }
 .reaction-tabs a:focus-visible { outline-offset: -2px; }
