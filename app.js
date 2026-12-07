@@ -252,7 +252,7 @@ const stepZooms = [];
 let stepOrigin;
 let currentReaction = "";
 let importanceData = {};
-fetch("importance.json?v=core-coverage").then((response) => response.ok ? response.json() : {})
+fetch("importance.json?v=2026-exam-focus").then((response) => response.ok ? response.json() : {})
   .then(({ items, coreCoverage }) => {
     importanceData = items || {};
     const badge = get("detail").querySelector(".path-heading .importance");
@@ -9042,12 +9042,12 @@ async function showCoreStudy({ main, retake }) {
     const percentages = exams.map(({ covered, total }) => covered * 100 / total);
     return `${Math.min(...percentages).toFixed(1)}〜${Math.max(...percentages).toFixed(1)}%`;
   };
-  summary.textContent = `★5がカバーした解答欄は、本試験5回で各年${range(main)}、確認済みの再試験4回で${range(retake)}。`;
+  summary.textContent = `過去問を根拠とする★5の解答欄カバー率は、本試験5回で各年${range(main)}、確認済みの再試験4回で${range(retake)}。`;
   summary.hidden = false;
   const methods = new Map((await loadMethodSearchIndex()).map(method => [method.id, method.title]));
   const entries = Object.entries(importanceData)
     .filter(([, rating]) => rating.studyStars === 5)
-    .sort(([, a], [, b]) => b.rate - a.rate);
+    .sort(([, a], [, b]) => Boolean(b.currentExamReason) - Boolean(a.currentExamReason) || b.rate - a.rate);
   for (const [id] of entries) {
     const path = byId.get(id);
     const title = lectureChapters.get(id)?.[0] ?? path?.title ?? methods.get(id);

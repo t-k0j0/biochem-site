@@ -2434,8 +2434,9 @@
         23
       ],
       "examAuditComplete": true,
-      "studyStars": 3,
-      "studyReason": "糖・脂質・アミノ酸代謝の基礎をがん細胞に適用する。"
+      "studyStars": 4,
+      "studyReason": "糖・脂質・アミノ酸代謝の基礎をがん細胞に適用する。",
+      "currentExamReason": "水島担当のまとめ（資料30 p.18）。がん細胞のグルコース利用とオンコメタボライトを復習する。"
     },
     "cancer-cohort-variant-comparison": {
       "stars": 1,
@@ -2897,7 +2898,8 @@
       ],
       "examAuditComplete": true,
       "studyStars": 5,
-      "studyReason": "クロマチンへのアクセス、親由来の発現差と転写調節を理解する土台。"
+      "studyReason": "クロマチンへのアクセス、親由来の発現差と転写調節を理解する土台。",
+      "currentExamReason": "岡田担当の「転写・発現調節」は共有メモで直近5年中5回。クロマチンによる発現調節を資料2で確認する。"
     },
     "ciliary-ruler-structure-comparison": {
       "stars": 1,
@@ -3141,7 +3143,8 @@
       ],
       "examAuditComplete": true,
       "studyStars": 5,
-      "studyReason": "★5の学習範囲に追加。解答に必要な例は2021年度本試験 D1、2021年度本試験 D3、2021年度本試験 D4。"
+      "studyReason": "★5の学習範囲に追加。解答に必要な例は2021年度本試験 D1、2021年度本試験 D3、2021年度本試験 D4。",
+      "currentExamReason": "水島担当のまとめ（資料5 p.64、資料9 p.62）。摂食・絶食の違いとインスリンが血糖を下げる仕組みを確認する。"
     },
     "copii-cage-single-particle": {
       "stars": 1,
@@ -4180,7 +4183,8 @@
       ],
       "examAuditComplete": true,
       "studyStars": 5,
-      "studyReason": "校正と修復は複製エラーやDNA損傷が変異として残る条件を説明する土台。"
+      "studyReason": "校正と修復は複製エラーやDNA損傷が変異として残る条件を説明する土台。",
+      "currentExamReason": "岡田担当の「DNAの構造と複製・修復」は共有メモで直近5年中4回。校正と修復を資料1で確認する。"
     },
     "dna-replication": {
       "stars": 4,
@@ -4207,7 +4211,8 @@
       ],
       "examAuditComplete": true,
       "studyStars": 5,
-      "studyReason": "★5の学習範囲に追加。解答に必要な例は2023年度本試験 1、2023年度本試験 2.3、2025年度本試験 2.3。"
+      "studyReason": "★5の学習範囲に追加。解答に必要な例は2023年度本試験 1、2023年度本試験 2.3、2025年度本試験 2.3。",
+      "currentExamReason": "岡田担当の「DNAの構造と複製・修復」は共有メモで直近5年中4回。複製フォークを資料1で確認する。"
     },
     "dna-sbs-mutational-signatures": {
       "stars": 1,
@@ -4255,7 +4260,8 @@
       "poolQuestions": [],
       "examAuditComplete": true,
       "studyStars": 5,
-      "studyReason": "★5の学習範囲に追加。解答に必要な例は2023年度本試験 2.1、2025年度本試験 2.1、2025年度本試験 2.7。"
+      "studyReason": "★5の学習範囲に追加。解答に必要な例は2023年度本試験 2.1、2025年度本試験 2.1、2025年度本試験 2.7。",
+      "currentExamReason": "岡田担当の「DNAの構造と複製・修復」は共有メモで直近5年中4回。DNAの構成と二重らせんを資料1で確認する。"
     },
     "dna-telomere": {
       "stars": 3,
@@ -5048,8 +5054,9 @@
       "examRefs": "本24（5(問2)）",
       "poolQuestions": [],
       "examAuditComplete": true,
-      "studyStars": 3,
-      "studyReason": "小胞輸送を学んだ後に、受容体の再利用と分解を区別する。"
+      "studyStars": 4,
+      "studyReason": "小胞輸送を学んだ後に、受容体の再利用と分解を区別する。",
+      "currentExamReason": "水島担当のまとめ（資料4 p.64）。エンドサイトーシスの概略と取り込んだ分子の行き先を復習する。"
     },
     "enzymatic-lipid-assay": {
       "stars": 1,
@@ -5484,7 +5491,8 @@
       ],
       "examAuditComplete": true,
       "studyStars": 4,
-      "studyReason": "分泌タンパク質、膜タンパク質、分解経路の関係を説明する土台。"
+      "studyReason": "分泌タンパク質、膜タンパク質、分解経路の関係を説明する土台。",
+      "currentExamReason": "水島担当のまとめ（資料4 p.64）。分泌経路と小胞体ストレスへの応答を確認する。"
     },
     "er-translocon-cryo-tomography": {
       "stars": 1,
@@ -5892,7 +5900,8 @@
       "poolQuestions": [],
       "examAuditComplete": true,
       "studyStars": 5,
-      "studyReason": "2026年度の試験対策共有メモで仕組みの理解が重点とされた項目。講義資料14 p.51–59・64。"
+      "studyReason": "2026年度の試験対策共有メモで仕組みの理解が重点とされた項目。講義資料14 p.51–59・64。",
+      "currentExamReason": "村上担当の重点。鉄依存的な膜脂質の過酸化とGPX4などによる抑制を、資料14 p.51–59・64で確認する。"
     },
     "fertilization-autophagy-mouse-embryo": {
       "stars": 1,
@@ -6543,7 +6552,8 @@
       "poolQuestions": [],
       "examAuditComplete": true,
       "studyStars": 5,
-      "studyReason": "★5の学習範囲に追加。解答に必要な例は2022年度本試験 F9、2022年度本試験 F10、2022年度本試験 F11。"
+      "studyReason": "★5の学習範囲に追加。解答に必要な例は2022年度本試験 F9、2022年度本試験 F10、2022年度本試験 F11。",
+      "currentExamReason": "岡田担当の「ゲノム医科学入門」は共有メモで直近5年中4回。染色体と遺伝形式を資料24で確認する。"
     },
     "genome-editing": {
       "stars": 4,
@@ -7248,7 +7258,8 @@
       ],
       "examAuditComplete": true,
       "studyStars": 5,
-      "studyReason": "糖の利用、乳酸産生、TCA回路への流入の起点になる。"
+      "studyReason": "糖の利用、乳酸産生、TCA回路への流入の起点になる。",
+      "currentExamReason": "水島担当のまとめ（資料9 p.62）。解糖の概略・ATP産生・制御を説明できるようにする。"
     },
     "glycemic-index-test": {
       "stars": 1,
@@ -8934,7 +8945,8 @@
       "poolQuestions": [],
       "examAuditComplete": true,
       "studyStars": 4,
-      "studyReason": "糖・脂質・アミノ酸の利用と、臓器間の代謝をつなぐ土台。"
+      "studyReason": "糖・脂質・アミノ酸の利用と、臓器間の代謝をつなぐ土台。",
+      "currentExamReason": "水島担当のまとめ（資料5 p.64）。絶食時にケトン体が蓄積する理由を確認する。"
     },
     "lactate": {
       "stars": 3,
@@ -10487,8 +10499,9 @@
         14
       ],
       "examAuditComplete": true,
-      "studyStars": 3,
-      "studyReason": "資料27の分解経路は2025年度プール第14問で直接問われる。2016年度本試験第1問は実験データからリソソームへの依存を読む設問。"
+      "studyStars": 5,
+      "studyReason": "資料27の分解経路は2025年度プール第14問で直接問われる。2016年度本試験第1問は実験データからリソソームへの依存を読む設問。",
+      "currentExamReason": "水島担当のまとめ（資料27 p.83）。オートファゴソームとリソソームの役割を説明できるようにする。"
     },
     "maldi-tof": {
       "stars": 1,
@@ -10688,7 +10701,8 @@
       ],
       "examAuditComplete": true,
       "studyStars": 5,
-      "studyReason": "★5の学習範囲に追加。解答に必要な例は2021年度本試験 A2.1、2025年度本試験 5(1)A、2025年度本試験 5(2)。"
+      "studyReason": "★5の学習範囲に追加。解答に必要な例は2021年度本試験 A2.1、2025年度本試験 5(1)A、2025年度本試験 5(2)。",
+      "currentExamReason": "村上担当の重点。COX-1・COX-2の働きと阻害の違いを、資料18 p.10・17–27で確認する。"
     },
     "membrane": {
       "stars": 4,
@@ -10839,7 +10853,8 @@
       ],
       "examAuditComplete": true,
       "studyStars": 4,
-      "studyReason": "糖・脂質・アミノ酸の利用と、臓器間の代謝をつなぐ土台。"
+      "studyReason": "糖・脂質・アミノ酸の利用と、臓器間の代謝をつなぐ土台。",
+      "currentExamReason": "水島担当のまとめ（資料5 p.64）。糖・脂質・タンパク質の相互変換と臓器ごとの役割を確認する。"
     },
     "metabolomics": {
       "stars": 3,
@@ -11520,8 +11535,9 @@
         69
       ],
       "examAuditComplete": true,
-      "studyStars": 3,
-      "studyReason": "2025年度版プール第69問で、測定対象の違いを確認。"
+      "studyStars": 4,
+      "studyReason": "2025年度版プール第69問で、測定対象の違いを確認。",
+      "currentExamReason": "岡田担当の「オミクスとシステム生物学」は共有メモで直近5年中4回。複数の測定を組み合わせる原理を資料28で復習する。"
     },
     "multiphoton-microscopy": {
       "stars": 1,
@@ -11619,7 +11635,8 @@
       ],
       "examAuditComplete": true,
       "studyStars": 5,
-      "studyReason": "★5の学習範囲に追加。解答に必要な例は2023年度本試験 6(1)、2023年度本試験 6(2)、2023年度本試験 6(3)。"
+      "studyReason": "★5の学習範囲に追加。解答に必要な例は2023年度本試験 6(1)、2023年度本試験 6(2)、2023年度本試験 6(3)。",
+      "currentExamReason": "水島担当のまとめ（資料9 p.62）。糖新生の臓器・原料と、解糖系との主要な違いを説明できるようにする。"
     },
     "neonatal-autophagy-atg5": {
       "stars": 1,
@@ -11861,7 +11878,8 @@
       ],
       "examAuditComplete": true,
       "studyStars": 4,
-      "studyReason": "主経路を学んだ後に、分野内の経路や調節のつながりを押さえる。"
+      "studyReason": "主経路を学んだ後に、分野内の経路や調節のつながりを押さえる。",
+      "currentExamReason": "水島担当のまとめ（資料5 p.64）。末梢組織から肝臓への窒素の受け渡しを確認する。"
     },
     "nmr-structure": {
       "stars": 1,
@@ -11990,7 +12008,8 @@
       ],
       "examAuditComplete": true,
       "studyStars": 5,
-      "studyReason": "RNA加工と翻訳の前提。2023年度本試験 第2問(11)で転写因子とコアクチベーターを区別。"
+      "studyReason": "RNA加工と翻訳の前提。2023年度本試験 第2問(11)で転写因子とコアクチベーターを区別。",
+      "currentExamReason": "岡田担当の「転写・発現調節」は共有メモで直近5年中5回。転写開始と発現調節を資料2で確認する。"
     },
     "nucleosome-pol2-coordinate-reading": {
       "stars": 1,
@@ -12430,7 +12449,8 @@
       ],
       "examAuditComplete": true,
       "studyStars": 5,
-      "studyReason": "複数の代謝経路で生じる還元当量をATP合成につなぐ。"
+      "studyReason": "複数の代謝経路で生じる還元当量をATP合成につなぐ。",
+      "currentExamReason": "水島担当のまとめ（資料10 p.63）。化学浸透説とATP収量が一定に決まらない理由を説明できるようにする。"
     },
     "oxygen-saturation": {
       "stars": 2,
@@ -13802,7 +13822,8 @@
       "poolQuestions": [],
       "examAuditComplete": true,
       "studyStars": 5,
-      "studyReason": "★5の学習範囲に追加。解答に必要な例は2022年度本試験 F13、2022年度本試験 F14、2023年度本試験 2.15。"
+      "studyReason": "★5の学習範囲に追加。解答に必要な例は2022年度本試験 F13、2022年度本試験 F14、2023年度本試験 2.15。",
+      "currentExamReason": "岡田担当の「ゲノム医科学入門」は共有メモで直近5年中4回。ゲノムの個人差を資料24で確認する。"
     },
     "ppp": {
       "stars": 1,
@@ -13925,8 +13946,9 @@
         46
       ],
       "examAuditComplete": true,
-      "studyStars": 4,
-      "studyReason": "この分野の主経路や基礎を押さえた後に学ぶ個別経路・各論。"
+      "studyStars": 5,
+      "studyReason": "この分野の主経路や基礎を押さえた後に学ぶ個別経路・各論。",
+      "currentExamReason": "村上担当の重点。アラキドン酸からPGH₂を経て各プロスタノイドに分かれる流れを、資料18 p.10・24–27で確認する。"
     },
     "proteasome-single-particle": {
       "stars": 1,
@@ -13998,7 +14020,8 @@
       "poolQuestions": [],
       "examAuditComplete": true,
       "studyStars": 4,
-      "studyReason": "タンパク質の働き、小胞体での品質管理、分解を理解する土台。"
+      "studyReason": "タンパク質の働き、小胞体での品質管理、分解を理解する土台。",
+      "currentExamReason": "水島担当のまとめ（資料4 p.64）。タンパク質が高次構造をとる意義を確認する。"
     },
     "protein-posttranslational-modifications": {
       "stars": 1,
@@ -14021,8 +14044,9 @@
       "examRefs": "",
       "poolQuestions": [],
       "examAuditComplete": true,
-      "studyStars": 2,
-      "studyReason": "ヒストンのアセチル化・メチル化と、分解標識になるユビキチン化を、翻訳後修飾の種類として補う。関連設問は本21（B(2)）、2025年度プール第3・15問。講義は資料4 p.31–32。"
+      "studyStars": 4,
+      "studyReason": "ヒストンのアセチル化・メチル化と、分解標識になるユビキチン化を、翻訳後修飾の種類として補う。関連設問は本21（B(2)）、2025年度プール第3・15問。講義は資料4 p.31–32。",
+      "currentExamReason": "水島担当のまとめ（資料4 p.64）。代表的な翻訳後修飾の仕組みを復習する。"
     },
     "protein-sorting": {
       "stars": 4,
@@ -14048,7 +14072,8 @@
       ],
       "examAuditComplete": true,
       "studyStars": 5,
-      "studyReason": "★5の学習範囲に追加。解答に必要な例は2024年度再試験 2(2)。"
+      "studyReason": "★5の学習範囲に追加。解答に必要な例は2024年度再試験 2(2)。",
+      "currentExamReason": "水島担当のまとめ（資料4 p.64）。タンパク質が適切な場所に届く仕組みを説明できるようにする。"
     },
     "proteoglycan-branches": {
       "stars": 3,
@@ -14125,7 +14150,8 @@
       ],
       "examAuditComplete": true,
       "studyStars": 4,
-      "studyReason": "タンパク質量の調節、品質管理、細胞周期をつなぐ基礎。"
+      "studyReason": "タンパク質量の調節、品質管理、細胞周期をつなぐ基礎。",
+      "currentExamReason": "水島担当のまとめ（資料27 p.83）。タンパク質を分解する生物学的意義を確認する。"
     },
     "proteomics": {
       "stars": 3,
@@ -15166,7 +15192,8 @@
       "poolQuestions": [],
       "examAuditComplete": true,
       "studyStars": 5,
-      "studyReason": "★5の学習範囲に追加。解答に必要な例は2021年度本試験 B1A、2021年度本試験 B1B、2021年度本試験 B1C。"
+      "studyReason": "★5の学習範囲に追加。解答に必要な例は2021年度本試験 B1A、2021年度本試験 B1B、2021年度本試験 B1C。",
+      "currentExamReason": "岡田担当の「RNA」は共有メモで直近5年中3回。成熟mRNAができるまでのRNA加工を資料2で確認する。"
     },
     "rnase-p-component-assay": {
       "stars": 1,
@@ -15648,7 +15675,8 @@
       "poolQuestions": [],
       "examAuditComplete": true,
       "studyStars": 5,
-      "studyReason": "★5の学習範囲に追加。解答に必要な例は2022年度本試験 F15、2023年度本試験 2.5、2024年度本試験 2.11。"
+      "studyReason": "★5の学習範囲に追加。解答に必要な例は2022年度本試験 F15、2023年度本試験 2.5、2024年度本試験 2.11。",
+      "currentExamReason": "岡田担当の「オミクスとシステム生物学」は共有メモで直近5年中4回。一細胞解析の考え方を資料28で確認する。"
     },
     "single-cell-eqtl": {
       "stars": 1,
@@ -16467,8 +16495,9 @@
       "examRefs": "本20（1）、本21（A-1）、本25（3-3）",
       "poolQuestions": [],
       "examAuditComplete": true,
-      "studyStars": 4,
-      "studyReason": "糖・脂肪酸・アミノ酸の酸化と電子伝達をつなぐ。"
+      "studyStars": 5,
+      "studyReason": "糖・脂肪酸・アミノ酸の酸化と電子伝達をつなぐ。",
+      "currentExamReason": "水島担当のまとめ（資料9 p.51・62）。クエン酸回路の収支と主な調節点を説明できるようにする。"
     },
     "tgfb-tissue-response": {
       "stars": 1,
@@ -16877,8 +16906,9 @@
         10
       ],
       "examAuditComplete": true,
-      "studyStars": 4,
-      "studyReason": "mRNAの情報がタンパク質になる過程を説明する土台。"
+      "studyStars": 5,
+      "studyReason": "mRNAの情報がタンパク質になる過程を説明する土台。",
+      "currentExamReason": "水島担当のまとめ（資料3 p.62）。真核生物の翻訳開始・伸長・終結とリボソームの役割を説明できるようにする。"
     },
     "translation-decoding": {
       "stars": 4,
@@ -16903,8 +16933,9 @@
         10
       ],
       "examAuditComplete": true,
-      "studyStars": 4,
-      "studyReason": "翻訳の前提。2021年度追試 第1問でtRNAの結合相手と役割を出題。"
+      "studyStars": 5,
+      "studyReason": "翻訳の前提。2021年度追試 第1問でtRNAの結合相手と役割を出題。",
+      "currentExamReason": "水島担当のまとめ（資料3 p.62）。限られたアンチコドンでコドンを読み分ける仕組みを説明できるようにする。"
     },
     "translation-ltn1-nonstop-quality-control": {
       "stars": 1,
@@ -16999,8 +17030,9 @@
       "examRefs": "",
       "poolQuestions": [],
       "examAuditComplete": true,
-      "studyStars": 1,
-      "studyReason": "資料3 p.46–47ではmTORとeIF2αを扱う。2017年度本試験第1問は薬剤によるポリソームの変化を問うもので、講義で扱う栄養・ストレス応答に対応する設問は見つからなかった。"
+      "studyStars": 4,
+      "studyReason": "資料3 p.46–47ではmTORとeIF2αを扱う。2017年度本試験第1問は薬剤によるポリソームの変化を問うもので、講義で扱う栄養・ストレス応答に対応する設問は見つからなかった。",
+      "currentExamReason": "水島担当のまとめ（資料3 p.62）。転写に加えて翻訳段階で発現を調節する意義を復習する。"
     },
     "treg-foxp3-and-suppression": {
       "stars": 1,
@@ -17071,8 +17103,9 @@
       "examRefs": "",
       "poolQuestions": [],
       "examAuditComplete": true,
-      "studyStars": 2,
-      "studyReason": "アミノアシルtRNAの働きを、tRNA末端へのアミノ酸付加から補う。合成酵素の校正は各論。関連設問は本17（1(2)）、追21（1）。講義は資料3 p.20–22。"
+      "studyStars": 4,
+      "studyReason": "アミノアシルtRNAの働きを、tRNA末端へのアミノ酸付加から補う。合成酵素の校正は各論。関連設問は本17（1(2)）、追21（1）。講義は資料3 p.20–22。",
+      "currentExamReason": "水島担当のまとめ（資料3 p.62）。正しいtRNAに正しいアミノ酸が結合する仕組みを復習する。"
     },
     "trpv1-cryo-em-particle-to-map": {
       "stars": 1,
@@ -17242,8 +17275,9 @@
         15
       ],
       "examAuditComplete": true,
-      "studyStars": 4,
-      "studyReason": "細胞内でタンパク質が作られ、届き、分解される流れを説明する土台。"
+      "studyStars": 5,
+      "studyReason": "細胞内でタンパク質が作られ、届き、分解される流れを説明する土台。",
+      "currentExamReason": "水島担当のまとめ（資料27 p.83）。ユビキチンとプロテアソームの役割を説明できるようにする。"
     },
     "ubiquitinated-pe-detection": {
       "stars": 1,
@@ -17438,8 +17472,9 @@
         11
       ],
       "examAuditComplete": true,
-      "studyStars": 3,
-      "studyReason": "資料4 p.60–63の出芽から融合までの流れは、2025年度プール第11問の出題対象。"
+      "studyStars": 4,
+      "studyReason": "資料4 p.60–63の出芽から融合までの流れは、2025年度プール第11問の出題対象。",
+      "currentExamReason": "水島担当のまとめ（資料4 p.64）。膜透過との違い、標的膜の選択と融合の概略を復習する。"
     },
     "viral-vector-concept": {
       "stars": 3,

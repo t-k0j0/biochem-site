@@ -278,6 +278,7 @@
       ? rating.poolQuestions.map(number => `第${number}問`).join("・")
       : { true: "収録あり", false: "収録なし" }[rating.inPool] ?? "該当設問の確認なし";
     return [
+      rating.currentExamReason && `2026年度の重点　${rating.currentExamReason}`,
       `${complete ? "出題評価" : "確認分の出題評価"} ★${rating.stars}`,
       `加重出題率 ${rate}（${dateRange}の過去問）`,
       rating.examRefs ? `過去問の設問番号 ${rating.examRefs}`
