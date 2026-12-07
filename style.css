@@ -1,19 +1,12 @@
 @font-face {
-  font-family: "Study Numerals";
-  src: local("Hiragino Mincho ProN W3"), local("HiraMinProN-W3"), local("Yu Mincho"),
-       local("YuMincho-Regular"), local("Times New Roman"), local("TimesNewRomanPSMT");
-  unicode-range: U+0030-0039, U+00B2-00B3, U+00B9, U+2070, U+2074-2079, U+2080-2089, U+FF10-FF19;
-}
-
-@font-face {
   font-family: "Chemistry Japanese";
   src: local("MS-PGothic"), local("MS PGothic");
-  unicode-range: U+2E80-2FFF, U+3000-30FF, U+31F0-31FF, U+3400-9FFF, U+F900-FAFF, U+FF00-FFEF;
+  unicode-range: U+0030-0039, U+00B2-00B3, U+00B9, U+2070, U+2074-2079, U+2080-2089, U+2E80-2FFF, U+3000-30FF, U+31F0-31FF, U+3400-9FFF, U+F900-FAFF, U+FF00-FFEF;
 }
 
 :root {
   color-scheme: light;
-  font-family: "Study Numerals", "Chemistry Japanese", "MS PGothic", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  font-family: "Chemistry Japanese", "MS PGothic", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
   color: #171a1f;
   background: #fff;
   --line: #d4d8dc;
@@ -65,7 +58,6 @@ h1 { font-size: 1.54rem; font-weight: normal; white-space: nowrap; }
   border-color: #ccc;
   background: #f3f3f3;
   color: #242424;
-  font-family: "Study Numerals", "Segoe UI", system-ui, sans-serif;
   font-size: .875rem;
 }
 .atlas-header .brand h1 { font-size: 1rem; font-weight: 650; }
@@ -368,7 +360,7 @@ a .atlas-urea-nitrogen { fill: var(--link); text-decoration: underline; pointer-
   border: 1px solid #dbe5f0;
   border-radius: .9rem;
   background: #f0f5fa;
-  font: 600 .82rem "Study Numerals", -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
+  font: 600 .82rem -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
   color: #1d3f62;
 }
 .map-scale-controls, .map-scale-presets { display: flex; align-items: center; }
@@ -432,7 +424,7 @@ a .atlas-urea-nitrogen { fill: var(--link); text-decoration: underline; pointer-
 .lecture-chapter-heading h2 { font-weight: 650; }
 .lecture-chapter-heading button, .lecture-check { min-height: 44px; }
 .lecture-progress { color: var(--muted); font-size: .88rem; }
-.lecture-chapter-intro, .lecture-outline, .lecture-chapter-section, .lecture-citations {
+.lecture-chapter-intro, .lecture-outline, .lecture-chapter-section, .lecture-chapter-scroll > .study-notes {
   width: min(100%, 60rem);
   margin-inline: auto;
 }
@@ -675,11 +667,12 @@ dialog::backdrop { background: #20283270; }
 .mechanism-artwork .mechanism-source-artwork, .mechanism-preview { padding-block: 1rem; }
 .mechanism-artwork figcaption { margin: 0; padding: .45rem 1rem; font-weight: 700; }
 .mechanism-artwork + .mechanism-artwork { border-top: 1px solid var(--line); }
-.mechanism-notes section + section { margin-top: .7rem; }
+.study-notes section + section { margin-top: .7rem; }
 .mechanism-overview { margin: 0 0 .7rem; line-height: 1.55; }
 .mechanism-overview:empty { display: none; }
-.mechanism-notes { margin-top: .8rem; border-top: 1px solid var(--line); padding-top: .45rem; }
-.mechanism-notes > summary { cursor: pointer; }
+.study-notes { margin-top: .8rem; border-top: 1px solid var(--line); padding-top: .45rem; }
+.study-notes > summary { cursor: pointer; font-weight: 650; }
+.path-scroll:not(.reaction-content, .lecture-chapter-scroll) > .study-notes { max-width: 840px; margin-inline: auto; padding: .45rem 25px 1.25rem; }
 .path-scroll > .zoomable-panel { border-bottom: 1px solid var(--line); }
 .path-scroll > .zoomable-panel .figure-viewport { height: min(59dvh, 680px); }
 .pathway-return { display: inline-block; padding-block: .45rem; }
@@ -689,7 +682,6 @@ dialog::backdrop { background: #20283270; }
   --lab-drawer-width: min(27rem, calc(100vw - 42px));
   --lab-drawer-duration: 240ms;
   --lab-drawer-easing: cubic-bezier(.22, .7, .23, 1);
-  font-family: "Study Numerals", system-ui, "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
 }
 .lab-page .atlas-header { position: sticky; top: 0; z-index: 9; font-family: inherit; }
 .lab-search-results { overscroll-behavior: contain; }
@@ -763,7 +755,7 @@ dialog::backdrop { background: #20283270; }
 .lab-lesson-overview > strong, .lab-lesson-example > strong, .lab-lesson-principle > strong,
 .lab-lesson-result > strong { margin-inline-end: .5em; }
 .lab-lecture-slides, .link-disclosure { margin-block-start: .9rem; }
-.lab-lecture-slides > h6, .link-disclosure > summary { margin: 0; font-size: 1rem; font-weight: 650; }
+.lab-lecture-slides > h6, .link-disclosure > h6, .link-disclosure > summary { margin: 0; font-size: 1rem; font-weight: 650; }
 .lab-lecture-slides .refs, .link-disclosure .refs { margin-block: .35rem; }
 .link-disclosure > summary { cursor: pointer; padding-block: .35rem; }
 .lab-study-figure { margin: .9rem 0 1.45rem; max-inline-size: 48rem; }
@@ -811,7 +803,6 @@ dialog::backdrop { background: #20283270; }
   flex-wrap: wrap;
   flex: 0 0 100%;
   align-items: stretch;
-  font-family: "Study Numerals", "Segoe UI", system-ui, sans-serif;
 }
 .reaction-tabs a { min-height: 44px; }
 .reaction-tabs a:focus-visible { outline-offset: -2px; }

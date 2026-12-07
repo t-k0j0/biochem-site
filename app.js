@@ -1671,6 +1671,12 @@ function references(path, { includeAccess = true } = {}) {
   return list;
 }
 
+function annotationDisclosure(...content) {
+  const details = element("details", "", "study-notes");
+  details.append(element("summary", "注釈・出典"), ...content);
+  return details;
+}
+
 const supplementalPathIds = new Set(["fructose", "galactose"]);
 const supplementalPathNotice = "発展 · 講義では糖の名称が挙がる。以下は解糖系につながる反応の補足。";
 
@@ -2087,7 +2093,8 @@ function select(id, lecture = false) {
   if (pathNote) figure.prepend(element("p",pathNote,"path-summary"));
   const width = circularPathIds.has(id) ? Math.max(780, Math.min(1050, window.innerWidth - 45)) : 780;
   const diagram = zoomable(figure, width);
-  scroll.append(diagram.panel, references(path));
+  scroll.append(diagram.panel);
+  if (path.refs.length) scroll.append(annotationDisclosure(references(path)));
   if (id === "gly") {
     addRelated("解糖系の連続図", "glycolysis-review.html");
   }
@@ -2219,9 +2226,8 @@ function renderLectureChapter(path, panel) {
     scroll.append(section);
   }
   updateProgress();
-  const citations = element("details", "", "lecture-citations");
-  citations.append(element("summary", "参照スライド"), references(path));
-  scroll.append(citations);
+  if (path.refs.length) scroll.append(annotationDisclosure(
+    element("h3", "参照スライド"), references(path)));
   panel.replaceChildren(header, scroll);
 }
 
@@ -8039,8 +8045,9 @@ function stepContent(path, index) {
   const courseRecords = mechanismRecords(step, true);
   const courseView = courseRecords.length ? mechanismView(step, courseRecords, false) : null;
   if (courseView) items.push(courseView.content);
+  const notes = annotationDisclosure();
   if (step.reaction) {
-    items.push(element("p", "反応式・構造はKEGG登録表記。生理的なプロトン化状態は条件に依存します。照合結果 " + step.audit + "。" + (step.representation || ""), "subtle"));
+    notes.append(element("p", "反応式・構造はKEGG登録表記。生理的なプロトン化状態は条件に依存します。照合結果 " + step.audit + "。" + (step.representation || ""), "subtle"));
     const meta = element("ul", "", "refs");
     const source = element("li");
     source.append(externalLink(`反応式の出典 · KEGG ${step.reaction}`, "https://www.kegg.jp/entry/" + step.reaction));
@@ -8053,19 +8060,19 @@ function stepContent(path, index) {
       meta.append(entry);
     });
     if (records.size) {
-      items.push(element("p", "出典ごとの生物種・アイソザイム・反応方向は、機構図の出典欄を参照する。", "subtle"));
+      notes.append(element("p", "出典ごとの生物種・アイソザイム・反応方向は、機構図の出典欄を参照する。", "subtle"));
     }
-    items.push(meta);
+    notes.append(meta);
   } else if (step.substrates) {
-    items.push(element("p", "講義および原著の反応を、公開化合物データベースの構造で表示。照合結果 " + step.audit + "。", "subtle"));
+    notes.append(element("p", "講義および原著の反応を、公開化合物データベースの構造で表示。照合結果 " + step.audit + "。", "subtle"));
   } else if (!isLectureReview(path.id, stageRoute(path, index))) {
-    items.push(element("p", "講義の概念図・経路概要。個々の素反応や輸送量は参照スライドに従います。", "subtle"));
+    notes.append(element("p", "講義の概念図・経路概要。個々の素反応や輸送量は参照スライドに従います。", "subtle"));
   }
   if (primarySources[step.title]) {
     const [label, url] = primarySources[step.title];
     const primary = element("p");
     primary.append(externalLink(label, url));
-    items.push(primary);
+    notes.append(primary);
   }
   if (step.id === "cancer-pkm2") {
     const regulation = element("ul", "", "refs");
@@ -8561,17 +8568,18 @@ function stepContent(path, index) {
       ? {refs: path.refs.filter(ref => ref.doc !== 7)}
       : path.id === "nuc" ? {refs: path.refs.filter(ref => ref.doc !== 22 || ref.pages !== "2-6")}
       : path;
-  items.push(element("h3", "参照スライド"));
+  if (slideRefs.refs.length) notes.append(element("h3", "参照スライド"));
   if (["R00702-9", "R02872-10"].includes(step.id)) {
-    items.push(element("p", "講義の生合成図では、ファルネシル二リン酸からスクアレンへの変換を1本の矢印で示している。プレスクアレン二リン酸を経る2段階は発展内容である。"));
+    notes.append(element("p", "講義の生合成図では、ファルネシル二リン酸からスクアレンへの変換を1本の矢印で示している。プレスクアレン二リン酸を経る2段階は発展内容である。"));
   }
   if (pyrimidineEndpoint) {
     const [finding, label, url] = pyrimidineEndpoint;
     const note = element("p", "資料22 p.68はこの枝の末端を「マロニルCoA」と表記している。" + finding + " サイトの反応式では、実験で確認された生成物と脱炭酸で外れる炭素を示す。");
     note.append(" ", externalLink(label, url));
-    items.push(note);
+    notes.append(note);
   }
-  items.push(references(slideRefs));
+  if (slideRefs.refs.length) notes.append(references(slideRefs));
+  if (notes.children.length > 1) items.push(notes);
   const nav = element("div", "", "dialog-nav");
   for (const [delta, label] of [[-1, "前の項目"], [1, "次の項目"]]) {
     const button = element("button", label);
@@ -8707,8 +8715,7 @@ function mechanismView(step, records, advanced) {
   const content = element("section", "", advanced ? "advanced-content" : "course-mechanism");
   content.append(advanced ? mechanismOverview(step) :
     element("h3", records.every(record => record.conceptDiagram) ? "講義の概念図" : "講義の反応機構図"));
-  const notes = element("details", "", "mechanism-notes");
-  notes.append(element("summary", "注釈・出典"));
+  const notes = annotationDisclosure();
   if (advanced) notes.append(element("p", "発展 · 講義での取り扱い未確認の参考図", "subtle"));
   const figure = element("div", "", "mechanism-flow");
   const cofactors = new Set();

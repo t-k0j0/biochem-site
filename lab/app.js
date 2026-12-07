@@ -1465,6 +1465,7 @@ function renderLabMethod(method, byId, importance, referenceView, lesson) {
   }
   const courseSource = labBasicCourseSources[method.id];
   const sources = [method.source, courseSource, ...(method.additionalSources || [])].filter(Boolean);
+  const annotations = document.createDocumentFragment();
   const slides = sources.filter(source => source.doc);
   if (slides.length) {
     const section = node("section", "", "lab-lecture-slides");
@@ -1480,7 +1481,7 @@ function renderLabMethod(method, byId, importance, referenceView, lesson) {
       fallback.append(window.lectureDriveLink(), " / ", window.lectureCourseLink());
       section.append(fallback);
     }
-    article.append(section);
+    annotations.append(section);
   }
   const bibliography = node("ul", "", "refs");
   for (const [label, url] of methodResources[method.id] || []) {
@@ -1501,7 +1502,8 @@ function renderLabMethod(method, byId, importance, referenceView, lesson) {
   }
   const relatedSection = window.studySearch.relatedStudySection(relatedLinks, importance, "h6");
   if (relatedSection) priority.after(relatedSection);
-  if (bibliography.childElementCount) article.append(labLinkDisclosure("参考文献", bibliography));
+  if (bibliography.childElementCount) annotations.append(node("h6", "参考文献"), bibliography);
+  if (annotations.childElementCount) article.append(labLinkDisclosure("注釈・出典", annotations));
   return article;
 }
 const labBasicCourseSources = {

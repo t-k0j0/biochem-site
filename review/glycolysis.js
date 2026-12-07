@@ -50,7 +50,7 @@ zoomTools.addEventListener('keydown',event=>{
 });
 const sectionSourceIndices=new Map([["step-1",[27]],["step-2",[11,12,13]],["step-3",[28,29]],["steps-4-5",[6,17,18,14,15,16]],["step-6",[2]],["step-7",[9,20]],["step-8",[7]],["step-9",[4,5,32,33]],["step-10",[3,30,31]],["step-1-glucose-phosphorylation",[[27,"A \u9396\u306e BGC 501 O6 \u3068 ANP 600 PG\u30fbN3B\u3002\u985e\u4f3c\u4f53\u3067\u306f PG\u2013N3B\u2013PB \u304c\u7d50\u5408\u3002"]]],["step-2-ring-opening",[[36,"A \u9396\u306e G6P 900\uff08altLoc A\u3001\u74b0\u72b6 \u03b1 \u578b\uff09\u3068 G6Q 901\uff08altLoc B\u3001\u958b\u9396\u578b\uff09\u3002\u74b0\u72b6\u578b\u306b\u63a5\u3059\u308b\u306e\u306f A \u9396 Lys518 \u3068 B \u9396 His388"]]],["step-2-g6p-anomers",[[36,"A \u9396 G6P 900 \u306e O1 \u306b altLoc A \u3068 B\u3002A \u9396 Lys518 \u306e NZ \u307e\u3067\u306e\u8ddd\u96e2\u3092\u6bd4\u8f03"]]],["step-2-isomerization",[11,12,13,34]],["step-2-c1-protonation",[11,40]],["step-2-ring-closure",[12,[13,"A \u9396\u306e F6P 1001\u3001B \u9396\u306e F6P 1002\u3002\u74b0\u306e O5 \u306b\u63a5\u3059\u308b\u5225\u9396\u306e His388"]]],["step-3-fructose-phosphorylation",[[28,"B\u30fbD \u9396\u306e F6P 803\uff08O1\u3001O2\uff09\u3068\u540c\u3058\u9396\u306e Asp175 OD2\u3002\u5404\u9396\u306b ADP 801 \u3082\u7d50\u5408\u3002"],29]],["step-4-aldol-cleavage",[[17,"A \u9396\u3067 Lys229 \u306e N\u03b6 \u306b\u7d50\u5408\u3057\u305f 2FP 3001\uff08\u57fa\u8cea\u7531\u6765\u306e\u30b7\u30c3\u30d5\u5869\u57fa\uff09"],[18,"A \u9396\u3067 Lys229 \u306e N\u03b6 \u306b\u7d50\u5408\u3057\u305f 13P 3001\uff08DHAP \u7531\u6765\u306e\u30a8\u30ca\u30df\u30f3\uff09"]]],["step-5-triose-isomerization",[14,15,16]],["step-5-c2-protonation",[[14,"A \u9396\u306e 13P 5001 \u3068 B \u9396\u306e 13P 6001\u3002\u5404\u9396\u306e Glu165 \u306b\u63a5\u3059\u308b DHAP"],41]],["step-5-isotope-products",[41]],["step-6-hydride",[8,37,38,[2,"\u7b2c3.4\u7bc0\u30fb\u56f34\u30027C7K \u306e Q \u9396\u3067\u30c1\u30aa\u30a2\u30b7\u30eb\u4e2d\u9593\u4f53\u306b\u5171\u5b58\u3059\u308b\u88dc\u9175\u7d20\u3092 NADH \u3068\u5e30\u5c5e"],[21,"Q \u9396\u306e G3H 402 C1 \u3068 Cys150 S\u03b3 \u306e\u5171\u6709\u7d50\u5408\u3002mmCIF \u306e covale3\u3001\u767b\u9332\u5ea7\u6a19\u3067 1.71 \u00c5\u3002\u5171\u5b58\u3059\u308b\u88dc\u9175\u7d20\u306e\u91cd\u539f\u5b50\u5ea7\u6a19\u306f Q \u9396 NAD 401\uff08C4N \u306a\u3069\uff09"],[26,"\u5316\u5b66\u6210\u5206\u8f9e\u66f8\u306e NAD \u306f\u30d4\u30ea\u30b8\u30cb\u30a6\u30e0\u74b0\u3092\u6301\u3064\u9178\u5316\u578b"]]],["step-6-phosphorolysis",[[2,"\u7b2c3.5\u7bc0\u30fb\u56f35F\u3001\u7b2c4.2\u7bc0\u3002\u69cb\u9020\u3092\u91cd\u306d\u305f\u56f3\u3067\u3001\u30ea\u30f3\u9178\u306e P \u304b\u3089\u30c1\u30aa\u30a2\u30b7\u30eb\u4f53 C1 \u307e\u3067 new Pi \u3067\u306f 4.32 \u00c5\u3001Ps \u3067\u306f 6.13 \u00c5 \u3068\u5831\u544a"],[21,"\u91ce\u751f\u578b Q \u9396\u3002Cys150 S\u03b3 \u3068 G3H 402 C1 \u306e\u5171\u6709\u7d50\u5408"],[22,"C150S \u306e O \u9396 DG4 402\u3002\u767b\u9332\u5ea7\u6a19\u304b\u3089 C2 \u306f S"],[23,"H177A \u306e P \u9396 DG4 402\u3002\u767b\u9332\u5ea7\u6a19\u304b\u3089 C2 \u306f S"],24,25,[42,"\u8a66\u9a13\u7ba1\u5185\u306e GAPDH\u30fbLDH \u5171\u5f79\u53cd\u5fdc\u3002LC\u2013MS \u306e\u4fdd\u6301\u6642\u9593\u3067 1,3-BPG \u3068 2,3-BPG \u3092\u5206\u3051\u3001PGK \u6d3b\u6027\u8a66\u9a13\u3067\u57fa\u8cea\u3092\u78ba\u8a8d\u3002C2 \u306e\u7d76\u5bfe\u914d\u7f6e\u306f KEGG [16] \u3092\u53c2\u7167"]]],["step-7-phosphoryl-transfer",[9,[20,"A \u9396\u306e ADP 1419 O3B \u3068 3PG 1420 O2 \u304c MGF 1421 \u306e Mg \u306b\u914d\u4f4d\u3002mmCIF \u306e metalc6\u30fbmetalc7\u3002\u5de6\u56f3\u306f MGF 1421 \u306e F1\u30fbF2\u30fbF3 \u306e\u5e73\u9762\u3078\u306e\u6295\u5f71"],[42,"\u8a66\u9a13\u7ba1\u5185\u3067\u7cbe\u88fd\u3057\u305f 1,3-BPG \u3092 ADP \u3068\u3068\u3082\u306b PGK \u306b\u52a0\u3048\u3001\u57fa\u8cea\u3068\u3057\u3066\u50cd\u304f\u3053\u3068\u3092 LC\u2013MS \u3067\u78ba\u8a8d"],[43,"\u9178\u7d20\u540c\u4f4d\u4f53\u3067\u533a\u5225\u3057\u305f\u30c1\u30aa\u30ea\u30f3\u9178\u3092\u7528\u3044\u3001\u751f\u6210\u7269\u306e \u00b3\u00b9P NMR \u3068\u5171\u5f79\u6bb5\u968e\u306e\u65e2\u77e5\u306e\u7acb\u4f53\u5316\u5b66\u304b\u3089\u3001PGK \u6bb5\u968e\u3067\u306e\u53cd\u8ee2\u3092\u5e30\u5c5e"]]],["step-8-phosphoryl-groups",[[7,"A\u30fbB \u9396\u306e NEP 11\uff08\u30ea\u30f3\u9178\u5316 His11\uff09"],19,[35,"\u5225\u9175\u7d20 BPGM \u306e A \u9396\u306e DG2 1002\u3001B \u9396\u306e DG2 1001\u30022,3-BPG \u3068 His11 \u306e\u4f4d\u7f6e\u95a2\u4fc2"]]],["step-9-elimination",[4,5,10,39]],["step-9-magnesium",[32,[33,"A\u30fbB \u9396\u306e PEP 440\u30012PG 441\u3001MG 438\u30fb439\u3002\u30ab\u30eb\u30dc\u30ad\u30b7\u30e9\u30fc\u30c8\u9178\u7d20\u3068 Mg\u00b2\u207a \u306e\u914d\u4f4d"]]],["step-10-phosphoryl-transfer",[30,31]],["step-10-protonation",[3]]]);
 const viewport=document.documentElement;
-const sourceList=document.getElementById('review-sources');
+const sourceList=document.getElementById('review-source-notes');
 const sourceEntries=Array.from(sourceList?.querySelectorAll('li')??[]);
 const sourcesByHref=new Map();
 for(const item of sourceEntries){
@@ -328,6 +328,7 @@ function ready(){
 }
 function restoreReadingPoint(state){
   if(state.source&&sourceList){
+    sourceList.open=true;
     const {href,offset,occurrence}=state.source;
     const matches=sourcesByHref.get(href);
     const index=Number.isSafeInteger(occurrence)&&occurrence>=0?occurrence:0;
@@ -498,6 +499,7 @@ function reserveJumpSpace(targetY){
 function jumpTo(id,centre=false,origin){
   if(id==='@sources'){
     if(!sourceList)return false;
+    sourceList.open=true;
     insetOrigin=undefined;
     sourceList.focus({preventScroll:true});
     reserveJumpSpace(window.scrollY+sourceList.getBoundingClientRect().top);
@@ -585,13 +587,12 @@ sourceButton?.addEventListener('click',()=>{
   const section=sectionAtTop(image.getBoundingClientRect());
   const entries=sectionSourceIndices.get(section);
   if(!entries)return;
-  const fullList=document.querySelectorAll('#review-sources li');
   const heading=document.getElementById('citation-heading');
   const title=document.getElementById('citation-title-'+section);
   heading.replaceChildren(title.content.cloneNode(true));
   const items=entries.map(entry=>{
     const [index,locator]=Array.isArray(entry)?entry:[entry];
-    const item=fullList[index].cloneNode(true);
+    const item=sourceEntries[index].cloneNode(true);
     if(locator){
       const label=document.createElement('span');
       label.className='source-locator';
