@@ -288,7 +288,8 @@ const stageRoute = (path, index) => `${path.id}/${stepKey(path.steps[index], ind
 
 const atlasExamSteps = new Map(Object.entries(atlasExamScope).map(([id,entry]) =>
   [id,new Set(entry.steps.split(" "))]));
-// Priority topics with a detail page and no dedicated frame on the overview map.
+// Topics with a detail page and no dedicated frame on the overview map.
+// A null entry keeps the complete pathway on its regular detail page.
 const additionalStudySteps = new Map(Object.entries({
   "lipid-digestion": "emulsion R02250-pancreatic-tag R02688-pancreatic-dag mixed-micelle R01368-mgat R02251-intestinal-dgat chylomicron",
   ferroptosis: "pufa-remodeling ferro-acsl4 ferro-pufa-pe peroxidation ferro-fenton ferro-enzyme-vs-auto gsh-supply gpx4 ferro-control",
@@ -298,7 +299,10 @@ const additionalStudySteps = new Map(Object.entries({
   "protein-posttranslational-modifications": "ptm-phosphorylation ptm-acetylation ptm-methylation ptm-hydroxylation ptm-n-glycosylation ptm-o-glycosylation ptm-myristoylation ptm-farnesylation ptm-ubiquitination ptm-cleavage ptm-disulfide",
   "metabolic-overview": "nutrient-energy-capture nutrient-carbon-hubs nutrient-carbon-direction nutrient-essential-amino-acids nutrient-protein-turnover",
   "ubiquitin-proteasome": "ub-e1 ub-e2 ub-lys ub-linkages ub-19s-recognition ub-rpn11 ub-atpase ub-20s",
-}).map(([id, steps]) => [id, new Set(steps.split(" "))]));
+  "er-fatty-elongation": null,
+  "glucose-alanine": null,
+  "hif-oxygen-sensing": null,
+}).map(([id, steps]) => [id, steps === null ? null : new Set(steps.split(" "))]));
 const atlasExamPathways = atlasPathways.filter(path => atlasExamSteps.has(path.id));
 const isAtlasExamStep = (path,index) => atlasExamSteps.get(path.id)?.has(stepKey(path.steps[index],index)) ?? false;
 const examIndices = path => [...path.steps.keys()].filter(index => isAtlasExamStep(path,index));
@@ -307,6 +311,7 @@ function isAtlasSupplement(path, index) {
     return false;
   }
   const studySteps = atlasExamSteps.get(path.id) ?? additionalStudySteps.get(path.id);
+  if (studySteps === null) return false;
   return index >= 0 ? !studySteps?.has(stepKey(path.steps[index], index)) : !studySteps;
 }
 
