@@ -11099,7 +11099,7 @@ function routeFromHash() {
     if (to) get(reaction ? "reaction-view" : "detail").firstElementChild.prepend(pageReturn);
     else pageReturn.remove();
     if (!reaction) {
-      const fallback = to ? returnButton : get("atlas-pathways-link");
+      const fallback = to ? returnButton : get("map-nav-link");
       const origin = reactionChanged && stepOrigin?.isConnected ? stepOrigin : fallback;
       origin.focus({ preventScroll: true });
       if (reactionChanged) stepOrigin = null;
