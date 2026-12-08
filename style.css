@@ -850,7 +850,7 @@ a.molecule:is(:hover, :focus-visible) { background: #f1f6fd; }
 .figure-viewport:active { cursor: grabbing; }
 .figure-stage { position: relative; margin-inline: auto; }
 .figure-artwork { position: absolute; inset: 0 auto auto 0; transform-origin: 0 0; }
-.zoomable-panel .figure-viewport { height: min(56dvh, 620px); }
+.zoomable-panel .figure-viewport { height: min(56dvh, 620px); overscroll-behavior-y: auto; }
 .reaction-content :is(.advanced-content, .course-mechanism) .figure-viewport { max-height: var(--figure-stage-height, none); }
 .structure-comparison-zoom .figure-viewport { height: clamp(115px, 24vw, 260px); }
 .zoomable-panel .figure-artwork > svg, .zoomable-panel .figure-artwork > img { width: 100%; display: block; }
@@ -861,7 +861,6 @@ a.molecule:is(:hover, :focus-visible) { background: #f1f6fd; }
 .advanced-content select, .course-mechanism select { max-width: 100%; }
 .continuous-mechanism .figure-viewport {
   height: var(--figure-stage-height, 0px);
-  overscroll-behavior-y: auto;
 }
 .mechanism-flow { background: #fff; }
 .mechanism-artwork img, .mechanism-preview svg { display: block; width: 100%; height: auto; }

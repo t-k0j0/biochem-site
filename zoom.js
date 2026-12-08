@@ -7,7 +7,7 @@ const FigureZoom = (() => {
   const wheelNeedsControl = /^Mac/i.test(platform);
 
   // Track pointers without capturing taps on the controls inside the artwork.
-  function gestures(surface, { pan, zoom, shouldPan = () => true }) {
+  function gestures(surface, { pan, zoom, shouldPan = () => true, zoomWithPlainWheel = false }) {
     const points = new Map();
     let start;
     let nativeGesture;
@@ -80,7 +80,7 @@ const FigureZoom = (() => {
 
     surface.addEventListener("wheel", (event) => {
       if (event.defaultPrevented || !event.cancelable || !event.deltaY) return;
-      if (wheelNeedsControl && !event.ctrlKey) return;
+      if (!zoomWithPlainWheel && !event.ctrlKey) return;
       event.preventDefault();
       const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1;
       const factor = Math.exp(clamp(-event.deltaY * unit * .003, -.35, .35));
@@ -124,7 +124,7 @@ const FigureZoom = (() => {
     return () => controller.abort();
   }
 
-  function attach(viewport, stage, artwork, { width, height, continuous = false }) {
+  function attach(viewport, stage, artwork, { width, height, continuous = false, isAtlas = false }) {
     let scale = 1;
     let fitted = true;
     let previousWidth = 0;
@@ -184,6 +184,7 @@ const FigureZoom = (() => {
     observer.observe(viewport);
     observer.observe(artwork);
     const gesture = gestures(viewport, {
+      zoomWithPlainWheel: isAtlas && !wheelNeedsControl,
       pan: (dx, dy, event) => {
         if (pageScroll) {
           viewport.scrollBy(-dx, 0);

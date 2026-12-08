@@ -11737,7 +11737,7 @@ const atlasWireFrames = [...atlasWorld.querySelectorAll("rect[data-topic-frame]"
 const atlasWireLayer = get("atlas-wire-layer");
 const atlasItemLayer = get("atlas-item-layer");
 const atlasZoom = FigureZoom.attach(get("viewport"), get("diagram"), atlasWorld, {
-  width:atlasGraph.width, height: () => atlasGraph.height,
+  width:atlasGraph.width, height: () => atlasGraph.height, isAtlas: true,
 });
 
 const mountedAtlasItems = new Map();
