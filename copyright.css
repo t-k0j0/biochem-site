@@ -17,6 +17,18 @@
   text-underline-offset: .14em;
 }
 
+body:has(#overview:not([hidden])) {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+
+body:has(#overview:not([hidden])) > .figure-app {
+  flex: 1;
+  min-height: 0;
+  height: auto;
+}
+
 .copyright-notice a {
   color: #164e84;
   text-underline-offset: .14em;
