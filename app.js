@@ -313,7 +313,8 @@ function importanceBadge(id, caption = "学習優先度") {
   const details = element("details", "", "importance");
   const summary = element("summary", label.textContent);
   details.append(summary);
-  if (value.studyReason) details.append(element("p", value.studyReason));
+  const reason = window.studySearch.priorityReason(value);
+  if (reason) details.append(element("p", reason));
   for (const line of window.studySearch.priorityEvidence(value)) details.append(element("p", line));
   return details;
 }
@@ -2187,11 +2188,6 @@ function select(id, lecture = false) {
   if (supplementalSteps) {
     addRelated("この経路の発展", "#advanced/" + path.id);
   }
-  if (exam && !importanceData[id]?.examAuditComplete) {
-    const sources = [exam.exam && "過去問 " + exam.exam,
-      exam.pool?.length && "2025年度プール " + exam.pool.map(n => "第"+n+"問").join("・")].filter(Boolean);
-    scroll.append(element("p",sources.join(" ／ "),"exam-evidence"));
-  }
   const detailedDiagram = scopeLimited && !detailMap ? scopedPathwayDiagram(path) : null;
   const drawnEvents = new Set([...(detailedDiagram?.course.querySelectorAll("[data-diagram-event]") ?? [])]
     .map(link => link.getAttribute("href").slice(1)));
@@ -2295,7 +2291,7 @@ function fillLecturePriority(intro, id) {
   const rating = importanceData[id];
   const stars = rating?.studyStars ?? foundation;
   const summary = element("summary", "学習優先度 " + "★".repeat(stars) + "☆".repeat(5 - stars));
-  intro.replaceChildren(summary, element("p", rating?.studyReason ?? reason));
+  intro.replaceChildren(summary, element("p", window.studySearch.priorityReason(rating) ?? reason));
   if (rating) for (const line of window.studySearch.priorityEvidence(rating)) {
     intro.append(element("p", line));
   }
@@ -5275,6 +5271,33 @@ function ureaFindingsTable() {
   }
   table.append(body);
   return table;
+}
+
+function ureaClinicalContext() {
+  const section = element("section");
+  section.append(
+    element("h3", "窒素処理の低下が脳に及ぼす影響"),
+    lectureFlow(["肝臓と脳を結ぶアンモニアの変化", "肝で尿素に変える流れが低下", "血中アンモニアが増加", "脳の細胞がアンモニアを取り込みグルタミンが増える", "高濃度では脳の機能を損なう"]),
+    element("p", "アンモニアが血中に増えると、脳ではアストロサイトがアンモニアをグルタミンに取り込む。過剰な蓄積は細胞の浸透圧や神経系の働きに影響し、傾眠や意識の変化などにつながる。肝で窒素処理を回復できれば、アンモニアによる脳への負荷も減ると考えられる。"),
+    lectureComparison("代謝物の不足と蓄積で異なる補充方針", [
+      ["ARG1欠損", "アルギニンを分解する出口が細くなり、アルギニンが蓄積する", "アルギニンの補充は禁忌"],
+      ["オルニチンの輸送障害", "血中オルニチンは多くても、ミトコンドリア基質への供給は乏しい", "血中とミトコンドリアを区別し、輸送を介さず下流に入るシトルリンを考える"],
+    ]),
+    element("p", "オルニチン輸送障害では、オルニチン補充で症状が改善した小規模な症例報告がある一方、ほかの報告も含めると結果は一致しない。現在の標準的な補充にはシトルリンが用いられる。基質を増やせばすべての欠損で反応が改善するとは限らず、欠損が酵素なのか、膜を越える輸送なのかを分けて考える。"),
+  );
+  const sources = element("ul");
+  for (const [title, url] of [
+    ["尿素回路異常症と高アンモニア血症", "https://www.ncbi.nlm.nih.gov/books/NBK1217/"],
+    ["ARG1欠損の病態と支持療法", "https://www.ncbi.nlm.nih.gov/books/NBK1159/"],
+    ["オルニチン輸送障害と補充の考え方", "https://www.ncbi.nlm.nih.gov/books/NBK97260/"],
+    ["オルニチン補充の報告の比較", "https://doi.org/10.1186/s13023-015-0242-9"],
+  ]) {
+    const item = element("li");
+    item.append(externalLink(title, url));
+    sources.append(item);
+  }
+  section.append(sources);
+  return section;
 }
 
 function ureaAlternateRoutesMap(path) {
@@ -9192,7 +9215,7 @@ function stepContent(path, index) {
     note.append(externalLink("マイトソームの局在と鉄硫黄タンパク質の成熟を確認した原著", "https://www.nature.com/articles/nature01945"));
     items.push(note);
   }
-  if (step.id === "urea-deficiency-findings") items.push(ureaFindingsTable());
+  if (step.id === "urea-deficiency-findings") items.push(ureaFindingsTable(), ureaClinicalContext());
   if (step.id === "hgd-fah-disorders") items.push(aromaticFindingsTable());
   if (step.id === "lipo-particle") items.push(lipoproteinComposition());
   if (step.id === "mediator-class-switch") items.push(inflammationTimeline());
@@ -12434,7 +12457,8 @@ function orderStudyProgress(items) {
     examScore(b.exam) - examScore(a.exam) ||
     Number(Boolean(b.exam?.currentExamReason)) - Number(Boolean(a.exam?.currentExamReason)) ||
     (b.exam?.rate ?? 0) - (a.exam?.rate ?? 0) ||
-    (b.exam?.poolQuestions?.length ?? 0) - (a.exam?.poolQuestions?.length ?? 0) ||
+    (b.exam?.poolQuestionCount ?? b.exam?.poolQuestions?.length ?? 0)
+      - (a.exam?.poolQuestionCount ?? a.exam?.poolQuestions?.length ?? 0) ||
     Number(Boolean(b.exam)) - Number(Boolean(a.exam)));
   const byItemId = new Map(items.map(item => [item.id, item]));
   const seen = new Set();

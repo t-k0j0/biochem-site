@@ -585,7 +585,8 @@ function importanceLabel(item) {
   const details = node("details", "", "importance");
   const stars = item.studyStars ?? item.stars;
   details.append(node("summary", "学習優先度 " + "★".repeat(stars) + "☆".repeat(5 - stars)));
-  if (item.studyReason) details.append(node("p", item.studyReason));
+  const reason = window.studySearch.priorityReason(item);
+  if (reason) details.append(node("p", reason));
   for (const line of window.studySearch.priorityEvidence(item)) details.append(node("p", line));
   return details;
 }
@@ -788,7 +789,7 @@ function renderLabDocument(methods, byId, importance, referenceView, lessons) {
   heading.append(node("h2", title), filter, guide);
   page.append(heading);
   if (!referenceView) {
-    page.append(node("p", "生化学・栄養学の講義で原理や使用法を扱った実験・解析手法を掲載する。過去問やプール問題での出題を確認した項目には設問番号を付記する。"));
+    page.append(node("p", "生化学・栄養学の講義で原理や使用法を扱った実験・解析手法を掲載する。"));
   }
   const scope = node("p", "", "lab-scope-link");
   scope.append(scopeLink);
@@ -1138,12 +1139,7 @@ function microscopyComparison() {
     ["超解像", "通常の光学顕微鏡より近い構造を識別できる。生細胞への適用は手法や撮影条件による。"],
     ["電子", "分解能が高く、リボソームのような微細構造を観察できる。通常の透過電子顕微鏡では固定・凍結などで試料を準備するため、生きた細胞の分裂を連続観察できない。"],
   ]);
-  const questions = node("ul");
-  questions.append(
-    node("li", "2023年度本試験 大問5・問2では、リボソーム1個の形態と、1個の細胞が分裂する一連の過程にどちらの顕微鏡を使うかを理由付きで問われた。"),
-    node("li", "2025年度追試験 第6問と同年度プール 第76問では、超解像を含む光学顕微鏡と電子顕微鏡の利点・欠点を比較する記述問題が出た。"),
-  );
-  section.append(table, questions);
+  section.append(table);
   return section;
 }
 
@@ -1261,12 +1257,12 @@ const labPrincipleFigures = new Map([
   ["epifluorescence", {
     asset: "epifluorescence-light-path", size: [480, 330],
     alt: "光源からの励起光は励起フィルターを通り、ダイクロイックミラーで反射して試料に届く。試料からの蛍光は同じミラーと蛍光フィルターを透過して検出器に届く。",
-    caption: "2024年度本試験のGFP用フィルターの例では、励起フィルターが450〜480 nmを通す。ダイクロイックミラーは約500 nmを境に短波長側を反射し、長波長側を透過させる。検出側の蛍光フィルターは500〜550 nmを通す。",
+    caption: "GFP用の光学系の一例では、励起フィルターが450〜480 nmを通す。ダイクロイックミラーは約500 nmを境に短波長側を反射し、長波長側を透過させる。検出側の蛍光フィルターは500〜550 nmを通す。",
   }],
   ["gfp-fusion-imaging", {
     asset: "gfp-fusion-termini", size: [500, 258],
     alt: "左のC末端にGFPを付けたタンパク質Aでは網目状の蛍光像が見える。右のN末端にGFPを付けた例では網目が消えている。",
-    caption: "2024年度本試験の模式図。C末端にGFPを付けたときは小胞体に対応する網目状の蛍光が見える。N末端に付けると、小胞体への移行に関わるN末端シグナル配列の機能が妨げられ、網目状パターンが消えたと考えられる。",
+    caption: "小胞体の管が網目状に広がることを局在の手がかりにする。末端に蛍光タグを加えるときは、タンパク質の目印になる配列をタグが覆わないかを考える。N末端に小胞体への移行シグナルがあるタンパク質では、その手前にタグを置くと認識が妨げられ、網目に沿った局在が失われうる。",
   }],
   ["long-read-sequencing", {
     asset: "long-read-repeat-alignment", size: [500, 248],
@@ -1369,11 +1365,6 @@ function renderLabMethod(method, byId, importance, referenceView, lesson) {
   const priority = importanceLabel(importance[method.id]);
   window.studySearch.setStudyStars(article, importance[method.id]?.studyStars);
   article.append(heading, priority);
-  const exam = window.studySearch.labExamEvidence[method.id];
-  if (exam && !importance[method.id]?.examAuditComplete
-      && !importance[method.id]?.examRefs && !importance[method.id]?.poolQuestions?.length) {
-    article.append(node("p", "出題 · " + exam, "lab-exam-evidence"));
-  }
   if (lesson) {
     article.append(
       labLessonParagraph("概要・用途", lesson.overview ?? method.summary, "lab-lesson-overview"),

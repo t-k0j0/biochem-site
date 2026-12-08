@@ -129,19 +129,6 @@
       [method.summary, method.source?.label, ...related,
        ...method.steps.flatMap(step => [step.title, step.equipment, step.input, step.action, step.purpose, step.state])]);
   }
-  const labExamEvidence = Object.freeze({
-    "microscopy-comparison": "2023年度本試験 大問5・問2、2025年度追試験 大問6、2025年度プール 第76問",
-    pcr: "2024年度本試験 大問2・問2、2024年度追試験 大問5、2025年度プール 第73問",
-    "genome-editing": "2023年度追試験 大問5、2025年度プール 第72問",
-    "viral-vector-concept": "2025年度プール 第74問",
-    epifluorescence: "2024年度本試験 大問4・問1（励起光と蛍光を分ける光学系）",
-    "gfp-fusion-imaging": "2024年度本試験 大問4・問2–3（蛍光像の解釈とGFPを付ける位置）",
-    "long-read-sequencing": "2022年度本試験 問題F・問12（セントロメアの反復配列を読み取る用途）",
-    "omics-measurement-comparison": "2025年度プール 第69問（RNA・タンパク質・代謝物を対象とするオミクスの比較）",
-    "qtl-analysis": "2022年度本試験 問題F・問15、2023年度本試験 大問2・問5、2024年度本試験 大問2・問11（eQTL・pQTLなどの区別）",
-    "stroke-pqtl-mendelian-randomization": "2023年度本試験 大問2・問6（メンデルランダム化の用途。脳卒中は講義の例）",
-    "tumor-sequencing-panel": "2024年度本試験 大問2・問13（がん遺伝子パネル検査が調べる範囲）",
-  });
   const labNotes = Object.freeze({ "microscopy-resolution": "microscopy-comparison" });
   // Entries whose method is taught in the lecture material. Exam evidence is independent.
   const labCourseMethods = new Set(`
@@ -412,26 +399,27 @@
     return section;
   }
 
+  function priorityReason(rating) {
+    const reason = rating?.studyReason;
+    return reason && !/過去問|出題|設問|解答|本試|追試|再試|プール/.test(reason) ? reason : null;
+  }
+
   function priorityEvidence(rating) {
     if (!rating?.years) return ["設問単位の出題集計は未確認。講義での位置付けを表示する。"];
     const dateRange = `${rating.years[0]}〜${rating.years.at(-1)}年度`;
     const complete = rating.examAuditComplete !== false;
     const rate = rating.rate == null ? "未集計"
       : `${rating.rate.toFixed(1)}%${complete ? "" : "（確認分）"}`;
-    const pool = rating.poolQuestions?.length
-      ? rating.poolQuestions.map(number => `第${number}問`).join("・")
-      : { true: "該当あり", false: "該当なし" }[rating.inPool] ?? "該当設問の確認なし";
+    const pool = { true: "該当あり", false: "該当なし" }[rating.inPool] ?? "未照合";
     return [
       rating.currentExamReason && `2026年度の重点　${rating.currentExamReason}`,
       `${complete ? "出題評価" : "確認分の出題評価"} ★${rating.stars}`,
       `加重出題率 ${rate}（${dateRange}の過去問）`,
-      rating.examRefs ? `過去問の設問番号 ${rating.examRefs}`
-        : complete && "過去問 該当設問なし（照合範囲内）",
       `${rating.poolYear}年度プールの直接出題 ${pool}`,
     ].filter(Boolean);
   }
   window.studySearch = {
-    tokens, makeRecord, score, labRecord, labExamEvidence, labNotes, labMethodScope, labMethodUrl, priorityEvidence,
+    tokens, makeRecord, score, labRecord, labNotes, labMethodScope, labMethodUrl, priorityEvidence, priorityReason,
     relatedStudySection, updateRelatedPriorities, setStudyStars, setStudyGroupHeading,
     setupPriorityFilters, copyPriorityGuide, showCoreCoverage,
   };
