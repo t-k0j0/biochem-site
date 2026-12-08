@@ -1388,9 +1388,11 @@ function renderLabMethod(method, byId, importance, referenceView, lesson) {
   }
   const comparison = labMethodComparisons.get(method.id);
   if (method.id === "microscopy-comparison") {
-    article.append(microscopyComparison());
+    article.append(microscopyComparison(),
+      labStudyFigure(method.steps[2], "光学顕微鏡と透過電子顕微鏡で見分けられる構造を比べる。"));
   } else if (method.id === "microscopy-resolution") {
-    article.append(node("p", "分解能は、二点を別々に識別できる最小距離を指す。画像の表示倍率だけを上げても、撮影時に区別できなかった二点は分離しない。", "lab-method-summary"));
+    article.append(node("p", "分解能は、二点を別々に識別できる最小距離を指す。画像の表示倍率だけを上げても、撮影時に区別できなかった二点は分離しない。", "lab-method-summary"),
+      labProcedure(method.steps));
   } else if (method.id === "cohort-versus-case-control") {
     article.append(cohortDesignComparison(method));
   } else if (comparison) {
@@ -1399,6 +1401,11 @@ function renderLabMethod(method, byId, importance, referenceView, lesson) {
     table.classList.add("lab-method-comparison");
     article.append(table);
     if (explanation) article.append(node("p", explanation, "lab-method-summary"));
+    const examples = node("div", "", "lab-study-comparison lab-method-illustrations");
+    for (const step of method.steps) {
+      if (step.image) examples.append(labStudyFigure(step, step.title));
+    }
+    if (examples.childElementCount) article.append(examples);
   } else if (labPrincipleFigures.has(method.id)) {
     const { asset, alt, caption, size } = labPrincipleFigures.get(method.id);
     article.append(labStudyFigure({ image: "lab/figures/" + asset + ".svg", alt }, caption, size));

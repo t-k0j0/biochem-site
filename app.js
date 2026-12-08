@@ -6,6 +6,9 @@ const compoundCatalog = {
   C00125: {id: "C00125", name: "Ferricytochrome c"},
   C00126: {id: "C00126", name: "Ferrocytochrome c"},
   C00182: {id: "C00182", name: "Glycogen"},
+  "pubchem-447347": {id: "pubchem-447347", name: "β-D-リボフラノース", sourceUrl: "https://pubchem.ncbi.nlm.nih.gov/compound/447347"},
+  "pubchem-439576": {id: "pubchem-439576", name: "2-デオキシ-β-D-リボフラノース", sourceUrl: "https://pubchem.ncbi.nlm.nih.gov/compound/439576"},
+  "pubchem-12599": {id: "pubchem-12599", name: "デオキシアデノシン5′-一リン酸（dAMP）", image: "mechanisms/authored-review-damp-1.svg", sourceUrl: "https://www.rcsb.org/ligand/DA"},
 };
 const byId = new Map(data.pathways.map((path) => [path.id, path]));
 const circularPathIds = new Set(["tca", "lactate", "glyoxylate-cycle", "urea", "glucose-alanine",
@@ -1978,13 +1981,65 @@ function pathwayIntroduction(id, path) {
   return intro;
 }
 
+const overviewCycleFigures = {
+  tca: citrateCycleMap, urea: ureaCycleMap, lactate: coriCycleMap,
+  "folate-sulfur": folateCycleMaps, "carnitine-shuttle": carnitineCycleMap,
+};
+
+const overviewFlowCompounds = new Map([
+  ["グルコース","C00031"], ["ピルビン酸","C00022"], ["PEP","C00074"],
+  ["乳酸","C00186"], ["グルコース6-リン酸","C00092"], ["グルコース1-リン酸","C00103"],
+  ["グリセロール","C00116"], ["グリセロール3-リン酸","C00093"], ["フルクトース6-リン酸","C00085"],
+  ["ジヒドロキシアセトンリン酸","C00111"], ["UDP-グルコース","C00029"], ["グリコーゲン","C00182"],
+  ["アセチルCoA","C00024"], ["NADPH","C00005"], ["NADH","C00004"], ["NAD⁺","C00003"],
+  ["ATP","C00002"], ["尿素","C00086"], ["チロシン","C00082"], ["L-DOPA","C00355"],
+  ["ドーパミン","C03758"], ["アラキドン酸","C00219"], ["コレステロール","C00187"],
+  ["リノール酸","C01595"], ["IMP","C00130"], ["dUMP","C00365"], ["dTMP","C00364"],
+  ["UTP","C00075"], ["UMP","C00105"], ["メチオニン","C00073"], ["オキサロ酢酸","C00036"],
+]);
+
+function pathwaySummaryFigure(flow, caption) {
+  const figure = element("figure", "", "lecture-visual pathway-summary-figure");
+  figure.append(element("figcaption", caption));
+  for (const row of flow.split(" ／ ")) {
+    const titleEnd = row.indexOf("：");
+    const line = element("div", "", "pathway-summary-row");
+    if (titleEnd !== -1) figure.append(element("p", row.slice(0,titleEnd), "pathway-summary-label"));
+    const parts = row.slice(titleEnd + 1).split(/\s+(→|⇄)\s+/);
+    for (const [index, label] of parts.entries()) {
+      if (index % 2) {
+        const arrow = element("span", label, "pathway-summary-arrow");
+        arrow.setAttribute("aria-label", label === "⇄" ? "可逆" : "次へ");
+        line.append(arrow);
+      } else {
+        const box = element("span", "", "pathway-summary-stage");
+        for (const [i, name] of label.split(" ＋ ").entries()) {
+          if (i) box.append(" ＋ ");
+          const route = compoundRoute(overviewFlowCompounds.get(name));
+          if (route) {
+            const link = element("a", name);
+            link.href = "#" + route;
+            box.append(link);
+          } else box.append(name);
+        }
+        line.append(box);
+      }
+    }
+    figure.append(line);
+  }
+  return figure;
+}
+
 function renderPathwayOverview(id, panel) {
   const [title, flow, explanation, diagrams] = pathwayOverviews[id];
   const header = element("header", "", "path-heading");
   header.append(element("h2",title));
   const scroll = element("div","","path-scroll");
   const article = element("article","","pathway-overview");
-  article.append(pathwayIntroduction(id), element("p",flow,"pathway-overview-flow"));
+  article.append(pathwayIntroduction(id));
+  const cycle = overviewCycleFigures[id];
+  const zoom = cycle ? zoomable(cycle(byId.get(id)), 760, {continuous: true}) : null;
+  article.append(zoom?.panel ?? pathwaySummaryFigure(flow, "主な物質の流れ"));
   for (const text of explanation.split("\n")) {
     const paragraph = element("p");
     appendStudyText(paragraph, text);
@@ -2010,6 +2065,7 @@ function renderPathwayOverview(id, panel) {
   if (primary.refs.length) article.append(annotationDisclosure(element("h3","参照スライド"),references(primary)));
   scroll.append(article);
   panel.replaceChildren(header,scroll);
+  if (zoom) panelZoom = zoom.attach();
 }
 
 function select(id, lecture = false) {
@@ -2041,12 +2097,10 @@ function select(id, lecture = false) {
     const locations = compoundAtlasLocations(compound);
     if (locations) scroll.append(locations);
     if (network.links.childElementCount) {
-      scroll.append(element("h3", "関連反応", "compound-reactions-heading"));
+      scroll.append(element("h3", "関連反応", "compound-reactions-heading"), network.panel, network.links);
     }
-    scroll.append(network.panel);
-    if (network.links.childElementCount) scroll.append(network.links);
     panel.append(scroll);
-    panelZoom = network.attach();
+    if (network.links.childElementCount) panelZoom = network.attach();
     return;
   }
   const path = byId.get(id);
@@ -2289,6 +2343,166 @@ function lectureFlow([caption, ...stages]) {
   return figure;
 }
 
+function lectureAsset(asset, label) {
+  const image = element("img", "", "lecture-diagram");
+  image.src = "mechanisms/authored-" + asset + ".svg";
+  image.alt = label;
+  image.loading = "lazy";
+  return image;
+}
+
+function lectureComparison(caption, groups, start) {
+  const figure = element("figure", "", "lecture-visual");
+  figure.append(element("figcaption", caption));
+  if (start) figure.append(element("div", start, "lecture-visual-start"));
+  const grid = element("ul", "", "lecture-visual-grid");
+  for (const [title, ...stages] of groups) {
+    const item = element("li", "", "lecture-visual-group");
+    const list = element(start ? "ol" : "ul");
+    for (const stage of stages) {
+      const item = element("li");
+      appendStudyText(item, stage);
+      list.append(item);
+    }
+    item.append(element("strong", title), list);
+    grid.append(item);
+  }
+  figure.append(grid);
+  return figure;
+}
+
+const lectureCurveModels = {
+  michaelis: ["基質濃度 [S] / Km", "初速度 v₀ / Vmax", 4,
+    [["ミカエリス・メンテン式", 1, 1]], .5, 1],
+  cooperativity: ["基質濃度（相対値）", "初速度（相対値）", 4,
+    [["双曲線型", 1, 1], ["正の協同性の例", 1, 2.8]]],
+  hemoglobin: ["酸素分圧（mmHg）", "酸素飽和度（%）", 100,
+    [["ミオグロビン", 3, 1], ["ヘモグロビン", 26, 2.8]], .5],
+  bohr: ["酸素分圧（mmHg）", "酸素飽和度（%）", 100,
+    [["基準のpH", 26, 2.8], ["pH低下時", 34, 2.8]], .5],
+};
+
+function lectureCurve(caption, kind) {
+  const [xLabel, yLabel, xMax, lines, yGuide, xGuide] = lectureCurveModels[kind];
+  const percent = xMax === 100;
+  const figure = element("figure", "", "lecture-visual lecture-curve");
+  figure.append(element("figcaption", caption));
+  const alt = yLabel + "を縦軸、" + xLabel + "を横軸にした模式グラフ。" + caption + "。";
+  const graph = svgElement("svg", {viewBox: "0 0 480 280", role: "img", "aria-label": alt});
+  const x = value => 59 + 397 * value / xMax;
+  const y = value => 228 - 180 * value;
+  const draw = (tag, attrs) => graph.append(svgElement(tag, attrs));
+  const label = (value, atX, atY, anchor = "middle") => {
+    const node = svgElement("text", {x: atX, y: atY, "text-anchor": anchor, fill: "currentColor"});
+    node.textContent = value;
+    graph.append(node);
+  };
+  for (const tick of [0, .25, .5, .75, 1]) {
+    draw("line", {x1: x(0), x2: x(xMax), y1: y(tick), y2: y(tick), class: "lecture-curve-grid"});
+    label(percent ? tick * 100 : tick, x(0) - 9, y(tick) + 5, "end");
+  }
+  for (let tick = 0; tick <= 4; tick++) label(tick * xMax / 4, x(tick * xMax / 4), 250);
+  draw("path", {d: "M59 48V228H456", class: "lecture-curve-axis"});
+  if (yGuide) draw("line", {x1: x(0), x2: x(xGuide ?? xMax), y1: y(yGuide), y2: y(yGuide), class: "lecture-curve-guide"});
+  if (xGuide) draw("line", {x1: x(xGuide), x2: x(xGuide), y1: y(0), y2: y(yGuide), class: "lecture-curve-guide"});
+  const legend = element("ul", "", "lecture-curve-legend");
+  for (const [index, [name, midpoint, slope]] of lines.entries()) {
+    const points = Array.from({length: 101}, (_, i) => {
+      const concentration = xMax * i / 100;
+      const value = concentration ** slope / (midpoint ** slope + concentration ** slope);
+      return x(concentration).toFixed(2) + "," + y(value).toFixed(2);
+    });
+    draw("polyline", {points: points.join(" "), class: "lecture-curve-line lecture-curve-line-" + index});
+    const item = element("li", name, "lecture-curve-line-" + index);
+    legend.append(item);
+  }
+  label(yLabel, 12, 26, "start");
+  label(xLabel, 257, 273);
+  figure.append(graph, legend, element("p", percent ? "酸素分圧と飽和度の関係を表した模式例。" : "式に基づく模式曲線。", "subtle"));
+  return figure;
+}
+
+function riboseProjection(id) {
+  const deoxy = id === "pubchem-439576";
+  const name = termName({compound:id});
+  const drawing = svgElement("svg", {viewBox: "0 0 220 158", role: "img", class: "structure-drawing",
+    "aria-label": name + "のハース投影式。2′位には" + (deoxy ? "水素" : "ヒドロキシ基") + "がある。"});
+  const bonds = svgElement("path", {d: "M110 49L65 75L84 107H137L155 75L126 51 M65 75V47 M155 75V43 M84 107V134 M137 107V134"});
+  bonds.setAttribute("class", "lecture-sugar-bonds");
+  drawing.append(bonds, svgElement("path", {d: "M65 75L84 107H137L155 75", class: "lecture-sugar-front"}));
+  drawing.append(svgElement("circle", {cx: 137, cy: 107, r: 15, class: "lecture-sugar-mark"}));
+  for (const [x, y, label, marked] of [
+    [118,48,"O"], [53,39,"HOCH₂"], [155,35,"OH"], [84,151,"OH"], [138,151,deoxy ? "H" : "OH",true],
+    [172,80,"1′"], [154,116,"2′",true], [64,117,"3′"], [45,80,"4′"], [12,39,"5′"],
+  ]) {
+    const text = svgElement("text", {x, y, "text-anchor":"middle", class: marked ? "lecture-sugar-label-mark" : "lecture-sugar-label"});
+    text.textContent = label;
+    drawing.append(text);
+  }
+  return drawing;
+}
+
+function lectureSugar(id) {
+  const figure = element("figure", "", "lecture-structure");
+  const link = element("a", "", "lecture-sugar-link");
+  link.href = "#" + compoundRoute(id);
+  link.setAttribute("aria-label", termName({compound:id}) + "の詳細");
+  link.append(riboseProjection(id));
+  const caption = element("figcaption", termName({compound:id}));
+  figure.append(link, caption);
+  return figure;
+}
+
+function lectureCompoundStructure(id, label) {
+  const link = element("a", "", "molecule");
+  link.href = "#" + compoundRoute(id);
+  const image = element("img", "", "structure-drawing");
+  image.src = compoundCatalog[id].image;
+  image.alt = label + "の構造";
+  link.append(image, element("span", label));
+  return link;
+}
+
+function lectureNucleotides() {
+  const block = element("div", "", "lecture-nucleotides");
+  const bases = element("figure", "", "lecture-visual");
+  const structures = element("div", "", "lecture-structure-grid");
+  for (const [name, id] of [["アデニン（A）","C00147"], ["グアニン（G）","C00242"],
+    ["シトシン（C）","pubchem-597"], ["チミン（T）","C00178"], ["ウラシル（U）","C00106"]]) {
+    structures.append(lectureCompoundStructure(id, name));
+  }
+  bases.append(element("figcaption", "核酸の塩基の構造式"), structures,
+    element("p", "AとGは二つの環が縮合したプリン塩基。C・T・Uは一つの環を持つピリミジン塩基。RNAでは通常、Tの代わりにUを用いる。"));
+
+  const sugars = element("figure", "", "lecture-visual");
+  const pair = element("div", "", "lecture-sugar-pair");
+  pair.append(lectureSugar("pubchem-447347"), lectureSugar("pubchem-439576"));
+  sugars.append(element("figcaption", "RNAとDNAに含まれる糖を同じ向きで比較"), pair,
+    element("p", "色を付けた2′位には、RNAのリボースではOH、DNAの2-デオキシリボースではHがある。"));
+
+  const nucleotide = element("figure", "", "lecture-visual lecture-nucleotide-example");
+  nucleotide.append(element("figcaption", "ヌクレオチドの例"),
+    lectureCompoundStructure("pubchem-12599", "デオキシアデノシン5′-一リン酸（dAMP）"),
+    element("p", "青のアデニンは糖の1′位に結合する。青と黄の部分がヌクレオシドで、糖の5′位に緑のリン酸が付いた全体がヌクレオチドである。"));
+  block.append(bases, sugars, nucleotide);
+  return block;
+}
+
+function lectureVisual([kind, title, ...parts], topic) {
+  switch (kind) {
+    case "asset": return lectureAsset(title, topic + "の模式図");
+    case "branch": return lectureComparison(title, parts.slice(1), parts[0]);
+    case "compare": return lectureComparison(title, parts);
+    case "plot": return lectureCurve(title, parts[0]);
+    case "compound": {
+      const figure = element("figure", "", "lecture-visual lecture-heme");
+      figure.append(element("figcaption", title), lectureCompoundStructure(parts[0], termName({compound:parts[0]})));
+      return figure;
+    }
+    case "nucleotide": return lectureNucleotides();
+  }
+}
+
 function renderLectureChapter(path, panel) {
   const [title, , , entries, reading, introduction] = lectureChapters.get(path.id);
   const header = element("header", "", "path-heading lecture-chapter-heading");
@@ -2338,18 +2552,12 @@ function renderLectureChapter(path, panel) {
     const heading = element("h3", topic);
     heading.tabIndex = -1;
     section.append(heading);
+    if (diagram) section.append(lectureAsset(diagram, topic + "の模式図"));
+    for (const visual of lectureFigures[id] ?? []) section.append(lectureVisual(visual, topic));
     for (const text of explanation.split("\n")) {
       const paragraph = element("p", "", "lecture-explanation");
       appendStudyText(paragraph, text);
       section.append(paragraph);
-    }
-    if (diagram) {
-      const image = element("img", "", "lecture-diagram");
-      image.src = "mechanisms/authored-" + diagram + ".svg";
-      image.alt = topic + "の模式図";
-      image.width = 940;
-      image.height = 380;
-      section.append(image);
     }
     if (flow) section.append(lectureFlow(flow));
     const index = path.steps.findIndex((step, number) => stepKey(step, number) === id);
@@ -6825,11 +7033,17 @@ function compoundOverview(id) {
   const alternateNames = [...new Set([name, english])].filter(value => value && value !== label);
   if (alternateNames.length) section.append(element("p", alternateNames.join(" ／ "), "subtle"));
   section.append(compoundExplanation(id));
-  const card = molecule({compound: id, count: id === "G10495" ? "(n)" : "1"}, undefined, {linked: false});
+  const ribose = id === "pubchem-447347" || id === "pubchem-439576";
+  const card = ribose ? element("div", "", "molecule")
+    : molecule({compound: id, count: id === "G10495" ? "(n)" : "1"}, undefined, {linked: false});
+  if (ribose) card.append(riboseProjection(id));
   for (const span of card.querySelectorAll(":scope > span")) {
     if (span.textContent === label) span.remove();
   }
   section.append(card);
+  const example = compoundRoleFigure(id) ?? (Object.hasOwn(compoundSymbolFigures, id) ? compoundContextFigure(id)
+    : compoundReactionFigure(id) ?? compoundContextFigure(id));
+  if (example) section.append(example);
   const abbreviations = name === label || !name ? abbreviationDetails(label) : null;
   if (abbreviations) section.append(abbreviations);
   const roles = compoundReactionNotes(id);
@@ -6886,6 +7100,124 @@ function indexCompoundReactions() {
     }
   }
   return uses;
+}
+
+const compoundRoles = new Map(compoundRoleFigures.flatMap(([route, title, notes, rows, source, qualifier]) =>
+  Object.entries(notes).map(([id, note]) => [id, {route, title, note, rows, source, qualifier}])));
+
+function roleDiagramNode(text, id) {
+  const node = element("li", "", "compound-role-node");
+  appendStudyText(node, text.replaceAll("{{compound}}", "[対象化合物](compound/" + id + ")"));
+  for (const anchor of node.querySelectorAll("a")) {
+    if (anchor.hash !== "#" + compoundRoute(id)) continue;
+    const label = anchor.textContent === "対象化合物" ? termName({compound:id}) : anchor.textContent;
+    anchor.replaceWith(element("strong", label));
+    node.classList.add("compound-role-focus");
+  }
+  return node;
+}
+
+function compoundRoleFigure(id) {
+  const record = compoundRoles.get(id);
+  if (!record) return null;
+  const {route, title, note, rows, source, qualifier} = record;
+  const figure = element("figure", "", "lecture-visual compound-role-figure");
+  figure.dataset.compoundRole = id;
+  const caption = element("figcaption", title);
+  const description = element("p", note, "compound-role-description");
+  figure.append(caption, description);
+  for (const [start, ...connections] of rows) {
+    const line = element("ol", "", "compound-role-row");
+    line.setAttribute("role", "list");
+    line.append(roleDiagramNode(start, id));
+    for (const [label, next, kind = "forward"] of connections) {
+      const edge = element("li", "", "compound-role-edge");
+      edge.dataset.relation = kind;
+      const annotation = element("span", "", "compound-role-edge-label");
+      appendStudyText(annotation, label);
+      const arrow = element("span", "", "compound-role-arrow");
+      arrow.setAttribute("aria-hidden", "true");
+      edge.append(annotation, arrow);
+      line.append(edge, roleDiagramNode(next, id));
+    }
+    figure.append(line);
+  }
+  if (qualifier) figure.append(element("p", qualifier, "subtle"));
+  const reference = element("p", "", "compound-role-reference");
+  const related = element("a", "関連する反応・解説");
+  related.href = "#" + studyRoute(route);
+  reference.append(related);
+  if (source) reference.append("　", externalLink("図の根拠", source));
+  figure.append(reference);
+  return figure;
+}
+
+function compoundReactionFigure(id) {
+  compoundReactionIndex ??= indexCompoundReactions();
+  const uses = compoundReactionIndex.get(id) ?? [];
+  const curated = [...(compoundNotes[id]?.[1] ?? "").matchAll(studyInlineLink)].map(([, , route]) => studyRoute(route));
+  const candidates = uses.filter(({left, right}) => left.length > 0 && right.length > 0);
+  const example = candidates.find(({detail}) => curated.includes(detail))
+    ?? candidates.find(({role}) => role === "product")
+    ?? candidates.find(({role}) => role === "substrate")
+    ?? candidates.find(({role}) => role === "both" || role === "cofactor");
+  if (!example) return null;
+  const {step, detail, role} = example;
+  const figure = element("figure", "", "lecture-visual compound-reaction-figure");
+  const caption = element("figcaption", "掲載反応の例　");
+  const title = element("a", step.title);
+  title.href = "#" + detail;
+  caption.append(title);
+  figure.append(caption);
+  if (role === "cofactor") {
+    const cofactor = element("p", "", "compound-reaction-cofactor");
+    cofactor.append("図中の補因子　", element("strong", termName({compound:id})));
+    figure.append(cofactor);
+  }
+  const strip = element("div", "", "pathway-summary-row compound-reaction-strip");
+  for (const [index, terms] of [step.substrates, step.products].entries()) {
+    if (index) strip.append(element("span", step.reversible ? "⇄" : "→", "pathway-summary-arrow"));
+    const side = element("div", "", "pathway-summary-stage");
+    side.setAttribute("aria-label", index ? "生成物" : "反応物");
+    for (const [termIndex, term] of terms.entries()) {
+      if (termIndex) side.append(" ＋ ");
+      const name = termName(term);
+      const target = compoundRoute(term.compound);
+      const label = element(term.compound === id ? "strong" : target ? "a" : "span", name);
+      if (label.tagName === "A") label.href = "#" + target;
+      if (term.count && term.count !== "1") side.append(term.count + " ");
+      side.append(label);
+    }
+    strip.append(side);
+  }
+  figure.append(strip);
+  return figure;
+}
+
+const compoundSymbolFigures = {
+  C00028: ["酸化型と還元型の関係", "[電子受容体](compound/C00028)が電子を受け取る → [還元型電子受容体](compound/C00030)"],
+  C00030: ["酸化型と還元型の関係", "[電子受容体](compound/C00028)が電子を受け取る → [還元型電子受容体](compound/C00030)"],
+  C00125: ["呼吸鎖をつなぐシトクロムc", "[複合体Ⅲ](ox/concept-3)から電子を受け取る → [還元型（Fe²⁺）](compound/C00126) → 電子を[複合体Ⅳ](ox/concept-4)へ渡す → [酸化型（Fe³⁺）](compound/C00125)が戻る"],
+  C00126: ["呼吸鎖をつなぐシトクロムc", "[複合体Ⅲ](ox/concept-3)から電子を受け取る → [還元型（Fe²⁺）](compound/C00126) → 電子を[複合体Ⅳ](ox/concept-4)へ渡す → [酸化型（Fe³⁺）](compound/C00125)が戻る"],
+  C00205: ["光が作用する段階", "[7-デヒドロコレステロール](compound/C01164) ＋ 光（hν） → プレビタミンD₃ → [ビタミンD₃](vitamin-d/skin-d3)"],
+};
+
+function compoundContextFigure(id) {
+  const symbol = compoundSymbolFigures[id];
+  if (symbol) return lectureFlow([symbol[0], ...symbol[1].split(" → ")]);
+  const context = compoundNotes[id]?.[1] ?? "";
+  for (const [, , route] of context.matchAll(studyInlineLink)) {
+    const [pathId, stepId] = route.split("/");
+    const entry = byId.get(pathId)?.steps.find((step, index) => stepKey(step, index) === stepId);
+    if (!entry?.flow || !/\s+[→⇄]\s+/.test(entry.flow)) continue;
+    const figure = pathwaySummaryFigure(entry.flow, "関連する経路");
+    const caption = figure.querySelector("figcaption");
+    const link = element("a", entry.title);
+    link.href = "#" + studyRoute(route);
+    caption.append("　", link);
+    return figure;
+  }
+  return null;
 }
 
 function compoundContext(id) {
@@ -12070,7 +12402,7 @@ function routeFromHash() {
   const compound = id === "compound" ? compoundRoute(slug) : "";
   const pathway = id === "pathway" && Object.hasOwn(pathwayOverviews, slug) ? "pathway/" + slug : "";
   const to = path?.id || compound || pathway;
-  if (((path || compound) && (!lecture || pathDetailMaps.has(to)) || id === "advanced" && byId.has(slug)) && !window.structureVectors) {
+  if (((path || compound) && (!lecture || pathDetailMaps.has(to)) || id === "advanced" && byId.has(slug) || pathway && Object.hasOwn(overviewCycleFigures, slug)) && !window.structureVectors) {
     const before = location.hash;
     if (pendingVectorRoute !== before) {
       pendingVectorRoute = before;

@@ -615,6 +615,48 @@ a .atlas-urea-nitrogen { fill: var(--link); text-decoration: underline; pointer-
     transform: rotate(135deg);
   }
 }
+.lecture-visual { max-width: 46rem; margin: .8rem 0 .95rem; padding: .85rem; border: 1px solid var(--line); border-radius: .35rem; }
+.lecture-visual > figcaption { margin-bottom: .7rem; font-weight: 700; line-height: 1.45; }
+.lecture-visual > p { margin: .6rem 0 0; line-height: 1.6; }
+.lecture-visual-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.4rem), 1fr)); gap: .6rem; margin: 0; padding: 0; list-style: none; }
+.lecture-visual-group { min-width: 0; padding: .6rem .65rem; border: 1px solid #adc1d6; background: #f4f8fc; }
+.lecture-visual-group strong { display: block; margin-bottom: .45rem; color: #1e496f; }
+.lecture-visual-group ul, .lecture-visual-group ol { margin: 0; padding: 0; list-style: none; }
+.lecture-visual-group li { line-height: 1.5; overflow-wrap: anywhere; }
+.lecture-visual-group ul li + li { margin-top: .32rem; }
+.lecture-visual-group ol li + li::before { display: block; width: .45rem; height: .45rem; margin: .2rem auto .35rem; transform: rotate(135deg); border: solid #416987; border-width: 1.5px 1.5px 0 0; content: ""; }
+.lecture-visual-start { width: fit-content; max-width: 100%; margin: 0 auto .45rem; padding: .35rem .55rem; border: 1px solid #adc1d6; background: #e7f0f8; text-align: center; }
+.lecture-visual-start + .lecture-visual-grid > li { border-top: 3px solid #416987; }
+.lecture-curve { max-width: 33rem; }
+.lecture-curve svg { display: block; width: 100%; }
+.lecture-curve svg text { font-size: 16px; }
+.lecture-curve-grid { stroke: #d5dee8; }
+.lecture-curve-axis { fill: none; stroke: currentColor; stroke-width: 1.5; }
+.lecture-curve-guide { stroke: #667587; stroke-dasharray: 4 4; }
+.lecture-curve-line { fill: none; stroke-width: 3; stroke-linejoin: round; }
+.lecture-curve-line-0 { --curve: #225f94; stroke: var(--curve); }
+.lecture-curve-line-1 { --curve: #995328; stroke: var(--curve); stroke-dasharray: 6 4; }
+.lecture-curve-legend { display: flex; flex-wrap: wrap; gap: .25rem 1rem; padding: 0; margin: .5rem 0 0; list-style: none; }
+.lecture-curve-legend li { display: flex; align-items: center; gap: .35rem; }
+.lecture-curve-legend li::before { width: 1.2rem; border-top: 3px solid var(--curve); content: ""; }
+.lecture-curve-legend .lecture-curve-line-1::before { border-top-style: dashed; }
+.lecture-structure-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.25rem), 1fr)); gap: .4rem; }
+.lecture-structure-grid .molecule { display: grid; grid-template-rows: minmax(5rem, 1fr) auto; align-items: center; padding: .3rem; min-width: 0; }
+.lecture-structure-grid .molecule svg, .lecture-structure-grid .molecule img { width: 100%; height: 5rem; object-fit: contain; margin: 0; }
+.lecture-sugar-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; max-width: 34rem; margin-inline: auto; }
+.lecture-structure { margin: 0; min-width: 0; text-align: center; }
+.lecture-structure svg { display: block; width: 100%; }
+.lecture-structure figcaption { font-size: .9rem; line-height: 1.4; overflow-wrap: anywhere; }
+.lecture-sugar-bonds, .lecture-sugar-front { fill: none; stroke: currentColor; stroke-linejoin: round; stroke-width: 2; }
+.lecture-sugar-front { stroke-width: 4; }
+.lecture-sugar-mark { fill: none; stroke: #954d15; stroke-width: 1.5; stroke-dasharray: 3 3; }
+.lecture-sugar-label, .lecture-sugar-label-mark { fill: currentColor; font-size: 17px; }
+.lecture-sugar-label-mark { fill: #954d15; font-weight: 700; }
+.lecture-nucleotide-example > .molecule { display: grid; justify-items: center; width: min(100%, 26rem); margin-inline: auto; }
+.lecture-nucleotide-example .structure-drawing { max-width: 100%; }
+.lecture-sugar-link { display: block; color: inherit; }
+.lecture-sugar-link:hover { outline: 1px solid var(--link); }
+.lecture-heme .molecule svg { max-width: 15rem; }
 .lecture-essentials li { line-height: 1.6; }
 .lecture-essentials { padding: .85rem 1rem; background: #eff5fb; border-inline-start: 4px solid #2f6092; }
 .lecture-essentials ul { padding-inline-start: 1.4rem; margin-block: .45rem 0; }
@@ -1201,3 +1243,86 @@ a.atlas-cofactor-link:focus-visible { outline: 2px solid var(--link); outline-of
 #atlas-supplements-content > h3 { margin: 1.25rem 0 .4rem; }
 .exam-evidence { margin: .55rem 0 .3rem; font-size: .9rem; color: var(--muted); }
 .atlas-ring-enzyme { width: 124px; padding: 0; text-align: center; font-size: 16px; line-height: 1.12; }
+.pathway-summary-row { display: flex; flex-wrap: wrap; align-items: stretch; gap: .4rem; margin-block: .4rem; }
+.pathway-summary-stage { display: block; min-width: min(7rem, 100%); flex: 1; padding: .5rem .6rem; border: 1px solid #adc1d6; background: #f4f8fc; text-align: center; line-height: 1.45; overflow-wrap: anywhere; }
+.pathway-summary-arrow { align-self: center; color: #345c7c; font-size: 1.35rem; line-height: 1; }
+.pathway-summary-label { font-weight: 650; }
+.compound-reaction-figure .pathway-summary-stage > strong { color: #184d77; }
+.lab-method-illustrations { margin-block: .8rem; }
+@media (max-width: 540px) {
+  .pathway-summary-row { flex-direction: column; }
+  .pathway-summary-arrow { rotate: 90deg; }
+}
+.compound-role-description { margin-block: .4rem .8rem; }
+.compound-role-row {
+  display: flex;
+  gap: .4rem;
+  align-items: center;
+  padding: .65rem 0;
+  margin: 0;
+  list-style: none;
+}
+.compound-role-row + .compound-role-row { border-top: 1px solid var(--line); }
+.compound-role-node {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: .5rem .55rem;
+  border: 1px solid #aebccc;
+  border-radius: .3rem;
+  background: #f7f9fc;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.compound-role-focus { border-color: #37688d; background: #e8f2fb; }
+.compound-role-edge {
+  flex: 0 1 7.5rem;
+  min-width: 3rem;
+  display: grid;
+  gap: .32rem;
+  align-items: center;
+  color: #405976;
+  text-align: center;
+  font-size: .86rem;
+  line-height: 1.3;
+}
+.compound-role-arrow {
+  display: block;
+  position: relative;
+  height: 0;
+  margin: 0 .3rem;
+  border-top: 2px solid currentColor;
+}
+.compound-role-arrow::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: 0;
+  top: -.35rem;
+  width: .52rem;
+  height: .52rem;
+  border: solid currentColor;
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+}
+.compound-role-edge[data-relation="inhibit"] { color: #823f3f; }
+.compound-role-edge[data-relation="inhibit"] .compound-role-arrow::after {
+  height: .7rem;
+  top: -.43rem;
+  width: 0;
+  border-width: 0 2px 0 0;
+  transform: none;
+}
+.compound-role-edge[data-relation="compare"] .compound-role-arrow { border-top-style: dashed; }
+.compound-role-edge[data-relation="compare"] .compound-role-arrow::after { display: none; }
+@media (max-width: 640px) {
+  .compound-role-row { flex-direction: column; align-items: stretch; gap: .22rem; }
+  .compound-role-edge { flex: none; grid-template-columns: 1.15rem minmax(0, 1fr); }
+  .compound-role-edge-label { grid-column: 2; grid-row: 1; text-align: start; }
+  .compound-role-arrow {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: center;
+    width: .85rem;
+    margin: 0;
+    transform: rotate(90deg);
+  }
+}

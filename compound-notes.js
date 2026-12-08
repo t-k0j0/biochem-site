@@ -545,6 +545,11 @@ const compoundIdentityGroups = [
 
 // Compound-specific descriptions and, where needed, a curated pathway explanation.
 const compoundNotes = {
+  "pubchem-597": ["一つの六員環を持つピリミジン塩基。", "[DNAの相補的な塩基対](dna-structure/dna-base-pairing)では[グアニン](compound/C00242)と三つの水素結合を作る。[リボース](compound/pubchem-447347)と結合したヌクレオシドは[シチジン](compound/C00475)である。"],
+  "pubchem-447347": ["リボースの五員環型の一つ。2位にヒドロキシ基を持つ。", "[RNAのヌクレオチド](dna-structure/dna-base-sugar-phosphate)の糖部分に相当する。核酸合成では[ペントースリン酸経路](pathway/ppp)で生じた[リボース5-リン酸](compound/C00117)が前駆体になる。"],
+  "pubchem-439576": ["五員環型の2-デオキシリボース。リボースの2位にあるヒドロキシ基が水素に置き換わっている。", "[DNAのヌクレオチド](dna-structure/dna-base-sugar-phosphate)の糖部分に相当する。[dAMP](compound/pubchem-12599)では1′位がアデニンに、5′位がリン酸基に結合する。"],
+  "pubchem-12599": ["デオキシアデノシンの5′位がリン酸化されたヌクレオチド。塩基は[アデニン](compound/C00147)、糖は[2-デオキシリボース](compound/pubchem-439576)である。", "[DNA複製](dna-replication/dna-polymerase-extension)では、DNAポリメラーゼがdATPを使い、そのdAMP部分を新生DNA鎖に取り込む。"],
+
   "C00002": ["アデノシンの5′位にリン酸基が三つ結合したヌクレオチド。リン酸基の転移や加水分解と別反応の共役に使われる。", "[酸化的リン酸化](ox)で[ADP](compound/C00008)と[無機リン酸](compound/C00009)から合成される。[グルタミン合成](aa/R00253-4)などでは基質の活性化に使われる。"],
   "C00003": ["ニコチンアミド系補酵素の酸化型。ニコチンアミド環がヒドリドを受け取る。", "[グリセルアルデヒド3-リン酸の酸化](gly/R01061-6)で[還元型NADH](compound/C00004)になる。"],
   "C00004": ["ニコチンアミド系補酵素の還元型。", "[呼吸鎖の複合体I](ox/concept-1)に電子を渡して[NAD⁺](compound/C00003)に戻る。[乳酸生成](lactate)でもピルビン酸を還元して再酸化される。"],
@@ -640,7 +645,6 @@ const compoundNotes = {
   "pubchem-54687": ["HMG-CoA還元酵素を阻害する開環型スタチン。", "[メバロン酸経路](chol/chol-statins)を抑える構造例として、[ロバスタチン](compound/pubchem-53232)のラクトン型などと比較する。"],
   "pubchem-5743": ["合成グルココルチコイド。", "[ステロイドホルモン](steroid-hormones)の構造理解では、天然の[コルチゾール](compound/C00735)に対応する骨格をもつ受容体作動薬の例。"],
   "pubchem-5755": ["合成グルココルチコイド。", "[ステロイドホルモン](steroid-hormones)では、[コルチゾール](compound/C00735)とステロイド骨格・官能基を比較できる。"],
-  "pubchem-597": ["ピリミジン系の核酸塩基。", "[核酸の構成](dna-structure/dna-base-sugar-phosphate)ではグアニンと対を作る塩基で、リボースと結合した[シチジン](compound/C00475)はヌクレオシドである。"],
   "pubchem-60201795": ["DHAから生じる脂質メディエーター（マレシン1）。", "[炎症収束に関わる脂質](omega3-mediators/mediator-class-switch)の一つで、同じ[DHA](compound/C06429)由来のレゾルビンD系列などと比較する。"],
   "pubchem-60823": ["HMG-CoA還元酵素を阻害するスタチン系化合物。", "[スタチンの構造比較](chol/chol-statins)で、[メバロン酸](compound/C00418)を生成する反応を抑える例。"],
   "pubchem-6253": ["リボースの代わりにアラビノースをもつシチジン類縁体。", "[アラビノース型ヌクレオシド](nuc/nuc-ara-nucleosides)では、三リン酸型がDNA合成を阻害する例として扱う。"],
@@ -656,3 +660,185 @@ const compoundNotes = {
   "pubchem-9956189": ["ロイコトリエン受容体BLT1に結合する低分子拮抗薬。", "[GPCRの結合部位](gpcr-structure-and-pharmacology/gpcr-family-architecture/reaction)で、内因性リガンド[LTB₄](compound/C02165)と機能を比較できる。"],
   "pubchem-999": ["フェニル基に酢酸側鎖をもつ芳香族カルボン酸。", "[尿素回路を補う経路](urea/urea-phenylbutyrate)では、CoAで活性化され、グルタミンの窒素を[フェニルアセチルグルタミン](compound/C04148)として運ぶ。"],
 };
+
+// A row starts at a molecule or state and lists {label, next} connections as tuples.
+// Notes identify the role of the current compound when the same pathway appears on several pages.
+const compoundRoleFigures = [
+  ["matrix-glycans/gag-chain-branches", "糖鎖に移される硫酸基の由来", {
+    C00053: "PAPSが硫酸基を供与する。",
+    C00054: "PAPは硫酸基の転移後に残る生成物である。",
+    C00059: "無機硫酸はPAPSを作る原料である。",
+  }, [
+    ["[無機硫酸](compound/C00059) ＋ ATP", ["ATPを使った活性化（APSを経由）", "[PAPS](compound/C00053)"]],
+    ["[PAPS](compound/C00053) ＋ 糖鎖のOH", ["糖鎖の硫酸転移酵素", "硫酸化糖鎖 ＋ [PAP](compound/C00054)"]],
+  ]],
+  ["glycogen/R06051-3", "グリコーゲンの鎖末端と1残基分の伸長", {
+    C00208: "マルトースの2残基は、α1→4結合でつながる鎖末端の短いモデルである。",
+    C01835: "マルトトリオースの3残基は、1残基伸びた鎖末端のモデルである。",
+    C02052: "マルトテトラオースの4残基は、さらに1残基伸びた鎖末端のモデルである。",
+  }, [
+    ["グリコーゲンの非還元末端 ＋ [UDP-グルコース](compound/C00029)", ["グリコーゲンシンターゼ", "α1→4結合が一つ増えた鎖 ＋ [UDP](compound/C00015)"]],
+    ["[マルトース（2残基）](compound/C00208)", ["鎖末端モデルの長さを比較", "[マルトトリオース（3残基）](compound/C01835)", "compare"], ["長さを比較", "[マルトテトラオース（4残基）](compound/C02052)", "compare"]],
+  ]],
+  ["glycogen/R06051-3", "グリコーゲンの合成と分解", {
+    C00182: "貯蔵されるグリコーゲンは、非還元末端でグルコース残基の付加・切り出しを受ける。",
+  }, [
+    ["短いグリコーゲン鎖 ＋ [UDP-グルコース](compound/C00029)", ["[グリコーゲンシンターゼ](glycogen/R06051-3)", "{{compound}} ＋ [UDP](compound/C00015)"]],
+    ["{{compound}} ＋ [無機リン酸](compound/C00009)", ["[グリコーゲンホスホリラーゼ](glycogen/R06050-4)", "短くなった鎖 ＋ [グルコース1-リン酸](compound/C00103)"]],
+  ]],
+  ["heme-degradation/heme-urobilin", "ヘム分解で生じる尿中の色素", {
+    C05793: "L-ウロビリンは、ウロビリノゲンが酸化されてできるウロビリン類の一つである。",
+  }, [["[ウロビリノゲン](compound/C05790)", ["酸化", "{{compound}}（黄色の色素）"]]]],
+  ["endocannabinoid/anandamide", "アナンダミドの受容体作用と加水分解", {
+    C11695: "アナンダミドのアミド結合をFAAHが切ると、受容体へのシグナルが終わる。",
+  }, [
+    ["{{compound}}", ["リガンドとして結合", "カンナビノイド受容体の活性化"]],
+    ["{{compound}} ＋ 水", ["脂肪酸アミド加水分解酵素（FAAH）", "[アラキドン酸](compound/C00219) ＋ [エタノールアミン](compound/C00189)"]],
+  ], "https://www.nature.com/articles/384083a0"],
+  ["platelet-activating-factor/paf-acyl", "PAFのsn-1結合とsn-2アセチル基", {
+    "chebi-75219": "アシルPAFはsn-1がエステルの比較例で、講義で示すエーテル型PAFとは骨格の結合が異なる。",
+    "pubchem-108156": "エーテル型PAFでは、アルキル鎖を保持したままsn-2位にアセチル基が入る。",
+  }, [
+    ["リゾPAF ＋ [アセチルCoA](compound/C00024)", ["sn-2位のアセチル化", "[エーテル型PAF](compound/pubchem-108156) ＋ [CoA](compound/C00010)"]],
+    ["[sn-1：エーテル型PAF](compound/pubchem-108156)", ["sn-1結合を比較", "[sn-1：アシルPAF（エステル）](compound/chebi-75219)", "compare"]],
+  ]],
+  ["matrix-glycans/gag-chain-branches", "細胞外基質の糖鎖が硫酸化される段階", {
+    "literature-1284709102": "この断片は、グルクロン酸を含む鎖でGalNAcの4位が硫酸化された部分を示す。",
+    "literature-1284709104": "この断片は、イズロン酸を含む鎖でGalNAcの4位が硫酸化された部分を示す。",
+    "literature-1769010402": "この断片では、ウロン酸を含まないケラタン硫酸鎖のGlcNAc 6位に硫酸基がある。",
+    "literature-4541903": "この断片は、糖鎖のグルコサミンの窒素に硫酸基が移ったヘパラン硫酸の部分構造である。",
+  }, [
+    ["前駆糖鎖 ＋ [PAPS](compound/C00053)", ["鎖に応じた硫酸転移酵素", "硫酸化された糖鎖 ＋ [PAP](compound/C00054)"]],
+    ["硫酸化された糖鎖", ["図で見る繰り返し部分", "{{compound}}", "compare"]],
+  ]],
+  ["epete-metabolites/epete-diol", "EpETE系列の水酸基の位置", {
+    "literature-191205": "構造式をカルボキシ基から数えると、比較図のこの化合物では5位にOHがある。",
+    "literature-191211": "構造式をカルボキシ基から数えると、比較図のこの化合物では11位にOHがある。",
+    "literature-191215": "構造式をカルボキシ基から数えると、比較図のこの化合物では15位にOHがある。",
+  }, [
+    ["EPA由来の17,18-EpETE骨格", ["OH付加位置が異なる構造の比較", "{{compound}}", "compare"]],
+    ["[C5水酸化体](compound/literature-191205)・[C11水酸化体](compound/literature-191211)", ["OHの位置を比較", "[C12水酸化体](compound/literature-24128889)・[C15水酸化体](compound/literature-191215)", "compare"]],
+  ], null, "講義図は位置異性体の比較に用いる。生成順序と担当酵素は確定していない。"],
+  ["ferroptosis/ferro-pufa-classes", "膜リン脂質のアシル鎖が過酸化を受ける位置", {
+    "literature-313801403": "PEのsn-2は22:4で、20:4を持つPEと比べてアシル鎖が2炭素長い。",
+    "literature-313801408": "PAの頭部はリン酸で、sn-2の20:4アシル鎖が酸化されうる部分である。",
+    "literature-313801409": "このプラスマローゲンでは、sn-1がビニルエーテル、sn-2が20:4のアシルエステルである。",
+    "literature-313801410": "PIはイノシトール頭部を持ち、酸化されうる20:4アシル鎖はsn-2にある。",
+    "pubchem-24779545": "PSはセリン頭部を持ち、酸化されうる20:4アシル鎖はsn-2にある。",
+    "pubchem-52924874": "このPEは左右のアシル鎖がともに20:4で、多価不飽和鎖が二つある例である。",
+  }, [
+    ["{{compound}}（比較に用いる未酸化の構造）", ["多価不飽和鎖の酸化（一般形）", "リン脂質ヒドロペルオキシド（PL–OOH）"]],
+    ["PL–OOH ＋ 2 [還元型グルタチオン](compound/C00051)", ["[GPX4による還元](ferroptosis/ferro-gpx4-inhibitors)", "PL–OH ＋ [酸化型グルタチオン](compound/C00127) ＋ 水"]],
+  ], null, "酸化生成物は一般形で示す。"],
+  ["oncogenic-drivers/driver-alk-inhibitors/reaction", "ALK阻害薬が抑えるリン酸基転移", {
+    "pubchem-11626560": "クリゾチニブはALKのATP結合ポケットを占有する阻害薬の一例である。",
+    "pubchem-49806720": "アレクチニブはALKのATP結合ポケットを占有する阻害薬の一例である。",
+    "pubchem-71731823": "ロルラチニブはALKのATP結合ポケットを占有する阻害薬の一例である。",
+  }, [
+    ["標的タンパク質 ＋ [ATP](compound/C00002)", ["ALKのキナーゼ反応", "リン酸化された標的タンパク質 ＋ [ADP](compound/C00008)"]],
+    ["{{compound}}", ["ATP結合ポケットを占有", "ALKによるリン酸化", "inhibit"]],
+  ]],
+  ["ferroptosis/ferro-fin56", "FIN56によって低下する二つの抗酸化経路", {
+    "pubchem-118986699": "FIN56はGPX4のタンパク質量低下と、スクアレン合成酵素の活性化に関係する。",
+  }, [
+    ["{{compound}}", ["GPX4のタンパク質量が低下", "リン脂質過酸化物の還元が低下"]],
+    ["{{compound}}", ["スクアレン合成酵素を活性化", "[CoQ](compound/pubchem-5281915)の供給が低下"]],
+  ], "https://www.nature.com/articles/nchembio.2079"],
+  ["lipoprotein-transport/lipo-particle", "DHAを含むコレステロールエステルと脂質の運搬", {
+    "pubchem-14274978": "この分子は、脂肪酸としてDHAを持ち、粒子の疎水性の内部に分配される分子種の例である。",
+  }, [
+    ["遊離[コレステロール](compound/C00187) ＋ 脂肪酸供与体", ["コレステロールのエステル化（一般形）", "コレステロールエステル"]],
+    ["{{compound}}", ["脂質の分配・運搬", "[リポタンパク質の疎水性コア](lipoprotein-transport/lipo-particle)"]],
+  ]],
+  ["ferroptosis/ferro-gpx4-inhibitors", "GPX4側の保護が弱まるとき", {
+    "pubchem-1750826": "RSL3は細胞でGPX4側の保護を弱める例である。直接の標的については測定系による違いが報告されている。",
+    "pubchem-3689413": "ML162はGPX4への結合が構造で観察されている。精製系での酵素阻害の解釈には報告差がある。",
+    "pubchem-49766530": "ML210は細胞内で別の化学種に変わった後にGPX4へ結合する。",
+  }, [
+    ["膜リン脂質の過酸化物（PL–OOH）", ["GPX4とグルタチオンによる還元", "リン脂質アルコール（PL–OH）"]],
+    ["{{compound}}", ["細胞での保護低下", "過酸化リン脂質の除去", "inhibit"]],
+  ]],
+  ["base-degradation/decay-allopurinol", "アロプリノールが抑える尿酸生成", {
+    "pubchem-2094": "アロプリノールはヒポキサンチンと似た構造を持ち、尿酸を作る酵素を阻害する。",
+  }, [
+    ["[ヒポキサンチン](compound/C00262)", ["キサンチン酸化還元酵素", "[キサンチン](compound/C00385)"], ["同じ酵素による酸化", "[尿酸](compound/C00366)"]],
+    ["{{compound}}", ["酵素阻害", "キサンチン酸化還元酵素", "inhibit"]],
+  ]],
+  ["nuc/nuc-ara-nucleosides", "アラビノース型ヌクレオシドとDNA合成", {
+    "pubchem-21704": "ビダラビン（ara-A）はアデニンを持つ類似体で、リン酸化後の三リン酸型がDNA合成に作用する。",
+    "pubchem-6253": "シタラビン（ara-C）はシトシンを持つ類似体で、リン酸化後のara-CTPがDNA合成に作用する。",
+  }, [
+    ["{{compound}}", ["細胞内でリン酸化", "アラビノース型ヌクレオシド三リン酸"]],
+    ["アラビノース型ヌクレオシド三リン酸", ["天然の基質と競合", "[DNAポリメラーゼによるDNA鎖の伸長](dna-replication/dna-polymerase-extension)", "inhibit"]],
+  ]],
+  ["chol/chol-statins", "スタチンが抑えるメバロン酸の生成", {
+    "pubchem-446157": "ロスバスタチンのヒドロキシ酸部分は、基質の結合領域と重なる。",
+    "pubchem-54687": "プラバスタチンは開環したヒドロキシ酸型としてHMG-CoA還元酵素に結合する。",
+    "pubchem-60823": "アトルバスタチンは開環したヒドロキシ酸型としてHMG-CoA還元酵素に結合する。",
+  }, [
+    ["[HMG-CoA](compound/C00356) ＋ [NADPH](compound/C00005)", ["HMG-CoA還元酵素", "[メバロン酸](compound/C00418)"]],
+    ["{{compound}}（開環型）", ["基質の結合を妨げる", "HMG-CoA還元酵素", "inhibit"]],
+  ]],
+  ["chol/chol-statins", "ラクトン型スタチンの開環と酵素阻害", {
+    "pubchem-53232": "図のロバスタチンは閉環したラクトン型で、加水分解でできる開環型が阻害に働く。",
+    "pubchem-54454": "図のシンバスタチンは閉環したラクトン型で、加水分解でできる開環型が阻害に働く。",
+  }, [
+    ["{{compound}}（ラクトン型）", ["加水分解で環が開く", "スタチンのヒドロキシ酸型"], ["酵素を阻害", "[HMG-CoA](compound/C00356)から[メバロン酸](compound/C00418)への還元", "inhibit"]],
+  ]],
+  ["pdh/R00209-1", "ジクロロ酢酸によるピルビン酸酸化の調節", {
+    "pubchem-517326": "ジクロロ酢酸はPDHキナーゼを抑え、PDH複合体がリン酸化で不活性になるのを抑える。",
+  }, [
+    ["[ピルビン酸](compound/C00022) ＋ [CoA](compound/C00010)", ["活性型のPDH複合体", "[アセチルCoA](compound/C00024)"]],
+    ["{{compound}}", ["キナーゼ阻害", "PDHキナーゼによるPDHの不活性化", "inhibit"]],
+  ], "https://pmc.ncbi.nlm.nih.gov/articles/PMC1168183/"],
+  ["pufa-n6", "ジホモ-γ-リノレン酸から生じる酸素化体", {
+    "pubchem-5283145": "15(S)-HETrEはジホモ-γ-リノレン酸のC15が酸素化されて生じる。",
+  }, [["ジホモ-γ-リノレン酸", ["15-リポキシゲナーゼによる酸素化", "15-ヒドロペルオキシ体"], ["還元", "{{compound}}"]]]],
+  ["folate-sulfur/folate-sulfanilamide-competition", "PABAとスルファニルアミドが競合する反応", {
+    "pubchem-5333": "スルファニルアミドはPABAと似ており、PABAを取り込む酵素反応を抑える。",
+    "pubchem-978": "PABAは、細菌で葉酸の骨格の一部になる反応基質である。",
+  }, [
+    ["[PABA](compound/pubchem-978) ＋ プテリン側の基質", ["ジヒドロプテロイン酸シンターゼ（DHPS）", "ジヒドロプテロイン酸"], ["後続の反応", "葉酸類"]],
+    ["[スルファニルアミド](compound/pubchem-5333)", ["PABAと競合", "DHPSによるPABAの取り込み", "inhibit"]],
+  ]],
+  ["steroid-hormones", "コルチゾールと合成薬が共有する受容体経路", {
+    "pubchem-5743": "デキサメタゾンは、合成グルココルチコイドとして受容体に結合する。",
+    "pubchem-5755": "プレドニゾロンは、グルココルチコイド受容体の作動薬である。",
+    "pubchem-9782": "ベタメタゾンは、糖質コルチコイドと同じ受容体に結合する合成薬である。",
+  }, [
+    ["[コルチゾール](compound/C00735)・{{compound}}", ["受容体に結合", "グルココルチコイド受容体の活性化"], ["核内で作用", "標的遺伝子の転写調節"]],
+  ]],
+  ["dna-structure/dna-base-pairing", "DNA複製で対応する塩基", {
+    "pubchem-597": "シトシン（C）はグアニン（G）と水素結合を三つ作る。取り込まれるのは遊離塩基ではなくヌクレオチドである。",
+  }, [
+    ["{{compound}}（DNA鋳型鎖上のC）", ["水素結合が3本", "[グアニン（G）](compound/C00242)を持つヌクレオチド", "compare"]],
+    ["鋳型のCに対合したdGTP ＋ 新生鎖", ["[DNAポリメラーゼ](dna-replication/dna-polymerase-extension)", "新生鎖にGが1残基加わる"]],
+  ]],
+  ["lipid-fates", "トランス脂肪酸の活性化とオレイン酸との比較", {
+    "pubchem-637517": "エライジン酸は9位にトランス二重結合を持つ。オレイン酸とは二重結合の配置が異なる。",
+  }, [
+    ["{{compound}} ＋ [CoA](compound/C00010) ＋ [ATP](compound/C00002)", ["[脂肪酸の活性化](pathway/fatty-acid-activation)", "エライドイルCoA ＋ AMP ＋ 二リン酸"]],
+    ["{{compound}}（9-trans）", ["二重結合の配置を比較", "[オレイン酸](compound/C00712)（9-cis）", "compare"]],
+  ]],
+  ["phospholipid-acyl-selection/lplat3-retinal-dha-pc", "網膜で測定するDHA含有PCの合成経路", {
+    "pubchem-6441886": "16:0/22:6の組み合わせを持つPCは、網膜にあるDHA含有PCの分子種の一例である。",
+  }, [["DHA含有PA", ["脱リン酸化", "DHA含有DAG"], ["ホスホコリンの転移", "{{compound}}（DHA含有PCの例）"]],
+    ["{{compound}}", ["網膜脂質をLC–MSで分析", "DHA含有PCの量を比較"]]],
+    null, "この合成経路は講義で扱う経路の一つである。測定量だけでは、各合成経路の寄与率は決まらない。"],
+  ["ferroptosis/ferro-ros-exposures", "アルテスネートを扱う酸化ストレスの文脈", {
+    "pubchem-6917864": "講義ではアルテスネートを、膜脂質の過酸化に関係する酸化ストレスの例として扱う。",
+  }, [
+    ["{{compound}}", ["講義で分類する作用の文脈", "膜脂質の酸化ストレス", "compare"]],
+    ["多価不飽和脂肪酸を含む膜リン脂質", ["過酸化反応（一般形）", "リン脂質ヒドロペルオキシド"]],
+  ], null, "一段目は講義での分類、二段目は膜脂質の過酸化反応の一般形を示す。"],
+  ["membrane", "DHAを含む中性脂肪を作る反応", {
+    "pubchem-9546569": "この分子は、3本ともDHAを持つトリアシルグリセロール（TAG）の構造例である。",
+  }, [["DHAを2本持つジアシルグリセロール ＋ DHA由来アシルCoA", ["ジアシルグリセロールアシル転移酵素（一般形）", "{{compound}} ＋ [CoA](compound/C00010)"]]],
+    null, "脂肪酸の組成を当てはめた反応例であり、組織中での量や特定の酵素の選択性を示すものではない。"],
+  ["gpcr-structure-and-pharmacology/gpcr-family-architecture/reaction", "BLT1でのリガンドと拮抗薬の違い", {
+    "pubchem-9956189": "BIIL260はBLT1の不活性状態を安定化する。立体構造では、分子の一端が受容体内部のNa⁺結合位置に達する。",
+  }, [
+    ["[ロイコトリエンB₄](compound/C02165)", ["作動薬として結合", "BLT1が活性化"]],
+    ["{{compound}}", ["不活性状態を安定化", "BLT1の活性化", "inhibit"]],
+  ], "https://www.nature.com/articles/nchembio.2547"],
+];

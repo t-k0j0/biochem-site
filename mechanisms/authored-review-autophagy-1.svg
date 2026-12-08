@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 216" role="img">
+  <title>開いた隔離膜が伸びて二重膜になる</title>
+  <desc>左から右に、開いた隔離膜が細胞質の分解対象の周囲に伸び、縁が閉じて二重膜のオートファゴソームになる。</desc>
+  <rect width="570" height="216" fill="#fff"/>
+  <g fill="none" stroke="#285b88" stroke-width="3" stroke-linecap="round">
+    <path d="M52 109A45 45 0 0 0 130 109Q134 103 129 99Q124 96 120 102A33 33 0 0 1 62 102Q58 96 53 99Q48 103 52 109Z"/>
+    <path d="M263 50A49 49 0 1 0 307 50Q301 47 298 53Q296 58 302 61A37 37 0 1 1 268 61Q274 58 272 53Q268 47 263 50Z"/>
+    <circle cx="473" cy="94" r="49"/><circle cx="473" cy="94" r="37"/>
+  </g>
+  <g fill="#a65a28">
+    <circle cx="83" cy="82" r="7"/><circle cx="97" cy="89" r="6"/>
+    <circle cx="277" cy="88" r="7"/><circle cx="291" cy="95" r="6"/>
+    <circle cx="466" cy="88" r="7"/><circle cx="480" cy="95" r="6"/>
+  </g>
+  <path d="M158 93H215M347 93H405" fill="none" stroke="#53646f" stroke-width="2"/>
+  <path d="M216 93L207 88V98ZM406 93L397 88V98Z" fill="#53646f"/>
+  <g fill="#202c36" font-size="20" font-family="sans-serif" text-anchor="middle">
+    <text x="90" y="175">隔離膜が開いている</text>
+    <text x="284" y="175">膜が対象を包む</text>
+    <text x="473" y="175">縁が閉じる</text>
+    <text x="473" y="201">二重膜になる</text>
+  </g>
+</svg>
