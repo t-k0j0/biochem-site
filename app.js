@@ -1570,6 +1570,10 @@ function navigate(fragment, state = null) {
     focusAtlas(fragment.slice(4) || "index");
     return;
   }
+  if (location.hash === hash && fragment === visibleLectureFragment) {
+    jumpToLectureSection(fragment);
+    return;
+  }
   if (location.hash !== hash) {
     if (visibleMapRoute) saveAtlasCamera();
     saveStudyProgressView();
@@ -2314,19 +2318,52 @@ function updateLectureProgress(checklist, progress) {
 }
 
 const studyInlineLink = /\[([^\]\n]+)\]\(([a-zA-Z0-9-]+(?:\/[a-zA-Z0-9-]+)*)\)/g;
+const lectureTermRoutes = new Map(Object.entries(window.lectureTermRoutes)
+  .flatMap(([route, terms]) => terms.map(term => [term, route])));
+const lectureTermPattern = new RegExp([...lectureTermRoutes.keys()]
+  .sort((a, b) => b.length - a.length)
+  .map(term => {
+    const before = /^[A-Za-z0-9]/.test(term) ? "(?<![A-Za-z0-9])" : "";
+    const after = /[A-Za-z0-9]$/.test(term) ? "(?![A-Za-z0-9])" : "";
+    const literal = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return before + literal + after;
+  }).join("|"), "g");
 
-function appendStudyText(container, text) {
-  let offset = 0;
-  for (const match of text.matchAll(studyInlineLink)) {
-    const [markup, label, route] = match;
+function appendStudyText(container, text, linkLectureTerms = false) {
+  function appendLink(label, route) {
     const link = element("a", label);
     link.href = route.startsWith("lab/")
       ? window.studySearch.labMethodUrl(route.slice(4))
       : "#" + studyRoute(route);
-    container.append(text.slice(offset, match.index), link);
+    container.append(link);
+  }
+  function appendPlainText(chunk) {
+    if (!linkLectureTerms) {
+      container.append(chunk);
+      return;
+    }
+    let start = 0;
+    for (const {0: term, index} of chunk.matchAll(lectureTermPattern)) {
+      container.append(chunk.slice(start, index));
+      appendLink(term, lectureTermRoutes.get(term));
+      start = index + term.length;
+    }
+    container.append(chunk.slice(start));
+  }
+  let offset = 0;
+  for (const match of text.matchAll(studyInlineLink)) {
+    const [markup, label, route] = match;
+    appendPlainText(text.slice(offset, match.index));
+    appendLink(label, route);
     offset = match.index + markup.length;
   }
-  container.append(text.slice(offset));
+  appendPlainText(text.slice(offset));
+}
+
+function lectureText(tag, text, className) {
+  const node = element(tag, "", className);
+  appendStudyText(node, text, true);
+  return node;
 }
 
 function lectureFlow([caption, ...stages]) {
@@ -2335,12 +2372,10 @@ function lectureFlow([caption, ...stages]) {
   list.setAttribute("role", "list");
   for (const stage of stages) {
     const item = element("li");
-    const label = element("span");
-    appendStudyText(label, stage);
-    item.append(label);
+    item.append(lectureText("span", stage));
     list.append(item);
   }
-  figure.append(element("figcaption", caption), list);
+  figure.append(lectureText("figcaption", caption), list);
   return figure;
 }
 
@@ -2354,21 +2389,37 @@ function lectureAsset(asset, label) {
 
 function lectureComparison(caption, groups, start) {
   const figure = element("figure", "", "lecture-visual");
-  figure.append(element("figcaption", caption));
-  if (start) figure.append(element("div", start, "lecture-visual-start"));
+  figure.append(lectureText("figcaption", caption));
+  if (start) figure.append(lectureText("div", start, "lecture-visual-start"));
   const grid = element("ul", "", "lecture-visual-grid");
   for (const [title, ...stages] of groups) {
     const item = element("li", "", "lecture-visual-group");
     const list = element(start ? "ol" : "ul");
     for (const stage of stages) {
-      const item = element("li");
-      appendStudyText(item, stage);
-      list.append(item);
+      list.append(lectureText("li", stage));
     }
-    item.append(element("strong", title), list);
+    item.append(lectureText("strong", title), list);
     grid.append(item);
   }
   figure.append(grid);
+  return figure;
+}
+
+function lectureTree(caption, root) {
+  function branch([label, children]) {
+    const item = element("li");
+    item.append(lectureText(children ? "strong" : "span", label));
+    if (children) {
+      const list = element("ul");
+      list.append(...children.map(branch));
+      item.append(list);
+    }
+    return item;
+  }
+  const figure = element("figure", "", "lecture-visual lecture-tree");
+  const tree = element("ul");
+  tree.append(branch(root));
+  figure.append(lectureText("figcaption", caption), tree);
   return figure;
 }
 
@@ -2387,7 +2438,7 @@ function lectureCurve(caption, kind) {
   const [xLabel, yLabel, xMax, lines, yGuide, xGuide] = lectureCurveModels[kind];
   const percent = xMax === 100;
   const figure = element("figure", "", "lecture-visual lecture-curve");
-  figure.append(element("figcaption", caption));
+  figure.append(lectureText("figcaption", caption));
   const alt = yLabel + "を縦軸、" + xLabel + "を横軸にした模式グラフ。" + caption + "。";
   const graph = svgElement("svg", {viewBox: "0 0 480 280", role: "img", "aria-label": alt});
   const x = value => 59 + 397 * value / xMax;
@@ -2414,7 +2465,7 @@ function lectureCurve(caption, kind) {
       return x(concentration).toFixed(2) + "," + y(value).toFixed(2);
     });
     draw("polyline", {points: points.join(" "), class: "lecture-curve-line lecture-curve-line-" + index});
-    const item = element("li", name, "lecture-curve-line-" + index);
+    const item = lectureText("li", name, "lecture-curve-line-" + index);
     legend.append(item);
   }
   label(yLabel, 12, 26, "start");
@@ -2472,19 +2523,19 @@ function lectureNucleotides() {
     ["シトシン（C）","pubchem-597"], ["チミン（T）","C00178"], ["ウラシル（U）","C00106"]]) {
     structures.append(lectureCompoundStructure(id, name));
   }
-  bases.append(element("figcaption", "核酸の塩基の構造式"), structures,
-    element("p", "AとGは二つの環が縮合したプリン塩基。C・T・Uは一つの環を持つピリミジン塩基。RNAでは通常、Tの代わりにUを用いる。"));
+  bases.append(lectureText("figcaption", "核酸の塩基の構造式"), structures,
+    lectureText("p", "AとGは二つの環が縮合したプリン塩基。C・T・Uは一つの環を持つピリミジン塩基。RNAでは通常、Tの代わりにUを用いる。"));
 
   const sugars = element("figure", "", "lecture-visual");
   const pair = element("div", "", "lecture-sugar-pair");
   pair.append(lectureSugar("pubchem-447347"), lectureSugar("pubchem-439576"));
-  sugars.append(element("figcaption", "RNAとDNAに含まれる糖を同じ向きで比較"), pair,
-    element("p", "色を付けた2′位には、RNAのリボースではOH、DNAの2-デオキシリボースではHがある。"));
+  sugars.append(lectureText("figcaption", "RNAとDNAに含まれる糖を同じ向きで比較"), pair,
+    lectureText("p", "色を付けた2′位には、RNAのリボースではOH、DNAの2-デオキシリボースではHがある。"));
 
   const nucleotide = element("figure", "", "lecture-visual lecture-nucleotide-example");
-  nucleotide.append(element("figcaption", "ヌクレオチドの例"),
+  nucleotide.append(lectureText("figcaption", "ヌクレオチドの例"),
     lectureCompoundStructure("pubchem-12599", "デオキシアデノシン5′-一リン酸（dAMP）"),
-    element("p", "青のアデニンは糖の1′位に結合する。青と黄の部分がヌクレオシドで、糖の5′位に緑のリン酸が付いた全体がヌクレオチドである。"));
+    lectureText("p", "青のアデニンは糖の1′位に結合する。青と黄の部分がヌクレオシドで、糖の5′位に緑のリン酸が付いた全体がヌクレオチドである。"));
   block.append(bases, sugars, nucleotide);
   return block;
 }
@@ -2493,11 +2544,12 @@ function lectureVisual([kind, title, ...parts], topic) {
   switch (kind) {
     case "asset": return lectureAsset(title, topic + "の模式図");
     case "branch": return lectureComparison(title, parts.slice(1), parts[0]);
+    case "tree": return lectureTree(title, parts[0]);
     case "compare": return lectureComparison(title, parts);
     case "plot": return lectureCurve(title, parts[0]);
     case "compound": {
       const figure = element("figure", "", "lecture-visual lecture-heme");
-      figure.append(element("figcaption", title), lectureCompoundStructure(parts[0], termName({compound:parts[0]})));
+      figure.append(lectureText("figcaption", title), lectureCompoundStructure(parts[0], termName({compound:parts[0]})));
       return figure;
     }
     case "nucleotide": return lectureNucleotides();
@@ -2525,9 +2577,8 @@ function renderLectureChapter(path, panel) {
     tocHeading.focus({ preventScroll: true });
   });
   const progress = element("output", "", "lecture-progress");
-  header.append(element("h2", title), backToContents, progress);
-  const introductionText = element("p", "", "lecture-introduction");
-  appendStudyText(introductionText, introduction);
+  header.append(lectureText("h2", title), backToContents, progress);
+  const introductionText = lectureText("p", introduction, "lecture-introduction");
   scroll.append(introductionText, intro, outline);
   const detailMap = pathDetailMaps.get(path.id);
   const diagram = detailMap && zoomable(detailMap(path), 780, {continuous:true});
@@ -2539,26 +2590,18 @@ function renderLectureChapter(path, panel) {
     const item = element("li");
     const link = element("a", topic);
     link.href = "#" + route;
-    link.addEventListener("click", event => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      if (location.hash === "#" + route) jumpToLectureSection(route);
-      else navigate(route);
-    });
     item.append(link);
     topics.append(item);
 
     const section = element("section", "", "lecture-chapter-section");
     section.id = route;
-    const heading = element("h3", topic);
+    const heading = lectureText("h3", topic);
     heading.tabIndex = -1;
     section.append(heading);
     if (diagram) section.append(lectureAsset(diagram, topic + "の模式図"));
     for (const visual of lectureFigures[id] ?? []) section.append(lectureVisual(visual, topic));
     for (const text of explanation.split("\n")) {
-      const paragraph = element("p", "", "lecture-explanation");
-      appendStudyText(paragraph, text);
-      section.append(paragraph);
+      section.append(lectureText("p", text, "lecture-explanation"));
     }
     if (flow) section.append(lectureFlow(flow));
     const index = path.steps.findIndex((step, number) => stepKey(step, number) === id);

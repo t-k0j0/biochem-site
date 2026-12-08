@@ -33,8 +33,28 @@ const lectureFigures = {
   "dna-telomerase-extension": [["compare", "テロメラーゼが延ばすのは鋳型側の3′端", ["延長前", "親鎖の3′端｜短い突出部"], ["延長後", "親鎖の3′端｜テロメア反復を追加", "相補鎖を合成できる領域が増える"]]],
   "dna-proofreading": [["branch", "誤った塩基の位置で校正と修復を分ける", "塩基の取り違え", ["合成中の新生鎖3′端", "ポリメラーゼの校正", "誤った末端を除去して伸長を再開"], ["複製後の二本鎖の内部", "ミスマッチ修復", "新生鎖の区間を切除して再合成"]]],
   "dna-lesion-repair": [["asset", "dna-break-repair-course-1"], ["branch", "片方の鎖に生じた損傷と切除範囲", "片鎖の損傷", ["塩基の小さな化学変化", "塩基除去修復：損傷塩基から切除"], ["二重らせんを大きくゆがめる損傷", "ヌクレオチド除去修復：周囲を含む短い鎖を切除"]]],
-  "noncoding-rna-roles": [["asset", "rna-information-and-catalysis-1"], ["compare", "非コードRNAが認識する相手", ["tRNA", "mRNAのコドン"], ["snoRNA", "修飾されるRNA"], ["miRNA", "発現を抑える標的mRNA"]]],
-  "transcription-cis-control": [["branch", "プロモーターとエンハンサーは同じDNA上で働く", "標的遺伝子の転写開始", ["プロモーター", "開始点付近で転写装置を組み立てる"], ["エンハンサー", "調節タンパク質が結合", "離れた開始点にも作用"]]],
+  "noncoding-rna-roles": [["tree", "RNAの分類と代表例", ["RNA", [
+    ["mRNA（メッセンジャーRNA） — タンパク質合成の設計情報を運ぶ"],
+    ["非コードRNA（ncRNA） — RNAのまま働く", [
+      ["タンパク質合成", [
+        ["[tRNA](translation-decoding/translation-trna-shape) — アミノ酸を運ぶ"],
+        ["[rRNA](translation-cycle/translation-peptidyl-transfer) — リボソームの骨格をつくり、ペプチド結合の形成を触媒する"],
+      ]],
+      ["RNAの加工", [
+        ["[snRNA](rna-splicing/splicing-site-recognition) — 例としてU1はmRNA前駆体のイントロンの5′端を認識する"],
+        ["[snoRNA](rrna-snrna-modification/snorna-targets) — 主にrRNAの修飾位置を案内する"],
+      ]],
+      ["遺伝子発現の調節", [
+        ["miRNA — 標的mRNAの翻訳を抑えたり、分解を促したりする"],
+        ["[siRNA](lab/rna-interference) — 相補的な標的RNAの切断を導く"],
+        ["lncRNA（長鎖非コードRNA） — 転写やスプライシングを調節するものがある"],
+      ]],
+      ["細菌・古細菌の防御", [
+        ["crRNA — CRISPR–Casが標的の核酸を見つけるための目印になる"],
+      ]],
+    ]],
+  ]]]],
+  "transcription-cis-control": [["branch", "プロモーターとエンハンサーは同じDNA上で働く", "標的遺伝子の転写開始", ["プロモーター", "基本転写因子がRNAポリメラーゼの配置を助ける"], ["エンハンサー", "転写因子が結合", "離れた開始点にも作用"]]],
   "chromatin-nucleosome": [["compare", "DNAの包み方と転写因子が近づく範囲", ["ヌクレオソーム", "DNAがヒストン八量体に巻く"], ["ヌクレオソーム間", "リンカーDNAが二つをつなぐ"], ["位置や密度の変化", "転写因子が接触できるDNAが変わる"]]],
   "chromatin-dnmt": [["compare", "複製後に維持型メチル化で印を写す", ["複製直後", "親鎖：メチル化あり", "新生鎖：同じ位置にメチル化なし"], ["DNMT1の作用後", "親鎖：メチル化あり", "新生鎖：対応位置がメチル化"]]],
   "rna-versus-dna-methylation": [["compare", "DNAとRNAで異なるメチル基の結合位置", ["DNAの5mC", "シトシンのC5–CH₃"], ["RNAのm⁶A", "アデノシン塩基部のN6–CH₃"], ["RNAの2′-O-メチル化", "リボースの2′-O–CH₃"]]],

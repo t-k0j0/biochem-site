@@ -627,6 +627,30 @@ a .atlas-urea-nitrogen { fill: var(--link); text-decoration: underline; pointer-
 .lecture-visual-group ol li + li::before { display: block; width: .45rem; height: .45rem; margin: .2rem auto .35rem; transform: rotate(135deg); border: solid #416987; border-width: 1.5px 1.5px 0 0; content: ""; }
 .lecture-visual-start { width: fit-content; max-width: 100%; margin: 0 auto .45rem; padding: .35rem .55rem; border: 1px solid #adc1d6; background: #e7f0f8; text-align: center; }
 .lecture-visual-start + .lecture-visual-grid > li { border-top: 3px solid #416987; }
+.lecture-tree ul { margin: 0; padding: 0; list-style: none; }
+.lecture-tree li { position: relative; line-height: 1.5; }
+.lecture-tree ul ul { margin-inline-start: .4rem; padding-inline-start: 1rem; }
+.lecture-tree ul ul > li { padding-block-start: .35rem; }
+.lecture-tree ul ul > li::before {
+  position: absolute;
+  inset-block: 0 auto;
+  inset-inline-start: -1rem;
+  width: .75rem;
+  height: 1.1rem;
+  border: solid #6888a4;
+  border-width: 0 0 1px 1px;
+  content: "";
+}
+.lecture-tree ul ul > li:not(:last-child)::before { height: 100%; border-block-end: 0; }
+.lecture-tree ul ul > li:not(:last-child)::after {
+  position: absolute;
+  inset-block-start: 1.1rem;
+  inset-inline-start: -1rem;
+  width: .75rem;
+  border-block-start: 1px solid #6888a4;
+  content: "";
+}
+.lecture-tree strong { color: #1e496f; }
 .lecture-curve { max-width: 33rem; }
 .lecture-curve svg { display: block; width: 100%; }
 .lecture-curve svg text { font-size: 16px; }
