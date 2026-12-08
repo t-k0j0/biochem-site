@@ -514,7 +514,6 @@ a .atlas-urea-nitrogen { fill: var(--link); text-decoration: underline; pointer-
 #atlas-supplements .lecture-topic-list a { justify-content: space-between; gap: .65rem; }
 .reaction-study-priority { font-size: .88rem; color: var(--muted); }
 .lecture-chapter-heading h2 { font-weight: 650; }
-.lecture-chapter-heading h2 a { font-size: inherit; }
 .lecture-chapter-heading button, .lecture-check { min-height: 44px; }
 .lecture-progress { color: var(--muted); font-size: .88rem; }
 .lecture-chapter-intro, .lecture-outline, .lecture-chapter-section, .lecture-chapter-scroll > .study-notes {

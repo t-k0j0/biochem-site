@@ -2556,6 +2556,12 @@ function lectureVisual([kind, title, ...parts], topic) {
   }
 }
 
+function removeLectureSelfLinks(container, route) {
+  for (const link of container.querySelectorAll('a[href="#' + route + '"]')) {
+    link.replaceWith(...link.childNodes);
+  }
+}
+
 function renderLectureChapter(path, panel) {
   const [title, , , entries, reading, introduction] = lectureChapters.get(path.id);
   const header = element("header", "", "path-heading lecture-chapter-heading");
@@ -2577,8 +2583,9 @@ function renderLectureChapter(path, panel) {
     tocHeading.focus({ preventScroll: true });
   });
   const progress = element("output", "", "lecture-progress");
-  header.append(lectureText("h2", title), backToContents, progress);
+  header.append(element("h2", title), backToContents, progress);
   const introductionText = lectureText("p", introduction, "lecture-introduction");
+  removeLectureSelfLinks(introductionText, path.id);
   scroll.append(introductionText, intro, outline);
   const detailMap = pathDetailMaps.get(path.id);
   const diagram = detailMap && zoomable(detailMap(path), 780, {continuous:true});
@@ -2595,7 +2602,7 @@ function renderLectureChapter(path, panel) {
 
     const section = element("section", "", "lecture-chapter-section");
     section.id = route;
-    const heading = lectureText("h3", topic);
+    const heading = element("h3", topic);
     heading.tabIndex = -1;
     section.append(heading);
     if (diagram) section.append(lectureAsset(diagram, topic + "の模式図"));
@@ -2623,6 +2630,7 @@ function renderLectureChapter(path, panel) {
     const status = element("label", "", "lecture-check");
     status.append(checkbox, "復習済みにする");
     section.append(status);
+    removeLectureSelfLinks(section, route);
     scroll.append(section);
   }
   updateLectureProgress(checklist, progress);
