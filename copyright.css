@@ -5,14 +5,18 @@
   align-items: center;
   justify-content: center;
   gap: .25rem .9rem;
-  padding: .5rem .75rem;
-  border-top: 1px solid #d9e2ec;
-  background: #f6f8fa;
-  color: #465a6e;
-  font: .8125rem/1.45 system-ui, sans-serif;
+  padding: .35rem .75rem;
+  border-top: 1px solid #e8e8e8;
+  color: #5c6269;
+  font: .75rem/1.45 system-ui, sans-serif;
 }
 
-.site-copyright a,
+.site-copyright a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: .14em;
+}
+
 .copyright-notice a {
   color: #164e84;
   text-underline-offset: .14em;
