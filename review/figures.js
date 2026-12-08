@@ -7,7 +7,7 @@ const lectureFigures = {
   "serial-transplantation-evidence": [["branch", "同じ一次コロニーを二通りに調べる", "一次コロニー", ["血球を分類", "複数の血球系統", "分化能"], ["細胞を再移植", "二次コロニー", "自己複製能"]]],
   "stem-cell-niche": [["branch", "骨髄で幹細胞を支える細胞と基質", "造血幹細胞", ["間質細胞", "CXCL12のシグナル"], ["血管周囲の細胞外基質", "接着と局所での維持"]]],
   "pluripotent-cell-transplantation": [["branch", "移植前に細胞の分化状態を区別する", "ES細胞・iPS細胞", ["目的の細胞へ分化", "純度・成熟度を確認", "移植と生着の評価"], ["未分化細胞が残存", "奇形腫形成のリスク"]]],
-  "snorna-targets": [["branch", "ガイドRNAが修飾位置を決める", "標的RNAとガイドが塩基対を形成", ["box C/D型", "[2′-O-メチル化](rrna-snrna-modification/ribose-methylation)"], ["box H/ACA型", "[シュードウリジン化](rrna-snrna-modification/pseudouridylation)"]]],
+  "snorna-targets": [["branch", "ガイドsnoRNAが修飾位置を決める", "標的配列とガイドが塩基対を形成", ["box C/D型", "[2′-O-メチル化](rrna-snrna-modification/ribose-methylation)"], ["box H/ACA型", "[シュードウリジン化](rrna-snrna-modification/pseudouridylation)"]]],
   "ribose-methylation": [["compare", "メチル基が付く位置はリボースの2′酸素", ["修飾前", "C2′–O–H"], ["修飾後", "C2′–O–CH₃"]]],
   "pseudouridylation": [["compare", "リボースのC1′が結合する相手の違い", ["ウリジン（U）", "糖のC1′–塩基のN1"], ["シュードウリジン（Ψ）", "糖のC1′–塩基のC5"]]],
   "enzyme-rate-curve": [["plot", "基質濃度が Km のとき初速度は Vmax の半分", "michaelis"]],
@@ -28,7 +28,7 @@ const lectureFigures = {
   "dna-semi-conservative": [["branch", "娘DNAには親鎖が各1本残る", "親DNA：親鎖Aと親鎖B", ["親鎖Aを鋳型に合成", "親鎖A ＋ 新生鎖"], ["親鎖Bを鋳型に合成", "親鎖B ＋ 新生鎖"]]],
   "dna-polymerase-extension": [["asset", "dna-fork-course-1"]],
   "dna-replication-licensing": [["branch", "複製の準備と開始が異なる時期に起こる", "細胞周期", ["G₁期", "複製開始点にMCMを装着"], ["S期", "MCMを含むヘリカーゼを活性化", "複製フォークが進行"]]],
-  "dna-okazaki-joining": [["compare", "岡崎フラグメント間の切れ目が閉じるまで", ["合成直後", "RNAプライマー｜新生DNA"], ["プライマー除去・置換後", "DNA｜切れ目｜DNA"], ["連結後", "[連続したDNA鎖](dna-replication/dna-polymerase-extension)"]]],
+  "dna-okazaki-joining": [["compare", "岡崎フラグメント間の切れ目が閉じるまで", ["合成直後", "RNAプライマー｜新生DNA"], ["プライマー除去・置換後", "DNA｜切れ目｜DNA"], ["連結後", "切れ目が閉じた鎖"]]],
   "dna-end-replication": [["compare", "線状DNAの端では埋められない区間が生じる", ["プライマーを除去する前", "鎖の端｜RNAプライマー｜新生DNA"], ["除去後", "鎖の端｜未合成区間｜新生DNA", "端側に伸長可能な3′-OHがない"]]],
   "dna-telomerase-extension": [["compare", "テロメラーゼが延ばすのは鋳型側の3′端", ["延長前", "親鎖の3′端｜短い突出部"], ["延長後", "親鎖の3′端｜テロメア反復を追加", "相補鎖を合成できる領域が増える"]]],
   "dna-proofreading": [["branch", "誤った塩基の位置で校正と修復を分ける", "塩基の取り違え", ["合成中の新生鎖3′端", "ポリメラーゼの校正", "誤った末端を除去して伸長を再開"], ["複製後の二本鎖の内部", "ミスマッチ修復", "新生鎖の区間を切除して再合成"]]],
@@ -38,7 +38,7 @@ const lectureFigures = {
     ["非コードRNA（ncRNA） — RNAのまま働く", [
       ["タンパク質合成", [
         ["[tRNA](translation-decoding/translation-trna-shape) — アミノ酸を運ぶ"],
-        ["[rRNA](translation-cycle/translation-peptidyl-transfer) — リボソームの骨格をつくり、ペプチド結合の形成を触媒する"],
+        ["[rRNA](translation-cycle) — リボソームの骨格をつくり、ペプチド結合の形成を触媒する"],
       ]],
       ["RNAの加工", [
         ["[snRNA](rna-splicing/splicing-site-recognition) — 例としてU1はmRNA前駆体のイントロンの5′端を認識する"],
@@ -46,7 +46,7 @@ const lectureFigures = {
       ]],
       ["遺伝子発現の調節", [
         ["miRNA — 標的mRNAの翻訳を抑えたり、分解を促したりする"],
-        ["[siRNA](lab/rna-interference) — 相補的な標的RNAの切断を導く"],
+        ["siRNA — 相補的な標的RNAの切断を導く"],
         ["lncRNA（長鎖非コードRNA） — 転写やスプライシングを調節するものがある"],
       ]],
       ["細菌・古細菌の防御", [
@@ -76,7 +76,7 @@ const lectureFigures = {
   "bilayer-permeability": [["asset", "bilayer-organization-1"], ["asset", "bilayer-permeability-1"]],
   "membrane-carrier-coupling": [["asset", "membrane-carrier-coupling-1"], ["asset", "membrane-carrier-coupling-2"]],
   "intestine-glucose-transport": [["branch", "小腸上皮を横切る向きと駆動力", "小腸上皮細胞内のグルコース", ["腸腔側：SGLT1", "Na⁺とともに入る"], ["血液側：GLUT2", "濃度差に従って出る"], ["Na⁺/K⁺ポンプ", "細胞内Na⁺を低く保つ"]]],
-  "sorting-er-entry": [["branch", "タンパク質のシグナルによって異なる行き先", "細胞質で合成されるタンパク質", ["小胞体シグナル", "[小胞体・分泌経路](er-protein-entry/er-srp-recognition)"], ["核局在化シグナル", "核膜孔を通って核へ"], ["選別シグナルなし", "細胞質に残る例"]]],
+  "sorting-er-entry": [["branch", "タンパク質のシグナルによって異なる行き先", "細胞質で合成されるタンパク質", ["小胞体シグナル", "[小胞体への取り込み](er-protein-entry/er-srp-recognition)"], ["核局在化シグナル", "核膜孔を通って核へ"], ["選別シグナルなし", "細胞質に残る例"]]],
   "sorting-nls-import": [["asset", "sorting-ran-gtp-1"]],
   "er-srp-recognition": [["asset", "er-translocon-lumen-1"]],
   "er-unfolded-response": [["branch", "小胞体に折りたたみ不良タンパク質がたまるとき", "小胞体ストレス", ["折りたたみを支援", "シャペロンが増える"], ["流入を調節", "新しく合成されるタンパク質が減る"], ["異常な分子を除去", "小胞体関連分解"]]],

@@ -4780,7 +4780,7 @@ function membraneTransportMap(path) {
   ], [
     ["intestine-glucose-transport","M220 119 V176",0,0,"SGLT1でNa⁺と共輸送"],
     ["intestine-glucose-transport","M220 286 V343",0,0,"GLUT2で放出"],
-    ["membrane-carrier-coupling",{
+    ["intestine-glucose-transport",{
       main:"M575 222 V373",
       partners:{point:[575,253], tangent:[0,1], normal:[1,0], partnerReach:108,
         inputs:[{compound:"C00002",count:"1"},{compound:"C00001",count:"1"}],
@@ -4802,7 +4802,7 @@ function receptorSignalingMap(path) {
     [null,305,395,"PI(3,4,5)P₃"],
   ], [
     ["receptor-gpcr-gdp-exchange","M105 47 V105",0,0,"GPCRに結合"],
-    ["receptor-rtk-tyrosine","M305 47 V105",0,0,"受容体が自己リン酸化"],
+    ["receptor-insulin-irs","M305 47 V105",0,0,"受容体が自己リン酸化"],
     ["receptor-tgfb-smad","M515 47 V105",0,0,"受容体を活性化"],
     ["receptor-nuclear-lipids","M725 47 V105",0,0,"核内受容体に結合"],
     ["receptor-gpcr-gdp-exchange","M105 134 V207",0,0,"GDPをGTPに交換"],
