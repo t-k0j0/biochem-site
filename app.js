@@ -957,7 +957,7 @@ function drawAtlasOverviewDiagrams(svg, supplement) {
     if (!atlasExamSteps.has(id)) return;
     const group = svgElement("g",{class:"atlas-overview-diagram",role:"group","aria-label":title,
       "data-topic":id});
-    group.append(atlasOverviewLink(markAtlasHeading(label(x,y,title,"atlas-summary-title"),id),title));
+    group.append(atlasOverviewLink(label(x,y,title,"atlas-summary-title"),title,id));
     svg.append(group);
     return group;
   }
@@ -989,7 +989,7 @@ function drawAtlasOverviewDiagrams(svg, supplement) {
     if (state) panel.append(stateRoute ? reactionLink(stateRoute,state,51,35)
       : label(24,35,state,"atlas-overview-state"));
     panel.append(atlasOverviewLink(
-      markAtlasHeading(label(state ? 117 : 24,35,caption,"atlas-overview-caption"),priorityPath),caption));
+      label(state ? 117 : 24,35,caption,"atlas-overview-caption"),caption,priorityPath));
     return panel;
   }
 
@@ -1128,62 +1128,72 @@ function drawAtlasOverviewDiagrams(svg, supplement) {
   svg.append(amines);
 }
 
-function markAtlasHeading(title, id) {
-  title.append(svgElement("tspan",{dx:10,class:"atlas-heading-stars","data-heading-priority":id}));
-  return title;
-}
-
 function atlasRatedLink(route,label,priority,x,y,anchor="start") {
-  const link = svgElement("a",{href:"#"+figureReactionRoute(route),class:"atlas-overview-reaction atlas-overview-detail"});
-  const text = svgElement("text",{x,y,"text-anchor":anchor});
-  const caption = svgElement("tspan",{class:"atlas-overview-label"});
-  caption.textContent = label;
-  link.append(caption);
-  text.append(link,svgElement("tspan",{dx:8,class:"atlas-heading-stars","data-related-priority":priority}));
-  return atlasRatedLabel(text);
+  const link = svgElement("a",{href:"#"+figureReactionRoute(route),
+    class:"atlas-overview-reaction atlas-overview-detail","aria-label":label});
+  const text = svgElement("text",{x,y,"text-anchor":anchor,class:"atlas-overview-label"});
+  text.textContent = label;
+  return atlasRatedLabel(text,link,"data-related-priority",[priority]);
 }
 
 function atlasFrameHeading(id,label,x,y) {
   const title = svgElement("text",{x,y,class:"atlas-heading","data-topic":id});
   title.textContent = label;
-  markAtlasHeading(title,id);
-  if (id === "gly") markAtlasHeading(title,"neo");
-  return atlasOverviewLink(title,label);
+  return atlasOverviewLink(title,label,...(id === "gly" ? [id,"neo"] : [id]));
 }
 
-function atlasOverviewLink(title,label) {
+function atlasOverviewLink(title,label,...priorities) {
   const id = pathwayOverviewByTitle.get(label);
-  if (id) {
-    const link = svgElement("a",{href:"#pathway/"+id,class:"atlas-frame-link","aria-label":label+"の解説"});
-    const caption = svgElement("tspan",{class:"atlas-frame-label"});
-    caption.textContent = label;
-    link.append(caption);
-    title.firstChild.replaceWith(link);
-  }
-  return atlasRatedLabel(title);
+  const link = id ? svgElement("a",{href:"#pathway/"+id,class:"atlas-frame-link","aria-label":label+"の解説"}) : null;
+  if (link) title.classList.add("atlas-frame-label");
+  return atlasRatedLabel(title,link,"data-heading-priority",priorities);
 }
 
-function atlasRatedLabel(text) {
-  const group = svgElement("g",{class:"atlas-rated-label"});
-  group.append(text);
+function atlasRatedLabel(text,link,priorityAttribute,priorities) {
+  const anchor = text.getAttribute("text-anchor") || "start";
+  const group = svgElement("g",{class:"atlas-rated-label","data-label-anchor":anchor});
+  text.setAttribute("text-anchor","start");
+  if (link) {
+    link.append(svgElement("rect",{class:"atlas-rated-link-hit","aria-hidden":"true"}),text);
+  }
+  group.append(link || text);
+  for (const id of priorities) {
+    const badge = svgElement("text",{y:text.getAttribute("y"),class:"atlas-heading-stars",[priorityAttribute]:id});
+    group.append(badge);
+  }
   return group;
 }
 
-function positionAtlasStarBackgrounds() {
+function positionAtlasRatedLabels() {
   if (get("overview").hidden) return;
-  for (const badge of get("diagram").querySelectorAll('.atlas-heading-stars[data-stars="5"]')) {
-    const group = badge.closest(".atlas-rated-label");
-    const {x,y,width,height} = badge.getBBox();
-    let background = badge.starBackground;
-    if (!background) {
-      background = svgElement("rect",{rx:4,class:"atlas-star-background","aria-hidden":"true"});
-      badge.starBackground = background;
-      group.prepend(background);
+  function setRect(rect,x,y,width,height) {
+    rect.setAttribute("x",x);
+    rect.setAttribute("y",y);
+    rect.setAttribute("width",width);
+    rect.setAttribute("height",height);
+  }
+  for (const group of get("diagram").querySelectorAll(".atlas-rated-label")) {
+    const text = group.querySelector("text");
+    const {x,y,width,height} = text.getBBox();
+    const hit = group.querySelector(".atlas-rated-link-hit");
+    if (hit) setRect(hit,x,y,width,height);
+    let right = x + width;
+    for (const badge of group.querySelectorAll(".atlas-heading-stars[data-stars]")) {
+      badge.setAttribute("x",right+10);
+      const bounds = badge.getBBox();
+      right = bounds.x + bounds.width;
+      if (badge.dataset.stars !== "5") continue;
+      if (!badge.starBackground) {
+        badge.starBackground = svgElement("rect",{rx:4,class:"atlas-star-background","aria-hidden":"true"});
+        group.insertBefore(badge.starBackground,badge);
+      }
+      setRect(badge.starBackground,bounds.x-3,bounds.y,bounds.width+6,bounds.height);
     }
-    background.setAttribute("x",x-3);
-    background.setAttribute("y",y);
-    background.setAttribute("width",width+6);
-    background.setAttribute("height",height);
+    const anchor = group.dataset.labelAnchor;
+    if (anchor !== "start") {
+      const offset = (right-x) / (anchor === "middle" ? 2 : 1);
+      group.setAttribute("transform",`translate(${-offset} 0)`);
+    }
   }
 }
 
@@ -1268,9 +1278,6 @@ function drawMap() {
   const svg = svgElement("svg", {width, height, viewBox: `0 0 ${width} ${height}`, role:"group", "aria-label":"構造式と反応矢印でつないだ代謝全体図"});
   for (const [id,left,top,right,bottom] of atlasCoreFrames) {
     svg.append(atlasTopicFrame(id,[left,top,right,bottom]));
-  }
-  for (const [id,label,x,y] of atlasPathwayHeadings) {
-    svg.append(atlasFrameHeading(id,label,x,y));
   }
   svg.append(atlasRatedLink("neo","PEPからグルコース合成へ","neo",1926,1562));
   const leaderTargets = [];
@@ -1375,6 +1382,10 @@ function drawMap() {
   }
   // Cofactor links take precedence over the invisible compound hit areas.
   svg.append(forks);
+  // Give the visible titles priority where a compound's hit area extends under them.
+  for (const [id,label,x,y] of atlasPathwayHeadings) {
+    svg.append(atlasFrameHeading(id,label,x,y));
+  }
   for (const [ringId,membrane] of [
     ["aspartateShuttle","ミトコンドリア内膜"],
     ["glycerolShuttle","ミトコンドリア外膜"],
@@ -10346,8 +10357,8 @@ function showAtlasImportance() {
     const id = frame.dataset.topicFrame;
     setStudyStars(frame, atlasItemStars(id), id === "gly" ? atlasItemStars("neo") : undefined);
   }
-  positionAtlasStarBackgrounds();
-  document.fonts?.ready.then(positionAtlasStarBackgrounds);
+  positionAtlasRatedLabels();
+  document.fonts?.ready.then(positionAtlasRatedLabels);
 }
 
 function atlasCompoundId(id) {
@@ -12199,7 +12210,7 @@ returnButton.addEventListener("click", () => {
 });
 
 function focusAtlas(route) {
-  positionAtlasStarBackgrounds();
+  positionAtlasRatedLabels();
   clearAtlasPreview();
   const [kind, segment] = route.split("/");
   // Treat bookmarks from the former frame titles as pathway links.
