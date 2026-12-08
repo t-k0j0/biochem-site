@@ -19,7 +19,7 @@ const lectureFigures = {
   "water-hydrophobic-effect": [["asset", "water-amphipathic-assemblies-1"]],
   "protein-folding-side-chains": [["compare", "構造の階層ごとに観察する対象が変わる", ["一次構造", "アミノ酸の並び"], ["二次構造", "主鎖の局所的な並び"], ["三次構造", "一本の鎖全体の形"], ["四次構造", "複数の鎖の配置"]]],
   "protein-secondary-helix": [["asset", "protein-secondary-alpha-1"], ["asset", "protein-secondary-beta-1"]],
-  "gag-core-classes": [["branch", "GAGの結合相手とヒアルロン酸の例外", "グリコサミノグリカン（GAG）", ["コンドロイチン硫酸など", "コアタンパク質と共有結合", "プロテオグリカン"], ["ヒアルロン酸", "コアタンパク質と共有結合せず集合体を支える"]]],
+  "gag-core-classes": [["branch", "GAGの結合相手とヒアルロン酸の例外", "グリコサミノグリカン（GAG）", ["コンドロイチン硫酸など", "コアタンパク質と共有結合", "プロテオグリカン"], ["ヒアルロン酸", "コアタンパク質と共有結合せず集合体を支える"]], ["asset", "review-hyaluronan-1"], ["asset", "review-chondroitin-4-sulfate-1"]],
   "gag-functions": [["branch", "GAGを含む基質が圧縮に抵抗する", "負電荷を持つGAG", ["対イオンと水を保持", "軟骨の基質が膨潤"], ["コラーゲン網が広がりを制限", "変形に対する抵抗"]]],
   "dna-base-sugar-phosphate": [["nucleotide"]],
   "dna-base-pairing": [["asset", "dna-watson-crick-course-2"]],

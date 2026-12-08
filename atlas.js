@@ -1237,7 +1237,7 @@ const atlasSource = "https://github.com/t-k0j0/molecular-illustration-skill/blob
 
 // The map treats an unspecified anomer as the shared course-level pool, and
 // keeps explicitly identified stereoisomers as separate compounds.
-const atlasPool = new Map([["C00668","C00092"],["G10495","C00182"]]);
+const atlasPool = new Map([["C00668","C00092"],["C05345","C00085"],["G10495","C00182"]]);
 
 atlasEdges.push(["fasn-acetyl","chol-hmg","chol",null,
   "M6245 517 L6090 440 V167 H5555",0,0,"HMG-CoA合成",false,

@@ -158,9 +158,9 @@ const names = {
   C00429: "5,6-ジヒドロウラシル", C00446: "ガラクトース1-リン酸", C00455: "ニコチンアミドモノヌクレオチド（NMN）", C00475: "シチジン",
   C00550: "スフィンゴミエリン", C00577: "D-グリセルアルデヒド", C00588: "ホスホコリン", C00620: "α-D-リボース1-リン酸",
   C00631: "2-ホスホグリセリン酸", C00632: "3-ヒドロキシアントラニル酸", C00641: "ジアシルグリセロール", C00655: "XMP",
-  C00668: "α-グルコース6-リン酸", C00681: "リゾホスファチジン酸", C00962: "β-D-ガラクトース", C00984: "α-D-ガラクトース",
+  C00668: "α-D-グルコース6-リン酸", C00681: "リゾホスファチジン酸", C00962: "β-D-ガラクトース", C00984: "α-D-ガラクトース",
   C00836: "スフィンガニン", C00857: "ニコチン酸アデニンジヌクレオチド（NaAD）", C00996: "酸化型シトクロムb₅", C00999: "還元型シトクロムb₅",
-  C01089: "D-β-ヒドロキシ酪酸", C01094: "フルクトース1-リン酸", C01172: "β-グルコース6-リン酸",
+  C01089: "D-β-ヒドロキシ酪酸", C01094: "フルクトース1-リン酸", C01172: "β-D-グルコース6-リン酸",
   C01185: "ニコチン酸モノヌクレオチド（NaMN）", C01205: "(R)-β-アミノイソ酪酸", C01209: "マロニルACP",
   C01236: "6-ホスホグルコノラクトン", C01352: "FADH₂", C02427: "L-ホモシトルリン", C03406: "アルギニノコハク酸",
   C02642: "3-ウレイドプロピオン酸", C02700: "N-ホルミル-L-キヌレニン", C02737: "ホスファチジルセリン", C02934: "3-ケトスフィンガニン", C03227: "3-ヒドロキシ-L-キヌレニン", C03722: "キノリン酸",
@@ -172,6 +172,7 @@ const names = {
   C02411: "グルタコニルCoA", C02939: "イソバレリルCoA", C03069: "3-メチルクロトニルCoA",
   C03231: "3-メチルグルタコニルCoA", C04076: "L-2-アミノアジピン酸6-セミアルデヒド",
   C00407: "L-イソロイシン", C00183: "L-バリン", C00671: "(S)-3-メチル-2-オキソペンタン酸",
+  C00140: "N-アセチル-D-グルコサミン",
   C00141: "3-メチル-2-オキソ酪酸", C15980: "(S)-2-メチルブチリルCoA", C00630: "イソブチリルCoA",
   C03345: "チグリルCoA", C03460: "メタクリリルCoA", C04405: "(2S,3S)-3-ヒドロキシ-2-メチルブチリルCoA",
   C06000: "(S)-3-ヒドロキシイソブチリルCoA", C03344: "2-メチルアセトアセチルCoA",
@@ -1614,7 +1615,7 @@ function zoomable(content, width = 780, { continuous = false } = {}) {
 }
 
 function termName(term) {
-  return names[term.compound] || compoundCatalog[term.compound]?.name || term.label || term.compound;
+  return term.label || names[term.compound] || compoundCatalog[term.compound]?.name || term.compound;
 }
 
 function compoundRoute(id) {
@@ -4186,7 +4187,7 @@ function matrixSynthesisMap(path) {
   }
   return structureBranchFigure(path, [
     ["C00029",420,62,"UDP-Glc"], ["C00167",420,218,"UDP-GlcA"],
-    ["pubchem-24139",184,218,"GlcNAc鎖端"], ["C00043",184,62,"UDP-GlcNAc"],
+    ["C00140",184,218,"GlcNAc鎖端"], ["C00043",184,62,"UDP-GlcNAc"],
     ["literature-1389101",184,386,"HA鎖端・β1→3"],
     ["literature-1389102",184,552,"HA鎖端・β1→4"],
     [null,184,711,"細胞外のヒアルロン酸"],
@@ -6664,7 +6665,7 @@ function gluconeogenesisMap(path) {
       ["C00118", "グリセルアルデヒド3-リン酸（GAP）", aldolaseCarbons.C00118],
       ["C00354", "フルクトース1,6-ビスリン酸", aldolaseCarbons.C00354],
       ["C00085", "フルクトース6-リン酸"],
-      ["C00668", "グルコース6-リン酸（α型）"],
+      ["C00092", "グルコース6-リン酸"],
     ], [
       ["neo-enolase", "エノラーゼ（H₂O付加）"],
       ["neo-pgam", "ホスホグリセリン酸ムターゼ"],
@@ -6687,8 +6688,8 @@ function gluconeogenesisMap(path) {
     glycerolBalance,
     element("h3", "小胞体での脱リン酸化"),
     chain([
-      ["C00668", "グルコース6-リン酸（細胞質）"],
-      ["C00668", "グルコース6-リン酸（小胞体内腔）"],
+      ["C00092", "グルコース6-リン酸（細胞質）"],
+      ["C00092", "グルコース6-リン酸（小胞体内腔）"],
       ["C00031", "グルコース（小胞体内腔）"],
       ["C00031", "グルコース（細胞質）"],
     ], [
@@ -6944,6 +6945,10 @@ function flowFigure(path, indices = path.steps.keys(), { includeLecture = false 
     return major.length ? major : terms;
   };
   const signature = terms => terms.map(term => term.count + ":" + (term.compound || term.label)).sort().join("|");
+  const poolTerms = terms => path.id === "gly"
+    ? terms.map(term => atlasPool.has(term.compound)
+      ? {...term, compound:atlasCompoundId(term.compound)} : term)
+    : terms;
   function compounds(terms, marks) {
     const row = element("div", "", "flow-compounds");
     terms.forEach((term, i) => {
@@ -6969,10 +6974,12 @@ function flowFigure(path, indices = path.steps.keys(), { includeLecture = false 
     if (step.substrates) {
       const reactants = backbone(step.substrates);
       const products = backbone(step.products);
-      const shared = previousProducts && signature(previousProducts) === signature(reactants);
+      const overviewReactants = poolTerms(reactants);
+      const overviewProducts = poolTerms(products);
+      const shared = previousProducts && signature(previousProducts) === signature(overviewReactants);
       if (!shared) {
         if (figure.childElementCount) figure.append(element("hr", "", "flow-break"));
-        compounds(reactants, step.id === "R01068-4" && path.id === "gly" ? aldolaseCarbons : undefined);
+        compounds(overviewReactants, step.id === "R01068-4" && path.id === "gly" ? aldolaseCarbons : undefined);
       }
       const separator = element("div", "", "flow-arrow-row");
       const input = step.substrates.filter(t => !reactants.includes(t));
@@ -6985,8 +6992,8 @@ function flowFigure(path, indices = path.steps.keys(), { includeLecture = false 
       separator.append(cofactorLabels(input, output), flowArrow(step.reversible, input.length, output.length), button);
       figure.append(separator);
       const nextAldolase = path.id === "gly" && path.steps[i + 1]?.id === "R01068-4";
-      compounds(products, aldolase || nextAldolase ? aldolaseCarbons : undefined);
-      previousProducts = products;
+      compounds(overviewProducts, aldolase || nextAldolase ? aldolaseCarbons : undefined);
+      previousProducts = overviewProducts;
     } else {
       const context = element("section", "", "conceptual-step");
       const button = stepButton(i, `(${i + 1}) ${step.title}`, "atlas-text-link");
@@ -8553,6 +8560,9 @@ function stepContent(path, index) {
   const items = [];
   items.push(element("p", path.title + " · " + path.location, "subtle"),
     element("p", flowText(step), "reaction-flow"));
+  if (step.reaction === "R13199") {
+    items.push(element("p", "⇄ は同じ酵素が両方向を触媒することを示す。解糖系ではグルコース6-リン酸から、糖新生ではフルクトース6-リン酸から正味で進む。"));
+  }
   let comparisonView;
   if (step.substrates) items.push(equation(step));
   if (step.id === "trp-acetoacetate") {
@@ -9924,6 +9934,11 @@ function openAdvanced(path, index) {
   const preview = choices ? element("div", "", "mechanism-preview") : null;
   if (preview) preview.append(element("p", "機構図を読み込み中"));
   const view = mechanismView(step, records, true, preview);
+  if (step.id === "R13199-2") {
+    const note = element("p", "遊離のグルコース6-リン酸では、α型とβ型が開環を介して相互変換する。酵母のホスホグルコースイソメラーゼを用いたNMR実験では、α-D-グルコース6-リン酸からβ-D-フルクトース6-リン酸への変換が優先された。");
+    note.append(" ", externalLink("アノマーごとの変換を測定したNMR実験", "https://pubmed.ncbi.nlm.nih.gov/1730590/"));
+    view.content.firstElementChild.after(note);
+  }
   if (path.id === "gly") {
     const review = element("a", "解糖系の連続図と参考文献");
     review.href = "glycolysis-review.html";
@@ -12718,7 +12733,7 @@ let pendingVectorRoute;
 function loadDetailVectors() {
   if (!vectorLoad) {
     const script = document.createElement("script");
-    script.src = "structure-vectors.js?v=balanced-bond-strokes";
+    script.src = "structure-vectors.js?v=anomer-notation";
     vectorLoad = new Promise((resolve,reject) => {
       script.onload = resolve;
       script.onerror = () => {
