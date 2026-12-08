@@ -1,0 +1,32 @@
+.site-copyright {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .25rem .9rem;
+  padding: .5rem .75rem;
+  border-top: 1px solid #d9e2ec;
+  background: #f6f8fa;
+  color: #465a6e;
+  font: .8125rem/1.45 system-ui, sans-serif;
+}
+
+.site-copyright a,
+.copyright-notice a {
+  color: #164e84;
+  text-underline-offset: .14em;
+}
+
+.copyright-notice {
+  max-width: 42rem;
+  margin: clamp(1.5rem, 6vw, 3rem) auto;
+  padding-inline: 1rem;
+  color: #243447;
+  font: 1rem/1.75 system-ui, sans-serif;
+}
+
+.copyright-notice h1 {
+  font-size: 1.5rem;
+  line-height: 1.3;
+}
