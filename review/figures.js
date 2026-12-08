@@ -2,7 +2,7 @@
 
 // Assets are selected by section. Comparisons share a starting condition or a measurement axis.
 const lectureFigures = {
-  "pol2-initiation-switch": [["branch", "開始点で起こる二つの変化", "開始前複合体", ["DNA側", "TFIIHがDNAの開裂を助ける", "鋳型鎖を読み始める"], ["ポリメラーゼ側", "TFIIHのCDK7がCTD Ser5をリン酸化", "初期伸長への移行とキャップ付加"]]],
+  "pol2-initiation-switch": [["branch", "開始点で起こる二つの変化", "開始前複合体", ["DNA側", "TFIIHがDNA二本鎖を開くのを助ける", "鋳型鎖を読み始める"], ["ポリメラーゼ側", "TFIIHのCDK7がCTD Ser5をリン酸化", "初期伸長への移行とキャップ付加"]]],
   "promoter-tata-comparison": [["compare", "TATAボックスを読む因子", ["真核生物の例", "TATA配列にTBPが結合", "基本転写因子とRNAポリメラーゼII"], ["古細菌の例", "TATA配列にTBPが結合", "TFBを介して古細菌のRNAポリメラーゼを配置"]]],
   "cellular-rna-amounts": [["compare", "哺乳類細胞の総RNAを質量で比べる", ["rRNA", "約80〜90％", "リボソームを構成"], ["mRNA", "数％", "タンパク質の設計情報を運ぶ"], ["その他", "tRNAなど", "細胞の条件で割合が変わる"]]],
   "intronic-small-rna": [["branch", "一つの前駆体RNAから二つの産物", "L7aの前駆体RNA", ["エクソン", "連結", "成熟mRNA"], ["U24を含むイントロン", "切り出しと末端加工", "rRNA修飾を案内するsnoRNA"]]],
