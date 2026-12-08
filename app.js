@@ -1568,6 +1568,7 @@ function navigate(fragment, state = null) {
   }
   if (location.hash !== hash) {
     if (visibleMapRoute) saveAtlasCamera();
+    saveStudyProgressView();
     const url = new URL(location.href);
     url.hash = fragment;
     history.pushState({ ...state, studyBackLabel: currentPageLabel() }, "", url);
@@ -11417,6 +11418,7 @@ get("study-progress-groups").addEventListener("click", event => {
   if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   const link = event.target.closest('a[href^="lab.html"]');
   if (!link || (link.target && link.target !== "_self")) return;
+  saveStudyProgressView();
   const from = new URL(location.href);
   from.hash = "";
   try {
@@ -11455,6 +11457,7 @@ function fallbackReturnRoute() {
 
 returnButton.addEventListener("click", () => {
   if (history.state?.studyBackLabel) {
+    saveStudyProgressView();
     history.back();
     return;
   }
@@ -11676,6 +11679,43 @@ const studyProgressPrerequisites = new Map([
 ]);
 let studyProgressRequest;
 let refreshStudyProgress;
+const studyProgressScroll = get("study-progress").querySelector(".study-progress-scroll");
+let studyProgressSaveTimer;
+
+function saveStudyProgressView() {
+  clearTimeout(studyProgressSaveTimer);
+  if (location.hash !== "#progress" || !refreshStudyProgress) return;
+  const studyProgressView = {
+    category: get("study-progress-category").value,
+    status: get("study-progress-status").value,
+    openRanks: [...get("study-progress-groups").children].map(group => group.open),
+    scrollTop: studyProgressScroll.scrollTop,
+  };
+  history.replaceState({ ...history.state, studyProgressView }, "");
+}
+
+function scheduleStudyProgressSave() {
+  clearTimeout(studyProgressSaveTimer);
+  if (location.hash === "#progress") studyProgressSaveTimer = setTimeout(saveStudyProgressView, 300);
+}
+
+function restoreStudyProgressView() {
+  clearTimeout(studyProgressSaveTimer);
+  const view = history.state?.studyProgressView;
+  if (view) {
+    get("study-progress-category").value = view.category;
+    get("study-progress-status").value = view.status;
+    [...get("study-progress-groups").children].forEach((group, index) => {
+      group.open = view.openRanks[index];
+    });
+  }
+  refreshStudyProgress();
+  if (view) requestAnimationFrame(() => {
+    if (location.hash === "#progress") studyProgressScroll.scrollTop = view.scrollTop;
+  });
+}
+
+studyProgressScroll.addEventListener("scroll", scheduleStudyProgressSave, { passive: true });
 
 function orderStudyProgress(items) {
   // rate is expressed as a percentage in importance.json.
@@ -11800,14 +11840,18 @@ function renderStudyProgress(items) {
     get("study-progress-summary").textContent = "全体の学習済み " + completed + " / " + items.length;
     get("study-progress-empty").hidden = Boolean(visible);
   };
-  for (const filter of [category, status]) filter.addEventListener("change", () => refreshStudyProgress());
+  for (const filter of [category, status]) filter.addEventListener("change", () => {
+    refreshStudyProgress();
+    saveStudyProgressView();
+  });
+  for (const { group } of ranks) group.addEventListener("toggle", scheduleStudyProgressSave);
   get("study-progress-filters").hidden = false;
-  refreshStudyProgress();
+  restoreStudyProgressView();
 }
 
 function showStudyProgress() {
   if (refreshStudyProgress) {
-    refreshStudyProgress();
+    restoreStudyProgressView();
     return;
   }
   get("study-progress-summary").textContent = "学習項目を読み込み中";
@@ -12132,6 +12176,7 @@ window.addEventListener("hashchange", routeFromHash);
 window.addEventListener("popstate", routeFromHash);
 window.addEventListener("pagehide", () => {
   if (visibleMapRoute) saveAtlasCamera();
+  saveStudyProgressView();
   // Leave the cached page ready to display the reaction without a stale modal.
   get("dialog").close();
 });
