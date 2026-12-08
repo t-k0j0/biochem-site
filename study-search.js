@@ -413,7 +413,7 @@
   }
 
   function priorityEvidence(rating) {
-    if (!rating?.years) return ["設問単位の出題集計は未確認。講義での位置づけを表示しています。"];
+    if (!rating?.years) return ["設問単位の出題集計は未確認。講義での位置付けを表示する。"];
     const dateRange = `${rating.years[0]}〜${rating.years.at(-1)}年度`;
     const complete = rating.examAuditComplete !== false;
     const rate = rating.rate == null ? "未集計"

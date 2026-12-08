@@ -550,7 +550,7 @@ copyView.addEventListener('click',async()=>{
   copyStatus.textContent='';
   try{
     await navigator.clipboard.writeText(address);
-    copyStatus.textContent='コピーしました';
+    copyStatus.textContent='表示リンクをコピーした';
   }catch{
     const dialog=document.getElementById('view-dialog');
     const url=document.getElementById('view-url');

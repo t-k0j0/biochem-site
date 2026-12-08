@@ -577,7 +577,7 @@ const node = (tag, value, className) => {
 };
 const load = async (file) => {
   const response = await fetch(file, { cache: "no-cache" });
-  if (!response.ok) throw new Error("データを取得できませんでした");
+  if (!response.ok) throw new Error("データを取得できなかった");
   return response.json();
 };
 function importanceLabel(item) {
@@ -659,7 +659,7 @@ function setupLabSearch(methods, lessons, importance) {
       searchResults.append(link);
     }
     if (!matches.length) {
-      const empty = node("p", "一致する手法がありません。");
+      const empty = node("p", "一致する手法がない。");
       empty.setAttribute("role", "status");
       searchResults.append(empty);
     }
@@ -749,7 +749,7 @@ function labContents(methods, importance) {
       setStudyGroupHeading(summary, chapterPanel.querySelectorAll(".lab-list > li"));
       chapters.append(chapterPanel);
     }
-    if (!matches.length) chapters.append(node("p", "該当する手法はありません。"));
+    if (!matches.length) chapters.append(node("p", "該当する手法はない。"));
   }
   lecture.addEventListener("change", refresh);
   tocResults.replaceChildren(filters, chapters);
@@ -788,7 +788,7 @@ function renderLabDocument(methods, byId, importance, referenceView, lessons) {
   heading.append(node("h2", title), filter, guide);
   page.append(heading);
   if (!referenceView) {
-    page.append(node("p", "生化学・栄養学の講義で、原理や使い方を扱った実験・解析手法です。過去問やプール問題での出題を確認した項目には設問番号を付けています。"));
+    page.append(node("p", "生化学・栄養学の講義で原理や使用法を扱った実験・解析手法を掲載する。過去問やプール問題での出題を確認した項目には設問番号を付記する。"));
   }
   const scope = node("p", "", "lab-scope-link");
   scope.append(scopeLink);
@@ -1628,5 +1628,5 @@ Promise.all([
   })
   .catch(error => {
     console.error(error);
-    content.replaceChildren(node("p", "実験手法データを読み込めませんでした。"));
+    content.replaceChildren(node("p", "実験手法データを読み込めなかった。"));
   });

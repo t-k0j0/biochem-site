@@ -654,165 +654,124 @@ function atlasBackbone(ids) {
 }
 
 const mapCofactors = {
-  C00010:["CoA","補酵素A","coenzyme A",
-    "末端の −SH 基の硫黄にアシル基が結合し、アセチルCoAなどとしてアシル基を運びます。"],
-  C00003:["NAD⁺","ニコチンアミドアデニンジヌクレオチド（酸化型）","nicotinamide adenine dinucleotide",
-    "ニコチンアミド環がヒドリド（H⁻、電子2個を伴う水素）を受け取るとNADHになります。"],
-  C00004:["NADH","ニコチンアミドアデニンジヌクレオチド（還元型）","reduced nicotinamide adenine dinucleotide",
-    "NAD⁺が還元された形で、受け取った電子を次の反応に渡します。Hは還元時に付加した水素を表します。"],
-  C00002:["ATP","アデノシン三リン酸","adenosine triphosphate",
-    "アデノシンにリン酸基が3個ついた分子です。末端リン酸基を移す反応や、分解と別の反応を共役させるときに使われます。"],
-  C00075:["UTP","ウリジン三リン酸","uridine triphosphate",
-    "グリコーゲン合成ではグルコース1-リン酸と反応し、UDP-グルコースとピロリン酸を生じます。"],
-  C00125:["Cyt c（酸化型）","シトクロムc（酸化型）","ferricytochrome c",
-    "複合体Ⅲから電子1個を受け取ると、ヘム鉄がFe³⁺からFe²⁺に還元されます。"],
-  C00126:["Cyt c（還元型）","シトクロムc（還元型）","ferrocytochrome c",
-    "複合体Ⅳに電子1個を渡すと、ヘム鉄がFe²⁺からFe³⁺に酸化されます。"],
-  C00008:["ADP","アデノシン二リン酸","adenosine diphosphate",
-    "アデノシンにリン酸基が2個ついた分子です。リン酸基が1個加わるとATPになります。"],
-  C00020:["AMP","アデノシン一リン酸","adenosine monophosphate",
-    "アデノシンにリン酸基が1個ついた分子です。基質をアデニル化する反応では、ATPに由来するAMP部分が一時的に基質に結合します。"],
-  C00044:["GTP","グアノシン三リン酸","guanosine triphosphate",
-    "グアノシンにリン酸基が3個ついた分子です。末端リン酸基の移動に伴ってGDPになります。"],
-  C00035:["GDP","グアノシン二リン酸","guanosine diphosphate",
-    "グアノシンにリン酸基が2個ついた分子です。リン酸基が1個加わるとGTPになります。"],
-  C00016:["FAD","フラビンアデニンジヌクレオチド","flavin adenine dinucleotide",
-    "酸化型のフラビン補酵素です。フラビン環が電子2個とプロトン2個を受け取るとFADH₂になります。"],
-  C01352:["FADH₂","フラビンアデニンジヌクレオチド（還元型）","reduced flavin adenine dinucleotide",
-    "FADが還元された形です。フラビン環が受け取った電子を次の受け手に渡すと、酸化型のFADに戻ります。"],
-  C00009:["Pi","無機リン酸","inorganic phosphate",
-    "Piのiは inorganic（無機）を表します。水溶液中ではpHに応じてH₂PO₄⁻やHPO₄²⁻などの形で存在します。構造式はリン酸の骨格を示しています。"],
-  C00013:["PPi","無機二リン酸（ピロリン酸）","inorganic pyrophosphate",
-    "リン酸基2個が酸素を介して結合しています。加水分解されると無機リン酸（Pi）2分子になります。"],
-  C00001:["H₂O","水","water","加水分解では反応物になり、脱水や酸素の還元では生成物になります。"],
-  C00007:["O₂","酸素分子","molecular oxygen","酸素原子2個からなる分子です。呼吸鎖では最終的に電子を受け取ります。"],
-  C00011:["CO₂","二酸化炭素","carbon dioxide","炭素原子1個と酸素原子2個からなる分子です。脱炭酸反応で放出されます。"],
-  C00288:["HCO₃⁻","炭酸水素イオン","bicarbonate","カルボキシル化などで炭素を供給できます。"],
-  C00006:["NADP⁺","ニコチンアミドアデニンジヌクレオチドリン酸（酸化型）","nicotinamide adenine dinucleotide phosphate",
-    "NAD⁺よりリン酸基が1個多い補酵素です。ヒドリド（H⁻）を受け取るとNADPHになります。"],
-  C00005:["NADPH","ニコチンアミドアデニンジヌクレオチドリン酸（還元型）","reduced nicotinamide adenine dinucleotide phosphate",
-    "NADP⁺の還元型です。脂肪酸合成などの還元反応に電子を供給します。"],
-  C00399:["Q","ユビキノン（酸化型の補酵素Q）","ubiquinone",
-    "膜内で電子を運ぶ分子です。電子2個とプロトン2個を受け取るとQH₂になります。"],
-  C00390:["QH₂","ユビキノール（還元型の補酵素Q）","ubiquinol",
-    "ユビキノン（Q）の還元型です。呼吸鎖の複合体IIIに電子を渡します。"],
-  C00229:["ACP","アシル基運搬タンパク質","acyl carrier protein",
-    "脂肪酸合成では、ホスホパンテテインの末端の −SH 基にアシル基を結びつけて運びます。"],
-  C00342:["還元型Trx","還元型チオレドキシン","reduced thioredoxin",
-    "活性部位のチオール基が電子を渡し、ジスルフィド結合を作ります。"],
-  C00343:["酸化型Trx","酸化型チオレドキシン","oxidized thioredoxin",
-    "活性部位の2つのシステインがジスルフィド結合を作った形です。"],
-  C00272:["BH₄","テトラヒドロビオプテリン","tetrahydrobiopterin","芳香族アミノ酸の水酸化などを助ける補酵素です。"],
-  C00268:["BH₂","ジヒドロビオプテリン","dihydrobiopterin","BH₄の酸化で生じうる形です。還元を経てBH₄に戻ります。"],
-  C00101:["THF","テトラヒドロ葉酸","tetrahydrofolate","炭素1個の単位を一時的に受け取って運ぶ補酵素です。"],
-  C00415:["DHF","ジヒドロ葉酸","dihydrofolate","ジヒドロ葉酸レダクターゼによって還元されるとテトラヒドロ葉酸（THF）になります。"],
-  C00143:["5,10-メチレンTHF","5,10-メチレンテトラヒドロ葉酸","5,10-methylenetetrahydrofolate","メチレン基を運ぶ葉酸誘導体です。"],
+  C00010:["CoA","補酵素A","coenzyme A"],
+  C00003:["NAD⁺","ニコチンアミドアデニンジヌクレオチド（酸化型）","nicotinamide adenine dinucleotide"],
+  C00004:["NADH","ニコチンアミドアデニンジヌクレオチド（還元型）","reduced nicotinamide adenine dinucleotide"],
+  C00002:["ATP","アデノシン三リン酸","adenosine triphosphate"],
+  C00075:["UTP","ウリジン三リン酸","uridine triphosphate"],
+  C00125:["Cyt c（酸化型）","シトクロムc（酸化型）","ferricytochrome c"],
+  C00126:["Cyt c（還元型）","シトクロムc（還元型）","ferrocytochrome c"],
+  C00008:["ADP","アデノシン二リン酸","adenosine diphosphate"],
+  C00020:["AMP","アデノシン一リン酸","adenosine monophosphate"],
+  C00044:["GTP","グアノシン三リン酸","guanosine triphosphate"],
+  C00035:["GDP","グアノシン二リン酸","guanosine diphosphate"],
+  C00016:["FAD","フラビンアデニンジヌクレオチド","flavin adenine dinucleotide"],
+  C01352:["FADH₂","フラビンアデニンジヌクレオチド（還元型）","reduced flavin adenine dinucleotide"],
+  C00009:["Pi","無機リン酸","inorganic phosphate"],
+  C00013:["PPi","無機二リン酸（ピロリン酸）","inorganic pyrophosphate"],
+  C00001:["H₂O","水","water"],
+  C00007:["O₂","酸素分子","molecular oxygen"],
+  C00011:["CO₂","二酸化炭素","carbon dioxide"],
+  C00288:["HCO₃⁻","炭酸水素イオン","bicarbonate"],
+  C00006:["NADP⁺","ニコチンアミドアデニンジヌクレオチドリン酸（酸化型）","nicotinamide adenine dinucleotide phosphate"],
+  C00005:["NADPH","ニコチンアミドアデニンジヌクレオチドリン酸（還元型）","reduced nicotinamide adenine dinucleotide phosphate"],
+  C00399:["Q","ユビキノン（酸化型の補酵素Q）","ubiquinone"],
+  C00390:["QH₂","ユビキノール（還元型の補酵素Q）","ubiquinol"],
+  C00229:["ACP","アシル基運搬タンパク質","acyl carrier protein"],
+  C00342:["還元型Trx","還元型チオレドキシン","reduced thioredoxin"],
+  C00343:["酸化型Trx","酸化型チオレドキシン","oxidized thioredoxin"],
+  C00272:["BH₄","テトラヒドロビオプテリン","tetrahydrobiopterin"],
+  C00268:["BH₂","ジヒドロビオプテリン","dihydrobiopterin"],
+  C00101:["THF","テトラヒドロ葉酸","tetrahydrofolate"],
+  C00415:["DHF","ジヒドロ葉酸","dihydrofolate"],
+  C00143:["5,10-メチレンTHF","5,10-メチレンテトラヒドロ葉酸","5,10-methylenetetrahydrofolate"],
 };
 
 const specificCofactorRoles = {
   "gly/R01061-6": {
-    C00009:"無機リン酸（Pi）が、酵素上の中間体と反応します。このリン酸基は、生成する1,3-ビスホスホグリセリン酸の1位に入ります。",
+    C00009:"無機リン酸（Pi）が、酵素上の中間体と反応する。このリン酸基は、生成する1,3-ビスホスホグリセリン酸の1位に入る。",
   },
   "neo/R00303-4": {
-    C00009:"グルコース6-リン酸を加水分解すると、6位のリン酸基が無機リン酸（Pi）として外れます。",
+    C00009:"グルコース6-リン酸を加水分解すると、6位のリン酸基が無機リン酸（Pi）として外れる。",
   },
   "neo/R00762-3": {
-    C00009:"フルクトース1,6-ビスリン酸を加水分解すると、1位のリン酸基が無機リン酸（Pi）として外れます。",
+    C00009:"フルクトース1,6-ビスリン酸を加水分解すると、1位のリン酸基が無機リン酸（Pi）として外れる。",
   },
   "glycogen/R06050-4": {
-    C00009:"無機リン酸（Pi）がグリコーゲン末端の結合を切る反応に使われ、外れたグルコースに付いてグルコース1-リン酸になります。",
+    C00009:"無機リン酸（Pi）がグリコーゲン末端の結合を切る反応に使われ、外れたグルコースに付いてグルコース1-リン酸になる。",
+  },
+  "ox/concept-1": {
+    C00004:"NADHが複合体Iに電子2個を渡してNAD⁺に戻る。電子は複合体Iを経てユビキノン（Q）に渡る。",
+    C00003:"複合体Iに電子を渡したNADHが酸化され、NAD⁺として再生される。",
+  },
+  "pdh/R00209-1": {
+    C00010:"遊離CoAがピルビン酸の酸化的脱炭酸で生じたアセチル基を受け取り、アセチルCoAになる。",
+  },
+  "isoleucine-valine-degradation/ile-thiolase": {
+    C00010:"遊離CoAを基質にチオラーゼが炭素鎖を切断し、アセチルCoAとプロピオニルCoAが1分子ずつ生じる。",
   },
   "ox/concept-4": {
-    C00007:"酸素は呼吸鎖の最終電子受容体です。複合体IVで電子とプロトンを受け取って水になります。",
-    C00001:"複合体IVで酸素が電子とプロトンを受け取ってできる生成物です。",
+    C00007:"酸素は呼吸鎖の最終電子受容体である。複合体IVで電子とプロトンを受け取って水になる。",
+    C00001:"複合体IVで酸素が電子とプロトンを受け取ってできる生成物である。",
   },
   "ox/concept-3": {
-    C00390:"QH₂は複合体IIIで酸化され、電子を渡します。Qサイクルを経てユビキノン（Q）に戻ります。",
-    C00399:"ユビキノール（QH₂）が酸化されて生じる、酸化型の補酵素Qです。",
+    C00390:"QH₂は複合体IIIで酸化され、電子を渡す。Qサイクルを経てユビキノン（Q）に戻る。",
+    C00399:"ユビキノール（QH₂）が酸化されて生じる、酸化型の補酵素Qである。",
   },
   "gly/R01786-1": {
-    C00002:"ATPが末端のリン酸基をグルコースの6位に渡し、グルコース6-リン酸を作ります。",
-    C00008:"リン酸基をグルコースに1個渡したATPが、ADPになります。",
+    C00002:"ATPが末端のリン酸基をグルコースの6位に渡し、グルコース6-リン酸を作る。",
+    C00008:"リン酸基をグルコースに1個渡したATPが、ADPになる。",
   },
   "gly/R00756-3": {
-    C00002:"ATPが末端のリン酸基をフルクトース6-リン酸の1位に渡し、フルクトース1,6-ビスリン酸を作ります。",
-    C00008:"リン酸基をフルクトース6-リン酸に1個渡したATPが、ADPになります。",
+    C00002:"ATPが末端のリン酸基をフルクトース6-リン酸の1位に渡し、フルクトース1,6-ビスリン酸を作る。",
+    C00008:"リン酸基をフルクトース6-リン酸に1個渡したATPが、ADPになる。",
   },
   "gly/R01512-7": {
-    C00008:"ADPが1,3-ビスホスホグリセリン酸からリン酸基を受け取り、ATPになります。",
-    C00002:"1,3-ビスホスホグリセリン酸のリン酸基がADPに移り、ATPが生じます。",
+    C00008:"ADPが1,3-ビスホスホグリセリン酸からリン酸基を受け取り、ATPになる。",
+    C00002:"1,3-ビスホスホグリセリン酸のリン酸基がADPに移り、ATPが生じる。",
   },
   "gly/R00200-10": {
-    C00008:"ADPがホスホエノールピルビン酸（PEP）からリン酸基を受け取り、ATPになります。",
-    C00002:"ホスホエノールピルビン酸（PEP）のリン酸基がADPに移り、ATPが生じます。",
+    C00008:"ADPがホスホエノールピルビン酸（PEP）からリン酸基を受け取り、ATPになる。",
+    C00002:"ホスホエノールピルビン酸（PEP）のリン酸基がADPに移り、ATPが生じる。",
   },
   "ox/concept-5": {
-    C00009:"ATP合成酵素が無機リン酸（Pi）をADPと結合させます。そのリン酸基は生成したATPの末端に入ります。",
-    C00008:"ADPが無機リン酸と結合する基質です。ATP合成酵素は膜を横切るH⁺の流れを利用して、この反応を進めます。",
-    C00002:"ATP合成酵素がH⁺の流れを利用し、ADPと無機リン酸からATPを作ります。",
+    C00009:"ATP合成酵素が無機リン酸（Pi）をADPと結合させる。そのリン酸基は生成したATPの末端に入る。",
+    C00008:"ADPが無機リン酸と結合する基質である。ATP合成酵素は膜を横切るH⁺の流れを利用して、この反応を進める。",
+    C00002:"ATP合成酵素がH⁺の流れを利用し、ADPと無機リン酸からATPを作る。",
   },
   "beta/R01280-1": {
-    C00002:"ATPが脂肪酸にAMP部分を渡し、アシルAMPを作って脂肪酸を活性化します。このとき二リン酸も外れます。",
-    C00020:"CoAがアシルAMPからアシル基を受け取ると、アシルCoAができ、AMPが放出されます。",
-    C00013:"脂肪酸にATPのAMP部分が移る段階で二リン酸（PPi）が外れます。PPiの加水分解は脂肪酸の活性化を進みやすくします。",
+    C00002:"ATPが脂肪酸にAMP部分を渡し、アシルAMPを作って脂肪酸を活性化する。このとき二リン酸も外れる。",
+    C00020:"CoAがアシルAMPからアシル基を受け取ると、アシルCoAができ、AMPが放出される。",
+    C00013:"脂肪酸にATPのAMP部分が移る段階で二リン酸（PPi）が外れる。PPiの加水分解は脂肪酸の活性化を進みやすくする。",
   },
   "beta/R01279-2": {
-    C00016:"酵素に結合したFADがアシルCoAから電子を受け取り、炭素鎖のα位とβ位の間にtrans二重結合ができます。",
-    C01352:"酵素に結合したFADが還元された形です。次に電子を電子伝達フラボタンパク質（ETF）へ渡し、FADに戻ります。",
+    C00016:"酵素に結合したFADがアシルCoAから電子を受け取り、炭素鎖のα位とβ位の間にtrans二重結合ができる。",
+    C01352:"酵素に結合したFADが還元された形である。次に電子を電子伝達フラボタンパク質（ETF）へ渡し、FADに戻る。",
   },
   tca: {
-    C00024:"アセチルCoAがオキサロ酢酸にアセチル基を渡し、クエン酸を作ります。回路1周あたり1分子を消費します。",
-    C00003:"イソクエン酸、α-ケトグルタル酸、リンゴ酸を酸化する3段階で、それぞれNAD⁺が電子を受け取ります。",
-    C00004:"イソクエン酸、α-ケトグルタル酸、リンゴ酸を酸化する3段階で、NADHが1分子ずつ生じます。",
-    C00009:"サクシニルCoAシンテターゼがADPまたはGDPをリン酸化するときに、無機リン酸を1分子使います。",
-    C00010:"クエン酸合成とコハク酸生成で遊離CoAが1分子ずつ生じます。α-ケトグルタル酸の酸化で1分子を使うため、正味の生成は1分子です。",
+    C00024:"アセチルCoAがオキサロ酢酸にアセチル基を渡し、クエン酸を作る。回路1周あたり1分子を消費する。",
+    C00003:"イソクエン酸、α-ケトグルタル酸、リンゴ酸を酸化する3段階で、それぞれNAD⁺が電子を受け取る。",
+    C00004:"イソクエン酸、α-ケトグルタル酸、リンゴ酸を酸化する3段階で、NADHが1分子ずつ生じる。",
+    C00009:"サクシニルCoAシンテターゼがADPまたはGDPをリン酸化するときに、無機リン酸を1分子使う。",
+    C00010:"クエン酸合成とコハク酸生成で遊離CoAが1分子ずつ生じる。α-ケトグルタル酸の酸化で1分子を使うため、正味の生成は1分子である。",
   },
   "tca/R02164-7": {
-    C00016:"コハク酸デヒドロゲナーゼ（複合体II）に結合したFADが、コハク酸の酸化で電子を受け取ります。コハク酸はフマル酸になります。",
-    C01352:"酵素に結合したFADが一時的に還元された形です。電子は複合体II内の鉄硫黄中心を経てユビキノン（Q）に渡り、QH₂が生じます。",
+    C00016:"コハク酸デヒドロゲナーゼ（複合体II）に結合したFADが、コハク酸の酸化で電子を受け取る。コハク酸はフマル酸になる。",
+    C01352:"酵素に結合したFADが一時的に還元された形である。電子は複合体II内の鉄硫黄中心を経てユビキノン（Q）に渡り、QH₂が生じる。",
   },
   "tca/R00432-6": {
-    C00035:"サクシニルCoAのチオエステル結合に由来するエネルギーを使い、GDPがリン酸化されてGTPになります。",
-    C00044:"GTP型サクシニルCoAシンテターゼが、サクシニルCoAをコハク酸に変えるのと共役してGDPからGTPを作ります。",
+    C00035:"サクシニルCoAのチオエステル結合に由来するエネルギーを使い、GDPがリン酸化されてGTPになる。",
+    C00044:"GTP型サクシニルCoAシンテターゼが、サクシニルCoAをコハク酸に変えるのと共役してGDPからGTPを作る。",
   },
   "tca/tca-scs-atp": {
-    C00008:"ATP型サクシニルCoAシンテターゼが、サクシニルCoAのチオエステル結合に由来するエネルギーを使い、ADPをリン酸化します。",
-    C00002:"ATP型サクシニルCoAシンテターゼが、サクシニルCoAをコハク酸に変えるのと共役してADPからATPを作ります。",
+    C00008:"ATP型サクシニルCoAシンテターゼが、サクシニルCoAのチオエステル結合に由来するエネルギーを使い、ADPをリン酸化する。",
+    C00002:"ATP型サクシニルCoAシンテターゼが、サクシニルCoAをコハク酸に変えるのと共役してADPからATPを作る。",
   },
   "neo/R00431-2": {
-    C00044:"GTPがリン酸基を供給します。オキサロ酢酸の脱炭酸と共役して、ホスホエノールピルビン酸（PEP）ができます。",
-    C00035:"ホスホエノールピルビン酸（PEP）の生成にリン酸基を供給したGTPが、GDPになります。",
+    C00044:"GTPがリン酸基を供給する。オキサロ酢酸の脱炭酸と共役して、ホスホエノールピルビン酸（PEP）ができる。",
+    C00035:"ホスホエノールピルビン酸（PEP）の生成にリン酸基を供給したGTPが、GDPになる。",
   },
 };
-
-function cofactorPairRole(id, side, step) {
-  const reactants = step.substrates || [];
-  const products = step.products || [];
-  const contains = (terms, compound) => terms.some(term => term.compound === compound);
-  for (const [triphosphate,diphosphate] of [["C00002","C00008"],["C00044","C00035"]]) {
-    if (id !== triphosphate && id !== diphosphate) continue;
-    const tri = mapCofactors[triphosphate][0];
-    const di = mapCofactors[diphosphate][0];
-    if (contains(reactants,diphosphate) && contains(products,triphosphate)) {
-      return di+"にリン酸基が加わり、"+tri+"が生じます。";
-    }
-    if (contains(reactants,triphosphate) && contains(products,diphosphate)) {
-      return tri+"の末端リン酸基が外れ、"+di+"になります。";
-    }
-  }
-  if ((id === "C00002" || id === "C00020") && contains(reactants,"C00002") && contains(products,"C00020")) {
-    return "ATPはこの反応でAMPに変わります。";
-  }
-  if (id === "C00016" || id === "C01352") {
-    if (contains(reactants,"C00016") && contains(products,"C01352")) {
-      return "FADは電子を受け取って還元され、FADH₂になります。";
-    }
-    if (contains(reactants,"C01352") && contains(products,"C00016")) {
-      return "FADH₂は電子を渡して酸化され、FADに戻ります。";
-    }
-  }
-  return participantDetails(id)[0] + (side === "input" ? "は図の反応物側に示されています。" : "は図の生成物側に示されています。");
-}
 
 const participantAliases = {"pubchem-5281915":"C00399","pubchem-9962735":"C00390"};
 
@@ -824,121 +783,19 @@ function participantDetails(id) {
     [atlasSideText({compound:id,count:"1"}),termName({compound:id}),record.name];
 }
 
-function cofactorRole(id, side, route, step) {
-  const specificRole = specificCofactorRoles[route]?.[participantAliases[id] || id];
-  if (specificRole) return specificRole;
-  if (id === "C00010") {
-    if (route === "isoleucine-valine-degradation/ile-thiolase") {
-      return "遊離CoA（CoA–SH）が反応に入り、チオラーゼが炭素鎖を切り分けます。もともと基質に付いていたCoAと、加わったCoAがあるので、アセチルCoAとプロピオニルCoAが1分子ずつ生じます。";
-    }
-    if (route === "pdh/R00209-1") {
-      return "遊離CoAが、ピルビン酸の酸化的脱炭酸で生じたアセチル基を受け取り、アセチルCoAになります。";
-    }
-    return side === "input"
-      ? "遊離CoA（CoA–SH）が基質として入り、末端の硫黄でアシル基を受け取ります。"
-      : "アシル基が移動したあと、遊離CoA（CoA–SH）が生成物として放出されます。";
-  }
-  if (route === "ox/concept-1" && (id === "C00003" || id === "C00004")) {
-    return id === "C00004"
-      ? "NADHが複合体Iに電子2個を渡してNAD⁺に戻ります。電子は複合体Iを経てユビキノン（Q）に渡ります。"
-      : "複合体Iに電子を渡したNADHが酸化され、NAD⁺として再生されます。";
-  }
-  if (id === "C00006" || id === "C00005") {
-    const other = id === "C00006" ? "C00005" : "C00006";
-    const oppositeSide = side === "input" ? step.products : step.substrates;
-    if (oppositeSide?.some(term => term.compound === other)) {
-      return (id === "C00006") === (side === "input")
-        ? "NADP⁺が電子を受け取って還元され、NADPHになります。"
-        : "NADPHが電子を渡して酸化され、NADP⁺になります。";
-    }
-  }
-  if (id !== "C00003" && id !== "C00004") return cofactorPairRole(id,side,step);
-  const other = id === "C00003" ? "C00004" : "C00003";
-  const otherSide = side === "input" ? step.products : step.substrates;
-  if (!otherSide?.some(term => term.compound === other)) {
-    return mapCofactors[id][0] + (side === "input" ? "は図の反応物側に示されています。" : "は図の生成物側に示されています。");
-  }
-  const roles = id === "C00003"
-    ? ["NAD⁺は電子を受け取る側で、還元されてNADHになります。", "NADHが電子を渡したあと、NAD⁺として再生されます。"]
-    : ["NADHは電子を渡す側で、酸化されてNAD⁺になります。", "NAD⁺が電子を受け取って還元され、NADHとして生じます。"];
-  return roles[side === "input" ? 0 : 1] + (step?.reversible ? "図の順方向の場合です。逆向きでは受け渡しも逆になります。" : "");
-}
-
-function cofactorStructure(id, details = participantDetails(id)) {
-  const [label,,,description] = details;
-  const record = compoundCatalog[id];
-  const figure = element("figure", "", "cofactor-information");
-  if (atlasMolecularFormulas[id]) {
-    figure.append(molecularFormulaGraphic(atlasMolecularFormulas[id]));
-  } else if (record.image) {
-    const image = element("img", "", "cofactor-structure");
-    image.src = record.image;
-    image.alt = label + "の構造式";
-    figure.append(image);
-    if (record.generic) figure.append(element("p","構造式は可変部分を含む一般構造または部分構造です。","subtle"));
-  } else {
-    figure.append(element("p","構造式は未収録です。","subtle"));
-  }
-  if (description) figure.append(element("figcaption", description));
-  return figure;
-}
-
-function openCofactor(id, side, route) {
-  const details = participantDetails(id);
-  const [label,name,english] = details;
-  const [pathId, slug] = (route || "").split("/");
-  const path = byId.get(pathId);
-  const step = path?.steps.find((record,index) => stepKey(record,index) === slug);
-  const items = [cofactorStructure(id, details)];
-  if (english && english !== name && english !== label) items.unshift(element("p", english, "subtle"));
-  if (step) {
-    const reaction = element("a", step.title);
-    reaction.href = "#" + route;
-    reaction.addEventListener("click", event => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      get("dialog").close();
-      openAtlasReaction(route);
-    });
-    const heading = element("p", side === "input" ? "反応物 · " : "生成物 · ");
-    heading.append(reaction);
-    items.push(element("h3", "この反応での役割"), heading,
-      element("p", cofactorRole(id, side, route, step)));
-    if (step.explanation) items.push(element("p", step.explanation));
-  } else if (path) {
-    const link = element("a",path.title);
-    link.href = "#"+route;
-    const context = element("p", side === "input" ? "経路の反応物 · " : "経路の生成物 · ");
-    context.append(link);
-    items.push(context);
-    const role = specificCofactorRoles[route]?.[id];
-    if (role) items.push(element("h3", "この経路での役割"), element("p", role));
-  }
-  const detailsLink = element("a", "化合物の詳細");
-  detailsLink.href = "#" + compoundRoute(id);
-  items.push(detailsLink);
-  openDialog(label === name ? name : label + "（" + name + "）", ...items);
-}
-
-function bindCofactor(link, id, side, route) {
-  link.setAttribute("aria-haspopup", "dialog");
+function markCofactorLink(link, id, side, route) {
   link.setAttribute("data-cofactor", id);
-  link.setAttribute("data-cofactor-route", route);
+  if (route) link.setAttribute("data-cofactor-route", route);
   link.setAttribute("data-cofactor-side", side);
-  link.addEventListener("click", event => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    openCofactor(id, side, route);
-  });
   return link;
 }
 
 function cofactorLabelTerm(value, id, side, route) {
   const details = route && participantDetails(id);
   if (!details) return {value};
-  const context = route.includes("/") ? "反応" : "経路";
-  return {value,link:bindCofactor(svgElement("a", {href:"#compound/"+id,class:"atlas-cofactor-link",
-    "aria-label":details[0]+"の構造と"+context+"での役割"}), id, side, route)};
+  const link = svgElement("a", {href:"#"+compoundRoute(id), class:"atlas-cofactor-link",
+    "aria-label":details[0]+"の詳細"});
+  return {value, link:markCofactorLink(link, id, side, route)};
 }
 
 function appendAtlasPartners(group,inputs,outputs,junction,tangent,normal,options={}) {
@@ -1505,7 +1362,7 @@ function drawMap() {
     const cofactorRoute = mainCofactorReactions[key];
     if (cofactorRoute) {
       const [side,route] = cofactorRoute;
-      bindCofactor(artwork, compound, side, route);
+      markCofactorLink(artwork, compound, side, route);
     }
     node.append(artwork);
     svg.append(node);
@@ -2268,10 +2125,10 @@ function select(id, lecture = false) {
   if (detailedDiagram?.course.childElementCount) figure.prepend(detailedDiagram.course);
   else if (cycle) figure.prepend(cycle(path));
   const pathNote = {
-    tca: "1周でアセチルCoA 1分子、NAD⁺ 3分子、FAD 1分子、GDPまたはADP 1分子と無機リン酸を使い、CO₂ 2分子、NADH 3分子、FADH₂ 1分子、GTPまたはATP 1分子を生じます。",
-    urea: "尿素の窒素はアンモニアとアスパラギン酸に1つずつ由来します。CPS IとOTCはミトコンドリア基質、ASS1・ASL・アルギナーゼは細胞質で働きます。",
-    "isoleucine-valine-degradation": "イソロイシンは糖原性・ケト原性、バリンは糖原性です。",
-    "leucine-degradation": "ロイシンはケト原性です。",
+    tca: "1周でアセチルCoA 1分子、NAD⁺ 3分子、FAD 1分子、GDPまたはADP 1分子と無機リン酸を使い、CO₂ 2分子、NADH 3分子、FADH₂ 1分子、GTPまたはATP 1分子を生じる。",
+    urea: "尿素の窒素はアンモニアとアスパラギン酸に1つずつ由来する。CPS IとOTCはミトコンドリア基質、ASS1・ASL・アルギナーゼは細胞質で働く。",
+    "isoleucine-valine-degradation": "イソロイシンは糖原性・ケト原性、バリンは糖原性である。",
+    "leucine-degradation": "ロイシンはケト原性である。",
   }[id];
   if (pathNote) figure.prepend(element("p",pathNote,"path-summary"));
   const width = circularPathIds.has(id) ? Math.max(780, Math.min(1050, window.innerWidth - 45)) : 780;
@@ -2835,7 +2692,7 @@ function compoundFigure(compound) {
     if (index+1<rows.length)
       svg.append(svgElement("path",{d:`M14 ${top+rowHeight} H766`,stroke:"#d4d8dc"}));
   });
-  if (!rows.length) tag("この化合物につながる掲載反応はありません。", 390, 70);
+  if (!rows.length) tag("この化合物が関わる掲載反応はない。", 390, 70);
   return { ...zoomable(svg), links };
 }
 
@@ -6952,18 +6809,117 @@ function compoundOverview(id) {
   const [, name, english] = aliases || [];
   const alternateNames = [...new Set([name, english])].filter(value => value && value !== label);
   if (alternateNames.length) section.append(element("p", alternateNames.join(" ／ "), "subtle"));
+  section.append(compoundExplanation(id));
   const card = molecule({compound: id, count: id === "G10495" ? "(n)" : "1"}, undefined, {linked: false});
   for (const span of card.querySelectorAll(":scope > span")) {
     if (span.textContent === label) span.remove();
   }
   section.append(card);
-  if (aliases?.[3]) section.append(element("p", aliases[3]));
   const abbreviations = name === label || !name ? abbreviationDetails(label) : null;
   if (abbreviations) section.append(abbreviations);
+  const roles = compoundReactionNotes(id);
+  if (roles) section.append(roles);
   const protein = proteinStructureReferences.get(id);
   const source = protein ? "https://www.rcsb.org/structure/" + protein[0]
     : record.sourceUrl || (/^[CG]\d{5}$/.test(id) ? "https://www.kegg.jp/entry/" + id : "");
   if (source) section.append(externalLink("構造・化合物情報の出典", source));
+  return section;
+}
+
+function compoundReactionNotes(id) {
+  const roles = Object.entries(specificCofactorRoles)
+    .map(([route, notes]) => [route, notes[participantAliases[id] || id]])
+    .filter(([, note]) => note);
+  if (!roles.length) return null;
+  const details = element("details", "", "compound-reaction-notes");
+  const list = element("ul");
+  for (const [route, note] of roles) {
+    const [pathId, stepId] = route.split("/");
+    const path = byId.get(pathId);
+    const step = stepId && path?.steps.find((item, index) => stepKey(item, index) === stepId);
+    if (!path || (stepId && !step)) continue;
+    const link = element("a", step ? step.title : path.title);
+    link.href = "#" + studyRoute(route);
+    const item = element("li");
+    item.append(link, element("p", note));
+    list.append(item);
+  }
+  if (!list.childElementCount) return null;
+  details.append(element("summary", "反応別の補足"), list);
+  return details;
+}
+
+const compoundIdentities = new Map(compoundIdentityGroups.flatMap(([identity, ...ids]) =>
+  ids.map(id => [id, identity])));
+let compoundReactionIndex;
+
+function indexCompoundReactions() {
+  const uses = new Map();
+  for (const path of data.pathways) {
+    for (const [index, step] of path.steps.entries()) {
+      const left = (step.substrates ?? []).map(term => term.compound).filter(id => compoundRoute(id));
+      const right = (step.products ?? []).map(term => term.compound).filter(id => compoundRoute(id));
+      const cofactors = (step.mechanisms ?? []).flatMap(mechanism => mechanism.cofactors ?? []);
+      const route = stageRoute(path, index);
+      const detail = isLectureReview(path.id, route) ? route + "/reaction" : route;
+      for (const id of new Set([...left, ...right, ...cofactors])) {
+        const role = left.includes(id) ? (right.includes(id) ? "both" : "substrate")
+          : right.includes(id) ? "product" : "cofactor";
+        if (!uses.has(id)) uses.set(id, []);
+        uses.get(id).push({ path, step, detail, left, right, role });
+      }
+    }
+  }
+  return uses;
+}
+
+function compoundContext(id) {
+  compoundReactionIndex ??= indexCompoundReactions();
+  const uses = compoundReactionIndex.get(id) ?? [];
+  const product = uses.find(use => use.role === "product");
+  const substrate = uses.find(use => use.role === "substrate");
+  const examples = [product || substrate || uses[0]];
+  if (product && substrate) examples.push(substrate);
+  if (!examples[0]) return [];
+
+  const intro = use => {
+    const reaction = `[${use.step.title}](${use.detail})`;
+    return use.path.title === use.step.title ? reaction : `${use.path.title}の${reaction}`;
+  };
+  function partners(ids) {
+    const candidates = [...new Set(ids)].filter(other => other !== id);
+    const specific = candidates.filter(other => !commonPartners.has(other));
+    return (specific.length ? specific : candidates).slice(0, 2)
+      .map(other => `[${termName({compound: other})}](${compoundRoute(other)})`).join("・");
+  }
+  return examples.map(use => {
+    const before = intro(use);
+    const direction = use.step.reversible ? "（図示の向き）" : "";
+    if (use.role === "product") {
+      const reactants = partners(use.left);
+      return `${before}${direction}では${reactants ? reactants + "が反応し、" : ""}本化合物が生じる。`;
+    }
+    if (use.role === "substrate") {
+      const products = partners(use.right);
+      return `${before}${direction}では本化合物が基質となり${products ? "、" + products + "が生じる" : ""}。`;
+    }
+    if (use.role === "both") {
+      return `${before}の掲載式では、反応物側と生成物側の両方に示される。`;
+    }
+    return `${before}の機構図では、関連する補因子として扱われる。`;
+  });
+}
+
+function compoundExplanation(id) {
+  const section = element("div", "", "compound-explanation");
+  const [identity, context] = compoundNotes[id] ?? [];
+  const description = identity ?? compoundIdentities.get(id);
+  const roles = context ? [context] : compoundContext(id);
+  for (const text of [description, ...roles].filter(Boolean)) {
+    const p = element("p");
+    appendStudyText(p, text);
+    section.append(p);
+  }
   return section;
 }
 
@@ -8625,7 +8581,7 @@ function stepContent(path, index) {
   }
   const notes = annotationDisclosure();
   if (step.reaction) {
-    notes.append(element("p", "反応式・構造はKEGG登録表記。生理的なプロトン化状態は条件に依存します。照合結果 " + step.audit + "。" + (step.representation || ""), "subtle"));
+    notes.append(element("p", "反応式・構造はKEGG登録表記。生理的なプロトン化状態は条件に依存する。照合結果 " + step.audit + "。" + (step.representation || ""), "subtle"));
     const meta = element("ul", "", "refs");
     const source = element("li");
     source.append(externalLink(`反応式の出典 · KEGG ${step.reaction}`, "https://www.kegg.jp/entry/" + step.reaction));
@@ -8644,7 +8600,7 @@ function stepContent(path, index) {
   } else if (step.substrates) {
     notes.append(element("p", "講義および原著の反応を、公開化合物データベースの構造で表示。照合結果 " + step.audit + "。", "subtle"));
   } else if (!isLectureReview(path.id, stageRoute(path, index))) {
-    notes.append(element("p", "講義の概念図・経路概要。個々の素反応や輸送量は参照スライドに従います。", "subtle"));
+    notes.append(element("p", "講義の概念図・経路概要。個々の素反応や輸送量は参照スライドに従う。", "subtle"));
   }
   if (primarySources[step.title]) {
     const [label, url] = primarySources[step.title];
@@ -9199,11 +9155,11 @@ const glycolysisPanels = [
 let reviewFigure;
 function loadGlycolysisFigure() {
   reviewFigure ??= fetch("glycolysis-review.html").then(async (response) => {
-    if (!response.ok) throw new Error("解糖系の図が見つかりません。");
+    if (!response.ok) throw new Error("解糖系の図が見つからない。");
     const doc = new DOMParser().parseFromString(await response.text(), "text/html");
     const figure = doc.getElementById("figure");
     if (figure?.getAttribute("viewBox") !== `0 0 2400 ${glycolysisReviewHeight}`) {
-      throw new Error("解糖系の図と切り出し位置を照合できませんでした。");
+      throw new Error("解糖系の図と切り出し位置を照合できなかった。");
     }
     return figure;
   }).catch((error) => {
@@ -9517,7 +9473,7 @@ async function search() {
   const methods = best(await loadMethodSearchIndex(), 6);
   if (request !== lastSearch) return;
   if (methods.length) show([...course, ...methods].sort((a, b) => b.score - a.score));
-  if (!matches.childElementCount) matches.append(element("p", "一致する項目がありません。別の用語で検索してください。"));
+  if (!matches.childElementCount) matches.append(element("p", "一致する項目がない。別の用語で検索する。"));
 }
 
 const atlasGroups = [
@@ -11305,7 +11261,6 @@ function updateAtlasTiles() {
     if (mountedAtlasItems.has(node)) continue;
     const item = draw(node);
     if (node.id) item.classList.toggle("is-selected",visibleAtlasCompounds.has(node.id));
-    if (node.id) item.classList.toggle("is-compound-match",atlasWorld.dataset.compoundMatch === node.id);
     if (selection) {
       for (const link of [item,...item.querySelectorAll("[data-paths]")]) {
         if (!link.dataset.paths) continue;
@@ -11484,11 +11439,6 @@ function focusAtlas(route) {
   const pathId = kind;
   atlasPathSelection(byId.has(pathId) ? pathId : undefined);
   const occurrence = kind === "occurrence" && /^\d+$/.test(key || "") ? atlasOccurrences[Number(key)] : undefined;
-  atlasWorld.dataset.compoundMatch = occurrence?.id || "";
-  atlasWorld.querySelectorAll("[data-compound-id]").forEach(node => {
-    node.classList.toggle("is-compound-match",node.dataset.compoundId === occurrence?.id);
-  });
-  get("artboard").querySelector(".atlas-node.is-focused")?.classList.remove("is-focused");
 
   if (history.state?.atlasCamera) {
     atlasZoom.focus(history.state.atlasCamera);
@@ -11496,7 +11446,6 @@ function focusAtlas(route) {
     atlasZoom.focus({left:Math.max(0,occurrence.x-330),top:Math.max(0,occurrence.y-220),width:660});
   } else if (kind === "node" && atlasCore.has(key)) {
     const [, , , x, y] = atlasCore.get(key);
-    get("artboard").querySelector(`[data-compound="${key}"]`).classList.add("is-focused");
     atlasZoom.focus({left:atlasGraph.coreLeft+x-255,top:Math.max(0,y-155),width:510});
   } else {
     const point = (key ? atlasGraph.stepPositions.get(route) : undefined) ||
@@ -11844,7 +11793,7 @@ function showStudyProgress() {
       if (Object.keys(importanceData).length) showStudyProgress();
       else location.reload();
     });
-    get("study-progress-summary").replaceChildren("学習項目を読み込めませんでした。", retry);
+    get("study-progress-summary").replaceChildren("学習項目を読み込めなかった。", retry);
   });
 }
 
@@ -12059,7 +12008,7 @@ function routeFromHash() {
           const retry = element("button","再読み込み");
           retry.type = "button";
           retry.addEventListener("click",() => { get("dialog").close(); routeFromHash(); });
-          openDialog("構造式を読み込めませんでした",retry);
+          openDialog("構造式を読み込めなかった",retry);
         }
       });
     }
