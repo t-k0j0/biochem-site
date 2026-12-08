@@ -57,6 +57,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,#figure-download:f
   #review-navigation{display:grid;gap:8px;padding:4px;max-height:min(36vh,172px);overflow:auto;overscroll-behavior:contain}
 }
 
+#figure-scroll { overflow-x: auto; overflow-anchor: none; }
 #figure { touch-action: none; cursor: grab; }
 #figure:active { cursor: grabbing; }
 #zoom-tools .buttons button { min-height: 44px; min-width: 44px; }

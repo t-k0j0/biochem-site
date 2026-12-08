@@ -1,4 +1,5 @@
 const image=document.getElementById('figure');
+const figureScroll=document.getElementById('figure-scroll');
 const figureWidth=image.viewBox.baseVal.width;
 document.getElementById('figure-download').href=URL.createObjectURL(
   new Blob([new XMLSerializer().serializeToString(image)],{type:'image/svg+xml'})
@@ -83,15 +84,26 @@ let viewReady=false;
 function fitScale(){
   return document.body.clientWidth/figureWidth*100;
 }
-function stepZoom(factor,anchor){
+function scrollToFigure(left,top){
+  figureScroll.scrollLeft=left;
+  window.scrollTo(0,top);
+}
+function panFigure(dx,dy){
+  figureScroll.scrollLeft-=dx;
+  window.scrollBy(0,-dy);
+}
+function stepZoom(factor,anchor,destination){
   const fit=fitScale();
   const next=Math.max(Math.min(10,fit,scale),Math.min(Math.max(250,fit,scale),scale*factor));
-  if(next===scale)return;
+  if(next===scale){
+    panFigure(destination.x-anchor.x,destination.y-anchor.y);
+    return;
+  }
   fitted=false;
-  setScale(next,true,anchor);
+  setScale(next,true,anchor,destination);
   rememberHistoryView();
 }
-function setScale(value,keepCentre=true,anchor){
+function setScale(value,keepCentre=true,anchor,destination){
   if(!figureWidth)return;
   const old=image.getBoundingClientRect();
   const sourcesBefore=keepCentre&&sourceList?.getBoundingClientRect();
@@ -105,14 +117,14 @@ function setScale(value,keepCentre=true,anchor){
   image.style.width=(figureWidth*scale/100)+'px';
   if(keepCentre&&old.width&&old.height){
     const now=image.getBoundingClientRect();
-    const targetX=anchor?x:x+viewport.clientWidth/2-centreX;
-    const targetY=anchor?y:y+viewport.clientHeight/2-centreY;
-    const left=readingSources?0:window.scrollX+now.left+fx*now.width-targetX;
+    const targetX=destination?.x??(anchor?x:x+viewport.clientWidth/2-centreX);
+    const targetY=destination?.y??(anchor?y:y+viewport.clientHeight/2-centreY);
+    const left=readingSources?0:figureScroll.scrollLeft+now.left+fx*now.width-targetX;
     let top=0;
     if(readingSources)top=window.scrollY+sourceList.getBoundingClientRect().top-sourcesBefore.top;
     else if(!anchor?.keepPageTop)top=window.scrollY+now.top+fy*now.height-targetY;
     reserveJumpSpace(top);
-    window.scrollTo(left,top);
+    scrollToFigure(left,top);
   }
   updateSectionActions();
 }
@@ -254,8 +266,8 @@ function currentView(box=image.getBoundingClientRect()){
     const atInlineStage=section===stage&&!returnTargets.has(inset)&&offersArrow(inset,stage);
     const landing=(state.insetOrigin||atInlineStage)&&arrowLanding(inset,stage,box);
     if(landing){
-      const x=Math.max(0,Math.min(viewport.scrollWidth-viewport.clientWidth,landing.x));
-      if(Math.abs(window.scrollX-x)<=2&&Math.abs(window.scrollY-landing.y)<=2)state.arrow={inset,stage};
+      const x=Math.max(0,Math.min(figureScroll.scrollWidth-figureScroll.clientWidth,landing.x));
+      if(Math.abs(figureScroll.scrollLeft-x)<=2&&Math.abs(window.scrollY-landing.y)<=2)state.arrow={inset,stage};
     }
   }
   return state;
@@ -314,7 +326,7 @@ function restoreReadingPoint(state){
     const fraction=item&&Number.isFinite(offset)?Math.max(0,Math.min(1,offset)):0;
     const top=window.scrollY+row.top+fraction*row.height-(item?sectionProbeY:0);
     reserveJumpSpace(top);
-    window.scrollTo(0,top);
+    scrollToFigure(0,top);
     insetOrigin=undefined;
     return;
   }
@@ -334,20 +346,20 @@ function restoreReadingPoint(state){
     anchorY=sectionLandingY;
   }
   const targetY=state.atPageTop?0:window.scrollY+box.top+y*box.height-anchorY;
-  const targetX=window.scrollX+box.left+state.x*box.width-viewport.clientWidth/2;
+  const targetX=figureScroll.scrollLeft+box.left+state.x*box.width-viewport.clientWidth/2;
   reserveJumpSpace(targetY);
-  window.scrollTo(targetX,targetY);
+  scrollToFigure(targetX,targetY);
   insetOrigin=state.insetOrigin;
 }
 function arrowLanding(id,stage,box=image.getBoundingClientRect()){
   const focus=focusPoints.get(id+':'+stage)??focusPoints.get(id);
   const heading=detailPositions.get(id);
   if(!focus||heading===undefined)return;
-  const imageLeft=window.scrollX+box.left;
+  const imageLeft=figureScroll.scrollLeft+box.left;
   const imageTop=window.scrollY+box.top;
   const pointX=imageLeft+focus[0]*box.width;
   const x=pointX-viewport.clientWidth/2;
-  const clampedX=Math.max(0,Math.min(viewport.scrollWidth-viewport.clientWidth,x));
+  const clampedX=Math.max(0,Math.min(figureScroll.scrollWidth-figureScroll.clientWidth,x));
   const clientX=pointX-clampedX;
   const controls=zoomTools.getBoundingClientRect();
   const centreY=viewport.clientHeight/2;
@@ -360,13 +372,13 @@ function arrowLanding(id,stage,box=image.getBoundingClientRect()){
 }
 function scrollToArrow(id,stage,landing){
   reserveJumpSpace(landing.y);
-  window.scrollTo(landing.x,landing.y);
+  scrollToFigure(landing.x,landing.y);
   updateSectionActions();
   // Section actions can change the height of the floating controls after the jump.
   const adjusted=arrowLanding(id,stage);
   if(Math.abs(adjusted.y-landing.y)>1){
     reserveJumpSpace(adjusted.y);
-    window.scrollTo(adjusted.x,adjusted.y);
+    scrollToFigure(adjusted.x,adjusted.y);
     updateSectionActions();
   }
 }
@@ -490,8 +502,8 @@ function jumpTo(id,centre=false,origin){
   fittedHeading=fitted?position:undefined;
   insetOrigin=origin?{...origin,inset:id}:undefined;
   const box=image.getBoundingClientRect();
-  let x=detail===undefined?window.scrollX:0;
-  if(centre)x=window.scrollX+box.left+(box.width-viewport.clientWidth)/2;
+  let x=detail===undefined?figureScroll.scrollLeft:0;
+  if(centre)x=figureScroll.scrollLeft+box.left+(box.width-viewport.clientWidth)/2;
   const y=window.scrollY+box.top+position*box.height-sectionLandingY;
   const landing=origin&&box.width>viewport.clientWidth&&arrowLanding(id,origin.stage,box);
   if(landing){
@@ -499,7 +511,7 @@ function jumpTo(id,centre=false,origin){
     return true;
   }
   reserveJumpSpace(y);
-  window.scrollTo(x,y);
+  scrollToFigure(x,y);
   updateSectionActions();
   return true;
 }
@@ -607,6 +619,7 @@ window.addEventListener('popstate',event=>{
 window.addEventListener('hashchange',()=>{
   if(!historyViews.has(history.state?.reviewEntry))jumpToFragment();
 });
+figureScroll.addEventListener('scroll',rememberHistoryView,{passive:true});
 window.addEventListener('scroll',()=>{
   updateSectionActions();
   rememberHistoryView();
@@ -667,11 +680,8 @@ if(returnButton){
   });
 }
 FigureZoom.gestures(image, {
-  pan: (dx, dy) => window.scrollBy(-dx, -dy),
-  zoom: (factor, from, to) => {
-    stepZoom(factor, from);
-    window.scrollBy(from.x - to.x, from.y - to.y);
-  },
+  pan: panFigure,
+  zoom: stepZoom,
 });
 window.addEventListener('resize',()=>{
   if(!figureWidth)return;

@@ -8,73 +8,110 @@ const FigureZoom = (() => {
 
   // Track pointers without capturing taps on the controls inside the artwork.
   function gestures(surface, { pan, zoom, shouldPan = () => true, zoomWithPlainWheel = false }) {
-    const points = new Map();
-    let start;
+    const touches = new Map();
+    let touchStart;
+    let pointer;
     let nativeGesture;
     let moved = false;
     let suppressUntil = 0;
     const controller = new AbortController();
     const listener = { signal: controller.signal };
+    const point = (event) => ({ x: event.clientX, y: event.clientY });
     const measure = () => {
-      const [first, second] = points.values();
+      const [first, second] = touches.values();
       return second ? {
         x: (first.x + second.x) / 2,
         y: (first.y + second.y) / 2,
         distance: Math.hypot(first.x - second.x, first.y - second.y),
       } : first;
     };
-    function keepPointers(event) {
-      if (!event.isTrusted) return;
-      for (const id of points.keys()) {
-        if (!surface.hasPointerCapture(id)) surface.setPointerCapture(id);
+    function updateTouches(activeTouches) {
+      for (const touch of activeTouches) {
+        if (touches.has(touch.identifier)) touches.set(touch.identifier, point(touch));
       }
+      return measure();
+    }
+    function suppressClick() {
+      suppressUntil = performance.now() + 420;
     }
     surface.addEventListener("dragstart", event => event.preventDefault(), listener);
     surface.addEventListener("selectstart", (event) => {
-      if (points.size) event.preventDefault();
+      if (pointer || touches.size) event.preventDefault();
     }, listener);
     surface.addEventListener("pointerdown", (event) => {
-      if ((event.pointerType !== "touch" && event.button !== 0) || points.size >= 2) return;
-      if (!points.size) {
+      if (event.pointerType === "touch" || event.button !== 0 || pointer || touches.size) return;
+      moved = false;
+      suppressUntil = 0;
+      pointer = { id: event.pointerId, ...point(event) };
+    }, listener);
+    window.addEventListener("pointermove", (event) => {
+      if (pointer?.id !== event.pointerId) return;
+      const next = point(event);
+      const dx = next.x - pointer.x;
+      const dy = next.y - pointer.y;
+      if (!moved && Math.hypot(dx, dy) < 6) return;
+      if (!moved && event.isTrusted) surface.setPointerCapture(event.pointerId);
+      if (!nativeGesture && shouldPan(event)) pan(dx, dy, event);
+      moved = true;
+      Object.assign(pointer, next);
+    }, listener);
+    function endPointer(event) {
+      if (pointer?.id !== event.pointerId) return;
+      pointer = undefined;
+      if (moved) suppressClick();
+    }
+    window.addEventListener("pointerup", endPointer, listener);
+    window.addEventListener("pointercancel", endPointer, listener);
+
+    // A touchmove supplies both finger positions together in viewport coordinates.
+    surface.addEventListener("touchstart", (event) => {
+      if (pointer) return;
+      if (!touches.size) {
+        nativeGesture = undefined;
         moved = false;
         suppressUntil = 0;
       }
-      points.set(event.pointerId, { x: event.clientX, y: event.clientY });
-      start = measure();
-      if (points.size === 2) keepPointers(event);
-    }, listener);
-    window.addEventListener("pointermove", (event) => {
-      if (!points.has(event.pointerId)) return;
-      points.set(event.pointerId, { x: event.clientX, y: event.clientY });
-      const next = measure();
-      if (nativeGesture && points.size < 2) {
-        start = next;
-        return;
+      for (const touch of event.changedTouches) {
+        if (touches.size === 2) break;
+        touches.set(touch.identifier, point(touch));
       }
-      const dx = next.x - start.x;
-      const dy = next.y - start.y;
-      if (next.distance && start.distance) {
-        zoom(next.distance / start.distance, start, next);
+      touchStart = updateTouches(event.touches);
+      if (touches.size === 2) {
+        moved = true;
+        event.preventDefault();
+        suppressClick();
+      }
+    }, { ...listener, passive: false });
+    surface.addEventListener("touchmove", (event) => {
+      if (!touchStart) return;
+      const next = updateTouches(event.touches);
+      const dx = next.x - touchStart.x;
+      const dy = next.y - touchStart.y;
+      if (touches.size === 2) {
+        const factor = next.distance && touchStart.distance ? next.distance / touchStart.distance : 1;
+        zoom(factor, touchStart, next);
       } else {
         if (!moved && Math.hypot(dx, dy) < 6) return;
-        if (!moved) keepPointers(event);
         if (shouldPan(event)) pan(dx, dy, event);
       }
+      event.preventDefault();
       moved = true;
-      start = next;
-    }, listener);
-    function end(event) {
-      if (!points.delete(event.pointerId)) return;
-      if (moved) suppressUntil = performance.now() + 420;
-      start = measure();
+      touchStart = next;
+    }, { ...listener, passive: false });
+    function endTouch(event) {
+      let ended = false;
+      for (const touch of event.changedTouches) ended = touches.delete(touch.identifier) || ended;
+      if (!ended) return;
+      if (moved) suppressClick();
+      touchStart = updateTouches(event.touches);
     }
-    window.addEventListener("pointerup", end, listener);
-    window.addEventListener("pointercancel", end, listener);
+    surface.addEventListener("touchend", endTouch, listener);
+    surface.addEventListener("touchcancel", endTouch, listener);
     window.addEventListener("blur", () => {
-      for (const id of points.keys()) {
-        if (surface.hasPointerCapture(id)) surface.releasePointerCapture(id);
-      }
-      points.clear();
+      if (pointer && surface.hasPointerCapture(pointer.id)) surface.releasePointerCapture(pointer.id);
+      pointer = undefined;
+      touches.clear();
+      touchStart = undefined;
       nativeGesture = undefined;
     }, listener);
 
@@ -84,23 +121,24 @@ const FigureZoom = (() => {
       event.preventDefault();
       const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1;
       const factor = Math.exp(clamp(-event.deltaY * unit * .003, -.35, .35));
-      const point = { x: event.clientX, y: event.clientY };
-      zoom(factor, point, point);
+      const anchor = point(event);
+      zoom(factor, anchor, anchor);
     }, { ...listener, passive: false });
 
-    // Safari also supplies scale changes through GestureEvent, including trackpad pinches.
+    // Safari also sends GestureEvent for trackpad pinches.
     surface.addEventListener("gesturestart", (event) => {
       if (event.defaultPrevented) return;
       event.preventDefault();
+      if (touches.size) return;
       const { left, top, width, height } = surface.getBoundingClientRect();
       nativeGesture = {
         x: event.clientX ?? left + width / 2,
         y: event.clientY ?? top + height / 2,
         scale: 1,
       };
-    }, listener);
+    }, { ...listener, passive: false });
     window.addEventListener("gesturechange", (event) => {
-      if (!nativeGesture) return;
+      if (!nativeGesture || touches.size) return;
       event.preventDefault();
       if (!Number.isFinite(event.scale) || event.scale <= 0) return;
       const next = {
@@ -108,10 +146,8 @@ const FigureZoom = (() => {
         y: event.clientY ?? nativeGesture.y,
         scale: event.scale,
       };
-      if (points.size < 2) {
-        zoom(next.scale / nativeGesture.scale, nativeGesture, next);
-        suppressUntil = performance.now() + 420;
-      }
+      zoom(next.scale / nativeGesture.scale, nativeGesture, next);
+      suppressClick();
       nativeGesture = next;
     }, { ...listener, passive: false });
     window.addEventListener("gestureend", () => { nativeGesture = undefined; }, listener);
@@ -129,17 +165,22 @@ const FigureZoom = (() => {
     let fitted = true;
     let previousWidth = 0;
     let previousHeight = 0;
+    let previousArtworkHeight = 0;
     const reactionScroll = viewport.closest(".advanced-content, .course-mechanism")
       ?.closest(".reaction-content, .lecture-chapter-scroll");
     const pageScroll = continuous ? reactionScroll || viewport.closest(".lecture-chapter-scroll, #detail") : null;
     const fitScale = () => Math.min(viewport.clientWidth / width, 1);
     function resize(value) {
       scale = value;
-      const stageHeight = Math.ceil(height() * scale) + "px";
+      previousArtworkHeight = height();
+      const stageHeight = Math.ceil(previousArtworkHeight * scale) + "px";
       artwork.style.transform = "scale(" + scale + ")";
       stage.style.width = Math.ceil(width * scale) + "px";
       stage.style.height = stageHeight;
-      if (reactionScroll || pageScroll) viewport.style.setProperty("--figure-stage-height", stageHeight);
+      if (pageScroll) viewport.style.setProperty("--figure-stage-height", stageHeight);
+      if (!isAtlas && (!continuous || reactionScroll)) {
+        viewport.style.setProperty("--figure-fit-height", Math.ceil(previousArtworkHeight * fitScale()) + "px");
+      }
     }
     function change(value, from, to = from) {
       if (!viewport.clientWidth) return;
@@ -150,8 +191,14 @@ const FigureZoom = (() => {
       resize(clamp(value, fitScale(), maxScale));
       const rect = artwork.getBoundingClientRect();
       const dy = rect.top + y * scale - to.y;
-      viewport.scrollBy(rect.left + x * scale - to.x, pageScroll ? 0 : dy);
-      if (pageScroll) pageScroll.scrollBy(0, dy);
+      viewport.scrollBy(rect.left + x * scale - to.x, pageScroll && !reactionScroll ? 0 : dy);
+      const outerScroll = pageScroll || reactionScroll;
+      if (outerScroll) {
+        const remaining = artwork.getBoundingClientRect().top + y * scale - to.y;
+        if (Math.abs(remaining) > 1) outerScroll.scrollBy(0, remaining);
+      }
+      previousWidth = viewport.clientWidth;
+      previousHeight = viewport.clientHeight;
     }
     function fit() {
       if (!viewport.clientWidth) return;
@@ -169,6 +216,8 @@ const FigureZoom = (() => {
     }
     const observer = new ResizeObserver(() => {
       if (!viewport.clientWidth) return;
+      if (viewport.clientWidth === previousWidth && viewport.clientHeight === previousHeight &&
+        height() === previousArtworkHeight) return;
       if (fitted) resize(fitScale());
       else {
         const left = viewport.scrollLeft + (previousWidth || viewport.clientWidth) / 2;
@@ -187,11 +236,12 @@ const FigureZoom = (() => {
       zoomWithPlainWheel: isAtlas && !wheelNeedsControl,
       pan: (dx, dy, event) => {
         if (pageScroll) {
-          viewport.scrollBy(-dx, 0);
-          pageScroll.scrollBy(0, -dy);
+          const top = viewport.scrollTop;
+          viewport.scrollBy(-dx, reactionScroll ? -dy : 0);
+          pageScroll.scrollBy(0, top - viewport.scrollTop - dy);
           return;
         }
-        if (reactionScroll && event.pointerType === "touch" && Math.abs(dy) > Math.abs(dx) &&
+        if (reactionScroll && event.type === "touchmove" && Math.abs(dy) > Math.abs(dx) &&
           viewport.scrollHeight <= viewport.clientHeight + 1) {
           reactionScroll.scrollBy(0, -dy);
           return;
