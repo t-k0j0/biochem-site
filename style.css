@@ -250,7 +250,7 @@ h1 { font-size: 1.54rem; font-weight: normal; white-space: nowrap; }
 [data-study-dim~="2"] { --study-star-2-opacity: .45; }
 [data-study-dim~="1"] { --study-star-1-opacity: .45; }
 [data-study-stars]:not(.lab-method, .path-scroll),
-.lab-method[data-study-stars] > :not(.lab-method-note),
+.lab-method[data-study-stars] > :not(.lab-method-note, .study-related),
 .path-scroll[data-study-stars] > :not(.study-related) {
   opacity: var(--study-item-opacity);
 }

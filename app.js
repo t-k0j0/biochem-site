@@ -252,7 +252,7 @@ const stepZooms = [];
 let stepOrigin;
 let currentReaction = "";
 let importanceData = {};
-const { setStudyStars, setupPriorityFilters, copyPriorityGuide, showCoreCoverage } = window.studySearch;
+const { setStudyStars, setStudyGroupHeading, setupPriorityFilters, copyPriorityGuide, showCoreCoverage } = window.studySearch;
 setupPriorityFilters();
 copyPriorityGuide(get("atlas-guide").querySelector("[data-study-guide-content]"));
 fetch("importance.json?v=2026-exam-focus-supplement-priority-amine-priority").then((response) => response.ok ? response.json() : {})
@@ -9126,6 +9126,9 @@ function showAtlasImportance() {
     headingItems.get(item).push(stars);
   }
   for (const [item, stars] of headingItems) setStudyStars(item, ...stars);
+  for (const group of get("diagram").querySelectorAll(".atlas-related")) {
+    setStudyGroupHeading(group.querySelector(".atlas-related-heading"), group.querySelectorAll(".atlas-related-item"));
+  }
   for (const item of get("diagram").querySelectorAll("[data-atlas-study-paths]")) {
     setStudyStars(item, ...item.dataset.atlasStudyPaths.split(" ").map(atlasItemStars));
   }
@@ -11101,7 +11104,9 @@ function lectureReviewGroup(title, chapters) {
     item.append(link);
     list.append(item);
   }
-  group.append(element("h3", title), list);
+  const heading = element("h3", title);
+  setStudyGroupHeading(heading, list.children);
+  group.append(heading, list);
   return group;
 }
 
@@ -11160,7 +11165,10 @@ function renderAtlasSupplements(pathId, focusHeading = true) {
         row.append(link(supplementTitle(entry), "advanced/" + entry.id, supplementStars(entry)));
         rows.append(row);
       }
-      if (rows.childElementCount) content.append(element("h3",groupName),rows);
+      if (!rows.childElementCount) continue;
+      const groupHeading = element("h3", groupName);
+      setStudyGroupHeading(groupHeading, rows.querySelectorAll("a"));
+      content.append(groupHeading, rows);
     }
   }
   if (focusHeading) {

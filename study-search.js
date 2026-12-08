@@ -231,6 +231,12 @@
     }
   }
 
+  function setStudyGroupHeading(heading, items) {
+    const ratings = Array.from(items, item => item.dataset.studyStars);
+    const stars = ratings.every(Boolean) ? ratings.flatMap(rating => rating.split(" ").map(Number)) : [];
+    setStudyStars(heading, ...stars);
+  }
+
   function showCoreCoverage({ main, retake }) {
     const range = exams => {
       const percentages = exams.map(({ covered, total }) => covered * 100 / total);
@@ -350,6 +356,12 @@
       badge.textContent = `★${stars}`;
       badge.setAttribute("aria-label", `学習優先度 ${stars}つ星`);
     }
+    const sections = root.matches?.(".study-related") ? [root] : root.querySelectorAll(".study-related");
+    for (const section of sections) {
+      setStudyGroupHeading(section.firstElementChild, section.querySelectorAll("li"));
+      const more = section.querySelector(":scope > details");
+      if (more) setStudyGroupHeading(more.querySelector("summary"), more.querySelectorAll("li"));
+    }
   }
 
   function relatedStudySection(links, ratings, headingLevel = "h3") {
@@ -420,6 +432,7 @@
   }
   window.studySearch = {
     tokens, makeRecord, score, labRecord, labExamEvidence, labNotes, labMethodScope, labMethodUrl, priorityEvidence,
-    relatedStudySection, updateRelatedPriorities, setStudyStars, setupPriorityFilters, copyPriorityGuide, showCoreCoverage,
+    relatedStudySection, updateRelatedPriorities, setStudyStars, setStudyGroupHeading,
+    setupPriorityFilters, copyPriorityGuide, showCoreCoverage,
   };
 })();

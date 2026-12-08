@@ -692,6 +692,7 @@ function setupLabSearch(methods, lessons, importance) {
 }
 
 function labContents(methods, importance) {
+  const { setStudyGroupHeading } = window.studySearch;
   const lecture = node("select", "", "lab-lecture-filter");
   lecture.append(new Option("すべての出典", ""));
   const labels = new Map(methods.map(method => [method.source.doc ?? 0,
@@ -740,9 +741,12 @@ function labContents(methods, importance) {
           if (badge) entry.append(badge);
           list.append(entry);
         }
-        section.append(node("h3", topic), list);
+        const topicHeading = node("h3", topic);
+        setStudyGroupHeading(topicHeading, list.children);
+        section.append(topicHeading, list);
         chapterPanel.append(section);
       }
+      setStudyGroupHeading(summary, chapterPanel.querySelectorAll(".lab-list > li"));
       chapters.append(chapterPanel);
     }
     if (!matches.length) chapters.append(node("p", "該当する手法はありません。"));
@@ -767,7 +771,7 @@ function closeLabToc() {
 }
 
 function renderLabDocument(methods, byId, importance, referenceView, lessons) {
-  const { labNotes } = window.studySearch;
+  const { labNotes, setStudyGroupHeading } = window.studySearch;
   const title = referenceView ? "講義の研究例・補足" : "実験手法";
   const label = referenceView ? "実験手法に戻る" : "講義の研究例・補足を見る";
   document.title = title + "｜生化学";
@@ -792,10 +796,12 @@ function renderLabDocument(methods, byId, importance, referenceView, lessons) {
   for (const [chapter, topics] of groupLabMethods(methods)) {
     if (!topics.size) continue;
     const section = node("section", "", "lab-document-chapter");
-    section.append(node("h3", chapter));
+    const chapterHeading = node("h3", chapter);
+    section.append(chapterHeading);
     for (const [topic, entries] of topics) {
       const group = node("section", "", "lab-document-topic");
-      group.append(node("h4", topic));
+      const topicHeading = node("h4", topic);
+      group.append(topicHeading);
       for (const method of entries) {
         const article = renderLabMethod(method, byId, importance, referenceView, lessons[method.id]);
         for (const [noteId, parentId] of Object.entries(labNotes)) {
@@ -809,8 +815,10 @@ function renderLabDocument(methods, byId, importance, referenceView, lessons) {
         }
         group.append(article);
       }
+      setStudyGroupHeading(topicHeading, group.querySelectorAll(".lab-method"));
       section.append(group);
     }
+    setStudyGroupHeading(chapterHeading, section.querySelectorAll(".lab-method"));
     page.append(section);
   }
   content.replaceChildren(page);
