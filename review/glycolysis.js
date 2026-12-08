@@ -3,11 +3,6 @@ const figureWidth=image.viewBox.baseVal.width;
 document.getElementById('figure-download').href=URL.createObjectURL(
   new Blob([new XMLSerializer().serializeToString(image)],{type:'image/svg+xml'})
 );
-const slider=document.getElementById('zoom');
-const zoomOut=document.getElementById('zoom-out');
-const zoomIn=document.getElementById('zoom-in');
-const percent=document.getElementById('percent');
-const zoomStatus=document.getElementById('zoom-status');
 const jump=document.getElementById('review-jump');
 const returnButton=document.getElementById('review-return');
 const nextButton=document.getElementById('review-next');
@@ -84,31 +79,17 @@ let fittedReading;
 let fittedHeading;
 let manualReading;
 let readingWidth=window.innerWidth,readingHeight=window.innerHeight;
-const sliderSteps=Number(slider.max);
-let rangeMin=10,rangeMax=250;
+let viewReady=false;
 function fitScale(){
   return document.body.clientWidth/figureWidth*100;
 }
-function updateRange(){
-  const fit=fitScale();
-  rangeMin=Math.min(10,fit,scale);
-  rangeMax=Math.max(250,fit,scale);
-  // Equal movements represent equal zoom ratios, including near fit-to-width.
-  slider.value=Math.round(sliderSteps*Math.log(scale/rangeMin)/Math.log(rangeMax/rangeMin));
-  zoomOut.setAttribute('aria-disabled',String(scale<=rangeMin));
-  zoomIn.setAttribute('aria-disabled',String(scale>=rangeMax));
-}
-function zoomAt(position){
-  return rangeMin*Math.pow(rangeMax/rangeMin,position/sliderSteps);
-}
 function stepZoom(factor,anchor){
-  const next=Math.max(rangeMin,Math.min(rangeMax,scale*factor));
+  const fit=fitScale();
+  const next=Math.max(Math.min(10,fit,scale),Math.min(Math.max(250,fit,scale),scale*factor));
   if(next===scale)return;
-  if(anchor){
-    fitted=false;
-    setScale(next,true,anchor);
-    rememberHistoryView();
-  }else setButtonZoom(next);
+  fitted=false;
+  setScale(next,true,anchor);
+  rememberHistoryView();
 }
 function setScale(value,keepCentre=true,anchor){
   if(!figureWidth)return;
@@ -122,10 +103,6 @@ function setScale(value,keepCentre=true,anchor){
   const fx=(x-old.left)/old.width,fy=anchor?.fractionY??(y-old.top)/old.height;
   scale=value;
   image.style.width=(figureWidth*scale/100)+'px';
-  updateRange();
-  const label=scale.toLocaleString('ja-JP',{maximumSignificantDigits:4})+'%';
-  slider.setAttribute('aria-valuetext',label);
-  percent.value=label;
   if(keepCentre&&old.width&&old.height){
     const now=image.getBoundingClientRect();
     const targetX=anchor?x:x+viewport.clientWidth/2-centreX;
@@ -285,7 +262,7 @@ function currentView(box=image.getBoundingClientRect()){
 }
 function savePosition(){
   // A measurable image can appear before the saved view has been restored.
-  if(slider.disabled)return;
+  if(!viewReady)return;
   const state=currentView();
   if(!state)return;
   cacheHistoryView(history.state?.reviewEntry,state);
@@ -307,7 +284,7 @@ function readPosition(key=positionKey){
   return null;
 }
 function ready(){
-  slider.disabled=false;
+  viewReady=true;
   copyView.disabled=false;
   const navigation=performance.getEntriesByType('navigation')[0];
   const returning=navigation?.type==='reload'||navigation?.type==='back_forward';
@@ -685,12 +662,6 @@ if(returnButton){
     openStageInset(id);
   });
 }
-slider.addEventListener('input',()=>setReadingScale(zoomAt(slider.valueAsNumber)));
-for(const [button,factor] of [[zoomOut,1/1.1],[zoomIn,1.1]]){
-  button.addEventListener('click',()=>{
-    if(button.getAttribute('aria-disabled')==='false')stepZoom(factor);
-  });
-}
 FigureZoom.gestures(image, {
   pan: (dx, dy) => window.scrollBy(-dx, -dy),
   zoom: (factor, from, to) => {
@@ -698,45 +669,6 @@ FigureZoom.gestures(image, {
     window.scrollBy(from.x - to.x, from.y - to.y);
   },
 });
-const original = document.createElement("button");
-original.type = "button";
-original.textContent = "原寸";
-original.addEventListener("click", () => setReadingScale(100));
-zoomIn.parentElement.append(original);
-function setReadingScale(value,fitToWidth=false){
-  if(!figureWidth)return;
-  const box=image.getBoundingClientRect();
-  const focusedArrow=!fitToWidth&&currentView(box)?.arrow;
-  fitted=fitToWidth;
-  if(focusedArrow){
-    const {inset,stage}=focusedArrow;
-    setScale(value,false);
-    scrollToArrow(inset,stage,arrowLanding(inset,stage));
-    rememberHistoryView();
-    return;
-  }
-  if(window.scrollY===0){
-    fittedHeading=undefined;
-    const panned=window.scrollX>0;
-    setScale(value,panned,{keepPageTop:true});
-    rememberHistoryView();
-    return;
-  }
-  const section=sectionAtTop(box);
-  const heading=headingAtLanding(box,section)?.position;
-  fittedHeading=fitToWidth?heading:undefined;
-  const readingAnchor=heading!==undefined?{y:sectionLandingY,fractionY:heading}:
-    box.top<=sectionProbeY&&box.bottom>sectionProbeY?{y:sectionProbeY}:undefined;
-  setScale(value,true,readingAnchor);
-  rememberHistoryView();
-}
-function setButtonZoom(value,fitToWidth=false){
-  if(!figureWidth)return;
-  setReadingScale(value,fitToWidth);
-  zoomStatus.textContent='図の拡大率 '+percent.value;
-}
-document.getElementById('fit').onclick=()=>setButtonZoom(fitScale(),true);
-document.getElementById('full').onclick=()=>setButtonZoom(100);
 window.addEventListener('resize',()=>{
   if(!figureWidth)return;
   const resized=window.innerWidth!==readingWidth||window.innerHeight!==readingHeight;
@@ -753,7 +685,6 @@ window.addEventListener('resize',()=>{
     }
   }
   else{
-    updateRange();
     if(resized&&manualReading&&!restoreArrow(manualReading.arrow,manualReading.insetOrigin)){
       restoreReadingPoint({...manualReading,insetOrigin});
     }

@@ -1,17 +1,13 @@
-@font-face {
-  font-family: "Chemistry Japanese";
-  src: local("MS-PGothic"), local("MS PGothic");
-  unicode-range: U+0030-0039, U+00B2-00B3, U+00B9, U+2070, U+2074-2079, U+2080-2089, U+2E80-2FFF, U+3000-30FF, U+31F0-31FF, U+3400-9FFF, U+F900-FAFF, U+FF00-FFEF;
-}
-
 :root {
   color-scheme: light;
-  font-family: "Chemistry Japanese", "MS PGothic", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  font-family: var(--study-japanese-font);
   color: #171a1f;
   background: #fff;
   --line: #d4d8dc;
   --link: #154b82;
   --muted: #4b535d;
+  --star-5-background: #f5d9d9;
+  --star-5-color: #7e2929;
 }
 * { box-sizing: border-box; }
 body { margin: 0; }
@@ -78,42 +74,6 @@ h1 { font-size: 1.54rem; font-weight: normal; white-space: nowrap; }
 }
 :is(.atlas-header .site-nav, .reaction-tabs) a:hover { background: #e7e7e7; }
 .atlas-header :is(a, button, input):focus-visible { outline-offset: -2px; }
-.atlas-navigation { display: flex; flex-wrap: wrap; gap: .15rem; }
-.atlas-navigation > a, .atlas-navigation summary {
-  display: inline-flex;
-  align-items: center;
-  min-height: 42px;
-  padding: .35rem .6rem;
-  border-radius: .5rem;
-  font-size: .86rem;
-  font-weight: 600;
-  text-decoration: none;
-}
-.atlas-navigation > a:hover, .atlas-navigation summary:hover { background: #e4edf7; }
-.atlas-navigation summary { color: var(--link); cursor: pointer; }
-.atlas-navigation summary::after { content: "▾"; margin-inline-start: .25rem; }
-.atlas-navigation details[open] > summary { background: #e4edf7; }
-.atlas-menu {
-  position: absolute;
-  z-index: 5;
-  width: min(calc(100% - 1.4rem), 24rem);
-  max-height: min(55dvh, 27rem);
-  overflow: auto;
-  inset: 100% auto auto clamp(.4rem, 2vw, 1.5rem);
-  margin: 0;
-  padding: .45rem .7rem;
-  border: 1px solid var(--line);
-  border-radius: .55rem;
-  background: white;
-  box-shadow: 0 6px 18px #0002;
-  list-style: none;
-}
-.atlas-menu li { display: flex; align-items: center; gap: .55rem; }
-.atlas-menu a { display: inline-flex; align-items: center; min-height: 44px; }
-#atlas-topic-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .15rem .55rem; }
-#atlas-topic-list a { width: 100%; padding-inline: .5rem; }
-#atlas-topic-list .atlas-star { flex: none; }
-#atlas-topic-list a:hover { background: #e4edf7; }
 .atlas-header .toolbar {
   justify-self: end;
   width: min(100%, 31rem);
@@ -361,9 +321,21 @@ h1 { font-size: 1.54rem; font-weight: normal; white-space: nowrap; }
 [data-atlas-group="regulation"] { --atlas-frame-fill: #f4f4f3; --atlas-frame-border: #81898b; }
 .atlas-heading { fill: #293e4e; font-size: 21px; font-weight: 700; }
 .atlas-heading-stars { fill: #684508; font-size: 18px; font-weight: 700; }
+.atlas-frame-label {
+  fill: var(--link);
+  text-decoration: underline;
+  pointer-events: bounding-box;
+  cursor: pointer;
+}
+.atlas-frame-link:is(:hover,:focus-visible) .atlas-frame-label {
+  text-decoration-thickness: 2px;
+}
+.atlas-star-background { fill: var(--star-5-background); pointer-events: none; }
+.atlas-heading-stars[data-stars="5"] { fill: var(--star-5-color); }
 .atlas-urea-nitrogen { fill: #293e4e; font-size: 16px; font-weight: 700; }
 a .atlas-urea-nitrogen { fill: var(--link); text-decoration: underline; pointer-events: auto; }
-.atlas-molecular-formula { fill: #20262c; font-size: 24px; }
+.molecular-formula-graphic { fill: #20262c; max-width: 100%; }
+.chemistry-label-underline { fill: none; stroke: var(--link); stroke-width: .7; }
 .atlas-carrier-name { fill: #20262c; font-size: 18px; }
 .atlas-node { pointer-events: none; }
 .atlas-node.is-focused .atlas-compound-target { fill: #ffefb2; stroke: #aa7420; stroke-width: 1.7; }
@@ -386,16 +358,19 @@ a .atlas-urea-nitrogen { fill: var(--link); text-decoration: underline; pointer-
   font-weight: 700;
 }
 .atlas-related-item { display: inline-flex; align-items: center; gap: 4px; }
-.atlas-related-stacked { translate: -100% 0; flex-direction: column; align-items: flex-end; gap: 2px; }
+.atlas-related-stacked { translate: -100% 0; flex-direction: column; align-items: flex-end; gap: 5px; }
+.atlas-related[data-related-to="neo"] { display: grid; grid-template-columns: auto max-content; gap: 5px 7px; }
+.atlas-related[data-related-to="neo"] .atlas-related-heading { font-size: 15px; grid-row: span 2; }
+.atlas-related[data-related-to="neo"] .atlas-link { font-size: 16px; padding-inline: 0; }
 .atlas-related[data-related-to="urea"] { display: grid; grid-template-columns: auto repeat(2,max-content); gap: 3px 16px; }
 .atlas-related[data-related-to="urea"] .atlas-related-heading { grid-row: span 2; }
-.atlas-related[data-related-to="control"] { display: grid; grid-template-columns: auto repeat(3,max-content); gap: 3px 12px; }
+.atlas-related[data-related-to="control"] { display: grid; grid-template-columns: auto repeat(3,max-content); gap: 5px 12px; }
 .atlas-related[data-related-to="control"] .atlas-related-heading { grid-row: span 3; }
 .atlas-related[data-related-to="control"] .atlas-link { font-size: 16px; line-height: 1.25; padding-block: 0; }
 .atlas-related[data-related-to="control"] .atlas-star { line-height: 1.25; padding-block: 1px; }
 .atlas-related[data-related-to="ox"] { width: 1060px; justify-content: flex-end; }
-.atlas-related .atlas-link { pointer-events: auto; white-space: nowrap; }
-.atlas-related .atlas-star { font-size: 14px; }
+.atlas-related .atlas-link { pointer-events: auto; white-space: nowrap; line-height: 1.25; padding-block: 0; }
+.atlas-related .atlas-star { font-size: 14px; line-height: 1.25; }
 .atlas-related .atlas-star:empty { display: none; }
 .atlas-star {
   flex: none;
@@ -408,17 +383,11 @@ a .atlas-urea-nitrogen { fill: var(--link); text-decoration: underline; pointer-
   text-decoration: none;
 }
 .atlas-star:hover { background: #ffe69c; }
-#atlas-priority-list .atlas-star { font-size: .86rem; }
-.map-footer {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: .55rem;
-  padding: 5px clamp(.4rem, 2vw, 1.5rem) max(5px, env(safe-area-inset-bottom));
-  border-top: 1px solid #e1e8ef;
-  background: #fcfdff;
+.atlas-star[data-stars="5"], .lecture-priority[data-stars="5"] {
+  background: var(--star-5-background);
+  color: var(--star-5-color);
 }
+.map-footer { position: relative; }
 #atlas-reaction-context {
   position: absolute;
   z-index: 2;
@@ -441,38 +410,6 @@ a .atlas-urea-nitrogen { fill: var(--link); text-decoration: underline; pointer-
 .cofactor-edge.is-in-context > rect { fill: #edf4fc; stroke: #6f95ba; }
 .cofactor-edge.is-in-context > path[marker-end] { stroke: var(--link); stroke-width: 2.35; }
 .cofactor-edge.is-in-context .cofactor-label { fill: var(--link); stroke: #edf4fc; text-decoration: underline; text-underline-offset: 3px; }
-.figure-controls.map-zoom-controls {
-  gap: .25rem;
-  max-width: 100%;
-  padding: 3px;
-  border: 1px solid #dbe5f0;
-  border-radius: .9rem;
-  background: #f0f5fa;
-  font: 600 .82rem -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
-  color: #1d3f62;
-}
-.map-scale-controls, .map-scale-presets { display: flex; align-items: center; }
-.map-scale-controls { border-radius: .65rem; background: #fff; }
-#map-controls input[type="range"] {
-  inline-size: clamp(7rem, 16vw, 13rem);
-  margin-inline: .35rem;
-  accent-color: var(--link);
-}
-.map-scale-presets { gap: .1rem; }
-.map-zoom-controls button {
-  min-inline-size: 44px;
-  min-block-size: 44px;
-  border: 0;
-  border-radius: .65rem;
-  padding: 0 .48rem;
-  background: transparent;
-  white-space: nowrap;
-}
-.map-zoom-controls button:hover { background: #e0ebf7; }
-.map-zoom-controls button:active { background: #cfdff0; }
-.map-zoom-controls .map-scale-controls button { padding: 0; font-size: 1.2rem; }
-.map-zoom-controls output { min-inline-size: 2.8rem; font-weight: 700; }
-.zoom-controls { display: flex; align-items: center; gap: 4px; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; white-space: nowrap; clip-path: inset(50%); }
 
 .path-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 15px; padding: 12px 25px; border-bottom: 1px solid var(--line); }
@@ -491,8 +428,66 @@ a .atlas-urea-nitrogen { fill: var(--link); text-decoration: underline; pointer-
 .page-return button:hover { background: #edf4fc; }
 .path-summary { flex-basis: 100%; line-height: 1.6; color: #393f46; max-width: 88ch; }
 .path-scroll { min-height: 0; overflow: auto; flex: 1; }
+.pathway-introduction, .pathway-explanation-detail {
+  width: min(calc(100% - 2rem), 60rem);
+  margin: .9rem auto;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.pathway-introduction {
+  border-inline-start: 3px solid #476e96;
+  background: #f2f7fc;
+  padding: .7rem 1rem;
+}
+.pathway-introduction dt { font-weight: 700; }
+.pathway-introduction dt:not(:first-child) { margin-block-start: .45rem; }
+.pathway-introduction dd { margin: 0; }
+.pathway-introduction a { text-underline-offset: .15em; }
+.pathway-explanation-detail summary { width: fit-content; color: var(--link); cursor: pointer; }
+.pathway-explanation-detail p { margin-block: .5rem 0; }
+.pathway-stage-select {
+  display: block;
+  max-width: min(calc(100% - 2rem), 350px);
+  margin: .9rem max(1rem, calc((100% - 60rem) / 2));
+}
+.pathway-overview { max-width: 840px; margin: 0 auto; padding: .75rem 25px 2rem; line-height: 1.8; }
+.pathway-overview .pathway-introduction { width: 100%; margin-block: 0 .75rem; }
+.pathway-overview-flow { padding: .65rem 1rem; border-inline-start: 3px solid var(--link); background: #f0f6fb; }
+.pathway-overview :is(h3,ul) { margin-block: .65rem .4rem; }
+#detail:has(> .path-scroll:not(.lecture-chapter-scroll)) { display: block; overflow: auto; }
+#detail > .path-scroll:not(.lecture-chapter-scroll) { overflow: visible; }
 .lecture-reading { padding: clamp(1rem, 3vw, 2rem); }
 #lecture-review { background: #f4f7fa; }
+#study-progress { background: #f4f7fa; }
+.study-progress-content { max-width: 66rem; margin-inline: auto; padding: 1.2rem clamp(.75rem, 3vw, 2rem) 2rem; }
+.study-progress-content > p { margin-top: .55rem; color: var(--muted); }
+.study-progress-filters { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-block: 1rem; }
+.study-progress-filters label { display: flex; align-items: center; gap: .4rem; }
+.study-progress-rank { margin-block: .65rem; border: 1px solid var(--line); border-radius: .6rem; background: #fff; }
+.study-progress-rank > summary { cursor: pointer; padding: .8rem 1rem; }
+.study-progress-rank .lecture-priority { margin-inline-end: .65rem; }
+.study-progress-bar {
+  display: block;
+  width: 100%;
+  height: .45rem;
+  margin-block-start: .55rem;
+  appearance: none;
+  border: 0;
+  border-radius: .25rem;
+  overflow: hidden;
+  background: #e1e7ee;
+  accent-color: var(--link);
+}
+.study-progress-bar::-webkit-progress-bar { background: #e1e7ee; }
+.study-progress-bar::-webkit-progress-value { background: var(--link); border-radius: inherit; }
+.study-progress-bar::-moz-progress-bar { background: var(--link); border-radius: inherit; }
+.study-progress-rank ul { margin: 0; padding: 0; list-style: none; }
+.study-progress-row { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); align-items: center; gap: .25rem; border-top: 1px solid var(--line); padding: .15rem .65rem .15rem .35rem; }
+.study-progress-row label { display: grid; place-items: center; min-height: 2.75rem; cursor: pointer; }
+.study-progress-row input { width: 1.1rem; height: 1.1rem; margin: 0; cursor: pointer; }
+.study-progress-item { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .85rem; padding-block: .45rem; }
+.study-progress-item a { overflow-wrap: anywhere; }
+.study-progress-item small { color: var(--muted); }
 .study-controls-heading, .lecture-review-groups, .lecture-topic-list { max-width: 66rem; margin-inline: auto; }
 .study-controls-heading { position: relative; display: flex; align-items: center; }
 .study-controls-heading h2 { margin-inline-end: auto; }
@@ -515,7 +510,6 @@ a .atlas-urea-nitrogen { fill: var(--link); text-decoration: underline; pointer-
   background: #e9edf2; color: #37475b; font-size: .85rem; font-weight: 700; white-space: nowrap;
 }
 .lecture-priority[data-stars="4"] { background: #f7e9bf; color: #60420e; }
-.lecture-priority[data-stars="5"] { background: #f5d9d9; color: #7e2929; }
 .lecture-priority[data-stars="2"] { background: #f0f1f3; color: #4e5660; }
 .lecture-priority[data-stars="1"] { background: #f0f1f3; color: #4e5660; }
 #atlas-supplements .lecture-topic-list a { justify-content: space-between; gap: .65rem; }
@@ -570,8 +564,58 @@ a .atlas-urea-nitrogen { fill: var(--link); text-decoration: underline; pointer-
 .lecture-outline .lecture-topic-list { margin-block: .4rem 0; padding-inline-start: 1.55rem; list-style: decimal; }
 .lecture-chapter-section { margin-block: 1.6rem 2.25rem; border-top: 1px solid var(--line); padding-top: 1rem; }
 .lecture-chapter-section h3 { font-size: 1.24rem; }
+.lecture-introduction {
+  max-width: 68ch;
+  margin: 0 0 1rem;
+  margin-inline-start: max(0px, calc((100% - 60rem) / 2));
+  padding: .75rem 1rem;
+  border-inline-start: 3px solid #476e96;
+  background: #f2f7fc;
+  line-height: 1.75;
+}
 .lecture-explanation { max-width: 68ch; margin-block: .55rem; line-height: 1.7; }
+:is(.lecture-introduction, .lecture-explanation, .lecture-flow) a { text-underline-offset: .15em; }
 .lecture-diagram { display: block; width: min(100%, 720px); height: auto; margin-block-start: .75rem; }
+.lecture-flow { max-width: 720px; margin: 1rem 0 .55rem; }
+.lecture-flow figcaption { margin-bottom: .55rem; font-weight: 700; }
+.lecture-flow-stages {
+  display: flex;
+  gap: 1.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lecture-flow-stages li {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  padding: .6rem .55rem;
+  border: 1px solid #a3bdd6;
+  border-radius: .4rem;
+  background: #f2f7fc;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.lecture-flow-stages li + li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: -1.11rem;
+  width: .57rem;
+  height: .57rem;
+  border: solid #375f86;
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+}
+@media (max-width: 620px) {
+  .lecture-flow-stages { flex-direction: column; gap: 1.15rem; }
+  .lecture-flow-stages li + li::before {
+    inset-block-start: -.9rem;
+    inset-inline-start: calc(50% - .29rem);
+    transform: rotate(135deg);
+  }
+}
 .lecture-essentials li { line-height: 1.6; }
 .lecture-essentials { padding: .85rem 1rem; background: #eff5fb; border-inline-start: 4px solid #2f6092; }
 .lecture-essentials ul { padding-inline-start: 1.4rem; margin-block: .45rem 0; }
@@ -691,7 +735,7 @@ dialog::backdrop { background: #20283270; }
 .equation .molecule { display: flex; flex-direction: column; justify-content: center; }
 .equation .molecule > .structure-drawing { margin-block: auto; }
 .molecule { display: block; border: 1px solid #e4e6ea; border-radius: 4px; padding: 5px; min-width: 0; text-align: center; text-decoration: none; color: inherit; }
-.molecule:hover { background: #f1f6fd; }
+a.molecule:is(:hover, :focus-visible) { background: #f1f6fd; }
 .molecule .structure-drawing { width: 100%; display: block; aspect-ratio: 390 / 240; }
 .molecule .scaled-structure {
   width: auto;
@@ -722,9 +766,6 @@ dialog::backdrop { background: #20283270; }
   .workspace { height: calc(100dvh - 106px); }
   .path-heading { padding: 8px 12px; }
   .map-heading { --map-heading-padding: 12px; }
-  #map-controls { display: none; }
-  .map-footer { padding: 0; border-top: 0; }
-  .zoom-controls button { padding: .35rem; font-size: .86rem; }
   .map-heading { flex-wrap: wrap; gap: 0 .45rem; }
   .dialog-content { padding: 10px; }
   .flow-compounds .molecule { flex-basis: min(100%, max(min(42%, 175px), var(--molecule-width, 0px))); }
@@ -732,22 +773,18 @@ dialog::backdrop { background: #20283270; }
   .flow-caption { font-size: .97rem; }
 }
 @media (max-width: 390px) {
-  .atlas-navigation > a, .atlas-navigation summary { padding-inline: .3rem; }
 }
 .path-heading select { max-width: min(100%, 350px); }
 
 .figure-app { display: flex; flex-direction: column; height: 100dvh; }
 .workspace { flex: 1; min-height: 0; height: auto; }
-.topbar, .brand, .toolbar, .map-footer, .zoom-controls { flex-wrap: wrap; }
+.topbar, .brand, .toolbar { flex-wrap: wrap; }
 .site-nav { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
 .site-nav [aria-current="page"] { font-weight: 700; color: inherit; }
 .figure-viewport { position: relative; overflow: auto; touch-action: none; overscroll-behavior: contain; cursor: grab; }
 .figure-viewport:active { cursor: grabbing; }
 .figure-stage { position: relative; margin-inline: auto; }
 .figure-artwork { position: absolute; inset: 0 auto auto 0; transform-origin: 0 0; }
-.figure-controls { display: flex; gap: .35rem; flex-wrap: wrap; align-items: center; padding: .35rem .55rem; }
-.figure-controls button { min-inline-size: 44px; min-block-size: 44px; }
-.figure-controls output { min-inline-size: 3.5rem; text-align: center; font-variant-numeric: tabular-nums; }
 .zoomable-panel .figure-viewport { height: min(56dvh, 620px); }
 .reaction-content :is(.advanced-content, .course-mechanism) .figure-viewport { max-height: var(--figure-stage-height, none); }
 .structure-comparison-zoom .figure-viewport { height: clamp(115px, 24vw, 260px); }
@@ -757,15 +794,13 @@ dialog::backdrop { background: #20283270; }
 .path-scope { color: #364653; }
 .reaction-content > .path-scope { margin: 0 0 .8rem; }
 .advanced-content select, .course-mechanism select { max-width: 100%; }
-.zoomable-panel > .map-zoom-controls { width: fit-content; margin: .45rem 0 .55rem auto; }
-.continuous-mechanism > .map-zoom-controls { position: sticky; top: .2rem; z-index: 1; }
 .continuous-mechanism .figure-viewport {
   height: var(--figure-stage-height, 0px);
   overscroll-behavior-y: auto;
 }
 .mechanism-flow { background: #fff; }
 .mechanism-artwork img, .mechanism-preview svg { display: block; width: 100%; height: auto; }
-.mechanism-artwork .mechanism-source-artwork, .mechanism-preview { padding-block: 1rem; }
+.mechanism-preview { padding-block: 1rem; }
 .mechanism-artwork figcaption { margin: 0; padding: .45rem 1rem; font-weight: 700; }
 .mechanism-artwork + .mechanism-artwork { border-top: 1px solid var(--line); }
 .study-notes section + section { margin-top: .7rem; }
@@ -775,7 +810,7 @@ dialog::backdrop { background: #20283270; }
 .study-notes > summary { cursor: pointer; font-weight: 650; }
 .path-scroll:not(.reaction-content, .lecture-chapter-scroll) > .study-notes { max-width: 840px; margin-inline: auto; padding: .45rem 25px 1.25rem; }
 .path-scroll > .zoomable-panel { border-bottom: 1px solid var(--line); }
-.path-scroll > .zoomable-panel .figure-viewport { height: min(59dvh, 680px); }
+.path-scroll > .zoomable-panel:not(.continuous-mechanism) .figure-viewport { height: min(59dvh, 680px); }
 .pathway-return { display: inline-block; padding-block: .45rem; }
 .importance { color: #60420e; }
 .compound-map text { font-family: inherit; }
@@ -1066,6 +1101,11 @@ a.cofactor-edge [data-reaction-label] { pointer-events: visiblePainted; fill: va
 .is-compound-match .atlas-compound-target { fill: #fff0bc; stroke: #a97a22; stroke-width: 1.5; }
 .compound-atlas-locations { max-width: 840px; margin: .85rem auto; padding: 0 16px .7rem; }
 .compound-atlas-locations ul { margin: .35rem 0; padding-inline-start: 1.3rem; }
+.compound-overview, .compound-reactions-heading { width: min(calc(100% - 2rem), 48rem); margin: 1rem auto; }
+.compound-overview .molecule { padding: .75rem; border: 0; }
+.compound-overview .structure-drawing { max-width: min(100%, 32rem); max-height: 16rem; margin-inline: auto; }
+.compound-detail-link { cursor: pointer; }
+.compound-detail-link:is(:hover, :focus-visible) :is(text, .compound-figure-name) { text-decoration: underline; }
 .compound-figure-name { text-align: center; font-size: 13px; line-height: 1.25; }
 .atlas-compound-link:is(:hover,:focus-visible) .atlas-compound-target {
   fill: #ffffff70; stroke: #24609a; stroke-width: 1.5;
@@ -1081,7 +1121,7 @@ a.cofactor-edge [data-reaction-label] { pointer-events: visiblePainted; fill: va
 .atlas-graph-reaction[data-field="nitrogen"] { --atlas-tint:#fcf4ee; --atlas-border:#d1ad97; }
 .atlas-graph-reaction[data-field="nucleic"] { --atlas-tint:#f7f3fc; --atlas-border:#bcaad4; }
 .atlas-core-arrow, .atlas-wire-stroke, .atlas-overview-arrow, .atlas-side-arrow,
-.atlas-cell-flow, .atlas-cell-signal, .atlas-cell-inhibit {
+.atlas-cell-signal, .atlas-cell-inhibit {
   fill: none;
   stroke: #252525;
   stroke-width: 1.6;
@@ -1095,6 +1135,7 @@ a.cofactor-edge [data-reaction-label] { pointer-events: visiblePainted; fill: va
 .atlas-overview-case-frame { fill: #f7fafc; stroke: #91a6b9; stroke-width: 1.5; }
 .atlas-overview-case-divider { fill: none; stroke: #c9d5de; }
 .atlas-overview-state { fill: #294961; font-size: 18px; font-weight: 700; }
+.atlas-overview-membrane { fill: none; stroke: #7e9a88; stroke-width: 1.5; }
 .atlas-overview-case .atlas-compound-name { font-size: 17px; }
 .atlas-overview-case[data-state="摂食後"] .atlas-overview-case-frame { fill: #f1f8f3; stroke: #8eae9a; }
 .atlas-overview-case[data-state="絶食時"] .atlas-overview-case-frame { fill: #f3f7fd; stroke: #92a8c3; }
@@ -1105,23 +1146,9 @@ a.cofactor-edge [data-reaction-label] { pointer-events: visiblePainted; fill: va
   pointer-events: visiblePainted;
   text-decoration: underline;
 }
-.cell-lecture-figure { margin: 1rem auto; width: 100%; overflow-x: auto; }
-.atlas-cell-lectures { display: block; width: 100%; min-width: 620px; fill: #20262c; font-size: 18px; }
-.atlas-cell-title { font-size: 22px; font-weight: 700; }
-.atlas-cell-small { font-size: 16px; }
-.atlas-cell-frame { fill: #f7fafc; stroke: #91a6b9; stroke-width: 1.5; }
-[data-cell-lecture="receptor-second-messengers"] > .atlas-cell-frame { fill: #f5faf8; stroke: #8daea6; }
-[data-cell-lecture="lipid-signaling-and-messengers"] > .atlas-cell-frame { fill: #fffcf3; stroke: #b4a479; }
-.atlas-cell-link text { pointer-events: visiblePainted; fill: var(--link); text-decoration: underline; }
-.atlas-cell-link:is(:hover,:focus-visible) text { fill: #123b64; }
-.atlas-cell-membrane { fill: #e4edf4; }
-.atlas-cell-heads { fill: #7195b0; }
-.atlas-cell-tails { fill: none; stroke: #7195b0; stroke-width: 1.35; }
-.atlas-cell-cytosol { fill: #eaf4f8; stroke: #88a7b9; stroke-width: 1.6; }
-.atlas-cell-protein { fill: #c7dcd7; stroke: #567b75; stroke-width: 1.5; }
-.atlas-cell-vessel { fill: #f3d9d9; stroke: #ad7379; }
+.atlas-overview-continuation .atlas-overview-label { font-size: 16px; }
+.atlas-overview-summary-bg { fill: #fff; stroke: #9bb5cf; pointer-events: none; }
 .atlas-cell-signal, .atlas-cell-inhibit { stroke: #255e5d; stroke-dasharray: 5 4; }
-.atlas-cell-guide { fill: none; stroke: #92aeb7; stroke-width: 1.3; }
 .atlas-graph-reaction[data-field="fed"] { --atlas-tint:#edf7f2; --atlas-border:#79ab99; }
 .atlas-graph-reaction[data-field="tumor"] { --atlas-tint:#fff3f4; --atlas-border:#c495a0; }
 .atlas-graph-label {
@@ -1157,6 +1184,7 @@ a.atlas-cofactor-link:focus-visible { outline: 2px solid var(--link); outline-of
 .cofactor-structure { display: block; width: min(100%, 34rem); max-height: 16rem; object-fit: contain; margin-inline: auto; }
 .cofactor-information figcaption { margin-top: .55rem; line-height: 1.55; }
 .detail-abbreviations { margin: .8rem 0 1rem; }
+.pathway-abbreviations { width: min(calc(100% - 2rem), 60rem); margin-inline: auto; }
 .detail-abbreviations h3 { margin: 0 0 .5rem; font-size: 1rem; }
 .detail-abbreviations dl { display: grid; grid-template-columns: max-content minmax(0,1fr); gap: .25rem .85rem; margin: 0; }
 .detail-abbreviations dt { font-weight: 600; }

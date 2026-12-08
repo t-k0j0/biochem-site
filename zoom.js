@@ -124,88 +124,24 @@ const FigureZoom = (() => {
     return () => controller.abort();
   }
 
-  function controls(container, { fit, fitScale, scale, change, grouped, scaleSlider }) {
-    const output = document.createElement("output");
-    output.setAttribute("aria-label", "倍率");
-    function control(text, label, action) {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.textContent = text;
-      button.setAttribute("aria-label", label);
-      button.addEventListener("click", action);
-      return button;
-    }
-    const zoomOut = control("−", "縮小", () => change(scale() / 1.25));
-    const zoomIn = control("＋", "拡大", () => change(scale() * 1.25));
-    const fitWidth = control("幅に合わせる", "幅に合わせる", fit);
-    const actualSize = control("原寸", "原寸", () => change(1));
-    let slider;
-    const sliderSteps = 1000;
-    if (grouped) {
-      const scaleControls = document.createElement("div");
-      scaleControls.className = "map-scale-controls";
-      scaleControls.append(zoomOut);
-      if (scaleSlider) {
-        slider = document.createElement("input");
-        slider.type = "range";
-        slider.min = "0";
-        slider.max = String(sliderSteps);
-        slider.setAttribute("aria-label", "地図の拡大率");
-        slider.addEventListener("input", () => {
-          const min = fitScale();
-          change(min * (maxScale / min) ** (slider.valueAsNumber / sliderSteps));
-        });
-        scaleControls.append(slider);
-      }
-      scaleControls.append(output, zoomIn);
-      const presets = document.createElement("div");
-      presets.className = "map-scale-presets";
-      presets.append(fitWidth, actualSize);
-      container.append(scaleControls, presets);
-    } else {
-      container.append(zoomOut, fitWidth, actualSize, zoomIn, output);
-    }
-    return (value) => {
-      output.value = Math.round(value * 100) + "%";
-      if (slider) {
-        const min = fitScale();
-        slider.valueAsNumber = Math.round(sliderSteps * Math.log(value / min) / Math.log(maxScale / min));
-        slider.setAttribute("aria-valuetext", output.value);
-      }
-    };
-  }
-
-  function attach(viewport, stage, artwork, toolbar, {
-    width, height, groupedControls = false, scaleSlider = false, preserveVerticalOnFit = false, continuous = false,
-  }) {
+  function attach(viewport, stage, artwork, { width, height, continuous = false }) {
     let scale = 1;
     let fitted = true;
     let previousWidth = 0;
     let previousHeight = 0;
     const reactionScroll = viewport.closest(".advanced-content, .course-mechanism")
       ?.closest(".reaction-content, .lecture-chapter-scroll");
-    const pageScroll = continuous ? reactionScroll : null;
+    const pageScroll = continuous ? reactionScroll || viewport.closest(".lecture-chapter-scroll, #detail") : null;
     const fitScale = () => Math.min(viewport.clientWidth / width, 1);
-    const center = () => {
-      const rect = viewport.getBoundingClientRect();
-      if (pageScroll) {
-        const page = pageScroll.getBoundingClientRect();
-        const top = Math.max(rect.top, page.top);
-        const bottom = Math.max(top, Math.min(rect.bottom, page.bottom));
-        return { x: rect.left + viewport.clientWidth / 2, y: (top + bottom) / 2 };
-      }
-      return { x: rect.left + viewport.clientWidth / 2, y: rect.top + viewport.clientHeight / 2 };
-    };
     function resize(value) {
       scale = value;
       const stageHeight = Math.ceil(height() * scale) + "px";
       artwork.style.transform = "scale(" + scale + ")";
       stage.style.width = Math.ceil(width * scale) + "px";
       stage.style.height = stageHeight;
-      if (reactionScroll) viewport.style.setProperty("--figure-stage-height", stageHeight);
-      display(scale);
+      if (reactionScroll || pageScroll) viewport.style.setProperty("--figure-stage-height", stageHeight);
     }
-    function change(value, from = center(), to = from) {
+    function change(value, from, to = from) {
       if (!viewport.clientWidth) return;
       fitted = false;
       const oldRect = artwork.getBoundingClientRect();
@@ -231,20 +167,6 @@ const FigureZoom = (() => {
       previousHeight = viewport.clientHeight;
       viewport.scrollTo(left * scale, top * scale);
     }
-    function fitMapWidth() {
-      const top = viewport.scrollTop / scale;
-      fit();
-      viewport.scrollTop = top * scale;
-    }
-    function fitSeriesWidth() {
-      change(fitScale());
-      fitted = true;
-      viewport.scrollLeft = 0;
-    }
-    const display = controls(toolbar, {
-      fit: pageScroll ? fitSeriesWidth : preserveVerticalOnFit ? fitMapWidth : fit,
-      fitScale, scale: () => scale, change, grouped: groupedControls, scaleSlider,
-    });
     const observer = new ResizeObserver(() => {
       if (!viewport.clientWidth) return;
       if (fitted) resize(fitScale());

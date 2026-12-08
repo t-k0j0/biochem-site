@@ -8,13 +8,12 @@
   padding: .35rem .75rem;
   border-top: 1px solid #e8e8e8;
   color: #5c6269;
-  font: .75rem/1.45 system-ui, sans-serif;
+  font: .75rem/1.45 var(--study-japanese-font);
 }
 
 .site-copyright a {
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: .14em;
+  color: #707780;
+  text-decoration: none;
 }
 
 body:has(#overview:not([hidden])) {
@@ -39,7 +38,7 @@ body:has(#overview:not([hidden])) > .figure-app {
   margin: clamp(1.5rem, 6vw, 3rem) auto;
   padding-inline: 1rem;
   color: #243447;
-  font: 1rem/1.75 system-ui, sans-serif;
+  font: 1rem/1.75 var(--study-japanese-font);
 }
 
 .copyright-notice h1 {

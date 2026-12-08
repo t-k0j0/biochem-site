@@ -1,0 +1,6 @@
+:root { --visited-link-color: #6a338e; }
+
+:is(a[data-link-visited], a:not([href*="#"]):visited):not(:is(.site-nav, .reaction-tabs, .site-copyright, [role="tablist"]) a, [role="tab"]) {
+  &, & .match-title { color: var(--visited-link-color) !important; }
+  & :is(text, tspan) { fill: var(--visited-link-color) !important; }
+}

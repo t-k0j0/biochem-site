@@ -1,12 +1,6 @@
-@font-face {
-  font-family: "Chemistry Japanese";
-  src: local("MS-PGothic"), local("MS PGothic");
-  unicode-range: U+0030-0039, U+00B2-00B3, U+00B9, U+2070, U+2074-2079, U+2080-2089, U+2E80-2FFF, U+3000-30FF, U+31F0-31FF, U+3400-9FFF, U+F900-FAFF, U+FF00-FFEF;
-}
-
 html{scrollbar-gutter:stable;overflow-anchor:none}
 html:has(#citation-dialog[open]){overflow:hidden}
-body{--study-font:"Chemistry Japanese", "MS PGothic", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;--minimum-review-clearance:176px;margin:16px;padding-bottom:max(var(--minimum-review-clearance),var(--review-controls-clearance,0px),var(--review-jump-clearance,0px));background:white;color:#181818;font-family:var(--study-font)}
+body{--study-font:var(--study-japanese-font);--minimum-review-clearance:176px;margin:16px;padding-bottom:max(var(--minimum-review-clearance),var(--review-controls-clearance,0px),var(--review-jump-clearance,0px));background:white;color:#181818;font-family:var(--study-font)}
 body:has(#review-jump){--minimum-review-clearance:208px}
 h1{font-size:26px;text-rendering:geometricPrecision;margin:0 0 14px;font-weight:normal}svg{display:block}#figure{display:block;width:100%;height:auto}
 #figure[data-pan="ready"]{cursor:grab}
@@ -20,7 +14,7 @@ h1{font-size:26px;text-rendering:geometricPrecision;margin:0 0 14px;font-weight:
 #review-source-notes summary{cursor:pointer;font-size:21px;font-weight:normal;margin:0}
 #review-source-notes ul{margin:12px 0 0;padding-left:24px;line-height:1.6}
 #review-source-notes a{color:#17498e}
-.buttons,.slider{display:flex;min-width:0;gap:8px;align-items:center}.buttons{justify-content:flex-end}
+.buttons{display:flex;min-width:0;gap:8px;align-items:center;justify-content:flex-end}
 button,#figure-download{min-width:0;padding:5px 9px;background:white;color:inherit;border:1px solid #a0a0a0;border-radius:4px;cursor:pointer}
 button svg{max-width:100%;height:auto}
 #figure-download{display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:38px;font:18px var(--study-font);text-decoration:none;white-space:nowrap}
@@ -39,7 +33,6 @@ select{width:100%;min-width:0;padding:4px 6px;font:18px var(--study-font);color:
 .inset-navigation:not(:has(button:not([hidden]))){display:none}
 .inset-navigation button{flex:1}
 button:focus-visible,input:focus-visible,select:focus-visible,#figure-download:focus-visible{outline:2px solid #2563eb;outline-offset:3px}
-input[type=range]{min-width:0;min-height:24px;flex:1;cursor:pointer}output{font:22px var(--study-font);min-width:5ch;text-align:right}
 .share{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;min-width:0}
 .share .section-action .title-outlines svg{height:19px}
 #copy-status{font-size:14px}
@@ -55,17 +48,13 @@ input[type=range]{min-width:0;min-height:24px;flex:1;cursor:pointer}output{font:
 #citation-dialog form{flex:none;margin:0}
 #citation-dialog a{color:#17498e}
 #citation-dialog .source-locator{display:block;color:#454545}
-.zoom-step{flex:0 0 34px;padding:0;min-height:31px;font:24px/1 var(--study-font)}
-.zoom-step[aria-disabled="true"]{opacity:.45;cursor:default}
 @media(max-width:360px),(max-height:460px){
   #zoom-tools{right:10px;bottom:10px;max-width:calc(100% - 20px);padding-inline:10px}
   .buttons{justify-content:flex-start;flex-wrap:wrap;gap:4px}
   .buttons :is(button,#figure-download){min-height:38px;padding-inline:4px}
-  #fit>svg,#full>svg{height:20px;width:auto}
   #review-more{display:block;flex:0 0 38px;margin-inline-start:auto;padding:0;font:24px/1 var(--study-font)}
   #zoom-tools:not([data-expanded]) :is(#review-navigation,#review-share){display:none}
   #review-navigation{display:grid;gap:8px;padding:4px;max-height:min(36vh,172px);overflow:auto;overscroll-behavior:contain}
-  .slider label{display:none}
 }
 
 #figure { touch-action: none; cursor: grab; }

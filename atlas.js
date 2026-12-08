@@ -18,10 +18,10 @@ const atlasRespirationRows = [
     {inputs:["C00399"],outputs:["C00390"]}],
   ["concept-3","複合体Ⅲ",
     ["ox-quinol","C00390","ユビキノール（QH₂）"],["ox-quinone","C00399","ユビキノン（Q）"],
-    {inputs:[{label:"2 Cyt c（酸化型）"},{compound:"C00080",label:"2 H⁺（基質）"}],
-      outputs:[{label:"2 Cyt c（還元型）"},{compound:"C00080",label:"4 H⁺（膜間腔）"}]}],
+    {inputs:[{compound:"C00125",label:"2 Cyt c（酸化型）"},{compound:"C00080",label:"2 H⁺（基質）"}],
+      outputs:[{compound:"C00126",label:"2 Cyt c（還元型）"},{compound:"C00080",label:"4 H⁺（膜間腔）"}]}],
   ["concept-4","複合体Ⅳ",
-    ["ox-cyt-reduced",null,"2 Cyt c（還元型）"],["ox-cyt-oxidized",null,"2 Cyt c（酸化型）"],
+    ["ox-cyt-reduced","C00126","2 Cyt c（還元型）"],["ox-cyt-oxidized","C00125","2 Cyt c（酸化型）"],
     {inputs:[{compound:"C00007",label:"½ O₂"},{compound:"C00080",label:"4 H⁺（基質）"}],
       outputs:["C00001",{compound:"C00080",label:"2 H⁺（膜間腔）"}]}],
   ["concept-5","ATP合成酵素",
@@ -65,12 +65,12 @@ const atlasJunctionCompounds = new Set([
 const atlasAminoPanels = [
   ["leucine-degradation","ロイシンの分解",930,1060,1316,2110],
   [atlasBranchedChainFrame[0],"イソロイシンとバリンの分解",...atlasBranchedChainFrame.slice(1)],
-  ["phenylalanine-tyrosine","フェニルアラニン・チロシンの分解",930,2270,1680,2740],
-  ["biogenic-amines","生理活性アミンの合成",atlasAmineLeft,atlasAmineTop,atlasAmineLeft+1315,atlasAmineTop+725],
+  ["phenylalanine-tyrosine","フェニルアラニン・チロシンの分解",930,2277,1680,2740],
+  ["biogenic-amines","ドーパミンの合成",-315,atlasAmineTop,330,atlasAmineTop+340],
   ["folate-sulfur","葉酸の一炭素代謝とメチオニンの再生",4410,1272,5540,1848],
 ];
 const atlasAminoCarbonFocus = {
-  "biogenic-amines":[atlasAmineLeft,2558,atlasAmineLeft+1315,atlasAmineTop+725],
+  "biogenic-amines":[-315,2558,1095,atlasAmineTop+340],
   "leucine-degradation":[908,1490,2635,3130],
   "isoleucine-valine-degradation":[370,2790,2300,3580],
   "phenylalanine-tyrosine":[910,2055,2640,3130],
@@ -125,7 +125,7 @@ const atlasMembraneY = 2349;
 const atlasConnectedLipidPanels = [
   ["fa","細胞質の脂肪酸合成",6100,230,6700,2225],
   ["carnitine-shuttle","カルニチンシャトル",4330,1930,5620,2200],
-  ["beta","脂肪酸のβ酸化",2335,1930,4310,2200],
+  ["beta","脂肪酸のβ酸化",2590,1954,4310,2200],
   ["beta","脂肪酸の活性化",5640,1930,6080,2225],
   ["membrane","中性脂肪と膜脂質",atlasMembraneX-280,atlasMembraneY-95,atlasMembraneX+730,atlasMembraneY+1110],
 ];
@@ -141,7 +141,7 @@ const atlasUpperLipidPanels = [
   ["cytosolic-pla2","ホスホリパーゼA₂によるアラキドン酸の遊離",3220,674,3860,970],
   ["mediator","アラキドン酸カスケード：COX経路",3884,674,4900,970],
   ["leukotrienes","ロイコトリエンの合成",3220,994,3960,1568],
-  ["prostanoids","プロスタノイドの分岐",3984,994,4900,1342],
+  ["prostanoids","プロスタノイドの分岐",3984,994,4900,1420],
 ];
 const atlasLipidPanels = [
   ...atlasUpperLipidPanels.map(([id,label,left,top,right,bottom]) => {
@@ -158,6 +158,172 @@ const atlasNucleotidePanels = [
 ];
 const atlasAminoAliases = {"aa/R00945-7":"folate-sulfur/folate-serine"};
 
+const atlasSupplementFigures = [
+  {
+    id:"mediator", title:"COXの2段階反応とプロスタノイドの作用",
+    bounds:[0,0,1120,445],
+    nodes:[[135,154,"アラキドン酸","C00219"],[560,154,"PGG₂","C05956"],[985,154,"PGH₂","C00427"]],
+    arrows:[
+      ["M208 154 H486",347,106,"COX：酸素化","mediator/R01590-2",
+        {inputs:[{compound:"C00007",count:"2"}],partnerReach:52}],
+      ["M633 154 H911",772,106,"COX：過酸化物の還元","mediator/R00073-3"],
+    ],
+    sections:[[42,292,"PGH₂から生じるプロスタノイドの作用"]],
+    links:[[215,346,"PGI₂：血小板凝集を抑制","#prostanoids/pgi-synthase"],
+      [560,346,"TXA₂：血小板凝集を促進","#prostanoids/txa-synthase"],
+      [890,346,"PGE₂：炎症・痛み・発熱","#prostanoids/pge-synthase"],
+      [560,399,"COX-1・COX-2とNSAIDs","#mediator/lipid-mediator-drug-targets"]],
+  },
+  {
+    id:"neo", key:"neo-malate-export", title:"糖新生：ピルビン酸からグルコースへ（リンゴ酸経由）",
+    bounds:[1720,3150,3190,3885],
+    sections:[[42,86,"細胞質"],[635,151,"ミトコンドリア基質"],[1030,531,"細胞質"]],
+    boundaries:[
+      ["M520 104 H1440 V495 H520 Z",534,93,"外膜"],
+      ["M603 128 H1410 V464 H603 Z",621,117,"内膜"],
+    ],
+    nodes:[
+      [185,207,"ピルビン酸","C00022"],[748,207,"ピルビン酸","C00022"],
+      [1034,207,"オキサロ酢酸","C00036"],[1305,207,"L-リンゴ酸","C00149"],
+      [280,397,"L-リンゴ酸","C00149"],[280,626,"オキサロ酢酸","C00036"],
+      [555,626,"PEP","C00074"],[940,626,"グルコース6-リン酸","C00092"],
+      [1360,626,"グルコース","C00031"],
+    ],
+    arrows:[
+      ["M254 207 H679",377,164,"ピルビン酸の取り込み\n外膜ポリン・MPC（内膜）","neo/neo-pyruvate-import",{transport:true}],
+      ["M817 207 H965",890,163,"ピルビン酸\nカルボキシラーゼ","neo/R00344-1",
+        {inputs:["C00002","C00288"],outputs:["C00008","C00009"],partnerReach:61}],
+      ["M1103 207 H1236",1166,153,"リンゴ酸脱水素酵素（MDH2）","neo/neo-mdh2",
+        {inputs:["C00004","C00080"],outputs:["C00003"],partnerReach:61}],
+      ["M1305 265 V337 Q1305 397 1239 397 H349",395,329,"リンゴ酸の搬出\nジカルボン酸担体（内膜）","neo/neo-malate-export",{transport:true}],
+      ["M280 458 V567",137,515,"リンゴ酸デヒドロゲナーゼ\n（MDH1）","neo/neo-mdh1",
+        {inputs:["C00003"],outputs:["C00004","C00080"],partnerSide:-1,partnerReach:74,partnerSpread:28}],
+      ["M349 626 H485",417,575,"PEPカルボキシキナーゼ","neo/R00431-2",
+        {inputs:["C00044"],outputs:["C00035","C00011"],partnerReach:61}],
+      ["M625 626 H846",736,626,"糖新生の中間反応","neo",{summary:true}],
+      ["M1034 626 H1290",1162,626,"小胞体で脱リン酸化","neo/R00303-4",{summary:true}],
+    ],
+    labels:[
+      [561,286,"膜間腔"],[972,355,"オキサロ酢酸は内膜を直接通れない"],
+      [628,537,"生じたNADHは糖新生のGAPDH反応で使う"],
+    ],
+  },
+  {
+    id:"receptor-second-messengers", key:"", title:"PIP₂の分岐とcAMPの生成",
+    bounds:[3225,3060,4760,3790],
+    sections:[[34,82,"膜リン脂質の反応"],[38,506,"アデニル酸シクラーゼによるcAMPの生成"]],
+    nodes:[
+      [200,200,"PI(4,5)P₂","pubchem-5497157"],[746,129,"DAG","chebi-75728"],
+      [746,292,"イノシトール1,4,5-三リン酸","C01245"],
+      [1065,411,"PI(3,4,5)P₃","literature-1308302"],
+      [200,625,"ATP","C00002"],[746,625,"3′,5′-環状AMP（cAMP）","C00575"],
+    ],
+    arrows:[
+      ["M270 188 H390 C495 188 498 129 600 129 H677",588,84,"PLCβ","receptor-second-messengers/receptor-gq-plc",
+        {inputs:["C00001"],partnerAt:.27,partnerSide:-1,partnerReach:47,partnerSpread:28}],
+      ["M390 188 C505 188 492 292 615 292 H677",0,0,""],
+      ["M270 218 C452 218 451 411 650 411 H996",878,370,"PI3K","receptor-second-messengers/receptor-pi3k",
+        {inputs:["C00002"],outputs:["C00008"],partnerAt:.79}],
+      ["M269 625 H677",472,580,"アデニル酸シクラーゼ","receptor-second-messengers/receptor-camp",
+        {outputs:["C00013"],partnerReach:56}],
+      ["M815 129 H1029",0,0,"",null,{signal:true}],
+      ["M815 292 H1029",0,0,"",null,{signal:true}],
+      ["M815 625 H920 C978 625 1001 601 1044 601",0,0,"",null,{signal:true}],
+      ["M920 625 C978 625 1001 660 1044 660",0,0,"",null,{signal:true}],
+      ["M1133 411 H1202",0,0,"",null,{signal:true}],
+    ],
+    labels:[[473,550,"Gαsで促進・Gαiで抑制"]],
+    links:[
+      [1260,145,"DAGがPKCを膜に動員し活性化","#receptor-second-messengers/receptor-gq-plc"],
+      [1260,307,"IP₃受容体を介して\n小胞体からCa²⁺を放出","#receptor-second-messengers/receptor-gq-plc"],
+      [1367,435,"Aktを膜に動員して活性化\nGSK3βなどを介して糖代謝を調節","#lipid-signaling-and-messengers/lipid-pi3k-akt-response"],
+      [1280,606,"PKAを介してグリコーゲン分解を促進","#receptor-second-messengers/receptor-pka-glycogen"],
+      [1280,665,"PKAを介して脂肪細胞の脂肪分解を促進","#adipocyte-lipolysis/adipose-pka-control"],
+    ],
+  },
+  {
+    id:"sterol-homeostasis", key:"", title:"SREBP2によるコレステロール合成と取り込みの調節",
+    bounds:[3225,3830,4760,4420],
+    sections:[[39,85,"細胞内コレステロール低下時"]],
+    labels:[
+      [215,155,"小胞体のSCAP–SREBP2"],[650,155,"ゴルジ体のSREBP2"],[1125,155,"核内のSREBP2"],
+      [311,270,"HMG-CoA還元酵素の発現↑"],[1090,270,"LDL受容体の発現↑"],
+      [857,539,"細胞内"],[1340,539,"細胞外"],
+    ],
+    nodes:[
+      [130,418,"HMG-CoA","C00356"],[495,418,"メバロン酸","C00418"],
+      [855,418,"コレステロール（細胞内）","C00187"],[1340,418,"LDL中のコレステロール","C00187"],
+    ],
+    arrows:[
+      ["M333 149 H548",439,127,"COPII小胞で輸送","sterol-homeostasis/sterol-srebp-transport",{transport:true}],
+      ["M747 149 H1030",891,149,"S1P・S2Pによる切断","sterol-homeostasis/sterol-srebp-s2p",{summary:true}],
+      ["M1125 170 V180 C1125 205 1090 211 1057 211 H353 Q311 211 311 241",720,202,"SREへの結合","sterol-homeostasis/sterol-sre",{signal:true}],
+      ["M1125 180 C1125 207 1090 213 1090 241",0,0,"",null,{signal:true}],
+      ["M311 280 V355",0,0,"",null,{signal:true}],
+      ["M1090 280 V360",0,0,"",null,{signal:true}],
+      ["M199 418 H426",311,383,"HMG-CoA還元酵素","chol/R02082-3",
+        {inputs:[{compound:"C00005",count:"2"}],outputs:[{compound:"C00006",count:"2"},"C00010"]}],
+      ["M572 418 H770",675,418,"メバロン酸経路","chol",{summary:true}],
+      ["M1254 418 H940",1088,383,"LDL受容体で取り込み","sterol-homeostasis/sterol-ldlr-entry",{transport:true}],
+    ],
+  },
+  {
+    id:"ferroptosis", key:"", title:"リン脂質の過酸化とGPX4による還元",
+    bounds:[5160,3850,6860,4385],
+    sections:[[34,81,"アラキドン酸を含むホスファチジルエタノールアミン（PE）の例"]],
+    nodes:[
+      [128,225,"アラキドン酸","C00219"],[473,225,"アラキドノイルCoA","C02249"],
+      [807,225,"アラキドン酸含有PE","pubchem-5289133"],
+      [1154,225,"15(S)-HpETE-PE","literature-313801402"],
+      [1510,225,"15(S)-HETE-PE","literature-313801401"],
+    ],
+    arrows:[
+      ["M210 225 H390",300,179,"ACSL4","ferroptosis/ferro-acsl4",
+        {inputs:["C00002","C00010"],outputs:["C00020","C00013"]}],
+      ["M552 225 H727",640,179,"LPLAT","ferroptosis/ferro-pufa-pe",
+        {inputs:[{compound:"pubchem-9547068",label:"リゾPE"}],outputs:["C00010"]}],
+      ["M888 225 H1069",980,225,"脂質過酸化","ferroptosis/peroxidation",{summary:true}],
+      ["M1235 225 H1428",1332,179,"GPX4","ferroptosis/gpx4",
+        {inputs:[{compound:"C00051",label:"2 GSH"}],outputs:[{compound:"C00127",label:"GSSG"},"C00001"]}],
+      ["M1154 296 V403",0,0,"",null,{signal:true}],
+    ],
+    links:[[980,140,"鉄による酸化開始","#ferroptosis/ferro-fenton"],
+      [1154,442,"過酸化リン脂質が蓄積し、フェロトーシス（細胞死）が起こる","#ferroptosis/ferro-control"],
+      [1332,378,"GSHの供給","#ferroptosis/gsh-supply"],[175,444,"膜脂質の全体図へ","#map/membrane"]],
+  },
+  {
+    id:"ketone", key:"ketolysis-bdh1", title:"絶食時の炭素の移動",
+    bounds:[1510,3910,3190,4945],
+    sections:[[40,83,"脂肪組織から肝へ"],[40,379,"骨格筋から肝へ"],[40,690,"肝から肝外組織へ"]],
+    nodes:[
+      [125,175,"グリセロール（脂肪組織）","C00116"],[455,175,"グリセロール（肝）","C00116"],
+      [800,175,"グリセロール3-リン酸","C00093"],[1170,175,"DHAP（肝）","C00111"],
+      [1550,175,"グルコース（肝）","C00031"],
+      [125,475,"L-アラニン（骨格筋）","C00041"],[455,475,"L-アラニン（肝）","C00041"],
+      [800,475,"ピルビン酸（肝）","C00022"],[1170,475,"PEP（肝）","C00074"],
+      [125,805,"β-ヒドロキシ酪酸（肝）","C01089"],[455,805,"β-ヒドロキシ酪酸（肝外）","C01089"],
+      [800,805,"アセト酢酸","C00164"],[1170,805,"アセトアセチルCoA","C00332"],
+      [1550,805,"2 アセチルCoA","C00024"],
+    ],
+    arrows:[
+      ["M218 175 H362",290,131,"血液で肝へ","neo",{transport:true}],
+      ["M548 175 H708",628,127,"グリセロール\nキナーゼ","neo/R00847-5",
+        {inputs:["C00002"],outputs:["C00008"]}],
+      ["M892 175 H1078",985,128,"GPD1","neo/R00842-6",{inputs:["C00003"],outputs:["C00004","C00080"]}],
+      ["M1262 175 H1458",1360,175,"糖新生","neo",{summary:true}],
+      ["M218 475 H362",290,427,"血液で肝へ","glucose-alanine/alanine-to-liver",{transport:true}],
+      ["M548 475 H708",628,427,"ALT","glucose-alanine/alanine-liver",
+        {inputs:["C00026"],outputs:["C00025"],partnerSpread:66}],
+      ["M892 475 H1078",985,475,"PC・PEPCK","advanced/figure/neo",{summary:true}],
+      ["M1262 475 H1347 C1450 475 1486 324 1500 255",1343,475,"糖新生","neo",{summary:true}],
+      ["M218 805 H362",290,758,"血液で肝外へ","ketone",{transport:true}],
+      ["M548 805 H708",628,758,"BDH1","ketone/ketolysis-bdh1",{inputs:["C00003"],outputs:["C00004","C00080"]}],
+      ["M892 805 H1078",985,758,"SCOT","ketone/R00410-6",{inputs:["C00091"],outputs:["C00042"],partnerSpread:62}],
+      ["M1262 805 H1458",1360,758,"チオラーゼ","ketone/ketolysis-thiolase",{inputs:["C00010"]}],
+    ],
+    links:[[146,971,"肝でのケトン体合成","#map/ketone"],[1510,971,"クエン酸回路で酸化","#map/tca"]],
+  },
+];
 const atlasPathwayHeadings = [
   ...atlasAminoPanels.map(([id,label,left,top]) => [id,label,left+30,top+33]),
   ...[...atlasLipidPanels,...atlasNucleotidePanels].map(([id,label,left,top,,bottom]) =>
@@ -172,23 +338,19 @@ const atlasPathwayHeadings = [
   ["urea","尿素回路",420,1990],
   ["lactate","Cori回路",2260,1301],
   ["pdh","ピルビン酸の酸化",1480,1943],
-  ["ketone","ケトン体",1346,2091],
+  ["ketone","ケトン体",1372,2106],
   ["tca","クエン酸回路",2068,2568],
   ["yeast-fermentation","酵母のエタノール発酵と酢酸の利用",-636,atlasYeastTop+34],
   ["ox","酸化的リン酸化",atlasRespirationFrame[1]+26,atlasRespirationFrame[2]+34],
   ["shuttles","グリセロール3-リン酸シャトル",atlasShuttleFrames[0][1]+26,atlasShuttleFrames[0][2]+34],
   ["shuttles","リンゴ酸–アスパラギン酸シャトル",atlasShuttleFrames[1][1]+26,atlasShuttleFrames[1][2]+34],
 ];
-const atlasPyruvatePathConditions = [
-  ["gly",1580,1537,"摂食後の肝臓","インスリン優位"],
-  ["neo",1926,1550,"空腹・絶食時の肝臓","グルカゴン優位"],
-];
 const atlasUreaNitrogen = {
   sources:[[36,1973,"窒素①","アンモニア由来"],[725,2001,"窒素②","アスパラギン酸由来"]],
-  product:[243,2890,"尿素の窒素①・②"],
+  product:[243,2890,"尿素の窒素①・②の由来"],
   detail:"nitrogen-transport/nitrogen-urea-inputs",
+  excretion:[145,2977,"腎臓から尿中に排泄","nitrogen-transport/nitrogen-urea-excretion"],
 };
-const atlasNagsActivation = {d:"M370 1840 L159 1944",label:[290,1910,"CPS Iを活性化"]};
 const atlasYeastPyruvateLinks = [
   [-400,atlasYeastTop+112,"解糖系のピルビン酸へ","map/gly/R00200-10"],
   [1570,1860,"酵母では発酵へ","map/yeast-fermentation"],
@@ -197,7 +359,7 @@ const atlasYeastPyruvateLinks = [
 const atlasCoreFrames = [
   ...atlasAminoPanels.map(([id,,...bounds]) => [id,...bounds]),
   ...atlasLipidPanels.map(([id,,...bounds]) => [id,...bounds]),
-  ["gly",1332,22,1880,2037],
+  ["gly",1332,22,1870,2037],
   ["glycogen",910,193,1275,865],
   ["ppp",1900,16,2600,665],
   ...atlasNucleotidePanels.map(([id,,...bounds]) => [id,...bounds]),
@@ -206,10 +368,10 @@ const atlasCoreFrames = [
   ["aa",16,1236,884,1922],
   ["urea",16,1934,884,2993],
   ["neo",1900,720,2530,1159],
-  ["neo",1900,1485,2190,1930],
+  ["neo",1900,1485,2190,1944],
   ["lactate",2235,1268,2885,1921],
-  ["ketone",1320,2067,2320,2233],
-  ["tca",1696,2254,2618,3124],
+  ["ketone",1350,2080,2538,2233],
+  ["tca",1710,2270,2618,3124],
   atlasYeastFrame,
   atlasRespirationFrame,
   ...atlasShuttleFrames,
@@ -221,26 +383,30 @@ const atlasRelatedItems = {
     ["nuc","nuc-fdump-inhibition","dTMP合成阻害"],
     ["nuc","nuc-dhfr-inhibition","DHFRの阻害"],
   ],
-  pyr:[
-    ["pyr","pyr-leflunomide-dhodh","DHODHの阻害"],
-    ["pyr","pyr-orotate-growth-rescue","オロト酸による増殖回復"],
-  ],
   fa:[["fa","concept-8","脂肪酸の伸長・不飽和化"]],
-  membrane:[["lipid-fates",null,"脂質の分類と役割"]],
+  membrane:[["lipid-fates",null,"脂質の分類と役割"],
+    ["ferroptosis",null,"リン脂質の過酸化とGPX4","figure"]],
   "phenylalanine-tyrosine":[["phenylalanine-tyrosine","pku","PAH欠損とフェニルケトン尿症"]],
   "isoleucine-valine-degradation":[["aa","concept-6","炭素骨格の行き先を比べる"]],
   "leucine-degradation":[["leucine-degradation","leu-msud","メープルシロップ尿症"]],
   "folate-sulfur":[["folate-sulfur","folate-sam-transfer","SAMからメチル基を渡す反応"]],
+  gly:[["control","insulin-hepatic","摂食後のインスリン"]],
+  neo:[
+    ["neo",null,"リンゴ酸経由の糖新生","figure"],
+    ["control","concept-2","絶食時のグルカゴン"],
+  ],
+  ketone:[["ketone",null,"絶食時の臓器間移動","figure"]],
   tca:[["tca","tca-scs-atp","サクシニルCoAシンテターゼ（ATP型）"]],
   chol:[
     ["chol","chol-statins","スタチンの作用点"],
     ["chol","chol-raft","膜コレステロールと脂質ラフト"],
     ["lipoprotein-transport",null,"LDL・HDL"],
-    ["sterol-homeostasis",null,"細胞内コレステロールの調節"],
+    ["sterol-homeostasis",null,"SREBP2による調節","figure"],
     ["chol","R01463-14","胆汁酸合成"],
     ["steroid-hormones",null,"ステロイドホルモン"],
   ],
   mediator:[
+    ["mediator",null,"COXの2段階反応","figure"],
     ["mediator","lipid-mediator-drug-targets","薬剤の作用点"],
     ["mediator","aspirin-exacerbated-airway","アスピリン喘息"],
   ],
@@ -250,7 +416,7 @@ const atlasRelatedItems = {
     ["urea","urea-deficiency-findings","尿素回路異常症"],
     ["urea","urea-otc-orotate","OTC欠損とオロト酸"],
     ["urea","urea-membrane-exchange","オルニチン・シトルリン輸送"],
-    ["nitrogen-transport","nitrogen-urea-excretion","尿素の腎排泄"],
+    ["urea","urea-nags","CPS Iの活性化"],
   ],
   ox:[
     ["ox","ox-chemiosmosis","化学浸透説"],
@@ -266,6 +432,7 @@ const atlasRelatedItems = {
     ["control","beta-gck-threshold","GCK変異と分泌の閾値"],
     ["membrane-protein-transport",null,"生体膜と膜輸送"],
     ["receptor-second-messengers",null,"受容体と細胞内シグナル"],
+    ["receptor-second-messengers",null,"PLC・PI3K・cAMP","figure"],
     ["lipid-signaling-and-messengers",null,"脂質の情報伝達"],
   ],
 };
@@ -273,11 +440,11 @@ const atlasRelatedGroups = Object.entries(atlasRelatedItems).map(([id,items]) =>
   const [,,,right,bottom] = atlasCoreFrames.find(([frameId]) => frameId===id);
   const position = {
     mediator:[right-22,745+upperLipidOffset(id)[1]],ox:[right-22,bottom-42],urea:[right-22,bottom-38],
-    nuc:[right-18,bottom-105],pyr:[right-18,bottom-22],"base-degradation":[right-18,bottom-24],
-    tca:[2150,bottom-19],control:[right-22,bottom-40],
+    nuc:[right-18,bottom-126],pyr:[right-18,bottom-22],"base-degradation":[right-18,bottom-24],
+    gly:[right-20,1549],neo:[2174,1910],ketone:[2220,bottom-27],tca:[2176,bottom-23],control:[right-22,bottom-42],
 
   }[id];
-  const [x,y] = position || [right-22,bottom-16];
+  const [x,y] = position || [right-22,bottom-24];
   return {id,x,y,items,stacked:id==="nuc"};
 });
 const atlasNetworkRelatedItems = {
@@ -287,6 +454,7 @@ const atlasNetworkRelatedItems = {
   ],
   "pufa-n3":[["lipid-fates","lipid-epa-aa-structures","ω3とω6の比較"]],
 };
+const atlasPepLabel = "ホスホエノールピルビン酸（PEP）";
 const atlasGlycolysisMain = [
   ["glucose","C00031","D-グルコース",640,124],
   ["g6p","C00668","グルコース6-リン酸",640,315],
@@ -296,7 +464,7 @@ const atlasGlycolysisMain = [
   ["bpg","C00236","1,3-ビスホスホグリセリン酸",640,1079],
   ["3pg","C00197","3-ホスホグリセリン酸",640,1270],
   ["2pg","C00631","2-ホスホグリセリン酸",640,1461],
-  ["pep","C00074","ホスホエノールピルビン酸",640,1652],
+  ["pep","C00074",atlasPepLabel,640,1652],
   ["pyruvate","C00022","ピルビン酸",640,1843],
 ];
 const atlasNodes = [
@@ -308,7 +476,6 @@ const atlasNodes = [
   ["alanine","C00041","肝のアラニン",732,1340],
   ["alt-pyruvate","C00022","ピルビン酸",746,1536],
   ["glutamate","C00025","L-グルタミン酸",443,1570],
-  ["n-acetylglutamate","C00624","N-アセチルグルタミン酸",443,1840],
   ["yeast-pyruvate","C00022","ピルビン酸",-516,atlasYeastTop+104],
   ["yeast-acetaldehyde","C00084","アセトアルデヒド",-516,atlasYeastTop+289],
   ["yeast-ethanol","C00469","エタノール",-146,atlasYeastTop+289],
@@ -335,7 +502,6 @@ const atlasNodes = [
   ["storage","C00103","グルコース1-リン酸",328,315],
   ["udp-glucose","C00029","UDP-グルコース",328,524],
   ["glycogen-store","C00182","グリコーゲン",328,744],
-  ["ppp-beta-g6p","C01172","β-グルコース6-リン酸",1205,315],
   ["ppp-lactone","C01236","6-ホスホグルコノラクトン",1440,135],
   ["ppp-gluconate","C00345","6-ホスホグルコン酸",1440,345],
   ["ppp-ribulose","C00199","リブロース5-リン酸",1440,555],
@@ -371,19 +537,19 @@ const atlasNodes = [
   ["dhap","C00111","ジヒドロキシアセトンリン酸",934,837],
   ["glycerol","C00116","グリセロール",1390,1045],
   ["glycerol-3p","C00093","グリセロール3-リン酸",1390,837],
-  ["neo-oaa","C00036","オキサロ酢酸",1269,1740],
   ["cori-muscle-glucose","C00031","筋のグルコース",0,0],
   ["cori-muscle-pyruvate","C00022","筋のピルビン酸",0,0],
   ["cori-muscle-lactate","C00186","筋のL-乳酸",0,0],
   ["cori-liver-lactate","C00186","肝のL-乳酸",0,0],
   ["cori-liver-pyruvate","C00022","肝のピルビン酸",0,0],
   ["cori-liver-glucose","C00031","肝のグルコース",0,0],
-  ["coa","C00024","アセチルCoA（ミトコンドリア基質）",2195,2150],
+  ["neo-oaa","C00036","オキサロ酢酸",1269,1740],
+  ["coa","C00024","アセチルCoA（ミトコンドリア基質）",2395,2150],
   ["chol-hmg", "C00356", "HMG-CoA", 3820, 175],
   ["chol-mev", "C00418", "メバロン酸", 4280, 175],
   ["chol", "C00187", "コレステロール", 4730, 175],
-  ["acetoacetate","C00164","アセト酢酸",1785,2150],
-  ["ketone","C01089","D-β-ヒドロキシ酪酸",1450,2150],
+  ["acetoacetate","C00164","アセト酢酸",1835,2150],
+  ["ketone","C01089","D-β-ヒドロキシ酪酸",1490,2150],
   ["ornithine","C00077","オルニチン",0,0],
   ["oaa","C00036","オキサロ酢酸",0,0],
   ["citrate","C00158","クエン酸",0,0],
@@ -435,17 +601,15 @@ const atlasOxidationNodes = [
 ];
 const atlasMembraneNodes = [
   ["lipid-g3p","C00093","グリセロール3-リン酸"],
-  ["lipid-lpa","C00681","リゾホスファチジン酸"],
-  ["lipid-pa","C00416","ホスファチジン酸"],
   ["lipid-dag","C00641","ジアシルグリセロール（DAG）"],
   ["lipid-pc","C00157","ホスファチジルコリン（PC）"],
 ];
 atlasNodes.push(
   ...atlasFasnNodes.map((node,index) => [...node,6320,325+index*200]),
   ...atlasOxidationNodes.map(node => [...node,2125]),
-  ...atlasMembraneNodes.map((node,index) => [...node,atlasMembraneX,atlasMembraneY+index*250]),
+  ...atlasMembraneNodes.map((node,index) => [...node,atlasMembraneX,atlasMembraneY+index*300]),
   ["fasn-acetyl-acp","C03939","アセチルACP",6183,940],
-  ["lipid-tag","C00422","トリアシルグリセロール（TAG）",atlasMembraneX+540,atlasMembraneY+750],
+  ["lipid-tag","C00422","トリアシルグリセロール（TAG）",atlasMembraneX+540,atlasMembraneY+300],
 );
 
 const atlasNodesByKey = new Map(atlasNodes.map(node => [node[0],node]));
@@ -494,7 +658,7 @@ const atlasOxidationEdges = [
   ["carnitine-shuttle","cpt1-palmitoylcarnitine","CPT1"],
   ["carnitine-shuttle","cact-acylcarnitine","CACT（内膜を通過）"],
   ["carnitine-shuttle","cpt2-palmitoylcoa","CPT2"],
-  ["beta","R01279-2","アシルCoAデヒドロゲナーゼ"],
+  ["beta","R01279-2","アシルCoA\nデヒドロゲナーゼ"],
   ["beta","R04738-3","エノイルCoAヒドラターゼ"],
   ["beta","R04737-4","3-ヒドロキシアシルCoA\nデヒドロゲナーゼ"],
 ].map(([path,step,label],index) => atlasHorizontalEdge(atlasOxidationNodes[index][0],
@@ -504,15 +668,11 @@ const atlasOxidationEdges = [
   }));
 
 const atlasMembraneEdges = [
-  ["R00851-1","グリセロール3-リン酸\nアシルトランスフェラーゼ"],
-  ["R02241-2","リゾホスファチジン酸\nアシルトランスフェラーゼ"],
-  ["R02239-3","ホスファチジン酸ホスファターゼ"],
-  ["R01321-5","コリンリン酸転移酵素"],
-].map(([step,label],index) => atlasVerticalEdge(atlasMembraneNodes[index][0],
-  atlasMembraneNodes[index+1][0],"membrane",step,label,false,
-  {labelOffset:24,labelRise:20,principalPartners:true,partnerReach:60,
-    ...(index===0 ? {inputs:[],partnerPosition:.84} : {}),
-  }));
+  atlasVerticalEdge("lipid-g3p","lipid-dag","membrane",null,"脂肪酸を付加してDAGへ",false,
+    {summary:true,detail:"membrane"}),
+  atlasVerticalEdge("lipid-dag","lipid-pc","membrane","R01321-5","コリンリン酸転移酵素",false,
+    {labelOffset:24,labelRise:20,principalPartners:true,partnerReach:60}),
+];
 
 const atlasLipidEdges = [
   ...atlasFasnEdges,...atlasOxidationEdges,...atlasMembraneEdges,
@@ -524,12 +684,10 @@ const atlasLipidEdges = [
   ["palmitate","palmitoyl-outer","beta","R01280-1","M6245 2117 H5887",
     5955,2010,"アシルCoAシンテターゼ",false,
     {centerLabel:true,principalPartners:true,partnerPosition:.79,partnerReach:38,partnerSpread:56,partnerSide:"default"}],
-  ["beta-ketoacyl","coa","beta","R03991-5","M2765 2117 L2312 2142",
-    2535,2028,"β-ケトチオラーゼ",false,
-    {centerLabel:true,principalPartners:true,partnerSide:"default",partnerPosition:.47,partnerReach:38,
+  ["beta-ketoacyl","coa","beta","R03991-5","M2765 2117 L2506 2142",
+    2666,2156,"β-ケトチオラーゼ",false,
+    {centerLabel:true,principalPartners:true,partnerSide:"default",partnerPosition:.11,partnerReach:38,partnerSpread:54,
       inputs:["C00010"],outputs:[{compound:"C02593",label:"ミリストイルCoA（C14）"}]}],
-  ["palmitoyl-outer","lipid-lpa","membrane","R00851-1",
-    `M5770 2200 V${atlasMembraneY+39} L${atlasMembraneX} ${atlasMembraneY+94}`,0,0,"",false,{end:false}],
   atlasHorizontalEdge("lipid-dag","lipid-tag","membrane","R02251-4","DAGアシルトランスフェラーゼ",false,
     {labelRise:75,partnerReach:65}),
 
@@ -542,7 +700,11 @@ const atlasLipidEdges = [
   ].map(([to,label],index) => {
     const [,,,x,y] = atlasNodesByKey.get(to);
     const origin = 4460+(index-2)*16;
-    const d = index===2 ? `M${origin} 907 V${y-55}` : `M${origin} 907 L${x} ${index===0 ? 1120 : 1090} V${y-55}`;
+    const bendY = index===0 ? 1120 : 1090;
+    const approachX = x+(origin-x)*.13;
+    const approachY = bendY-(bendY-907)*.13;
+    const d = index===2 ? `M${origin} 907 V${y-55}`
+      : `M${origin} 907 L${approachX} ${approachY} Q${x} ${bendY} ${x} ${bendY+24} V${y-55}`;
     return ["pgh",to,"prostanoids",to+"-synthase",d,
       x+(index===4 ? -87 : 83),index===4 ? 1098 : 1150,label+"合成酵素",false,
       {centerLabel:true,partnerPosition:.66,partnerReach:36}];
@@ -574,7 +736,7 @@ const atlasAmineEdges = [
   atlasHorizontalEdge("his","histamine","biogenic-amines","histamine-decarboxylation","ヒスチジン\nデカルボキシラーゼ",false,{...atlasAmineSpacing,outputs:["C00011"]}),
   atlasHorizontalEdge("glutamate-gaba","gaba","biogenic-amines","gaba-decarboxylation","グルタミン酸\nデカルボキシラーゼ",false,{...atlasAmineSpacing,outputs:["C00011"]}),
 ];
-const atlasBranchedChainSpacing = {partnerReach:73,partnerSpread:44,labelRise:75};
+const atlasBranchedChainSpacing = {partnerReach:73,partnerSpread:57,labelRise:75};
 const atlasBranchedChainEdges = [
   ["ile","isoleucine-valine-degradation"],
   ["val","isoleucine-valine-degradation"],
@@ -583,13 +745,13 @@ const atlasBranchedChainEdges = [
     atlasBranchedChainSpacing),
   atlasHorizontalEdge(key+"-keto",key+"-coa",id,key+"-bckdh","分枝鎖α-ケト酸\n脱水素酵素複合体\n（BCKDH）",false,
     {...atlasBranchedChainSpacing,labelRise:90,partnerReach:58,partnerSpread:48,
-      outputs:["C00011","C00004"]}),
+      partnerInputNudge:[14,5],outputs:["C00011","C00004"]}),
 ]);
 const atlasAminoCarbonEdges = [
   atlasVerticalEdge("leu","leu-keto","leucine-degradation","leu-bcat",
     "分枝鎖アミノ基転移酵素\n（BCAT）",true,{labelOffset:24,labelRise:20,principalPartners:true,partnerReach:24}),
   atlasVerticalEdge("leu-keto","leu-coa","leucine-degradation","leu-bckdh",
-    "分枝鎖α-ケト酸脱水素酵素\n複合体（BCKDH）",false,
+    "分枝鎖α-ケト酸\n脱水素酵素複合体\n（BCKDH）",false,
     {labelOffset:24,labelRise:22,principalPartners:true,partnerReach:24,outputs:["C00011","C00004"]}),
   atlasVerticalEdge("leu-coa","leu-hmg-coa","leucine-degradation",null,"分解（3段階）",false,
     {summary:true,detail:"leucine-degradation/leu-ivd"}),
@@ -600,24 +762,24 @@ const atlasAminoCarbonEdges = [
   atlasHorizontalEdge("tyr","fumarylacetoacetate","phenylalanine-tyrosine",null,
     "分解（4段階）",false,{summary:true,detail:"phenylalanine-tyrosine/tat"}),
   ["leu-hmg-coa","acetoacetate","leucine-degradation","leu-hmgcl",
-    "M1080 1841 L1126 2056 H1785 V2094",1113,1850,"HMG-CoAリアーゼ",false,
+    "M1080 1841 L1126 2056 H1835 V2094",1113,1850,"HMG-CoAリアーゼ",false,
     {inputs:[],outputs:[]}],
   ["leu-hmg-coa","leu-acetyl-coa","leucine-degradation","leu-hmgcl",
-    "M1095 1911 C1113 1919 1113 1948 1130 1954",0,0,""],
+    "M1095 1911 C1100 1934 1108 1948 1130 1954",0,0,""],
   ["ile-methylacetoacetyl-coa","propionyl-coa","isoleucine-valine-degradation","ile-thiolase",
     `M${atlasPropionylX} ${atlasIsoleucineY+82} V${atlasValineY-55}`,1565,3253,"チオラーゼ",false,
     {principalPartners:true,partnerSide:"opposite",partnerReach:15,partnerPosition:.22,
       inputs:["C00010"],outputs:[]}],
   ["ile-methylacetoacetyl-coa","ile-acetyl-coa","isoleucine-valine-degradation","ile-thiolase",
-    `M${atlasPropionylX} ${atlasBranchedAcetylY+14} Q${atlasPropionylX-20} ${atlasBranchedAcetylY-8} ${atlasPropionylX-44} ${atlasBranchedAcetylY-8} H${atlasBranchedAcetylX+77}`,0,0,""],
+    `M${atlasPropionylX} ${atlasBranchedAcetylY-36} C${atlasPropionylX} ${atlasBranchedAcetylY-17} ${atlasPropionylX-20} ${atlasBranchedAcetylY-8} ${atlasPropionylX-44} ${atlasBranchedAcetylY-8} H${atlasBranchedAcetylX+77}`,0,0,""],
   ["propionyl-coa","succinyl-coa","isoleucine-valine-degradation",null,
     "",0,0,"サクシニルCoAへ（3段階）",false,
     {summary:true,summaryAt:.72,detail:"isoleucine-valine-degradation/bcaa-pcc"}],
   ["fumarylacetoacetate","fumarate","phenylalanine-tyrosine","fah",
-    "M1575 2622 H1660 L1776 2702",1590,2502,"フマリルアセト酢酸\nヒドロラーゼ",false,
-    {centerLabel:true,inputs:["C00001"],outputs:[],principalPartners:true,partnerPosition:.46}],
+    "M1575 2622 H1660 L1776 2702",1595,2517,"フマリルアセト酢酸\nヒドロラーゼ",false,
+    {centerLabel:true,inputs:["C00001"],outputs:[],principalPartners:true,partnerPosition:.46,partnerSide:"opposite"}],
   ["fumarylacetoacetate","acetoacetate","phenylalanine-tyrosine","fah",
-    "M1630 2622 L1688 2530 V2300 L1780 2208",0,0,""],
+    "M1630 2622 L1688 2530 V2300 L1830 2208",0,0,""],
 ];
 
 const atlasFolateEdges = [
@@ -637,7 +799,7 @@ const atlasFolateEdges = [
 const atlasNucleotideEdges = [
   atlasHorizontalEdge("orotate","omp","pyr","R01870-5","オロト酸ホスホリボシル\nトランスフェラーゼ",
     false,{inputs:[],outputs:["C00013"],partnerPosition:.72,partnerReach:24}),
-  ["prpp","omp","pyr","R01870-5","M2782 504 L2870 384 Q2880 360 2880 313 C2880 274 2886 248 2912 242",0,0,"",false,{end:false}],
+  ["prpp","omp","pyr","R01870-5","M2782 504 L2870 384 Q2880 360 2880 313 C2880 274 2885 242 2912 242",0,0,"",false,{end:false}],
   atlasHorizontalEdge("omp","ump","pyr","R00965-6","OMPデカルボキシラーゼ",
     false,{inputs:[],outputs:["C00011"],principalPartners:true}),
   atlasHorizontalEdge("prpp","pra","purine","R01072-2","PRPPアミド\nトランスフェラーゼ",
@@ -656,7 +818,7 @@ const atlasNucleotideEdges = [
     false,{labelOffset:21,partnerReach:32,inputs:["C00049","C00044"],outputs:["C00035","C00009"]}),
   atlasHorizontalEdge("adenylosuccinate","amp","purine","R01083-13","アデニロコハク酸リアーゼ",
     false,{inputs:[],outputs:["C00122"],partnerReach:22}),
-  ["imp","xmp","purine","R01130-14","M3525 768 L3740 877",3549,832,"IMPデヒドロゲナーゼ",false,
+  ["imp","xmp","purine","R01130-14","M3525 768 L3740 877",3549,854,"IMPデヒドロゲナーゼ",false,
     {centerLabel:true,partnerReach:23}],
   atlasVerticalEdge("xmp","gmp","purine","R01231-15","GMPシンテターゼ",false,
     {labelOffset:20,labelRise:38,partnerReach:14,inputs:["C00064"],outputs:["C00025"]}),
@@ -665,12 +827,13 @@ const atlasNucleotideEdges = [
   ["guanine","gmp","nuc","R01229-2","M3669 1130 H3688 L3715 1110",3620,1045,"HGPRT",false,
     {inputs:["C00119"],outputs:["C00013"],partnerReach:16,partnerPosition:.26}],
   ["hypoxanthine","imp","nuc","R01132-1","M3910 1327 H3963 V658 Q3963 625 3920 625 H3450 V705",
-    3820,1190,"HGPRT",false,{labelRise:24,inputs:["C00119"],outputs:["C00013"],partnerSide:"opposite",partnerReach:12,partnerPosition:.25}],
+    3820,1178,"HGPRT",false,{labelRise:24,inputs:["C00119"],outputs:["C00013"],partnerSide:"opposite",partnerReach:12,partnerPosition:.25}],
   atlasVerticalEdge("amp","adenosine","base-degradation","decay-amp-ado","5′-ヌクレオチダーゼ",false,
     {labelRise:48,partnerPosition:.42}),
   atlasHorizontalEdge("adenosine","inosine","base-degradation","R01560-ada","アデノシンデアミナーゼ（ADA）",false,
     {inputs:[],outputs:["C00014"]}),
-  atlasHorizontalEdge("inosine","hypoxanthine","base-degradation","R01863-pnp","プリンヌクレオシド\nホスホリラーゼ（PNP）",false),
+  atlasHorizontalEdge("inosine","hypoxanthine","base-degradation","R01863-pnp","プリンヌクレオシド\nホスホリラーゼ（PNP）",false,
+    {labelRise:84}),
   atlasVerticalEdge("hypoxanthine","xanthine","base-degradation","R01769-xor1","キサンチン\nオキシドレダクターゼ",false,
     {labelOffset:-205,labelRise:42,partnerReach:18}),
   atlasHorizontalEdge("xanthine","urate","base-degradation","R02107-xor2","キサンチンオキシドレダクターゼ",false),
@@ -707,8 +870,6 @@ const atlasEdges = [
       inputs:["C00272","C00007"]}),
   atlasHorizontalEdge("phe","phenylpyruvate","phenylalanine-tyrosine","pku-phenylpyruvate","アミノ基転移酵素",false),
   ...atlasAmineEdges,...atlasBranchedChainEdges,...atlasAminoCarbonEdges,...atlasFolateEdges,...atlasLipidEdges,
-  ["glutamate","n-acetylglutamate","urea","urea-nags","M443 1632 V1780",360,1646,"NAGS",false,
-    {principalPartners:true,partnerSide:"opposite",partnerPosition:.86,partnerReach:24,inputs:["C00024"],outputs:["C00010"]}],
   atlasVerticalEdge("yeast-pyruvate","yeast-acetaldehyde","yeast-fermentation","yeast-pdc","ピルビン酸脱炭酸酵素",false,
     {principalPartners:true,labelRise:25,partnerReach:17,outputs:["C00011"]}),
   atlasHorizontalEdge("yeast-acetaldehyde","yeast-ethanol","yeast-fermentation","yeast-adh","アルコールデヒドロゲナーゼ",true,
@@ -718,7 +879,7 @@ const atlasEdges = [
   atlasVerticalEdge("yeast-acetate","yeast-acetyl-coa","yeast-fermentation","yeast-acs","アセチルCoAシンテターゼ",false,
     {principalPartners:true,labelRise:25,partnerReach:17,inputs:["C00002","C00010"],outputs:["C00020","C00013"]}),
   atlasHorizontalEdge("glutamate-peripheral","gln-peripheral","aa","R00253-4","グルタミンシンテターゼ（GS）",false,
-    {partnerSide:"opposite",labelRise:76,partnerReach:96}),
+    {compoundPort:94,partnerSide:"opposite",labelRise:76,partnerReach:96,partnerSpread:58}),
   ["mas-oaa-cyt","mas-malate-cyt","shuttles","R00342-mdh1","",0,0,"",false,
     {ring:"aspartateShuttle",partnerSide:"opposite"}],
   ["mas-malate-cyt","mas-malate-matrix","shuttles","transport-ogc","",0,0,"",false,
@@ -726,7 +887,7 @@ const atlasEdges = [
   ["mas-malate-matrix","mas-oaa-matrix","shuttles","R00342-mdh2","",0,0,"",false,
     {ring:"aspartateShuttle",partnerSide:"opposite",inputs:["C00003"],outputs:["C00004"],showPartnerRoles:true}],
   ["mas-oaa-matrix","mas-asp-matrix","shuttles","R00355-got2","",0,0,"",false,
-    {ring:"aspartateShuttle",partnerSide:"opposite"}],
+    {ring:"aspartateShuttle",partnerSide:"opposite",partnerSpread:27}],
   ["mas-asp-matrix","mas-asp-cyt","shuttles","transport-agc","",0,0,"",false,
     {ring:"aspartateShuttle",transport:true}],
   ["mas-asp-cyt","mas-oaa-cyt","shuttles","R00355-got1","",0,0,"",false,
@@ -742,7 +903,7 @@ const atlasEdges = [
   ...atlasGlycolysisSteps.map(([step,label,reversible],i) =>
     atlasVerticalEdge(atlasGlycolysisMain[i][0],atlasGlycolysisMain[i+1][0],"gly",step,label,reversible,
       {main:true,...{
-        "R01786-1":{partnerSide:"opposite",partnerReach:24,labelOffset:106},
+        "R01786-1":{partnerSide:"opposite",partnerReach:24,labelOffset:69,labelRise:40},
         "R01068-4":{forwardArrows:true,labelRise:39},
         "R01061-6":{partnerReach:13},
         "R00658-9":{labelRise:32,partnerPosition:.12},
@@ -756,8 +917,7 @@ const atlasEdges = [
   atlasVerticalEdge("udp-glucose","glycogen-store","glycogen","R06051-3","グリコーゲン\nシンターゼ",false,{labelRise:-7}),
   ["glycogen-store","storage","glycogen","R06050-4","M252 822 H197 V445 H252",209,695,"グリコーゲン\nホスホリラーゼ",false,
     {partnerPosition:.66}],
-  ["g6p","ppp-beta-g6p","ppp","R02739-1","M716 302 L933 199",751,306,"G6Pアノマーの平衡",true],
-  ["ppp-beta-g6p","ppp-lactone","ppp","R02736-2","M1094 170 L1241 104",1094,55,"G6Pデヒドロゲナーゼ",false,{partnerPosition:.23}],
+  ["g6p","ppp-lactone","ppp","R02736-2","",2025,251,"G6Pデヒドロゲナーゼ",false,{partnerPosition:.77}],
   atlasVerticalEdge("ppp-lactone","ppp-gluconate","ppp","R02035-3","6-ホスホグルコノ\nラクトナーゼ",false),
   atlasVerticalEdge("ppp-gluconate","ppp-ribulose","ppp","R01528-4","6-ホスホグルコン酸\nデヒドロゲナーゼ",false,
     {labelOffset:-215,labelRise:38,partnerSide:"opposite"}),
@@ -771,25 +931,28 @@ const atlasEdges = [
     "グリセロール3-リン酸\nデヒドロゲナーゼ",true,{partnerSide:"default",partnerPosition:.45,partnerReach:33}],
   ["fbp","dhap","gly","R01068-4","M640 796 H949",0,0,""],
   ["dhap","gap","gly","R01015-5","M953 821 L721 877",774,888,"トリオースリン酸\nイソメラーゼ",true],
-  ["cori-muscle-glucose","cori-muscle-pyruvate","lactate",null,"",0,0,"",false,{summary:true,detail:"map/gly"}],
-  ["cori-muscle-pyruvate","cori-muscle-lactate","lactate","R00703-1","",0,0,"",false,{partnerPosition:.7}],
+  ["cori-muscle-glucose","cori-muscle-pyruvate","lactate",null,"",0,0,"",false,
+    {summary:true,detail:"map/gly"}],
+  ["cori-muscle-pyruvate","cori-muscle-lactate","lactate","R00703-1","",0,0,"",false,
+    {studyPath:"gly",partnerPosition:.7}],
   ["cori-muscle-lactate","cori-liver-lactate","lactate",null,"",0,0,"",false,{transport:true}],
   ["cori-liver-lactate","cori-liver-pyruvate","neo","neo-lactate-oxidation","",0,0,"",false,
-    {ring:"lactate",partnerPosition:.3}],
-  ["cori-liver-pyruvate","cori-liver-glucose","lactate",null,"",0,0,"",false,{summary:true,detail:"map/neo"}],
+    {ring:"lactate",studyPath:"lactate",partnerPosition:.3,partnerSpread:28}],
+  ["cori-liver-pyruvate","cori-liver-glucose","lactate",null,"",0,0,"",false,
+    {summary:true,detail:"map/neo"}],
   ["cori-liver-glucose","cori-muscle-glucose","lactate",null,"",0,0,"",false,{transport:true}],
   atlasVerticalEdge("gln-peripheral","gln","nitrogen-transport","nitrogen-gln-transport","血液で肝へ",false,
-    {transport:true,labelOffset:133,labelRise:60}),
+    {transport:true,labelOffset:45,labelRise:60}),
   atlasVerticalEdge("alanine-muscle","alanine","nitrogen-transport","nitrogen-ala-transport","血液で肝へ",false,{transport:true,labelRise:37}),
   ["gln","glutamate","aa","R00256-5","M180 1402 L388 1520",115,1440,"グルタミナーゼ",false,
     {inputs:[],outputs:[]}],
   ["gln","ammonia","aa","R00256-5","M284 1461 L48 1598 V1760 L91 1804",0,0,""],
-  ["alanine","glutamate","aa","R00258-1","M710 1402 L498 1520",672,1419,"アラニンアミノ\nトランスフェラーゼ（ALT）",true,
-    {inputs:["C00026"],outputs:[],partnerPosition:.68}],
+  ["alanine","glutamate","aa","R00258-1","M710 1402 L498 1520",672,1419,"アラニンアミノ基\n転移酵素（ALT）",true,
+    {inputs:["C00026"],outputs:[],partnerPosition:.68,partnerInputNudge:[-106,24]}],
   ["alanine","alt-pyruvate","aa","R00258-1","M604 1461 L658 1528 H672",0,0,""],
   ["glutamate","ammonia","aa","R00243-3","M369 1575 L184 1778",268,1707,"グルタミン酸\nデヒドロゲナーゼ",false,
     {partnerPosition:.46}],
-  ["glutamate","aspartate","aa","R00355-2","M517 1575 L706 1778",668,1626,"アスパラギン酸アミノ\nトランスフェラーゼ（AST）",true,
+  ["glutamate","aspartate","aa","R00355-2","M517 1575 L706 1778",668,1626,"アスパラギン酸アミノ\nトランスフェラーゼ\n（AST）",true,
     {inputs:["C00036"],outputs:["C00026"],partnerPosition:.36}],
   atlasVerticalEdge("ammonia","carbamoyl","urea","R00149-1","カルバモイルリン酸\nシンテターゼ I（CPS I）",false,
     {main:true,labelOffset:27,labelRise:-41,partnerSide:"opposite",inputs:["C00288",{compound:"C00002",count:"2"}],
@@ -802,10 +965,10 @@ const atlasEdges = [
   ["aspartate","argininosuccinate","urea","R01954-3","",0,0,"",false,{end:false}],
   ["argininosuccinate","urea-fumarate","urea","R01086-4","",0,0,""],
   ["arginine","urea","urea","R00551-5","",0,0,""],
-  ["pyruvate","coa","pdh","R00209-1","M1450 1904 L1515 1988 H1925 L2195 2060 V2093",1674,1953,
+  ["pyruvate","coa","pdh","R00209-1","M1450 1904 L1515 1988 H1925 L2395 2058 V2093",1674,1953,
     "PDH複合体",false,{main:true,partnerPosition:.35,partnerReach:22}],
   ["pyruvate","neo-oaa","neo","R00344-1","M713 1821 L1053 1754",975,1827,
-    "ピルビン酸\nカルボキシラーゼ",false,{main:true,partnerFromEnd:75,partnerSide:"default",partnerReach:17,partnerSpread:21}],
+    "ピルビン酸\nカルボキシラーゼ",false,{main:true,partnerFromEnd:75,partnerSide:"default",partnerReach:17,partnerSpread:21,partnerInputNudge:[18,13]}],
   ["neo-oaa","pep","neo","R00431-2","M1051 1716 L715 1640",1016,1622,
     "PEP\nカルボキシキナーゼ",false,{main:true,partnerPosition:.105,partnerSide:"default",partnerReach:19,partnerSpread:25}],
   ["coa","citrate","tca",0,"",0,0,"",false,{end:false}],
@@ -814,16 +977,16 @@ const atlasEdges = [
   ["aconitate","isocitrate","tca","R01900-3","",0,0,"",true],
   ["isocitrate","akg","tca","R00709-4","",0,0,""],
   ["akg","succinyl-coa","tca","R08549-5","",0,0,"",false,
-    {partnerSide:"inward",partnerPosition:.18,partnerReach:43}],
+    {partnerSide:"inward",partnerPosition:.29,partnerReach:36}],
   ["succinyl-coa","succinate","tca","R00432-6","",0,0,""],
   ["succinate","fumarate","tca","R02164-7","",0,0,"",false,{inputs:["C00399"],outputs:["C00390"]}],
   ["fumarate","malate","tca","R01082-8","",0,0,"",true],
   ["malate","oaa","tca","R00342-9","",0,0,"",true],
   ...atlasRespirationRows.map(([step,label,[from],[to],partners]) =>
     atlasHorizontalEdge(from,to,"ox",step,label,false,partners)),
-  ["coa","acetoacetate","ketone",null,"M2080 2142 H1860",1935,2096,"肝でケトン体合成",false,
+  ["coa","acetoacetate","ketone",null,"M2280 2142 H1910",2080,2096,"肝でケトン体合成",false,
     {main:true,summary:true,summaryAt:.64,detail:"ketone"}],
-  ["acetoacetate","ketone","ketone","R01361-4","M1710 2142 H1525",1532,2082,"β-ヒドロキシ酪酸\nデヒドロゲナーゼ",true,
+  ["acetoacetate","ketone","ketone","R01361-4","M1760 2142 H1565",1587,2091,"β-ヒドロキシ酪酸\nデヒドロゲナーゼ",true,
     {main:true,partnerSide:"opposite"}],
 ];
 
@@ -831,6 +994,7 @@ const atlasCitrateRing = {
   center:[2160,2673],
   radius:370,
   startAngle:-110,
+  labelDrops:{akg:-24},
   nodes:["oaa","citrate","aconitate","isocitrate","akg","succinyl-coa","succinate","fumarate","malate"],
   labels:["クエン酸\nシンターゼ","アコニターゼ","アコニターゼ\n（再水和）",
     "イソクエン酸\nデヒドロゲナーゼ","α-ケトグルタル酸\nデヒドロゲナーゼ",
@@ -859,8 +1023,8 @@ const atlasCoriRing = {
 const atlasAspartateShuttle = {
   center:[(atlasShuttleFrames[1][1]+atlasShuttleFrames[1][3])/2,atlasShuttleFrames[1][2]+380],
   radius:251,startAngle:30,labelWidth:188,
-  labelDrops:{"mas-oaa-cyt":34,"mas-oaa-matrix":12,"mas-asp-matrix":-129,"mas-asp-cyt":-13,"mas-malate-cyt":-25},
-  labelOffsets:{"mas-oaa-cyt":-43,"mas-malate-cyt":66,"mas-oaa-matrix":35,"mas-asp-matrix":146},
+  labelDrops:{"mas-oaa-cyt":34,"mas-oaa-matrix":-24,"mas-asp-matrix":-129,"mas-asp-cyt":-13,"mas-malate-cyt":-25},
+  labelOffsets:{"mas-oaa-cyt":-43,"mas-malate-cyt":66,"mas-oaa-matrix":55,"mas-asp-matrix":146},
   nodes:["mas-oaa-cyt","mas-malate-cyt","mas-malate-matrix","mas-oaa-matrix","mas-asp-matrix","mas-asp-cyt"],
   labels:["リンゴ酸デヒドロゲナーゼ\n（MDH1）","リンゴ酸／α-KG交換\n（SLC25A11）",
     "リンゴ酸デヒドロゲナーゼ\n（MDH2）","アスパラギン酸\nアミノ基転移酵素（GOT2）",
@@ -876,7 +1040,7 @@ const atlasGlycerolShuttle = {
 };
 const atlasFolateRing = {
   center:[4770,1496],radius:166,startAngle:110,labelWidth:108,
-  labelOffsets:{thf:52},labelDrops:{"methyl-thf":39},
+  labelOffsets:{thf:52,"methylene-thf":-24},labelDrops:{"methyl-thf":39},
   nodes:["thf","methylene-thf","methyl-thf"],labels:["SHMT","MTHFR","MTR（B₁₂）"],
 };
 const atlasRings = {tca:atlasCitrateRing,urea:atlasUreaRing,lactate:atlasCoriRing,
@@ -937,12 +1101,11 @@ Object.values(atlasRings).forEach(placeAtlasRing);
   const serineJunction = atlasRingJunctions.get("thf/methylene-thf");
   // Use separate contacts on the outside of the same ring arc.
   const [cx,cy] = atlasFolateRing.center;
-  const onFolateRing = degrees => {
+  const folateContact = (degrees,distance) => {
     const angle = degrees*Math.PI/180;
-    return [cx+atlasFolateRing.radius*Math.cos(angle),cy+atlasFolateRing.radius*Math.sin(angle)];
+    const cos = Math.cos(angle), sin = Math.sin(angle);
+    return [cx+atlasFolateRing.radius*cos-distance*sin,cy+atlasFolateRing.radius*sin+distance*cos];
   };
-  const [mergeX,mergeY] = onFolateRing(25);
-  const [branchX,branchY] = onFolateRing(41);
   const [,,,homocysteineX,homocysteineY] = atlasNodesByKey.get("folate-homocysteine");
   const [,,,methionineX,methionineY] = atlasNodesByKey.get("methionine");
   const endX = methionineX-76;
@@ -951,17 +1114,23 @@ Object.values(atlasRings).forEach(placeAtlasRing);
     ["folate-serine/methylene-thf",`M4575 1537 L${serineJunction}`],
     ["thf/folate-glycine",`M${serineJunction} L4575 1417`],
     ["folate-homocysteine/thf",
-      `M${homocysteineX-75} ${homocysteineY+12} C${homocysteineX-94} ${homocysteineY+69} ${mergeX+23} ${mergeY-33} ${mergeX} ${mergeY}`],
+      `M${homocysteineX-75} ${homocysteineY+12} C${homocysteineX-94} ${homocysteineY+69} ${folateContact(28,-44)} ${folateContact(28,0)}`],
     ["methyl-thf/methionine",
-      `M${branchX} ${branchY} C${branchX+24} ${branchY+42} ${endX-66} ${endY} ${endX} ${endY}`],
+      `M${folateContact(45,0)} C${folateContact(45,24)} ${endX-66} ${endY} ${endX} ${endY}`],
   ]);
   for (const edge of atlasFolateEdges) {
     const d = branches.get(edge[0]+"/"+edge[1]);
     if (d) edge[4] = d;
   }
 }
-atlasEdges.find(([from,to]) => from==="coa" && to==="citrate")[4] =
-  `M2195 2211 L${atlasRingJunctions.get("oaa/citrate")}`;
+{
+  const [,,,acetylX,acetylY] = atlasNodesByKey.get("coa");
+  const [joinX,joinY] = atlasRingJunctions.get("oaa/citrate");
+  // Leave the citrate frame clear and enter the top of the ring along its tangent.
+  atlasEdges.find(([from,to]) => from==="coa" && to==="citrate")[4] =
+    `M${acetylX-97} ${acetylY+77} C${acetylX-137} ${joinY-38} ${joinX-33} ${joinY-59} ${joinX-33} ${joinY-23}
+     C${joinX-33} ${joinY-9} ${joinX-21} ${joinY} ${joinX} ${joinY}`;
+}
 
 const atlasFedLayout = {x:32,top:96,width:840,height:236,gap:24};
 const atlasFedFastedRows = [
@@ -978,6 +1147,7 @@ const atlasFedFastedRows = [
       ["neo/R00303-4","グルコース6-\nホスファターゼ"],
     ]},
   {state:"絶食時", label:"乳酸からの糖新生", priorityPath:"neo", continuation:"neo",
+    compoundXs:[99,299,499,727],
     compounds:["C00186","C00022","C00036","C00074"], reactions:[
       ["neo/neo-lactate-oxidation","乳酸\nデヒドロゲナーゼ",true],
       ["neo/R00344-1","ピルビン酸\nカルボキシラーゼ"],
@@ -997,24 +1167,23 @@ const atlasFedFastedRows = [
   };
   const {sugar} = atlasCoreShift;
   place([...atlasGlycolysisMain.map(([key]) => key),
-    "r5p","ppp-beta-g6p","ppp-lactone",
+    "r5p","ppp-lactone",
     "ppp-gluconate","ppp-ribulose","dhap","glycerol","glycerol-3p","neo-oaa"], sugar);
   const glycogenShift = sugar-66;
   place(["storage","udp-glucose","glycogen-store"],glycogenShift);
 
   const connectors = new Map([
-    ["g6p/glucose", ["M1377 271 L1350 235 V171 L1363 116 H1374",1360,178]],
+    ["g6p/glucose", ["M1373 275 L1346 236 V145 Q1346 116 1374 116",1362,219]],
     ["g6p/storage", ["M1372 307 H1150",1161,251]],
-    ["g6p/ppp-beta-g6p", ["M1526 307 H1936",1680,250]],
-    ["ppp-beta-g6p/ppp-lactone", ["M2074 267 L2177 145",1936,207]],
-    ["ppp-ribulose/r5p", ["M2325 547 H2415",2336,455]],
+    ["g6p/ppp-lactone", ["M1526 307 H2055 L2177 145",1935,341]],
+    ["ppp-ribulose/r5p", ["M2325 547 H2415",2336,449]],
     ["r5p/prpp", ["M2565 547 H2665",2632,456]],
-    ["glycogen-store/storage", ["M994 736 H943 V307 H994",1103,584]],
+    ["glycogen-store/storage", ["M994 736 H943 V307 H994",972,584]],
     ["fbp/dhap", ["M1450 796 H1578 L1628 821",0,0]],
     ["dhap/gap", ["M1628 845 L1525 880",1556,898]],
     ["glycerol-3p/dhap", ["M2125 829 H1860",1934,851]],
     ["pyruvate/neo-oaa", ["M1525 1835 L2004 1760",1940,1839]],
-    ["neo-oaa/pep", ["M2004 1727 L1525 1644",1925,1622]],
+    ["neo-oaa/pep", ["M2004 1727 L1558 1644",1925,1622]],
     ["carbamoyl/citrulline", [`M159 2161 L${atlasRingJunctions.get("ornithine/citrulline")}`, 0, 0]],
     ["aspartate/argininosuccinate", [`M732 1891 L${atlasRingJunctions.get("citrulline/argininosuccinate")}`, 0, 0]],
     ["argininosuccinate/urea-fumarate", [`M${atlasRingJunctions.get("argininosuccinate/arginine")} L676 2759`, 0, 0]],
@@ -1079,7 +1248,7 @@ const atlasExamScope = {
   gly: {pool:[22,25], exam:"2021本 D、2023本 6・再 2、2025本 3",
     steps:"R01786-1 R13199-2 R00756-3 R01068-4 R01015-5 R01061-6 R01512-7 R01518-8 R00658-9 R00200-10"},
   neo: {pool:[21], exam:"2023本 6",
-    steps:"R00344-1 R00431-2 neo-enolase neo-pgam neo-pgk neo-gapdh neo-tpi neo-aldolase R00762-3 neo-pgi R00303-4 R00847-5 R00842-6 neo-lactate-oxidation"},
+    steps:"neo-pyruvate-import R00344-1 neo-mdh2 neo-malate-export neo-mdh1 R00431-2 neo-enolase neo-pgam neo-pgk neo-gapdh neo-tpi neo-aldolase R00762-3 neo-pgi R00303-4 R00847-5 R00842-6 neo-lactate-oxidation"},
   glycogen: {pool:[19,38], exam:"2023本 6",
     steps:"R00959-1 R00289-2 R06051-3 R06050-4"},
   control: {pool:[19,26,27], exam:"2021本 D、2023本 6、2025本 6",
@@ -1099,13 +1268,13 @@ const atlasExamScope = {
   "nitrogen-transport": {pool:[31], exam:"2024本 3の窒素の行き先",
     steps:"nitrogen-gln-transport nitrogen-ala-transport nitrogen-urea-inputs nitrogen-urea-excretion"},
   urea: {pool:[31], exam:"2021本 C、2022本 D、2024本 3",
-    steps:"R00149-1 R01398-2 R01954-3 R01086-4 R00551-5 urea-membrane-exchange urea-nags urea-deficiency-findings urea-otc-orotate"},
+    steps:"R00149-1 R01398-2 R01954-3 R01086-4 R00551-5 urea-membrane-exchange urea-deficiency-findings urea-otc-orotate"},
   "folate-sulfur": {pool:[28,34], exam:"2021本 C-1・再 2、2022本 D-1",
     steps:"folate-thf-reduction folate-serine folate-methyl folate-methionine folate-mat folate-sam-transfer"},
   ppp: {exam:"2022本 Dのプリン新規合成への接続",
-    steps:"R02739-1 R02736-2 R02035-3 R01528-4 R01056-5"},
+    steps:"R02736-2 R02035-3 R01528-4 R01056-5"},
   pyr: {exam:"UMPからdTMP合成への接続",
-    steps:"R01870-5 R00965-6 R00158-7 pyr-leflunomide-dhodh pyr-orotate-growth-rescue"},
+    steps:"R01870-5 R00965-6 R00158-7"},
   purine: {exam:"2022本 D",
     steps:"R01049-1 R01072-2 R04144-3 R04325-4 R04560-10 R01127-11 R01135-12 R01083-13 R01130-14 R01231-15"},
   nuc: {pool:[28,32,34], exam:"2021本 C-1・再 2、2022本 D",
@@ -1121,9 +1290,9 @@ const atlasExamScope = {
   fa: {exam:"2024本 2、2025本 2",
     steps:"R00352-1 R00742-2 fasn-acetyl-loading R01626-3 R04355-4 R04533-5 R04428-6 R04430-7 fasn-palmitate-release concept-8"},
   ketone: {pool:[19], exam:"2025本 6",
-    steps:"R00238-1 R01978-2 R01360-3 R01361-4"},
+    steps:"R00238-1 R01978-2 R01360-3 R01361-4 ketolysis-bdh1 R00410-6 ketolysis-thiolase"},
   membrane: {pool:[35,36], exam:"2021本 A、2023再 3、2025本 4・6",
-    steps:"R00851-1 R02241-2 R02239-3 R02251-4 R01321-5"},
+    steps:"R02251-4 R01321-5"},
   chol: {pool:[41,42,43], exam:"2024本 5",
     steps:"R00238-1 R01978-2 R02082-3 R01463-14 concept-15 chol-statins chol-raft"},
   "sterol-homeostasis": {pool:[42,43], exam:"2024本 5",
@@ -1139,7 +1308,7 @@ const atlasExamScope = {
   "receptor-second-messengers": {pool:[47,48,49,50], exam:"2021本 A-2、2022本 C-1、2025本 6",
     steps:"receptor-gpcr-gdp-exchange receptor-gs-gi receptor-camp receptor-pka-glycogen receptor-gq-plc receptor-pi3k receptor-insulin-irs receptor-signal-modes receptor-rtk-tyrosine receptor-nuclear-lipids"},
   "lipid-signaling-and-messengers": {pool:[35,49], exam:"2021本 A-2、2022本 C-1、2025本 6",
-    steps:"lipid-inositol-positions lipid-plc-two-signals lipid-pi3k-akt-response"},
+    steps:"lipid-inositol-positions lipid-phospholipase-sites lipid-plc-two-signals lipid-pi3k-akt-response lipid-pten-hydrolysis"},
   shuttles: {pool:[25],
     steps:"R00342-mdh1 transport-ogc R00342-mdh2 R00355-got2 transport-agc R00355-got1 R00842-gpd1 g3p-outer-transport R08657-gpd2"},
   "leucine-degradation": {pool:[29],
@@ -1161,23 +1330,12 @@ const atlasExamScope = {
   "steroid-hormones": {pool:[41,50], exam:"2025本 2-13",
     steps:"steroid-hormone-receptor steroid-hormone-sex-hormones"},
   "biogenic-amines": {pool:[51,52],
-    steps:"tyrosine-hydroxylation dopa-decarboxylation dopamine-hydroxylation pnmt tryptophan-hydroxylation htp-decarboxylation histamine-decarboxylation gaba-decarboxylation"},
+    steps:"tyrosine-hydroxylation dopa-decarboxylation"},
   cancer: {pool:[23], exam:"2025再 3",
     steps:"concept-1 cancer-ldh concept-2 cancer-gls cancer-glud concept-3"},
+  ferroptosis: {exam:"2026年度の重点（資料14 p.51–59・64）",
+    steps:"ferro-acsl4 ferro-pufa-pe peroxidation ferro-fenton gsh-supply gpx4 ferro-control"},
 };
-
-// Standalone lecture illustrations linked from the glucose control frame.
-const atlasCellLectures = {
-  width:1230,
-  panels:[
-    {id:"membrane-protein-transport",height:298,title:"生体膜の構造と膜輸送"},
-    {id:"receptor-second-messengers",height:700,title:"細胞間シグナルと受容体の細胞内応答"},
-  ],
-  lipid:"lipid-signaling-and-messengers",
-};
-const atlasCellLectureIds = new Set([
-  ...atlasCellLectures.panels.map(panel => panel.id),atlasCellLectures.lipid,
-]);
 
 // Exam pathways with a continuous molecular sequence. Side branches are
 // placed by the graph layout around these reactions.
@@ -1185,8 +1343,8 @@ const atlasCellLectureIds = new Set([
 const atlasStudyTracks = [
   ["polyunsaturated",0,.45,"pufa-n6","C02050 pufa-n6-fads2-start C03035 pufa-n6-elovl5 C03595 pufa-n6-fads1 pubchem-5497113",null,null,null,-60],
   ["polyunsaturated",0,4.85,"pufa-n3","C16162 pufa-n3-fads2-start C16163 pufa-n3-elovl5 C16164 pufa-n3-fads1 C16165",null,null,null,-60],
-  ["tumor",0,.125,"cancer","C00022 cancer-ldh C00186",null,null,null,-133],
-  ["tumor",1,.125,"cancer","C00064 cancer-gls C00025 cancer-glud C00026 concept-3 C01087",null,null,null,-32],
+  ["tumor",0,.125,"cancer","C00022 cancer-ldh C00186",null,null,null,166],
+  ["tumor",2,.125,"cancer","C00064 cancer-gls C00025 cancer-glud C00026 concept-3 C01087",null,null,null,-32],
 ];
 
 // Short answer cues attached to the relevant map branch.
@@ -1199,10 +1357,10 @@ const atlasExamNotes = {
   "gly/R00756-3":"解糖系の主要な律速段階。ATPとクエン酸で阻害され、AMPで活性化される。",
 
   "control/concept-2":"短期は肝グリコーゲン分解、長期は肝・腎の糖新生。肝・腎のG6Paseがグルコースを血中へ供給する。筋はG6Pを解糖に使う。",
-  "control/glucokinase-sensing":"グルコキナーゼは肝・膵β細胞で働き、ヘキソキナーゼより高いグルコース濃度で活性が上がる。ヘキソキナーゼはG6Pで阻害される。",
+  "control/glucokinase-sensing":"グルコキナーゼは肝・膵β細胞で働き、ヘキソキナーゼより高いグルコース濃度で活性が上がる。ヘキソキナーゼはG6Pで阻害される。2021年度本試験D(2)では、ヘテロ欠損でも血糖が上がることと、膵臓だけで再発現するとホモ欠損マウスが生存できることを、別々の比較から読み取る。",
   "control/beta-gck-threshold":"膵β細胞でGCK活性が低下すると、ATP上昇とインスリン分泌に必要な血糖値が上がる。",
   "urea/urea-deficiency-findings":"OTC欠損ではアンモニア↑・シトルリン↓・尿中オロト酸↑。アルギニノコハク酸合成酵素欠損ではシトルリン↑・アルギニン↓。",
-  "nuc/nuc-dhfr-inhibition":"メトトレキサートはDHFRを阻害し、THF再生と核酸合成を抑える。トリメトプリムは細菌のDHFRに選択性がある。",
+  "nuc/nuc-dhfr-inhibition":"メトトレキサートはDHFRを阻害し、THF再生と核酸合成を抑える。トリメトプリムは細菌のDHFRに選択性がある。2021年度本試験C1(2)の耐性の例には、DHFRの薬剤への親和性低下、DHFRの発現増加、薬剤排出の増加がある。",
   "base-degradation/decay-allopurinol":"アロプリノールはヒポキサンチンの構造異性体。キサンチンの酸化を阻害して尿酸生成を抑える。",
   "folate-sulfur/folate-methionine":"ビタミンB₁₂不足でメチオニン合成が滞ると、葉酸が5-メチルTHFに偏り、dTMP合成とDNA複製に必要な葉酸供給が減る。",
   "mediator/lipid-mediator-drug-targets":"NSAIDsはCOXを阻害する。胃粘膜保護のPGが減ると胃障害、血管のPGI₂だけが強く減ると血小板のTXA₂に対して血栓側に傾く。",
@@ -1210,7 +1368,7 @@ const atlasExamNotes = {
   "chol/chol-raft":"膜の流動性を調整する。ステロイドホルモンと胆汁酸の合成材料にもなる。",
   "chol/chol-statins":"スタチンはHMG-CoA還元酵素を阻害。細胞内コレステロールが減ると、SREBP-2を介してLDL受容体の発現が増える。",
   "fa/concept-8":"パルミチン酸の新規合成は主に細胞質。脂肪酸鎖の伸長・不飽和化は主に小胞体で進む。",
-  "ox/ox-yield":"NADHは約2.5 ATP、FADH₂に相当する電子入力では約1.5 ATP。グルコースの完全酸化は約30〜32 ATP。",
+  "ox/ox-yield":"NADHは約2.5 ATP、FADH₂に相当する電子入力では約1.5 ATP。グルコースの完全酸化は約30〜32 ATP。パルミチン酸は炭素がより還元されており、完全酸化で炭素あたりに渡せる電子が多い。そのぶん還元当量とATP収量が増える（2025年度本試験3(4)）。",
   "cancer/concept-1":"酸素があっても解糖と乳酸産生が増える。乳酸への還元はNAD⁺を再生する。",
 };
 

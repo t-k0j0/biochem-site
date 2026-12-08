@@ -530,8 +530,8 @@
       "examRefs": "",
       "poolQuestions": [],
       "examAuditComplete": true,
-      "studyStars": 1,
-      "studyReason": "確認済みの過去問・プール問題に、直接または具体的に関連する設問は見つからなかった。"
+      "studyStars": 2,
+      "studyReason": "解答解説の具体例である変異α₁-アンチトリプシンの小胞体内蓄積を、拡張した粗面小胞体の像で確認する。関連設問は2025年度プール第13問。講義は資料4 p.40。"
     },
     "alpha1-antitrypsin-lung-images": {
       "stars": 1,
@@ -578,8 +578,8 @@
       "examRefs": "",
       "poolQuestions": [],
       "examAuditComplete": true,
-      "studyStars": 1,
-      "studyReason": "確認済みの過去問・プール問題に、直接または具体的に関連する設問は見つからなかった。"
+      "studyStars": 2,
+      "studyReason": "解答解説が挙げる小胞体ストレスの疾患例を、変異タンパク質の蓄積を示す組織像で補う。染色条件は発展。関連設問は2025年度プール第13問。講義は資料4 p.4。"
     },
     "alphafold-prediction-reading": {
       "stars": 1,
@@ -650,8 +650,8 @@
       "examRefs": "",
       "poolQuestions": [],
       "examAuditComplete": true,
-      "studyStars": 1,
-      "studyReason": "確認済みの過去問・プール問題に、直接または具体的に関連する設問は見つからなかった。"
+      "studyStars": 2,
+      "studyReason": "解答解説に出るα₁-アンチトリプシン欠損症で、変異体が肝細胞の小胞体内に蓄積する事例を扱う。除去経路の各論までを問う設問ではない。関連設問は2025年度プール第13問。講義は資料4 p.38–47、資料26 p.31。"
     },
     "apf1-fraction-reconstitution": {
       "stars": 1,
@@ -959,11 +959,11 @@
       ],
       "poolYear": 2025,
       "inPool": false,
-      "examRefs": "本22（A(2)(4)）",
+      "examRefs": "本22（A(1)(2)(4)）",
       "poolQuestions": [],
       "examAuditComplete": true,
-      "studyStars": 1,
-      "studyReason": "講義の研究例・補足。関連する実験手法の原理を学んだ後に参照する。"
+      "studyStars": 4,
+      "studyReason": "膜を挟んだH⁺の移動、ATP合成、検出信号を区別する。2022年度本試験Aの図と結果を読む土台。"
     },
     "atz-carbamazepine-liver-fibrosis": {
       "stars": 1,
@@ -2651,8 +2651,8 @@
       "examRefs": "",
       "poolQuestions": [],
       "examAuditComplete": true,
-      "studyStars": 1,
-      "studyReason": "確認済みの過去問・プール問題に、直接または具体的に関連する設問は見つからなかった。"
+      "studyStars": 2,
+      "studyReason": "ミトコンドリア内膜でのリン脂質合成をカルジオリピンで具体化する。小胞体で作るPIはホスホイノシチドの前駆体としてつながる。関連設問は2025年度プール第20・49問。講義は資料11 p.81。"
     },
     "celecoxib-fap-endoscopic-polyp-trial": {
       "stars": 1,
@@ -3263,8 +3263,8 @@
       "examRefs": "",
       "poolQuestions": [],
       "examAuditComplete": true,
-      "studyStars": 1,
-      "studyReason": "確認済みの過去問・プール問題に、直接または具体的に関連する設問は見つからなかった。"
+      "studyStars": 2,
+      "studyReason": "解答に必要なCOX-2の誘導性を、刺激後の発現と産物を比べる講義の実験で補う。関連設問は2025年度プール第45問。講義は資料18 p.48。"
     },
     "cpla-allergic-airway": {
       "stars": 1,
@@ -3623,8 +3623,8 @@
       "examRefs": "",
       "poolQuestions": [],
       "examAuditComplete": true,
-      "studyStars": 1,
-      "studyReason": "確認済みの過去問・プール問題に、直接または具体的に関連する設問は見つからなかった。"
+      "studyStars": 2,
+      "studyReason": "構造決定法と単一リボソームを観察する方法として解答に出る電子顕微鏡の具体例。画像再構成は各論。関連設問は本20（3(問1)）、本23（5(問2A)）、2025年度プール第76問。講義は資料17 p.42–56。"
     },
     "cryo-em-specimen": {
       "stars": 1,
@@ -3841,8 +3841,8 @@
       "examRefs": "",
       "poolQuestions": [],
       "examAuditComplete": true,
-      "studyStars": 1,
-      "studyReason": "確認済みの過去問・プール問題に、直接または具体的に関連する設問は見つからなかった。"
+      "studyStars": 2,
+      "studyReason": "解答例が挙げる温度・浸透圧による膜のない区画の変化を、細胞のDDX4液滴で具体化する。関連設問は追24（6）。講義は資料6 p.54–55。"
     },
     "diabetes-molecular-pathophysiology": {
       "stars": 1,
@@ -4886,8 +4886,8 @@
       "examRefs": "",
       "poolQuestions": [],
       "examAuditComplete": true,
-      "studyStars": 1,
-      "studyReason": "確認済みの過去問・プール問題に、直接または具体的に関連する設問は見つからなかった。"
+      "studyStars": 2,
+      "studyReason": "肺がんにおけるチロシンキナーゼ活性化の例を、EML4–ALK融合の同定で具体化する。関連設問は本16（4）、本24（2(12)）、追25（5）、2025年度プール第67問。講義は資料33 p.12。"
     },
     "eml4-alk-mouse-histology": {
       "stars": 1,
@@ -5103,8 +5103,8 @@
       "examRefs": "",
       "poolQuestions": [],
       "examAuditComplete": true,
-      "studyStars": 1,
-      "studyReason": "確認済みの過去問・プール問題に、直接または具体的に関連する設問は見つからなかった。"
+      "studyStars": 2,
+      "studyReason": "設問で使うミカエリス・メンテン式のKmとVmaxを、逆数プロットの切片で読み直す発展例。関連設問は本24（6(問3)）。講義は資料12 p.18–23。"
     },
     "enzyme-ec-pathway-mapping": {
       "stars": 1,
@@ -5439,8 +5439,8 @@
       "examRefs": "",
       "poolQuestions": [],
       "examAuditComplete": true,
-      "studyStars": 1,
-      "studyReason": "確認済みの過去問・プール問題に、直接または具体的に関連する設問は見つからなかった。"
+      "studyStars": 2,
+      "studyReason": "小胞体からの輸送が阻害されるとタンパク質が小胞体に残るという解答を、講義の小胞体からゴルジ体への移動を追う実験で補う。関連設問は本20（2(問4)）、2025年度プール第12問。講義は資料4 p.29。"
     },
     "er-network-live-timelapse": {
       "stars": 1,
@@ -5827,8 +5827,8 @@
       "examRefs": "",
       "poolQuestions": [],
       "examAuditComplete": true,
-      "studyStars": 1,
-      "studyReason": "確認済みの過去問・プール問題に、直接または具体的に関連する設問は見つからなかった。"
+      "studyStars": 2,
+      "studyReason": "プロトン駆動力が回転を介してATP合成につながるという解答を、回転を直接与えてATP合成を測る実験で補う。関連設問は本22（A(2)(4)）、2025年度プール第24問。講義は資料10 p.32。"
     },
     "f1-single-molecule-rotation": {
       "stars": 1,
@@ -5851,8 +5851,8 @@
       "examRefs": "",
       "poolQuestions": [],
       "examAuditComplete": true,
-      "studyStars": 1,
-      "studyReason": "確認済みの過去問・プール問題に、直接または具体的に関連する設問は見つからなかった。"
+      "studyStars": 2,
+      "studyReason": "ATP合成酵素の回転軸の働きを、逆向きのATP加水分解時に回転を観察した実験で補う。関連設問は2025年度プール第24問。講義は資料10 p.28–30。"
     },
     "fa": {
       "stars": 2,
@@ -5900,7 +5900,7 @@
       "poolQuestions": [],
       "examAuditComplete": true,
       "studyStars": 5,
-      "studyReason": "2026年度の試験対策共有メモで仕組みの理解が重点とされた項目。講義資料14 p.51–59・64。",
+      "studyReason": "確認済みの過去問・プール問題に、直接または具体的に関連する設問は見つからなかった。",
       "currentExamReason": "村上担当の重点。鉄依存的な膜脂質の過酸化とGPX4などによる抑制を、資料14 p.51–59・64で確認する。"
     },
     "fertilization-autophagy-mouse-embryo": {
@@ -5972,8 +5972,8 @@
       "examRefs": "",
       "poolQuestions": [],
       "examAuditComplete": true,
-      "studyStars": 1,
-      "studyReason": "確認済みの過去問・プール問題に、直接または具体的に関連する設問は見つからなかった。"
+      "studyStars": 2,
+      "studyReason": "解答例に挙がるフィブリリン1の異常とマルファン症候群を、講義の線維形成の例で補う。補充研究の手法は各論。関連設問は2025年度プール第56問。講義は資料35 p.30–32。"
     },
     "fibronectin-dimer-rgd-structure": {
       "stars": 1,
@@ -6020,8 +6020,8 @@
       "examRefs": "",
       "poolQuestions": [],
       "examAuditComplete": true,
-      "studyStars": 1,
-      "studyReason": "確認済みの過去問・プール問題に、直接または具体的に関連する設問は見つからなかった。"
+      "studyStars": 2,
+      "studyReason": "インテグリンが細胞外基質と結合して接着する説明を、フィブロネクチンのRGD配列を使った実験で補う。関連設問は2025年度プール第57・58問。講義は資料35 p.63–64、72–73。"
     },
     "fingolimod-placebo-trial": {
       "stars": 1,
@@ -6335,8 +6335,8 @@
       "examRefs": "",
       "poolQuestions": [],
       "examAuditComplete": true,
-      "studyStars": 1,
-      "studyReason": "確認済みの過去問・プール問題に、直接または具体的に関連する設問は見つからなかった。"
+      "studyStars": 2,
+      "studyReason": "実験計画で細胞周期の進行を調べるための別解候補。蛍光の切り替わりで細胞周期の時期を区別する。関連設問は本15（4）、本16（4）。講義は資料26 p.28。"
     },
     "fus-aging-frap": {
       "stars": 1,
@@ -6503,8 +6503,8 @@
       "examRefs": "",
       "poolQuestions": [],
       "examAuditComplete": true,
-      "studyStars": 1,
-      "studyReason": "確認済みの過去問・プール問題に、直接または具体的に関連する設問は見つからなかった。"
+      "studyStars": 2,
+      "studyReason": "グルコキナーゼの活性で膵β細胞のインスリン分泌応答が変わる説明を、グルコース負荷に対する応答曲線で補う。関連設問は本21（D(3・4)）、2025年度プール第27問。講義は資料25 p.4。"
     },
     "genome-bdna-coordinate-reading": {
       "stars": 2,
@@ -7156,8 +7156,8 @@
       "examRefs": "",
       "poolQuestions": [],
       "examAuditComplete": true,
-      "studyStars": 1,
-      "studyReason": "確認済みの過去問・プール問題に、直接または具体的に関連する設問は見つからなかった。"
+      "studyStars": 2,
+      "studyReason": "血糖上昇に応答する膵β細胞のインスリン分泌を曲線で示す。第1相と第2相の区別は補足。関連設問は2025年度プール第27問。講義は資料31 p.5。"
     },
     "glut-membrane-fraction-transport": {
       "stars": 1,
@@ -7180,8 +7180,8 @@
       "examRefs": "",
       "poolQuestions": [],
       "examAuditComplete": true,
-      "studyStars": 1,
-      "studyReason": "確認済みの過去問・プール問題に、直接または具体的に関連する設問は見つからなかった。"
+      "studyStars": 2,
+      "studyReason": "解答の中心にあるインスリン刺激によるGLUT4の細胞表面への移動を、膜分画と糖輸送活性の比較で確認する。関連設問は2025年度プール第26問。講義は資料25 p.3。"
     },
     "glutamate-amino-acids": {
       "stars": 4,
@@ -7980,8 +7980,8 @@
       "examRefs": "本15（6(4)）",
       "poolQuestions": [],
       "examAuditComplete": true,
-      "studyStars": 1,
-      "studyReason": "講義の研究例・補足。関連する実験手法の原理を学んだ後に参照する。"
+      "studyStars": 2,
+      "studyReason": "2015年度本試験第6問(4)で、2,3-BPGによるヘモグロビンの酸素結合の変化を問われた。"
     },
     "hb-heme-xray-comparison": {
       "stars": 1,
@@ -8076,8 +8076,8 @@
       "examRefs": "",
       "poolQuestions": [],
       "examAuditComplete": true,
-      "studyStars": 1,
-      "studyReason": "確認済みの過去問・プール問題に、直接または具体的に関連する設問は見つからなかった。"
+      "studyStars": 2,
+      "studyReason": "ミトコンドリアの役割を問う解答例の一つがヘム合成。出発反応と鉄を入れる段階がミトコンドリアで行われることを確認できる。関連設問は2025年度プール第20問。講義は資料23 p.54。"
     },
     "heme-degradation": {
       "stars": 1,
@@ -8388,8 +8388,8 @@
       "examRefs": "",
       "poolQuestions": [],
       "examAuditComplete": true,
-      "studyStars": 1,
-      "studyReason": "確認済みの過去問・プール問題に、直接または具体的に関連する設問は見つからなかった。"
+      "studyStars": 2,
+      "studyReason": "解答例の温度に応じた液滴形成を、冷却・再加温で戻る講義の実験で補う。関連設問は追24（6）、2025年度プール第16問。講義は資料6 p.53。"
     },
     "human-ethanol-oxidation": {
       "stars": 1,
@@ -8652,8 +8652,8 @@
       "examRefs": "",
       "poolQuestions": [],
       "examAuditComplete": true,
-      "studyStars": 1,
-      "studyReason": "確認済みの過去問・プール問題に、直接または具体的に関連する設問は見つからなかった。"
+      "studyStars": 2,
+      "studyReason": "未知の会合タンパク質を調べる解答例で、タグ付きの標的と結合相手を一緒に回収する共免疫沈降が使われる。関連設問は本16（5）。講義は資料7 p.40。"
     },
     "insert-check": {
       "stars": 1,
@@ -9019,8 +9019,8 @@
       "examRefs": "",
       "poolQuestions": [],
       "examAuditComplete": true,
-      "studyStars": 1,
-      "studyReason": "確認済みの過去問・プール問題に、直接または具体的に関連する設問は見つからなかった。"
+      "studyStars": 2,
+      "studyReason": "会合タンパク質を同定する解答例に液体クロマトグラフィーと質量分析が登場する。講義で扱う脂質を例に、分離と質量電荷比による識別を確認する。関連設問は本16（5）。講義は資料13 p.43–50。"
     },
     "lc3-conversion-immunoblot": {
       "stars": 1,
@@ -9921,8 +9921,8 @@
       "examRefs": "",
       "poolQuestions": [],
       "examAuditComplete": true,
-      "studyStars": 1,
-      "studyReason": "確認済みの過去問・プール問題に、直接または具体的に関連する設問は見つからなかった。"
+      "studyStars": 2,
+      "studyReason": "解答解説で炎症抑制に関わるアラキドン酸由来メディエーターとして挙がる。EPA由来の枝や個別反応は各論。関連設問は2025年度プール第44問。講義は資料18 p.47、資料19 p.12–14。"
     },
     "liver-organelle-electron-micrographs": {
       "stars": 1,
@@ -9993,8 +9993,8 @@
       "examRefs": "",
       "poolQuestions": [],
       "examAuditComplete": true,
-      "studyStars": 1,
-      "studyReason": "確認済みの過去問・プール問題に、直接または具体的に関連する設問は見つからなかった。"
+      "studyStars": 2,
+      "studyReason": "解答例が示す条件に応じた相分離を、濃度や温度を変えたときの液滴出現条件として読む。関連設問は追24（6）、2025年度プール第16問。講義は資料6 p.38–42。"
     },
     "long-read-sequencing": {
       "stars": 1,
@@ -10572,8 +10572,8 @@
       "examRefs": "",
       "poolQuestions": [],
       "examAuditComplete": true,
-      "studyStars": 1,
-      "studyReason": "確認済みの過去問・プール問題に、直接または具体的に関連する設問は見つからなかった。"
+      "studyStars": 2,
+      "studyReason": "解答例のTOF質量分析で回収したタンパク質を同定する際に、分子を測定可能なイオンにする原理を補う。関連設問は本16（5）。講義は資料13 p.28–34。"
     },
     "mast-cell-eicosanoid-release": {
       "stars": 1,
@@ -11149,8 +11149,8 @@
       "examRefs": "",
       "poolQuestions": [],
       "examAuditComplete": true,
-      "studyStars": 1,
-      "studyReason": "確認済みの過去問・プール問題に、直接または具体的に関連する設問は見つからなかった。"
+      "studyStars": 2,
+      "studyReason": "分裂過程を生細胞で観察する解答例にある蛍光標識微小管を、GFP標識と連続撮影で具体化する。関連設問は本23（5(問2B)）。講義は資料34 p.45。"
     },
     "miller-urey-amino-acids": {
       "stars": 1,
@@ -11221,8 +11221,8 @@
       "examRefs": "本18（3(1)(2)）",
       "poolQuestions": [],
       "examAuditComplete": true,
-      "studyStars": 1,
-      "studyReason": "講義の研究例・補足。関連する実験手法の原理を学んだ後に参照する。"
+      "studyStars": 2,
+      "studyReason": "2018年度本試験第3問(1)(2)で、ミトコンドリアを加えた後の酸素消費曲線の解釈を問われた。"
     },
     "mitotracker-localization": {
       "stars": 1,
@@ -11485,8 +11485,8 @@
       "examRefs": "",
       "poolQuestions": [],
       "examAuditComplete": true,
-      "studyStars": 1,
-      "studyReason": "確認済みの過去問・プール問題に、直接または具体的に関連する設問は見つからなかった。"
+      "studyStars": 2,
+      "studyReason": "解答例はLC–MS/MSで会合タンパク質を同定する。講義の脂質例を通じ、前駆イオンと断片イオンを区別する原理が対応する。関連設問は本16（5）。講義は資料13 p.34–39。"
     },
     "multicolor-mitotic-fluorescence": {
       "stars": 1,
@@ -11509,8 +11509,8 @@
       "examRefs": "",
       "poolQuestions": [],
       "examAuditComplete": true,
-      "studyStars": 1,
-      "studyReason": "確認済みの過去問・プール問題に、直接または具体的に関連する設問は見つからなかった。"
+      "studyStars": 2,
+      "studyReason": "解答例に出る染色体と紡錘体の蛍光での見分け方に対応する。講義の固定標本と試験で求める生細胞の連続観察は区別する。関連設問は本23（5(問2B)）。講義は資料34 p.27–28、35–37。"
     },
     "multiomics-disease-networks": {
       "stars": 3,
@@ -11902,8 +11902,8 @@
       "examRefs": "",
       "poolQuestions": [],
       "examAuditComplete": true,
-      "studyStars": 1,
-      "studyReason": "確認済みの過去問・プール問題に、直接または具体的に関連する設問は見つからなかった。"
+      "studyStars": 2,
+      "studyReason": "タンパク質の構造決定法を挙げる解答例の一つ。講義では溶液中で得られる構造情報と測定条件を説明する。関連設問は本20（3(問1)）。講義は資料16 p.34–35。"
     },
     "northern-blot": {
       "stars": 1,
@@ -13152,7 +13152,7 @@
       ],
       "examAuditComplete": true,
       "studyStars": 3,
-      "studyReason": "2025年度プール第49問に対応するホスホイノシチドの相互変換。"
+      "studyReason": "特定の分子、組織や研究例に踏み込む発展項目。"
     },
     "phospholipid-acyl-selection": {
       "stars": 1,
@@ -13223,8 +13223,8 @@
       "examRefs": "",
       "poolQuestions": [],
       "examAuditComplete": true,
-      "studyStars": 1,
-      "studyReason": "確認済みの過去問・プール問題に、直接または具体的に関連する設問は見つからなかった。"
+      "studyStars": 2,
+      "studyReason": "解答例に必要なリン脂質の極性頭部・脂肪酸鎖の両親媒性を、PEの具体的な構造から確認する。合成各段階は補足。関連設問は2025年度プール第36問。講義は資料11 p.81–82。"
     },
     "phospholipid-scheduled-srm": {
       "stars": 1,
@@ -13679,8 +13679,8 @@
       "examRefs": "",
       "poolQuestions": [],
       "examAuditComplete": true,
-      "studyStars": 1,
-      "studyReason": "確認済みの過去問・プール問題に、直接または具体的に関連する設問は見つからなかった。"
+      "studyStars": 2,
+      "studyReason": "mRNA加工の解答例に出るポリA尾部を利用して、トランスクリプトミクスで測るmRNAを選ぶ具体例。関連設問は2025年度プール第7・69問。講義は資料2 p.12、19、43。"
     },
     "polysome-profiling-liver": {
       "stars": 1,
@@ -13703,8 +13703,8 @@
       "examRefs": "本17（1(2)(3)）",
       "poolQuestions": [],
       "examAuditComplete": true,
-      "studyStars": 1,
-      "studyReason": "講義の研究例・補足。関連する実験手法の原理を学んだ後に参照する。"
+      "studyStars": 2,
+      "studyReason": "2017年度本試験第1問(2)(3)で、ポリソームプロファイルから翻訳阻害の作用を考えるよう問われた。"
     },
     "popgen-allele-frequency-spectrum": {
       "stars": 1,
@@ -14566,8 +14566,8 @@
       "examRefs": "",
       "poolQuestions": [],
       "examAuditComplete": true,
-      "studyStars": 1,
-      "studyReason": "確認済みの過去問・プール問題に、直接または具体的に関連する設問は見つからなかった。"
+      "studyStars": 2,
+      "studyReason": "核酸合成に使う窒素や一炭素の供与体を答える設問を、プリン環の原子の由来を調べる実験で補う。関連設問は本17（2(1)）、本22（D(1)）。講義は資料22 p.14–15。"
     },
     "pyr": {
       "stars": 1,
@@ -14614,8 +14614,8 @@
       "examRefs": "",
       "poolQuestions": [],
       "examAuditComplete": true,
-      "studyStars": 1,
-      "studyReason": "確認済みの過去問・プール問題に、直接または具体的に関連する設問は見つからなかった。"
+      "studyStars": 2,
+      "studyReason": "解答に登場するアラニンを、ピルビン酸を経て肝臓の糖新生につなぐ。ほかのアミノ酸の分岐は各論。関連設問は本19（4(問3)）、2025年度プール第21問。講義は資料23 p.36、42。"
     },
     "qpcr-hydrolysis-probe": {
       "stars": 1,
@@ -14833,8 +14833,8 @@
       "examRefs": "",
       "poolQuestions": [],
       "examAuditComplete": true,
-      "studyStars": 1,
-      "studyReason": "確認済みの過去問・プール問題に、直接または具体的に関連する設問は見つからなかった。"
+      "studyStars": 2,
+      "studyReason": "解答例で会合タンパク質の検出に使う融合体を準備する段階に、プラスミドと挿入配列の制限酵素処理が登場する。関連設問は本16（5）。講義は資料7 p.24–28。"
     },
     "ret-luret-fusion-waterfall": {
       "stars": 1,
@@ -14977,8 +14977,8 @@
       "examRefs": "",
       "poolQuestions": [],
       "examAuditComplete": true,
-      "studyStars": 1,
-      "studyReason": "確認済みの過去問・プール問題に、直接または具体的に関連する設問は見つからなかった。"
+      "studyStars": 2,
+      "studyReason": "リボソームの大小サブユニットの機能として答えるコドン認識や翻訳時の部位を、講義の構造モデルで確認する。関連設問は本17（1(1)）、追25（2）、2025年度プール第10問。講義は資料16 p.98–100。"
     },
     "rice-phospholipid-labeling-tlc": {
       "stars": 1,
@@ -15242,8 +15242,8 @@
       "examRefs": "",
       "poolQuestions": [],
       "examAuditComplete": true,
-      "studyStars": 1,
-      "studyReason": "確認済みの過去問・プール問題に、直接または具体的に関連する設問は見つからなかった。"
+      "studyStars": 2,
+      "studyReason": "COX-2阻害薬の短所として解答する心血管イベントの増加を、講義の比較データで具体化する。関連設問は本25（5(3)）、2025年度プール第46問。講義は資料18 p.23。"
     },
     "rofecoxib-endoscopic-gastroduodenal-ulcer": {
       "stars": 1,
@@ -15266,8 +15266,8 @@
       "examRefs": "",
       "poolQuestions": [],
       "examAuditComplete": true,
-      "studyStars": 1,
-      "studyReason": "確認済みの過去問・プール問題に、直接または具体的に関連する設問は見つからなかった。"
+      "studyStars": 2,
+      "studyReason": "COX-2阻害薬の長所として解答する胃・十二指腸への影響の差を、講義の内視鏡データで補う。関連設問は本25（5(3)）、2025年度プール第46問。講義は資料18 p.22。"
     },
     "ros1-crizotinib-response": {
       "stars": 1,
@@ -15290,8 +15290,8 @@
       "examRefs": "",
       "poolQuestions": [],
       "examAuditComplete": true,
-      "studyStars": 1,
-      "studyReason": "確認済みの過去問・プール問題に、直接または具体的に関連する設問は見つからなかった。"
+      "studyStars": 2,
+      "studyReason": "試験で問うクリゾチニブとROS1の対応を、ROS1再構成陽性の肺がんでの奏効例で具体化する。関連設問は本24（2(12)）、2025年度プール第68問。講義は資料33 p.29。"
     },
     "rough-er-electron-micrograph": {
       "stars": 1,
@@ -15314,8 +15314,32 @@
       "examRefs": "",
       "poolQuestions": [],
       "examAuditComplete": true,
-      "studyStars": 1,
-      "studyReason": "確認済みの過去問・プール問題に、直接または具体的に関連する設問は見つからなかった。"
+      "studyStars": 2,
+      "studyReason": "解答例が示す小胞体膜に結合したリボソームを、膜の細胞質側に並ぶ粒子として読む。関連設問は本23（5(問2A)）、2025年度プール第12問。講義は資料4 p.19。"
+    },
+    "rrna-snrna-modification": {
+      "stars": 2,
+      "rate": 7.5,
+      "years": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "poolYear": 2025,
+      "inPool": false,
+      "examRefs": "本23（4(1)）",
+      "poolQuestions": [],
+      "examAuditComplete": true,
+      "studyStars": 3,
+      "studyReason": "2023年度本試験で、標的RNAと修飾名に加えて化学変化の説明が問われた。"
     },
     "rt-qpcr": {
       "stars": 1,
@@ -15701,8 +15725,8 @@
       "examRefs": "",
       "poolQuestions": [],
       "examAuditComplete": true,
-      "studyStars": 1,
-      "studyReason": "確認済みの過去問・プール問題に、直接または具体的に関連する設問は見つからなかった。"
+      "studyStars": 2,
+      "studyReason": "eQTLとは遺伝子型と発現量の関連であるという解答を、一細胞データから細胞種別に調べる例で補う。関連設問は本22（F(15)）、本23（2(5)）、本25（2(5)）。講義は資料28 p.55。"
     },
     "single-cell-ligand-receptor": {
       "stars": 1,
@@ -16232,6 +16256,30 @@
       "studyStars": 2,
       "studyReason": "光学・電子顕微鏡を比べる設問で指定される超解像顕微鏡の具体例。STED固有の光学系は各論。関連設問は2025年度プール第76問。講義は資料34 p.60–64。"
     },
+    "stem-cell-self-renewal": {
+      "stars": 2,
+      "rate": 14.1,
+      "years": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "poolYear": 2025,
+      "inPool": false,
+      "examRefs": "本21（E(1)〜(3)）、本23（3(1)〜(3)）",
+      "poolQuestions": [],
+      "examAuditComplete": true,
+      "studyStars": 4,
+      "studyReason": "幹細胞の定義と実験結果の読み方が2021・2023年度本試験の記述問題で問われた。"
+    },
     "steroid-hormones": {
       "stars": 4,
       "rate": 19.6,
@@ -16305,8 +16353,8 @@
       "examRefs": "",
       "poolQuestions": [],
       "examAuditComplete": true,
-      "studyStars": 1,
-      "studyReason": "確認済みの過去問・プール問題に、直接または具体的に関連する設問は見つからなかった。"
+      "studyStars": 2,
+      "studyReason": "コレステロール合成の中間体として解答するスクアレンを、エポキシ化から環化へつながる位置で確認する。関連設問は本20（6(1)）。講義は資料14 p.28。"
     },
     "stroke-pqtl-mendelian-randomization": {
       "stars": 2,
@@ -16810,8 +16858,8 @@
       "examRefs": "",
       "poolQuestions": [],
       "examAuditComplete": true,
-      "studyStars": 1,
-      "studyReason": "確認済みの過去問・プール問題に、直接または具体的に関連する設問は見つからなかった。"
+      "studyStars": 2,
+      "studyReason": "発現量の違いとスプライシング様式の違いを区別する解答を、遺伝子型別の転写産物比率で具体化する。関連設問は本24（2(11)）、本25（1・2(5)）。講義は資料28 p.37。"
     },
     "transcription-start-cage": {
       "stars": 1,
@@ -17033,7 +17081,7 @@
       "poolQuestions": [],
       "examAuditComplete": true,
       "studyStars": 4,
-      "studyReason": "資料3 p.46–47ではmTORとeIF2αを扱う。2017年度本試験第1問は薬剤によるポリソームの変化を問うもので、講義で扱う栄養・ストレス応答に対応する設問は見つからなかった。",
+      "studyReason": "小胞体ストレス時の応答として解答例に翻訳抑制が含まれる。講義のeIF2αを介した開始の抑制が対応し、mTOR・4E-BP1経路の詳細は補足。関連設問は2025年度プール第13問。講義は資料3 p.46–47、資料4 p.42。",
       "currentExamReason": "水島担当のまとめ（資料3 p.62）。転写に加えて翻訳段階で発現を調節する意義を復習する。"
     },
     "treg-foxp3-and-suppression": {
@@ -17573,8 +17621,8 @@
       "examRefs": "",
       "poolQuestions": [],
       "examAuditComplete": true,
-      "studyStars": 1,
-      "studyReason": "確認済みの過去問・プール問題に、直接または具体的に関連する設問は見つからなかった。"
+      "studyStars": 2,
+      "studyReason": "解答例にあるコレステロール系の前駆体としての役割を、7-デヒドロコレステロール由来のビタミンD₃とその活性化から学ぶ。関連設問は本24（5(1)）、2025年度プール第41問。講義は資料14 p.60–62。"
     },
     "vitamin-k": {
       "stars": 1,
@@ -17721,8 +17769,8 @@
       "examRefs": "",
       "poolQuestions": [],
       "examAuditComplete": true,
-      "studyStars": 1,
-      "studyReason": "確認済みの過去問・プール問題に、直接または具体的に関連する設問は見つからなかった。"
+      "studyStars": 2,
+      "studyReason": "タンパク質の構造決定法を挙げる解答例の一つ。講義では結晶と回折像を使う原理を扱う。関連設問は本20（3(問1)）。講義は資料16 p.34–35。"
     },
     "y-chromosome-haplogroups-and-loy": {
       "stars": 1,

@@ -1533,7 +1533,7 @@ const labBasicCourseSources = {
 };
 
 Promise.all([
-  load("lab/methods.json?v=exam-coverage"),
+  load("lab/methods.json?v=grade-targets"),
   load("importance.json?v=2026-exam-focus").catch(() => ({})),
   load("lab/method-lessons.json"),
 ])

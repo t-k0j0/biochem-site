@@ -1,6 +1,12 @@
 "use strict";
 
 const data = window.metabolismData;
+const compoundCatalog = {
+  ...data.compounds,
+  C00125: {id: "C00125", name: "Ferricytochrome c"},
+  C00126: {id: "C00126", name: "Ferrocytochrome c"},
+  C00182: {id: "C00182", name: "Glycogen"},
+};
 const byId = new Map(data.pathways.map((path) => [path.id, path]));
 const circularPathIds = new Set(["tca", "lactate", "glyoxylate-cycle", "urea", "glucose-alanine",
   "glutathione-cycle", "nucleotide-cycle", "choline-methyl-cycle", "pc-choline-recycling", "folate-sulfur",
@@ -16,12 +22,12 @@ const lectureReviewGroups = [
   ]],
   ["遺伝子発現と翻訳", [
     "nuclear-transcription", "chromatin-expression", "mirna-posttranscription", "rna-5prime-capping",
-    "rna-3prime-polyadenylation", "rna-splicing", "translation-decoding", "translation-cycle",
+    "rna-3prime-polyadenylation", "rna-splicing", "rrna-snrna-modification", "translation-decoding", "translation-cycle",
     "translation-quality-control", "translation-regulation",
   ]],
   ["細胞の構造・輸送・応答", [
     "biomolecular-condensate-concepts", "membrane-protein-transport", "protein-sorting", "er-protein-entry",
-    "vesicle-transport", "endocytic-cargo-sorting", "matrix-and-cell-adhesion",
+    "vesicle-transport", "endocytic-cargo-sorting", "matrix-and-cell-adhesion", "stem-cell-self-renewal",
     "antitrypsin-er-phagy", "macroautophagy", "autophagy-disease-and-degradation", "proteolysis-regulatory-outcomes",
     "prostanoid-receptors", "free-fatty-acid-receptors", "ebi2-oxysterol",
     "gpr30-bicarbonate-signaling", "receptor-second-messengers", "gpcr-structure-and-pharmacology",
@@ -39,6 +45,11 @@ const lectureChapters = new Map(Object.entries(window.lectureReviewChapters));
 const lectureSections = new Set([...lectureChapters].flatMap(([id, [, , , sections]]) =>
   sections.map(([sectionId]) => id + "/" + sectionId)));
 const atlasPathways = data.pathways.filter(path => path.steps.some(step => step.substrates || step.flow));
+const pathDetailMaps = new Map([
+  ["lipid-signaling-and-messengers", lipidSignalingMap],
+  ["membrane-protein-transport", membraneTransportMap],
+  ["receptor-second-messengers", receptorSignalingMap],
+]);
 
 function isLectureReview(pathId, stepRoute) {
   return lectureReviewRoutes.has(pathId) || lectureReviewRoutes.has(stepRoute);
@@ -111,7 +122,7 @@ const names = {
   C00097: "L-システイン", C00099: "β-アラニン", C00101: "THF", C00103: "グルコース1-リン酸", C00105: "UMP", C00106: "ウラシル",
   C00111: "ジヒドロキシアセトンリン酸",
   C00114: "コリン", C00117: "リボース5-リン酸", C00118: "グリセルアルデヒド3-リン酸", C00119: "PRPP",
-  C00122: "フマル酸", C00129: "IPP", C00130: "IMP", C00135: "L-ヒスチジン", C00144: "GMP", C00149: "L-リンゴ酸", C00152: "L-アスパラギン",
+  C00122: "フマル酸", C00125: "シトクロムc（酸化型）", C00126: "シトクロムc（還元型）", C00129: "IPP", C00130: "IMP", C00135: "L-ヒスチジン", C00144: "GMP", C00149: "L-リンゴ酸", C00152: "L-アスパラギン",
   C00153: "ニコチンアミド", C00154: "パルミトイルCoA", C00157: "ホスファチジルコリン", C00158: "クエン酸",
   C00164: "アセト酢酸", C00169: "カルバモイルリン酸", C00178: "チミン", C00182: "グリコーゲン", C00186: "L-乳酸", C00187: "コレステロール",
   C00195: "セラミド（N-アシルスフィンゴシン）", C00197: "3-ホスホグリセリン酸", C00199: "リブロース5-リン酸", C00207: "アセトン",
@@ -255,7 +266,7 @@ let importanceData = {};
 const { setStudyStars, setStudyGroupHeading, setupPriorityFilters, copyPriorityGuide, showCoreCoverage } = window.studySearch;
 setupPriorityFilters();
 copyPriorityGuide(get("atlas-guide").querySelector("[data-study-guide-content]"));
-fetch("importance.json?v=2026-exam-focus-supplement-priority-amine-priority").then((response) => response.ok ? response.json() : {})
+const importanceReady = Promise.resolve(window.biochemImportance ?? {})
   .then(({ items, coreCoverage }) => {
     importanceData = items || {};
     for (const item of document.querySelectorAll("[data-study-detail]")) {
@@ -265,11 +276,13 @@ fetch("importance.json?v=2026-exam-focus-supplement-priority-amine-priority").th
     if (badge) badge.replaceWith(importanceBadge(selected));
     if (importanceData[selected]?.examAuditComplete) get("detail").querySelector(".exam-evidence")?.remove();
     showAtlasImportance();
-    if (coreCoverage) showCoreStudy(coreCoverage);
+    if (coreCoverage) showCoreCoverage(coreCoverage);
     renderLectureReview();
     const chapterIntro = get("detail").querySelector(".lecture-chapter-intro");
     if (chapterIntro) fillLecturePriority(chapterIntro, selected);
-    if (!get("atlas-supplements").hidden) renderAtlasSupplements(location.hash.split("/")[1], false);
+    if (!get("atlas-supplements").hidden && !location.hash.startsWith("#advanced/figure/")) {
+      renderAtlasSupplements(location.hash.split("/")[1], false);
+    }
     const reactionBadge = get("reaction-view").querySelector("[data-path-priority]");
     if (reactionBadge) fillPathPriority(reactionBadge, reactionBadge.dataset.pathPriority);
     window.studySearch.updateRelatedPriorities(document, importanceData);
@@ -309,7 +322,6 @@ const atlasExamSteps = new Map(Object.entries(atlasExamScope).map(([id,entry]) =
 // A null entry keeps the complete pathway on its regular detail page.
 const additionalStudySteps = new Map(Object.entries({
   "lipid-digestion": "emulsion R02250-pancreatic-tag R02688-pancreatic-dag mixed-micelle R01368-mgat R02251-intestinal-dgat chylomicron",
-  ferroptosis: "pufa-remodeling ferro-acsl4 ferro-pufa-pe peroxidation ferro-fenton ferro-enzyme-vs-auto gsh-supply gpx4 ferro-control",
   "glutamate-amino-acids": "glu-aa-arginase glu-aa-oat glu-aa-prodh glu-aa-p5c glu-aa-aldh4 glu-aa-gls glu-aa-hal glu-aa-uroc glu-aa-amdhd glu-aa-ftcd glu-aa-glud",
   "trna-aminoacylation": "trna-recognition ilers-ile-activate ilers-val-activate ilers-ile-transfer ilers-val-transfer ilers-val-edit",
   "phosphoinositide-isomer-cycles": "pip-vps34 pip-mtm-pi3p pip-sac1 pip-pikfyve pip-fig4 pip-mtmr3 pip-class-ii pip-inpp4 pip-tpip pip-pip4k pip-ocrl pip-4-phosphatases pip-ship",
@@ -374,6 +386,7 @@ function svgElement(tag, attrs) {
 const structureMeasurements = new Map();
 
 function measureStructure(id) {
+  if (atlasMolecularFormulas[id]) return;
   if (structureMeasurements.has(id)) return structureMeasurements.get(id);
   const drawing = window.structureVectors[id];
   if (!drawing?.paths.length) return;
@@ -423,10 +436,12 @@ function fitStructureBox(drawing, id, width, height) {
   if (!bounds) return;
   const scale = Math.min(15 / bounds.bond, width / (bounds.width + 28), height / (bounds.height + 28));
   centerStructure(drawing, bounds, width / scale, height / scale);
-  drawing.style.setProperty("--structure-stroke-scale", .5 / scale);
+  drawing.style.setProperty("--structure-stroke-scale", Math.max(1,.5 / scale));
 }
 
 function structureSvg(id, label) {
+  const formula = atlasMolecularFormulas[id];
+  if (formula) return molecularFormulaGraphic(formula,{width:196,height:58,decorative:!label});
   const drawing = window.structureVectors[id];
   if (!drawing) return svgElement("svg", { viewBox: "0 0 390 240", "aria-hidden": "true" });
   const attrs = {viewBox:drawing.viewBox, class:"structure-drawing"};
@@ -466,6 +481,8 @@ function markCarbons(drawing, points) {
 }
 
 function atlasStructure(id, x, y, width, height) {
+  const formula = atlasMolecularFormulas[id];
+  if (formula) return molecularFormulaGraphic(formula,{x,y,width,height,decorative:true});
   const record = data.compounds[id];
   if (!record?.image) return svgElement("g",{"aria-hidden":"true"});
   return svgElement("image", {x,y,width,height,href:record.image,
@@ -477,13 +494,105 @@ const atlasMolecularFormulas = {
   C00014:"NH₃ / NH₄⁺", C00027:"H₂O₂", C00080:"H⁺", C00282:"H₂", C00288:"HCO₃⁻",
 };
 
+const formulaScripts = {
+  "₀":"0","₁":"1","₂":"2","₃":"3","₄":"4","₅":"5","₆":"6","₇":"7","₈":"8","₉":"9",
+  "₊":"+","₋":"−","ₙ":"n",
+  "⁰":"0","¹":"1","²":"2","³":"3","⁴":"4","⁵":"5","⁶":"6","⁷":"7","⁸":"8","⁹":"9",
+  "⁺":"+","⁻":"−",
+};
+const formulaJapaneseMetrics = document.createElement("canvas").getContext("2d");
+const formulaJapaneseFont = getComputedStyle(document.documentElement).fontFamily;
+const formulaJapaneseFontReady = document.fonts.load(`16px ${formulaJapaneseFont}`, "日本語")
+  .catch(() => []).then(() => document.fonts.ready);
+
+function formulaOutline(value,size) {
+  const group = svgElement("g",{"data-formula-outline":value,"aria-hidden":"true"});
+  let width = 0;
+  for (const char of value) {
+    const glyph = formulaGlyphs[formulaScripts[char] || char];
+    const subscript = /[₀-₉₊₋ₙ]/u.test(char);
+    const scale = size/1000 * (formulaScripts[char] ? .66 : 1);
+    const offset = formulaScripts[char] ? size*(subscript ? .19 : -.38) : 0;
+    if (glyph.path) {
+      group.append(svgElement("path",{d:glyph.path,transform:`translate(${width} ${offset}) scale(${scale})`,
+        stroke:"none"}));
+    }
+    width += glyph.advance*scale;
+  }
+  return {group,width};
+}
+
+function molecularFormulaGraphic(value,{x=0,y=0,width=260,height=82,size=24,decorative=false}={}) {
+  const svg = svgElement("svg",{x,y,width,height,viewBox:`0 0 ${width} ${height}`,
+    class:"molecular-formula-graphic",...(decorative ? {"aria-hidden":"true"} : {role:"img","aria-label":value})});
+  const {group,width:inkWidth} = formulaOutline(value,size);
+  const ratio = Math.min(1,(width-4)/inkWidth);
+  group.setAttribute("transform",`translate(${(width-inkWidth*ratio)/2} ${height*.57}) scale(${ratio})`);
+  svg.append(group);
+  return svg;
+}
+
+// Draw chemistry symbols at the same baseline as the adjoining Japanese text.
+function chemistrySvgLabel(terms,{x,y,size,anchor="start",className=""}) {
+  const label = svgElement("g",{class:className,"aria-label":terms.map(({value}) => value).join("")});
+  const pieces = terms.map(({value,link}) => {
+    const piece = link || svgElement("g",{});
+    const runs = [];
+    for (const char of value.replaceAll("＋","+").replaceAll("／","/")) {
+      const vector = Object.hasOwn(formulaGlyphs,formulaScripts[char] || char);
+      if (runs.at(-1)?.vector === vector) runs.at(-1).value += char;
+      else runs.push({vector,value:char});
+    }
+    const segments = runs.map(run => {
+      if (run.vector) {
+        const outline = formulaOutline(run.value, size);
+        piece.append(outline.group);
+        return outline;
+      }
+      const text = svgElement("text", {y:0, "font-size":size, "xml:space":"preserve"});
+      text.textContent = run.value;
+      piece.append(text);
+      return { text };
+    });
+    const underline = link && svgElement("path", {class:"chemistry-label-underline", "aria-hidden":"true"});
+    if (underline) piece.append(underline);
+    label.append(piece);
+    return { segments, underline };
+  });
+  const font = `${size}px ${formulaJapaneseFont}`;
+  const layout = () => {
+    let width = 0;
+    formulaJapaneseMetrics.font = font;
+    for (const {segments, underline} of pieces) {
+      const start = width;
+      for (const segment of segments) {
+        if (segment.text) {
+          segment.text.setAttribute("x", width);
+          width += formulaJapaneseMetrics.measureText(segment.text.textContent).width;
+        } else {
+          segment.group.setAttribute("transform", `translate(${width} 0)`);
+          width += segment.width;
+        }
+      }
+      if (underline) underline.setAttribute("d", `M${start} 2 H${width}`);
+    }
+    label.setAttribute("transform", `translate(${x-(anchor==="middle" ? width/2 : anchor==="end" ? width : 0)} ${y})`);
+  };
+  layout();
+  if (!document.fonts.check(font, "日本語")) formulaJapaneseFontReady.then(layout);
+  return label;
+}
+
 function atlasCompoundMarkup({id,label,x,y,core=false,ring=false,compact=false,inlineStructure=false,linked=true,highlighted=false}) {
-  const group = linked
-    ? svgElement("a",{href:"#compound/"+id,class:"atlas-compound-link","aria-label":label})
+  const route = linked && compoundRoute(id);
+  const group = route
+    ? svgElement("a",{href:"#"+route,class:"atlas-compound-link","aria-label":label})
     : svgElement("g",{});
   const half = compact ? 56 : ring ? 58 : 73;
   const imageHeight = compact || ring ? 72 : 88;
-  const maxLabelWidth = compact ? 168 : core && label.length < 13 ? 176 : 226;
+  const pepLabel = label === atlasPepLabel;
+  const needsWiderName = pepLabel || core && id === "C00014";
+  const maxLabelWidth = needsWiderName ? 212 : compact ? 168 : core && label.length < 13 ? 176 : 226;
   const textWidth = [...label].reduce((width,char) => width+(char.charCodeAt(0)<128 ? 9 : 17),0);
   const labelWidth = highlighted ? Math.min(maxLabelWidth,Math.max(2*half+4,textWidth+8)) : maxLabelWidth;
   const labelTop = y+(ring ? 28 : 36);
@@ -496,7 +605,9 @@ function atlasCompoundMarkup({id,label,x,y,core=false,ring=false,compact=false,i
   const name = svgElement("foreignObject",{
     x:x-labelWidth/2,y:labelTop,width:labelWidth,height:labelHeight,
   });
-  name.append(element("div",label,"atlas-compound-name"));
+  const caption = element("div",pepLabel ? label.slice(0,label.indexOf("（")) : label,"atlas-compound-name");
+  if (pepLabel) caption.append(document.createElement("br"),label.slice(label.indexOf("（")));
+  name.append(caption);
   const focus = svgElement("rect",{x:x-labelWidth/2,y:frameTop,width:labelWidth,
     height:labelTop+labelHeight-frameTop,rx:8,
     class:highlighted ? "atlas-compound-target atlas-key-compound-frame" : "atlas-compound-target",
@@ -510,7 +621,7 @@ function atlasCompoundMarkup({id,label,x,y,core=false,ring=false,compact=false,i
   };
   const hasVector = () => window.structureVectors?.[structureId]?.paths.length;
   const formula = atlasMolecularFormulas[id];
-  const structure = formula ? svgElement("text",{x,y:y-2,"text-anchor":"middle",class:"atlas-molecular-formula"})
+  const structure = formula ? molecularFormulaGraphic(formula,{x:x-half,y:y-29,width:2*half,height:40,decorative:linked})
     : inlineStructure && hasVector() ? drawInline()
     : atlasStructure(structureId,x-half,imageTop,2*half,imageHeight);
   if (inlineStructure && structure.localName==="image") {
@@ -521,7 +632,6 @@ function atlasCompoundMarkup({id,label,x,y,core=false,ring=false,compact=false,i
     },{once:true});
   }
   if (isGlucan) name.firstChild.append(element("small","鎖末端の例","atlas-glucan-note"));
-  if (formula) structure.textContent = formula;
   group.append(focus,structure,name);
   return group;
 }
@@ -552,6 +662,12 @@ const mapCofactors = {
     "NAD⁺が還元された形で、受け取った電子を次の反応に渡します。Hは還元時に付加した水素を表します。"],
   C00002:["ATP","アデノシン三リン酸","adenosine triphosphate",
     "アデノシンにリン酸基が3個ついた分子です。末端リン酸基を移す反応や、分解と別の反応を共役させるときに使われます。"],
+  C00075:["UTP","ウリジン三リン酸","uridine triphosphate",
+    "グリコーゲン合成ではグルコース1-リン酸と反応し、UDP-グルコースとピロリン酸を生じます。"],
+  C00125:["Cyt c（酸化型）","シトクロムc（酸化型）","ferricytochrome c",
+    "複合体Ⅲから電子1個を受け取ると、ヘム鉄がFe³⁺からFe²⁺に還元されます。"],
+  C00126:["Cyt c（還元型）","シトクロムc（還元型）","ferrocytochrome c",
+    "複合体Ⅳに電子1個を渡すと、ヘム鉄がFe²⁺からFe³⁺に酸化されます。"],
   C00008:["ADP","アデノシン二リン酸","adenosine diphosphate",
     "アデノシンにリン酸基が2個ついた分子です。リン酸基が1個加わるとATPになります。"],
   C00020:["AMP","アデノシン一リン酸","adenosine monophosphate",
@@ -644,6 +760,13 @@ const specificCofactorRoles = {
     C00016:"酵素に結合したFADがアシルCoAから電子を受け取り、炭素鎖のα位とβ位の間にtrans二重結合ができます。",
     C01352:"酵素に結合したFADが還元された形です。次に電子を電子伝達フラボタンパク質（ETF）へ渡し、FADに戻ります。",
   },
+  tca: {
+    C00024:"アセチルCoAがオキサロ酢酸にアセチル基を渡し、クエン酸を作ります。回路1周あたり1分子を消費します。",
+    C00003:"イソクエン酸、α-ケトグルタル酸、リンゴ酸を酸化する3段階で、それぞれNAD⁺が電子を受け取ります。",
+    C00004:"イソクエン酸、α-ケトグルタル酸、リンゴ酸を酸化する3段階で、NADHが1分子ずつ生じます。",
+    C00009:"サクシニルCoAシンテターゼがADPまたはGDPをリン酸化するときに、無機リン酸を1分子使います。",
+    C00010:"クエン酸合成とコハク酸生成で遊離CoAが1分子ずつ生じます。α-ケトグルタル酸の酸化で1分子を使うため、正味の生成は1分子です。",
+  },
   "tca/R02164-7": {
     C00016:"コハク酸デヒドロゲナーゼ（複合体II）に結合したFADが、コハク酸の酸化で電子を受け取ります。コハク酸はフマル酸になります。",
     C01352:"酵素に結合したFADが一時的に還元された形です。電子は複合体II内の鉄硫黄中心を経てユビキノン（Q）に渡り、QH₂が生じます。",
@@ -695,7 +818,7 @@ const participantAliases = {"pubchem-5281915":"C00399","pubchem-9962735":"C00390
 
 function participantDetails(id) {
   if (id === "C00080") return undefined;
-  const record = data.compounds[id];
+  const record = compoundCatalog[id];
   if (!record) return undefined;
   return mapCofactors[participantAliases[id] || id] ||
     [atlasSideText({compound:id,count:"1"}),termName({compound:id}),record.name];
@@ -743,9 +866,11 @@ function cofactorRole(id, side, route, step) {
 
 function cofactorStructure(id, details = participantDetails(id)) {
   const [label,,,description] = details;
-  const record = data.compounds[id];
+  const record = compoundCatalog[id];
   const figure = element("figure", "", "cofactor-information");
-  if (record.image) {
+  if (atlasMolecularFormulas[id]) {
+    figure.append(molecularFormulaGraphic(atlasMolecularFormulas[id]));
+  } else if (record.image) {
     const image = element("img", "", "cofactor-structure");
     image.src = record.image;
     image.alt = label + "の構造式";
@@ -786,7 +911,12 @@ function openCofactor(id, side, route) {
     const context = element("p", side === "input" ? "経路の反応物 · " : "経路の生成物 · ");
     context.append(link);
     items.push(context);
+    const role = specificCofactorRoles[route]?.[id];
+    if (role) items.push(element("h3", "この経路での役割"), element("p", role));
   }
+  const detailsLink = element("a", "化合物の詳細");
+  detailsLink.href = "#" + compoundRoute(id);
+  items.push(detailsLink);
   openDialog(label === name ? name : label + "（" + name + "）", ...items);
 }
 
@@ -803,16 +933,12 @@ function bindCofactor(link, id, side, route) {
   return link;
 }
 
-function appendCofactorLabel(text, label, id, side, route) {
+function cofactorLabelTerm(value, id, side, route) {
   const details = route && participantDetails(id);
-  if (!details) {
-    text.append(label);
-    return;
-  }
-  const link = bindCofactor(svgElement("a", {href:"#compound/"+id,class:"atlas-cofactor-link",
-    "aria-label":details[0]+"の構造と反応での役割"}), id, side, route);
-  link.textContent = label;
-  text.append(link);
+  if (!details) return {value};
+  const context = route.includes("/") ? "反応" : "経路";
+  return {value,link:bindCofactor(svgElement("a", {href:"#compound/"+id,class:"atlas-cofactor-link",
+    "aria-label":details[0]+"の構造と"+context+"での役割"}), id, side, route)};
 }
 
 function appendAtlasPartners(group,inputs,outputs,junction,tangent,normal,options={}) {
@@ -822,33 +948,40 @@ function appendAtlasPartners(group,inputs,outputs,junction,tangent,normal,option
   const outputText = outputs.map(atlasSideText).join(" + ");
   const spread = options.partnerSpread ?? (horizontal ? Math.max(24,(inputText.length+outputText.length)*4+4) : 16);
   const reach = options.partnerReach ?? (horizontal ? 28 : 48);
-  const entry = point(-spread,reach);
+  const inputNudge = options.partnerInputNudge ?? [0,0];
+  const inputPoint = (along,away) => point(along,away).map((value,index) => value+inputNudge[index]);
+  const entry = inputPoint(-spread,reach);
   const exit = point(spread,reach);
+  const tangentToTrunk = options.partnerContactGap !== undefined;
+  const gap = inputText && outputText ? (options.partnerContactGap ?? 0) : 0;
+  const merge = point(-gap/2,0);
+  const split = point(gap/2,0);
   // Bias the handle toward the branch side so curved main arrows do not
   // cross a cofactor line immediately before or after the junction.
-  let d = inputText
-    ? `M${entry} C${point(-spread,reach*.45)} ${point(-spread*.45,4)} ${junction}`
-    : `M${junction}`;
-  if (outputText) d += ` C${point(spread*.45,4)} ${point(spread,reach*.45)} ${exit}`;
+  const inputControl = point(-gap/2-spread*.45,tangentToTrunk ? 0 : 4);
+  const outputControl = point(gap/2+spread*.45,tangentToTrunk ? 0 : 4);
+  let d = inputText ? `M${entry} C${inputPoint(-spread,reach*.45)} ${inputControl} ${merge}` : `M${junction}`;
+  if (gap) d += ` L${split}`;
+  if (outputText) d += ` C${outputControl} ${point(spread,reach*.45)} ${exit}`;
   const curve = svgElement("path",{d,class:"atlas-side-arrow","aria-hidden":"true"});
-  if (outputText) curve.setAttribute("marker-end","url(#atlas-network-arrow)");
+  if (outputText) curve.setAttribute("marker-end",options.partnerMarker ?? "url(#atlas-network-arrow)");
   group.append(curve);
   for (const [terms,along,side] of [[inputs,-spread,"input"],[outputs,spread,"output"]]) {
     if (!terms.length) continue;
-    const [endX,endY] = point(along,reach);
+    const [endX,endY] = side === "input" ? entry : exit;
     const outward = horizontal && options.partnerLabelsOutward ? Math.sign(along*tangent[0]) : 0;
     const anchor = horizontal
       ? (outward < 0 ? "end" : outward > 0 ? "start" : "middle")
       : (normal[0] < 0 ? "end" : "start");
     const x = endX + (horizontal ? outward*6 : 12*Math.sign(normal[0]));
     const y = endY + (horizontal ? normal[1]>0 ? 20 : -9 : 4);
-    const name = svgElement("text",{x,y,class:"atlas-branch-name","text-anchor":anchor});
+    const parts = [];
     terms.forEach((term,index) => {
-      if (index) name.append(" + ");
-      appendCofactorLabel(name, atlasSideText(term), term.compound, side, options.route);
+      if (index) parts.push({value:" + "});
+      parts.push(cofactorLabelTerm(atlasSideText(term),term.compound,side,options.route));
     });
-    if (options.showPartnerRoles) name.append(side === "input" ? "を消費" : "を生成");
-    group.append(name);
+    if (options.showPartnerRoles) parts.push({value:side === "input" ? "を消費" : "を生成"});
+    group.append(chemistrySvgLabel(parts,{x,y,size:14,anchor,className:"atlas-branch-name"}));
   }
 }
 
@@ -874,16 +1007,15 @@ function atlasCurveBranch(d,incoming,tangent,onTrunk) {
   const delta = neighbor.map((value,i) => value-origin[i]);
   const length = Math.hypot(...delta);
   if (length<2) return {d};
-  // A core branch is anchored on a shared reaction. A network branch
-  // starts at its own upstream or downstream stem port.
-  const reach = Math.min(onTrunk && incoming ? 72 : 48,length);
   const point = (vector,distance) => origin.map((value,i) => value+vector[i]*distance);
   const flow = incoming ? -1 : 1;
-  const offset = reach*.38*flow*(onTrunk ? 1 : -1);
-  const join = onTrunk ? onTrunk(offset) : point(tangent,offset);
   const branch = delta.map(value => value/length);
+  const alignment = flow*(branch[0]*tangent[0]+branch[1]*tangent[1]);
+  // Give branches that turn across the reaction more room to change direction.
+  const reach = Math.min(length,onTrunk ? 112 : 48);
+  const offset = -flow*reach*(onTrunk ? .22+.28*(1-alignment) : .38);
+  const join = onTrunk ? onTrunk(offset) : point(tangent,offset);
   const tip = point(branch,reach);
-  const branchControl = point(branch,reach*.55);
   if (onTrunk) {
     const ahead = onTrunk(offset+.5);
     const behind = onTrunk(offset-.5);
@@ -891,11 +1023,10 @@ function atlasCurveBranch(d,incoming,tangent,onTrunk) {
     const magnitude = Math.hypot(...direction);
     if (magnitude) tangent = direction.map(value => value/magnitude);
   }
-  const normal = [-tangent[1],tangent[0]];
-  const side = Math.sign(normal[0]*branch[0]+normal[1]*branch[1]);
-  const clearance = Math.min(4,reach*.12)*side;
+  const handle = Math.hypot(tip[0]-join[0],tip[1]-join[1])*.32;
+  const branchControl = point(branch,reach-Math.min(handle,reach*.45));
   const trunkControl = join.map((value,i) =>
-    value+tangent[i]*flow*Math.abs(offset)*.60+normal[i]*clearance);
+    value+tangent[i]*flow*handle);
   if (incoming) {
     const lines = points.slice(0,-1).map((p,i) => (i ? "L" : "M")+p).join(" ");
     const approach = reach<length ? ` L${tip}` : "";
@@ -926,29 +1057,34 @@ function drawAtlasLeader(layer,boxes,arrow,occupied,frames,branches) {
     }
     return false;
   };
-  for (const {left,right,top,bottom} of boxes) {
+  function findLeader({left,right,top,bottom}, fine) {
     const owners = frames.filter(frame => frame.x<=left && frame.x+frame.width>=right &&
       frame.y<=top && frame.y+frame.height>=bottom);
-    for (let step=3; step<=17; step++) {
-      const point = arrow.getPointAtLength(total*step/20);
+    const margin = fine ? Math.min(8,total*.15) : total*.15;
+    const samples = fine ? Math.ceil((total-2*margin)/4) : 14;
+    for (let step=0; step<=samples; step++) {
+      const point = arrow.getPointAtLength(margin+(total-2*margin)*step/samples);
       const x = Math.max(left-6,Math.min(right+6,point.x));
       const y = Math.max(top-6,Math.min(bottom+6,point.y));
       if (!owners.some(frame => Math.min(x,point.x)>=frame.x+2 &&
           Math.max(x,point.x)<=frame.x+frame.width-2 && Math.min(y,point.y)>=frame.y+2 &&
           Math.max(y,point.y)<=frame.y+frame.height-2)) continue;
       const gap = Math.hypot(x-point.x,y-point.y);
-      if (gap < 8 || gap > 100 || (best && gap >= best.gap)) continue;
+      if (gap < (fine ? 4 : 8) || gap > (fine ? 120 : 100) || (best && gap >= best.gap)) continue;
       if (!crosses(x,y,point,gap)) best = {x,y,point,gap};
     }
   }
+  for (const box of boxes) findLeader(box,false);
+  if (!best) for (const box of boxes) findLeader(box,true);
   if (!best) return;
   const {x,y,point} = best;
-  const leader = svgElement("path",{d:`M${x},${y} L${point.x},${point.y}`,class:"atlas-label-leader"});
+  const leader = svgElement("path",{d:`M${x},${y} L${point.x},${point.y}`,class:"atlas-label-leader",
+    "data-leader-for":arrow.dataset.chemicalRoute});
   markAtlasStudyItem(leader, ...arrow.dataset.atlasStudyPaths.split(" "));
   layer.append(leader);
 }
 
-function drawAtlasOverviewDiagrams(svg) {
+function drawAtlasOverviewDiagrams(svg, supplement) {
   function label(x,y,value,className,anchor="start") {
     const text = svgElement("text",{x,y,class:className,"text-anchor":anchor});
     text.textContent = value;
@@ -958,7 +1094,7 @@ function drawAtlasOverviewDiagrams(svg) {
     if (!atlasExamSteps.has(id)) return;
     const group = svgElement("g",{class:"atlas-overview-diagram",role:"group","aria-label":title,
       "data-topic":id});
-    group.append(markAtlasHeading(label(x,y,title,"atlas-summary-title"),id));
+    group.append(atlasOverviewLink(markAtlasHeading(label(x,y,title,"atlas-summary-title"),id),title));
     svg.append(group);
     return group;
   }
@@ -989,12 +1125,13 @@ function drawAtlasOverviewDiagrams(svg) {
       svgElement("path",{d:`M24 53 H${width-24}`,class:"atlas-overview-case-divider"}));
     if (state) panel.append(stateRoute ? reactionLink(stateRoute,state,51,35)
       : label(24,35,state,"atlas-overview-state"));
-    panel.append(markAtlasHeading(label(state ? 117 : 24,35,caption,"atlas-overview-caption"),priorityPath));
+    panel.append(atlasOverviewLink(
+      markAtlasHeading(label(state ? 117 : 24,35,caption,"atlas-overview-caption"),priorityPath),caption));
     return panel;
   }
 
   const fedLayout = atlasFedLayout;
-  const fed = diagram("control","摂食・絶食時の血糖調節",fedLayout.x,fedLayout.top-30);
+  const fed = !supplement && diagram("control","摂食・絶食時の血糖調節",fedLayout.x,fedLayout.top-30);
   let fedTop = fedLayout.top;
   if (fed) for (const row of atlasFedFastedRows) {
     const {state,label:caption,priorityPath,compounds,reactions,continuation,stateRoute,uptake} = row;
@@ -1006,9 +1143,13 @@ function drawAtlasOverviewDiagrams(svg) {
         reactionLink(uptake,"GLUT4",626,22),
         label(745,39,"筋・脂肪細胞","atlas-overview-state","middle"));
     }
-    const {left,spacing,y} = atlasFedCompoundLayout;
-    const position = index => left+index*spacing;
-    const arrowPort = index => atlasHighlightedCompounds.has(atlasCompoundId(compounds[index])) ? 88 : 65;
+    const {y} = atlasFedCompoundLayout;
+    const occurrences = atlasFedOccurrences.get(row);
+    const position = index => occurrences[index].x-atlasGraph.coreLeft-fedLayout.x;
+    const arrowPort = index => {
+      const {id} = occurrences[index];
+      return id === "C00074" ? 108 : atlasHighlightedCompounds.has(id) ? 88 : 65;
+    };
     reactions.forEach(([route,name,reversible],index) => {
       const x = position(index);
       const labelX = (x+position(index+1))/2;
@@ -1018,7 +1159,7 @@ function drawAtlasOverviewDiagrams(svg) {
           class:"atlas-label-leader","aria-hidden":"true"}),
         reactionLink(route,name,labelX,labelY));
     });
-    for (const occurrence of atlasFedOccurrences.get(row) || []) {
+    for (const occurrence of occurrences) {
       const {id,label,x} = occurrence;
       const compound = atlasCompoundMarkup({id,label,x:x-atlasGraph.coreLeft-fedLayout.x,y,
         compact:true,highlighted:atlasHighlightedCompounds.has(id)});
@@ -1026,7 +1167,16 @@ function drawAtlasOverviewDiagrams(svg) {
       compound.dataset.atlasOccurrence = occurrence.occurrence;
       panel.append(compound);
     }
-    if (continuation) panel.append(reactionLink("map/"+continuation,"糖新生の続き →",position(compounds.length-1)-112,y+91));
+    if (continuation) {
+      const pepX = position(compounds.length-1);
+      const arrowX = pepX-101;
+      const continuationArrow = arrow(`M${arrowX-24} ${y+88} H${arrowX+4}`);
+      continuationArrow.classList.add("atlas-summary-arrow");
+      const continuationLink = atlasRatedLink("map/"+continuation,"PEPからグルコースへ",
+        continuation,arrowX+12,y+94);
+      continuationLink.classList.add("atlas-overview-continuation");
+      panel.append(continuationArrow,continuationLink);
+    }
     for (const item of panel.children) {
       if (!item.querySelector("[data-heading-priority], [data-related-priority]")) {
         markAtlasStudyItem(item, priorityPath);
@@ -1036,244 +1186,83 @@ function drawAtlasOverviewDiagrams(svg) {
     fedTop += panelHeight+fedLayout.gap;
   }
 
-
-}
-
-function drawCellLecture(pathId) {
-  const {width:panelWidth,panels,lipid} = atlasCellLectures;
-  const layer = svgElement("svg",{class:"atlas-cell-lectures"});
-  const defs = svgElement("defs",{});
-  for (const [name,shape,color] of [
-    ["flow","M0 0 9 4 0 8Z","#252525"],
-    ["signal","M1 0 9 4 1 8Z","#255e5d"],
-    ["inhibit","M6 0 H8 V8 H6Z","#255e5d"],
-  ]) {
-    const marker = svgElement("marker",{id:"atlas-cell-"+name,viewBox:"0 0 9 8",
-      refX:8,refY:4,markerWidth:6,markerHeight:5,orient:"auto"});
-    marker.append(svgElement("path",{d:shape,fill:color}));
-    defs.append(marker);
-  }
-  layer.append(defs);
-
-  function add(group,tag,attrs) {
-    const node = svgElement(tag,attrs);
-    group.append(node);
-    return node;
-  }
-  function text(group,x,y,value,{route,anchor="middle",style=""}={}) {
-    const target = route ? add(group,"a",{href:"#"+route,"data-atlas-route":route,
-      class:"atlas-cell-link"+(style === "atlas-cell-title" ? " atlas-overview-detail" : ""),
-      "aria-label":value}) : group;
-    const label = add(target,"text",{x,y,"text-anchor":anchor,class:style});
-    label.textContent = value;
-    return label;
-  }
-  function stroke(group,d,style="flow") {
-    const path = add(group,"path",{d,class:"atlas-cell-"+style,"aria-hidden":"true"});
-    if (["flow","signal","inhibit"].includes(style)) {
-      path.setAttribute("marker-end","url(#atlas-cell-"+style+")");
+  if (supplement) {
+    const {id,title,sections=[],boundaries=[],arrows,nodes,labels=[],links=[]} = supplement;
+    const group = svgElement("g",{class:"atlas-overview-diagram",role:"group","aria-label":title,"data-topic":id});
+    for (const [x,y,caption] of sections) {
+      group.append(label(x,y,caption,"atlas-overview-state"));
     }
-    return path;
-  }
-  function frame(group,id,title,x,y,width,height) {
-    const area = add(group,"g",{transform:`translate(${x} ${y})`,
-      "data-cell-lecture":id,role:"group","aria-label":title});
-    add(area,"rect",{width,height,rx:10,class:"atlas-cell-frame"});
-    text(area,22,33,title,{anchor:"start",route:id,style:"atlas-cell-title"});
-    return area;
-  }
-  function membraneStrip(group,x,y,width) {
-    add(group,"rect",{x,y,width,height:32,rx:4,class:"atlas-cell-membrane"});
-    const tails = [], heads = [];
-    for (let pos=x+9;pos<x+width-5;pos+=16) {
-      for (const [head,direction] of [[y+3,1],[y+29,-1]]) {
-        tails.push(`M${pos-2} ${head} l-1 ${direction*11} m5 ${-direction*11} l1 ${direction*11}`);
-        heads.push(`M${pos-4} ${head} a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0`);
+    for (const [d,x,y,name] of boundaries) {
+      group.append(svgElement("path",{d,class:"atlas-overview-membrane","aria-hidden":"true"}),
+        label(x,y,name,"atlas-overview-state","middle"));
+    }
+    for (const [d,x,y,name,route,options={}] of arrows) {
+      const path = arrow(d);
+      path.dataset.panelArrow = options.summary ? "summary" : options.transport ? "transport"
+        : options.signal ? "signal" : "reaction";
+      if (options.summary || options.transport) path.classList.add("atlas-summary-arrow");
+      if (options.signal) path.classList.add("atlas-cell-signal");
+      group.append(path);
+      const length = path.getTotalLength();
+      const along = length*(options.partnerAt ?? .5);
+      const junction = path.getPointAtLength(along);
+      if (options.inputs || options.outputs) {
+        const before = path.getPointAtLength(along-1);
+        const after = path.getPointAtLength(along+1);
+        const span = Math.hypot(after.x-before.x,after.y-before.y);
+        const tangent = [(after.x-before.x)/span,(after.y-before.y)/span];
+        const sign = options.partnerSide ?? 1;
+        const terms = entries => (entries || []).map(entry =>
+          typeof entry === "string" ? {compound:entry,count:"1"} : {count:"1",...entry});
+        appendAtlasPartners(group,terms(options.inputs),terms(options.outputs),
+          [junction.x,junction.y],tangent,[-tangent[1]*sign,tangent[0]*sign],
+          {route,partnerReach:options.partnerReach ?? 88,partnerSpread:options.partnerSpread ?? 48,
+            partnerLabelsOutward:options.partnerLabelsOutward});
+      }
+      if (name) {
+        const lines = name.split("\n");
+        const linkX = options.transport ? junction.x : x;
+        const linkY = options.transport ? junction.y + 5 - 10 * (lines.length - 1) : y;
+        const link = reactionLink(route,name,linkX,linkY);
+        link.classList.add("atlas-overview-detail");
+        if (options.summary || options.transport) {
+          const width = Math.max(...lines.map(line =>
+            [...line].reduce((sum,char) => sum+(char.charCodeAt(0)<128 ? 10 : 18),16)));
+          link.prepend(svgElement("rect",{x:linkX-width/2,y:linkY-15,width,height:23+20*(lines.length-1),class:"atlas-overview-summary-bg",
+            "aria-hidden":"true"}));
+        } else {
+          let point = junction;
+          for (let offset = 0; offset <= length; offset += 8) {
+            const candidate = path.getPointAtLength(offset);
+            if (Math.hypot(candidate.x-x,candidate.y-y)<Math.hypot(point.x-x,point.y-y)) point = candidate;
+          }
+          group.append(svgElement("path",{d:`M${x} ${y+6} L${point.x} ${point.y}`,
+            class:"atlas-label-leader","aria-hidden":"true"}));
+        }
+        group.append(link);
       }
     }
-    add(group,"path",{d:tails.join(" "),class:"atlas-cell-tails"});
-    add(group,"path",{d:heads.join(" "),class:"atlas-cell-heads"});
-  }
-  const protein = (group,x,y,width,height) =>
-    add(group,"rect",{x,y,width,height,rx:8,class:"atlas-cell-protein"});
-  function showPanel(panel,width,height) {
-    panel.removeAttribute("transform");
-    layer.replaceChildren(defs,panel);
-    layer.setAttribute("viewBox",`-2 -2 ${width+4} ${height+4}`);
-    const figure = element("figure","","cell-lecture-figure");
-    figure.append(layer);
-    return figure;
-  }
-  const [transport,signal] = panels;
-  const lipidLayout = {x:383,y:381,width:611,height:260};
-  function molecule(group,id,label,mx,my) {
-    const compound = atlasCompoundMarkup({id,label,x:mx,y:my,compact:true});
-    group.append(compound);
-  }
-  const mem = step => transport.id+"/"+step;
-  const sig = step => signal.id+"/receptor-"+step;
-  const lip = step => lipid+"/lipid-"+step;
-  const transportY = 148;
-  const membrane = frame(layer,transport.id,transport.title,0,0,panelWidth,transport.height);
-
-  text(membrane,190,70,"脂質二重層",{route:mem("bilayer-organization")});
-  membraneStrip(membrane,24,125,335);
-  text(membrane,48,109,"細胞外",{anchor:"start"});
-  text(membrane,48,188,"細胞質",{anchor:"start"});
-  text(membrane,178,106,"親水性頭部",{style:"atlas-cell-small"});
-  stroke(membrane,"M178 111 V123","guide");
-  text(membrane,173,187,"疎水性の尾部",{style:"atlas-cell-small"});
-  stroke(membrane,"M225 181 H244 V140","guide");
-  protein(membrane,72,119,32,44);
-  protein(membrane,268,141,36,24);
-  protein(membrane,318,177,31,17);
-  stroke(membrane,"M333 177 V151","anchor");
-  text(membrane,191,226,"膜貫通・片葉への挿入・脂質アンカー",{route:mem("membrane-protein-association")});
-  stroke(membrane,"M389 57 V270 M761 57 V270","guide");
-
-  text(membrane,573,70,"輸送体の向き",{route:mem("membrane-carrier-coupling")});
-  membraneStrip(membrane,414,125,321);
-  for (const [pos,caption,directions] of [
-    [470,"単輸送",[1]],[575,"共輸送",[1,1]],[680,"逆輸送",[1,-1]],
-  ]) {
-    protein(membrane,pos-20,119,40,44);
-    text(membrane,pos,212,caption);
-    for (const [i,direction] of directions.entries()) {
-      const lane = pos+(directions.length === 1 ? 0 : i*16-8);
-      add(membrane,"circle",{cx:lane,cy:direction===1 ? 100 : 184,r:4,class:"atlas-cell-heads"});
-      stroke(membrane,`M${lane} ${direction===1 ? 107 : 177} V${direction===1 ? 178 : 107}`);
+    for (const [x,y,name,compoundId] of nodes) {
+      const compound = atlasCompoundMarkup({id:compoundId,label:name,x,y,compact:true,
+        highlighted:atlasHighlightedCompounds.has(compoundId)});
+      compound.dataset.compoundId = compoundId;
+      group.append(compound);
     }
-  }
-  text(membrane,573,253,"駆動力の例　イオン勾配 ／ ATP ／ 光",{style:"atlas-cell-small"});
-
-  text(membrane,990,70,"小腸上皮のグルコース吸収",{route:mem("intestine-glucose-transport")});
-  add(membrane,"rect",{x:878,y:91,width:210,height:181,rx:9,class:"atlas-cell-cytosol"});
-  text(membrane,818,114,"腸管腔");
-  text(membrane,983,114,"上皮細胞");
-  text(membrane,1168,114,"血液");
-  protein(membrane,863,130,30,45);
-  protein(membrane,1074,130,30,34);
-  stroke(membrane,`M788 ${transportY} H1165`);
-  text(membrane,982,141,"グルコース");
-  stroke(membrane,"M816 166 H919");
-  text(membrane,812,189,"Na⁺",{style:"atlas-cell-small"});
-  text(membrane,881,198,"SGLT1",{route:mem("intestine-glucose-transport")});
-  text(membrane,1089,198,"GLUT2",{route:mem("intestine-glucose-transport")});
-  protein(membrane,1074,211,30,45);
-  stroke(membrane,"M1032 222 H1144");
-  stroke(membrane,"M1144 245 H1032");
-  text(membrane,1169,226,"3 Na⁺",{style:"atlas-cell-small"});
-  text(membrane,1169,250,"2 K⁺",{style:"atlas-cell-small"});
-  text(membrane,967,229,"Na⁺/K⁺ポンプ",{route:mem("membrane-carrier-coupling")});
-  text(membrane,980,254,"ATP → ADP + Pi",{style:"atlas-cell-small"});
-
-  if (pathId === transport.id) return showPanel(membrane,panelWidth,transport.height);
-  const signaling = frame(layer,signal.id,signal.title,0,0,panelWidth,signal.height);
-  for (const [pos,mode,distance] of [
-    [130,"神経伝達",47],[440,"内分泌",116],[750,"傍分泌",76],[1060,"細胞接着",0],
-  ]) {
-    const left = pos-distance/2, right = pos+distance/2;
-    add(signaling,"ellipse",{cx:left-27,cy:86,rx:27,ry:16,class:"atlas-cell-cytosol"});
-    add(signaling,"ellipse",{cx:right+27,cy:86,rx:27,ry:16,class:"atlas-cell-protein"});
-    if (distance) {
-      if (mode==="内分泌") {
-        add(signaling,"rect",{x:left,y:76,width:distance,height:20,rx:10,class:"atlas-cell-vessel"});
-      }
-      stroke(signaling,`M${left+5} 86 H${right-5}`,"signal");
-    } else {
-      stroke(signaling,`M${pos-7} 86 h14`,"anchor");
+    for (const [x,y,name] of labels) {
+      group.append(chemistrySvgLabel([{value:name}],{x,y,size:18,anchor:"middle",className:"atlas-overview-state"}));
     }
-    text(signaling,pos,126,mode,{route:sig("signal-modes")});
+    for (const [x,y,name,href] of links) {
+      const link = reactionLink(href.slice(1),name,x,y);
+      link.classList.add("atlas-overview-detail");
+      group.append(link);
+    }
+    svg.append(group);
+    return;
   }
-  stroke(signaling,"M22 144 H1208","guide");
-  text(signaling,102,174,"細胞外",{style:"atlas-cell-small"});
-  text(signaling,188,180,"リガンド");
-  text(signaling,846,180,"インスリン");
-  text(signaling,1117,180,"ステロイド");
-  membraneStrip(signaling,30,197,1170);
-  text(signaling,66,256,"細胞質",{style:"atlas-cell-small"});
-
-  for (let index=0;index<7;index++) protein(signaling,145+index*12,191,10,45);
-  stroke(signaling,"M188 183 V192","signal");
-  text(signaling,116,216,"GPCR",{route:sig("gpcr-gdp-exchange")});
-  stroke(signaling,"M188 236 V264","signal");
-  text(signaling,107,286,"Gα–GDP");
-  stroke(signaling,"M154 280 H211","signal");
-  text(signaling,181,272,"交換",{route:sig("gpcr-gdp-exchange"),style:"atlas-cell-small"});
-  text(signaling,265,286,"Gα–GTP");
-  stroke(signaling,"M265 294 V315 H112 V335","signal");
-  stroke(signaling,"M265 315 V335","signal");
-  stroke(signaling,"M265 315 H431 V335","signal");
-  text(signaling,112,358,"Gαs");
-  text(signaling,265,358,"Gαi");
-  text(signaling,431,358,"Gαq");
-  stroke(signaling,"M112 364 V390 H163 V418","signal");
-  stroke(signaling,"M265 364 V390 H217 V418","inhibit");
-  text(signaling,97,390,"活性化",{route:sig("gs-gi"),style:"atlas-cell-small"});
-  text(signaling,295,390,"抑制",{route:sig("gs-gi"),style:"atlas-cell-small"});
-  text(signaling,188,436,"アデニル酸シクラーゼ",{route:sig("camp")});
-  stroke(signaling,"M122 456 H241");
-  text(signaling,208,494,"PPi",{style:"atlas-cell-small"});
-  stroke(signaling,"M183 456 Q186 475 200 481");
-  molecule(signaling,"C00002","ATP",69,462);
-  molecule(signaling,"C00575","cAMP",300,462);
-  stroke(signaling,"M300 525 V655 H396","signal");
-  text(signaling,431,661,"PKA",{route:sig("pka-glycogen")});
-  stroke(signaling,"M462 655 H541","signal");
-  text(signaling,673,661,"ホスホリラーゼキナーゼ",{route:sig("pka-glycogen")});
-  stroke(signaling,"M792 655 H895","signal");
-  text(signaling,1047,661,"グリコーゲン分解を促進",{route:sig("pka-glycogen")});
-
-  const lipidFrame = frame(signaling,lipid,"脂質の情報伝達とホスホイノシチド",
-    lipidLayout.x,lipidLayout.y,lipidLayout.width,lipidLayout.height);
-  stroke(signaling,"M431 365 V372 H370 V442 H474","signal");
-  text(signaling,505,447,"PLCβ",{route:sig("gq-plc")});
-  protein(signaling,823,190,19,44);
-  protein(signaling,850,190,19,44);
-  stroke(signaling,"M846 183 V192","signal");
-  text(signaling,943,255,"受容体のTyr–P",{route:sig("rtk-tyrosine")});
-  stroke(signaling,"M846 236 V284","signal");
-  text(signaling,846,306,"IRS-1–P",{route:sig("insulin-irs")});
-  stroke(signaling,"M846 313 V428","signal");
-  text(signaling,846,447,"PI3K",{route:sig("pi3k")});
-  molecule(lipidFrame,"pubchem-5497157","PIP₂",301,83);
-  molecule(lipidFrame,"literature-1308302","PIP₃",551,83);
-  stroke(lipidFrame,"M243 83 H172");
-  stroke(lipidFrame,"M362 83 H487");
-  text(lipidFrame,425,106,"ATP → ADP",{style:"atlas-cell-small"});
-  stroke(lipidFrame,"M172 83 Q156 83 153 95","anchor");
-  stroke(lipidFrame,"M153 95 H83 V108");
-  stroke(lipidFrame,"M153 95 H221 V108");
-  molecule(lipidFrame,"C01245","IP₃",83,148);
-  molecule(lipidFrame,"C00165","DAG（膜）",221,148);
-  stroke(lipidFrame,"M83 203 V218","signal");
-  add(lipidFrame,"rect",{x:32,y:219,width:102,height:30,rx:9,class:"atlas-cell-cytosol"});
-  text(lipidFrame,83,240,"小胞体");
-  stroke(lipidFrame,"M134 234 H157","signal");
-  text(lipidFrame,181,240,"Ca²⁺");
-  stroke(lipidFrame,"M203 234 H233","signal");
-  stroke(lipidFrame,"M221 203 V216 H253 V222","signal");
-  text(lipidFrame,253,240,"PKC",{route:lip("plc-two-signals")});
-  stroke(lipidFrame,"M551 130 V176","signal");
-  text(lipidFrame,551,198,"Akt",{route:lip("pi3k-akt-response")});
-  text(lipidFrame,394,240,"リン酸位置を見る",{route:lip("inositol-positions"),style:"atlas-cell-small"});
-
-  stroke(signaling,"M1117 185 V296","signal");
-  add(signaling,"ellipse",{cx:1117,cy:370,rx:87,ry:71,class:"atlas-cell-cytosol"});
-  text(signaling,1117,325,"核内受容体",{route:sig("nuclear-lipids")});
-  stroke(signaling,"M1117 334 V359","signal");
-  stroke(signaling,"M1075 374 Q1096 359 1117 374 T1159 374 M1075 374 Q1096 389 1117 374 T1159 374","anchor");
-  text(signaling,1117,414,"転写調節");
-  text(signaling,1117,478,"S1P・エイコサノイド",{route:sig("nuclear-lipids"),style:"atlas-cell-small"});
-  stroke(signaling,"M1117 490 V512","signal");
-  text(signaling,1117,534,"膜GPCR");
-  stroke(signaling,"M1026 592 H1060","signal");
-  text(signaling,1068,598,"活性化",{anchor:"start",style:"atlas-cell-small"});
-  stroke(signaling,"M1125 592 H1153","inhibit");
-  text(signaling,1160,598,"抑制",{anchor:"start",style:"atlas-cell-small"});
-
-  return pathId === lipid ? showPanel(lipidFrame,lipidLayout.width,lipidLayout.height)
-    : showPanel(signaling,panelWidth,signal.height);
+  const amines = reactionLink("biogenic-amines","その他の生理活性アミン",-2,3309);
+  markAtlasStudyItem(amines, "biogenic-amines");
+  amines.classList.add("atlas-overview-detail");
+  svg.append(amines);
 }
 
 function markAtlasHeading(title, id) {
@@ -1281,12 +1270,58 @@ function markAtlasHeading(title, id) {
   return title;
 }
 
+function atlasRatedLink(route,label,priority,x,y,anchor="start") {
+  const link = svgElement("a",{href:"#"+route,class:"atlas-overview-reaction atlas-overview-detail"});
+  const text = svgElement("text",{x,y,"text-anchor":anchor});
+  const caption = svgElement("tspan",{class:"atlas-overview-label"});
+  caption.textContent = label;
+  link.append(caption);
+  text.append(link,svgElement("tspan",{dx:8,class:"atlas-heading-stars","data-related-priority":priority}));
+  return atlasRatedLabel(text);
+}
+
 function atlasFrameHeading(id,label,x,y) {
   const title = svgElement("text",{x,y,class:"atlas-heading","data-topic":id});
   title.textContent = label;
   markAtlasHeading(title,id);
   if (id === "gly") markAtlasHeading(title,"neo");
-  return title;
+  return atlasOverviewLink(title,label);
+}
+
+function atlasOverviewLink(title,label) {
+  const id = pathwayOverviewByTitle.get(label);
+  if (id) {
+    const link = svgElement("a",{href:"#pathway/"+id,class:"atlas-frame-link","aria-label":label+"の解説"});
+    const caption = svgElement("tspan",{class:"atlas-frame-label"});
+    caption.textContent = label;
+    link.append(caption);
+    title.firstChild.replaceWith(link);
+  }
+  return atlasRatedLabel(title);
+}
+
+function atlasRatedLabel(text) {
+  const group = svgElement("g",{class:"atlas-rated-label"});
+  group.append(text);
+  return group;
+}
+
+function positionAtlasStarBackgrounds() {
+  if (get("overview").hidden) return;
+  for (const badge of get("diagram").querySelectorAll('.atlas-heading-stars[data-stars="5"]')) {
+    const group = badge.closest(".atlas-rated-label");
+    const {x,y,width,height} = badge.getBBox();
+    let background = badge.starBackground;
+    if (!background) {
+      background = svgElement("rect",{rx:4,class:"atlas-star-background","aria-hidden":"true"});
+      badge.starBackground = background;
+      group.prepend(background);
+    }
+    background.setAttribute("x",x-3);
+    background.setAttribute("y",y);
+    background.setAttribute("width",width+6);
+    background.setAttribute("height",height);
+  }
 }
 
 function atlasCitrateBalance() {
@@ -1299,7 +1334,9 @@ function atlasCitrateBalance() {
     ["消費",[["アセチルCoA",1],["NAD⁺",3],["FAD",1],["ADP／GDP",1],["Pi",1],["H₂O",2]]],
     ["生成",[["CO₂",2],["NADH",3],["FADH₂",1],["ATP／GTP",1],["CoA",1],["H⁺",2]]],
   ];
-  const reactionByCofactor = {
+  const rolesByCompound = {
+    アセチルCoA:["C00024","tca"], "NAD⁺":["C00003","tca"], NADH:["C00004","tca"],
+    Pi:["C00009","tca"], CoA:["C00010","tca"],
     FAD:["C00016","tca/R02164-7"], "FADH₂":["C01352","tca/R02164-7"],
     ADP:["C00008","tca/tca-scs-atp"], ATP:["C00002","tca/tca-scs-atp"],
     GDP:["C00035","tca/R00432-6"], GTP:["C00044","tca/R00432-6"],
@@ -1313,15 +1350,15 @@ function atlasCitrateBalance() {
     side.append(background,header,svgElement("line",{x1:9,x2:106,y1:30,y2:30}));
     for (const [row,[compound,count]] of rows.entries()) {
       const y = 48+row*18;
-      const label = svgElement("text",{x:9,y});
+      const parts = [];
       const number = svgElement("text",{x:106,y,"text-anchor":"end",class:"atlas-balance-count"});
       for (const [termIndex,term] of compound.split("／").entries()) {
-        if (termIndex) label.append("／");
-        const [id,route] = reactionByCofactor[term] || [];
-        appendCofactorLabel(label,term,id,index === 0 ? "input" : "output",route);
+        if (termIndex) parts.push({value:"/"});
+        const [id,route] = rolesByCompound[term] || [];
+        parts.push(cofactorLabelTerm(term,id,index === 0 ? "input" : "output",route));
       }
       number.textContent = count;
-      side.append(label,number);
+      side.append(chemistrySvgLabel(parts,{x:9,y,size:13}),number);
     }
     balance.append(side);
   }
@@ -1337,9 +1374,10 @@ function atlasRelatedMarkup({id,x,y,items,stacked=false}) {
   group.style.left = x + "px";
   group.style.top = y + "px";
   group.append(element("span","関連項目","atlas-related-heading"));
-  for (const [path,step,label] of items) {
+  for (const [path,step,label,destination] of items) {
     const item = element("span","","atlas-related-item");
-    const route = atlasRoute(path,step);
+    const target = atlasRoute(path,step);
+    const route = destination === "figure" ? "advanced/figure/"+path : target;
     const link = element("a",label,"atlas-link atlas-overview-detail");
     link.href = "#" + route;
     link.dataset.atlasRoute = route;
@@ -1371,22 +1409,7 @@ function drawMap() {
   for (const [id,label,x,y] of atlasPathwayHeadings) {
     svg.append(atlasFrameHeading(id,label,x,y));
   }
-  for (const [id,x,y,...lines] of atlasPyruvatePathConditions) {
-    const caption = svgElement("text",{x,y,class:"atlas-summary","data-topic":id,"data-condition":id});
-    for (const [index,line] of lines.entries()) {
-      const row = svgElement("tspan",{x,dy:index ? 23 : 0,"font-weight":index ? "normal" : "bold"});
-      row.textContent = line;
-      caption.append(row);
-    }
-    svg.append(caption);
-    if (id === "neo") {
-      const link = svgElement("a",{href:"#neo",class:"atlas-overview-reaction"});
-      const continuation = svgElement("text",{x,y:y+46,class:"atlas-overview-label"});
-      continuation.textContent = "PEPからグルコース合成へ";
-      link.append(continuation);
-      svg.append(link);
-    }
-  }
+  svg.append(atlasRatedLink("neo","PEPからグルコース合成へ","neo",1926,1562));
   const leaderTargets = [];
   const strokeByPath = new Map();
   function atlasButton(id,step,x,y,label,d,options) {
@@ -1407,7 +1430,7 @@ function drawMap() {
     if (step == null && !options?.transport) caption.classList.add("atlas-pathway-label");
     button.append(caption);
     button.dataset.pathway = id;
-    markAtlasStudyItem(button, id);
+    markAtlasStudyItem(button, ...line.dataset.atlasStudyPaths.split(" "));
     if (options?.main) button.dataset.studyMain = "major";
     const route = atlasRoute(id, step);
     button.dataset.atlasRoute = route;
@@ -1426,10 +1449,11 @@ function drawMap() {
   }
   const arrows = new Map();
   const branchStrokes = [];
-  for (const [from,to,id,step,d,,,label,reversible,options] of atlasMapEdges) {
+  for (const edge of atlasMapEdges) {
+    const [from,to,id,step,d,,,label,reversible,options] = edge;
     const line = svgElement("path", {d,class:"atlas-core-arrow",
       "data-chemical-route":atlasRoute(id,step),"data-from":from,"data-to":to});
-    markAtlasStudyItem(line, id);
+    markAtlasStudyItem(line, ...atlasCoreEdgePaths.get(edge));
     if (options?.summary) line.classList.add("atlas-summary-arrow");
     if (options?.main) line.dataset.studyMain = "major";
     if (options?.end !== false) line.setAttribute("marker-end","url(#atlas-network-arrow)");
@@ -1448,34 +1472,25 @@ function drawMap() {
   }
   const forks = svgElement("g",{class:"atlas-core-forks"});
   const leaders = svgElement("g",{class:"atlas-label-leaders","aria-hidden":"true"});
-  svg.append(forks,leaders);
+  svg.append(leaders);
   for (const [,,id,step,d,x,y,label,,options] of atlasMapEdges) {
     if (label) atlasButton(id,step,x,y,label,d,options);
   }
   for (const group of atlasRelatedGroups) board.append(atlasRelatedMarkup(group));
   for (const [x,y,label,route] of atlasYeastPyruvateLinks) {
     const link = svgElement("a",{href:"#"+route,class:"atlas-overview-reaction"});
+    markAtlasStudyItem(link, "yeast-fermentation");
     const caption = svgElement("text",{x,y,class:"atlas-overview-label","text-anchor":"start"});
     caption.textContent = label;
     link.append(caption);
     svg.append(link);
   }
-  const {d:activationPath,label:[activationX,activationY,activationLabel]} = atlasNagsActivation;
-  svg.append(svgElement("path",{d:activationPath,fill:"none",class:"atlas-cell-signal",
-    "marker-end":"url(#atlas-network-arrow)","data-topic":"urea"}));
-  const activation = svgElement("text",{x:activationX,y:activationY,class:"atlas-branch-name","data-topic":"urea"});
-  activation.textContent = activationLabel;
-  svg.append(activation);
   for (const [key, id, label, x, y] of atlasMapNodes) {
-    const framePaths = atlasCoreFrames.filter(([, left, top, right, bottom]) =>
-      x >= left && x <= right && y >= top && y <= bottom).map(([path]) => path);
-    const connectedPaths = atlasCoreCompoundPaths.get(key) ?? [];
-    const owners = atlasHighlightedCompounds.has(atlasCompoundId(id)) || !framePaths.length
-      ? [...framePaths, ...connectedPaths] : framePaths;
+    const owners = atlasCoreCompoundPaths.get(key);
     if (id == null) {
-      const caption = svgElement("text",{x,y:y-3,"text-anchor":"middle",class:"atlas-carrier-name","data-compound":key});
+      const caption = chemistrySvgLabel([{value:label}],{x,y:y-3,size:18,anchor:"middle",className:"atlas-carrier-name"});
+      caption.dataset.compound = key;
       markAtlasStudyItem(caption, ...owners);
-      caption.textContent = label;
       svg.append(caption);
       continue;
     }
@@ -1495,14 +1510,16 @@ function drawMap() {
     node.append(artwork);
     svg.append(node);
   }
+  // Cofactor links take precedence over the invisible compound hit areas.
+  svg.append(forks);
   for (const [ringId,membrane] of [
     ["aspartateShuttle","ミトコンドリア内膜"],
     ["glycerolShuttle","ミトコンドリア外膜"],
   ]) {
     const [x,y] = atlasRings[ringId].center;
     const text = svgElement("text",{x,y:y-39,"text-anchor":"middle",class:"atlas-shuttle-compartment"});
-    markAtlasStudyItem(text, "shuttles");
     text.textContent = membrane;
+    markAtlasStudyItem(text, "shuttles");
     svg.append(text);
   }
   drawAtlasOverviewDiagrams(svg);
@@ -1519,12 +1536,15 @@ function drawMap() {
     svg.append(marker);
   }
   const [nitrogenX,nitrogenY,nitrogenLabel] = atlasUreaNitrogen.product;
-  const nitrogenLink = svgElement("a",{href:"#"+atlasUreaNitrogen.detail,
-    "data-atlas-route":atlasUreaNitrogen.detail,"aria-label":"尿素の二つの窒素の由来を見る"});
-  const nitrogenMarker = svgElement("text",{x:nitrogenX,y:nitrogenY,class:"atlas-urea-nitrogen","data-topic":"urea"});
-  nitrogenMarker.textContent = nitrogenLabel;
-  nitrogenLink.append(nitrogenMarker);
-  svg.append(nitrogenLink);
+  const [excretionX,excretionY,excretionLabel,excretionRoute] = atlasUreaNitrogen.excretion;
+  for (const [route,label,x,y,anchor] of [
+    [atlasUreaNitrogen.detail,nitrogenLabel,nitrogenX,nitrogenY,"start"],
+    [excretionRoute,excretionLabel,excretionX,excretionY,"middle"],
+  ]) {
+    const item = atlasRatedLink(route,label,"nitrogen-transport",x,y,anchor);
+    item.querySelector("a").dataset.atlasRoute = route;
+    svg.append(item);
+  }
   board.prepend(svg);
   // SVG path length is available on the attached figure. The branch starts
   // on the actual main arrow, including when that arrow is curved.
@@ -1542,7 +1562,7 @@ function drawMap() {
           top:(top-bounds.top)/scale, bottom:(bottom-bounds.top)/scale,
         }));
       const occupied = [...board.querySelectorAll(
-        ".atlas-link-text,.atlas-star,.atlas-compound-name,.atlas-compound-link :is(image,.structure-drawing),svg text",
+        ".atlas-link-text,.atlas-star,.atlas-compound-name,.atlas-key-compound-frame,.atlas-compound-link :is(image,.structure-drawing),svg text",
       )].flatMap(rectangles);
       const branches = [...svg.querySelectorAll(".atlas-side-arrow,path[data-branch-direction]")].map(path => {
         const {x,y,width,height} = path.getBBox();
@@ -1641,7 +1661,7 @@ function drawMap() {
         (id === "neo" && options?.main) || Boolean(ring) || options?.principalPartners;
       const group = svgElement("g",{class:"atlas-core-fork","data-fork-path":id,
         "data-atlas-route":route,"data-principal-fork":direct ? "true" : "false"});
-      markAtlasStudyItem(group, id);
+      markAtlasStudyItem(group, ...line.dataset.atlasStudyPaths.split(" "));
       appendAtlasPartners(group,inputs,products,[at.x,at.y],tangent,normal,{...options,route});
       forks.append(group);
     }
@@ -1655,11 +1675,6 @@ function drawMap() {
 }
 
 function openAtlasReaction(route) {
-  const [id] = route.split("/");
-  if (isLectureReview(id, route)) {
-    navigate(route);
-    return;
-  }
   const viewport = get("viewport");
   const scale = atlasZoom.scale();
   const camera = { left: viewport.scrollLeft / scale, top: viewport.scrollTop / scale, scale };
@@ -1689,13 +1704,9 @@ function navigate(fragment, state = null) {
   routeFromHash();
 }
 
-function zoomable(content, width = 780, { mapStyle = false, continuous = false } = {}) {
+function zoomable(content, width = 780, { continuous = false } = {}) {
   const panel = element("section", "", "zoomable-panel");
   panel.classList.toggle("continuous-mechanism", continuous);
-  const controls = element("div", "", "figure-controls");
-  controls.classList.toggle("map-zoom-controls", mapStyle);
-  controls.setAttribute("role", "group");
-  controls.setAttribute("aria-label", "拡大縮小");
   const viewport = element("div", "", "figure-viewport");
   const stage = element("div", "", "figure-stage");
   const artwork = element("div", "", "figure-artwork");
@@ -1703,19 +1714,31 @@ function zoomable(content, width = 780, { mapStyle = false, continuous = false }
   artwork.append(content);
   stage.append(artwork);
   viewport.append(stage);
-  if (mapStyle && !continuous) panel.append(viewport, controls);
-  else panel.append(controls, viewport);
+  panel.append(viewport);
   return {
     panel,
     replaceArtwork: (drawing) => artwork.replaceChildren(drawing),
-    attach: () => FigureZoom.attach(viewport, stage, artwork, controls, {
-      width, height: () => artwork.offsetHeight, groupedControls: mapStyle, continuous,
+    attach: () => FigureZoom.attach(viewport, stage, artwork, {
+      width, height: () => artwork.offsetHeight, continuous,
     }),
   };
 }
 
 function termName(term) {
-  return names[term.compound] || data.compounds[term.compound]?.name || term.label || term.compound;
+  return names[term.compound] || compoundCatalog[term.compound]?.name || term.label || term.compound;
+}
+
+function compoundRoute(id) {
+  return Object.hasOwn(compoundCatalog, id) ? "compound/" + id : "";
+}
+
+function linkedCompoundDrawing(id, label, ...parts) {
+  const route = compoundRoute(id);
+  const group = route
+    ? svgElement("a", {href: "#" + route, class: "compound-detail-link", "aria-label": label})
+    : svgElement("g", {});
+  group.append(...parts);
+  return group;
 }
 
 function sideText(side) {
@@ -2003,7 +2026,13 @@ const studySuggestions = {
   "translation-quality-control": [["translation-cycle", "通常の翻訳の流れを確認する"], ["proteolysis-regulatory-outcomes", "異常なタンパク質が除去される経路"]],
   "translation-regulation": [["translation-cycle", "翻訳開始が全体のどこにあるか"], ["rna-5prime-capping", "翻訳開始因子が認識する構造"]],
   "biomolecular-condensate-concepts": [["membrane-protein-transport", "膜で仕切る区画との違い"], ["protein-folding-and-observation", "タンパク質の構造と分子間相互作用"]],
-  "membrane-protein-transport": [["water-molecular-interactions", "水と脂質の性質から膜を理解する"], ["vesicle-transport", "膜そのものを使って物質を運ぶ"]],
+  "membrane-protein-transport": [
+    ["membrane-protein-transport/bilayer-organization", "", "脂質二重層の表と裏"],
+    ["membrane-protein-transport/membrane-protein-association", "", "膜タンパク質と二重層の結合様式"],
+    ["membrane-protein-transport/membrane-carrier-coupling", "", "単輸送・共輸送・逆輸送の比較"],
+    ["water-molecular-interactions", "水と脂質の性質から膜を理解する"],
+    ["vesicle-transport", "膜そのものを使って物質を運ぶ"],
+  ],
   "protein-sorting": [["er-protein-entry", "小胞体に入るタンパク質の選別"], ["vesicle-transport", "小胞に積み込まれた後の行き先"], ["lab/gfp-fusion-imaging", "蛍光像でタンパク質の行き先を確認する", "GFP融合タンパク質の観察"]],
   "er-protein-entry": [["protein-sorting", "小胞体と他の区画への輸送を比べる"], ["proteolysis-regulatory-outcomes", "折りたたみ不良のタンパク質を分解する"]],
   "vesicle-transport": [["protein-sorting", "運ぶタンパク質を選ぶ"], ["endocytic-cargo-sorting", "取り込んだ受容体の再利用と分解"]],
@@ -2011,7 +2040,16 @@ const studySuggestions = {
   "matrix-and-cell-adhesion": [["proteoglycan-branches", "細胞外基質を構成する糖鎖"], ["membrane-protein-transport", "細胞膜を介した細胞内外のつながり"]],
   macroautophagy: [["proteolysis-regulatory-outcomes", "リソソームとプロテアソームによる分解を比べる"], ["lab/autophagy-long-lived-protein-turnover", "タンパク質の減少から分解を測る", "長寿命タンパク質の分解測定"]],
   "proteolysis-regulatory-outcomes": [["macroautophagy", "細胞内成分をまとめて分解する仕組み"], ["er-protein-entry", "小胞体の品質管理と分解の接続"]],
-  "receptor-second-messengers": [["gpcr-structure-and-pharmacology", "GPCRへの結合で応答がどう変わるか"], ["control", "ホルモンのシグナルが血糖に反映される例"], ["oncogenic-drivers", "増殖シグナルが持続する例"]],
+  "receptor-second-messengers": [
+    ["receptor-second-messengers/receptor-signal-modes", "", "細胞間シグナルの伝わり方"],
+    ["lipid-signaling-and-messengers", "PLCβ・PI3Kの基質と生成物を構造式で追う"],
+    ["receptor-second-messengers/receptor-galpha-hydrolysis", "", "GαのGTP加水分解とGDP型への復帰"],
+    ["phosphoinositide-isomer-cycles", "PI4KとPIP5KによるPI(4,5)P₂の合成を追う"],
+    ["receptor-second-messengers/receptor-mapk-convergence", "", "Ras–MAPK経路への合流"],
+    ["gpcr-structure-and-pharmacology", "GPCRへの結合で応答がどう変わるか"],
+    ["control", "ホルモンのシグナルが血糖に反映される例"],
+    ["oncogenic-drivers", "増殖シグナルが持続する例"],
+  ],
   "gpcr-structure-and-pharmacology": [["receptor-second-messengers", "Gタンパク質と二次メッセンジャーの基礎"], ["endocytic-cargo-sorting", "取り込まれた受容体の行き先"]],
   "population-genome-analysis": [["genomics-risk-interpretation", "GWASの結果を個人のリスク推定に使う"], ["single-cell-disease-omics", "集団で見つけた関連を細胞型まで調べる"]],
   "genomics-risk-interpretation": [["population-genome-analysis", "スコアの元になる遺伝的関連を確認する"]],
@@ -2022,15 +2060,24 @@ const studySuggestions = {
   "human-nutrition-evidence": [["lab/dietary-recall", "前日の摂取内容を聞き取る", "24時間思い出し法"], ["lab/diet-history-questionnaire", "一定期間の普段の食事を推定する", "食事歴質問票"]],
 };
 
+function studyRoute(route) {
+  const [id, section, tab] = route.split("/");
+  const path = byId.get(id);
+  const index = path?.steps.findIndex((step, number) => stepKey(step, number) === section) ?? -1;
+  if (!tab && index >= 0 && isLectureReview(id, route) && !lectureSections.has(route)) return route + "/reaction";
+  return route;
+}
+
 function pathwayStudyLink(route, title, note) {
   const [id, section] = route.split("/");
   const chapter = lectureChapters.get(id);
-  if (chapter) return { id, href: "#" + route, title: title ?? chapter[0], note, area: "講義の復習" };
+  const href = "#" + studyRoute(route);
+  if (chapter) return { id, href, title: title ?? chapter[0], note, area: "講義の復習" };
   const path = byId.get(id);
   if (!path) return null;
   const index = section ? path.steps.findIndex((step, i) => stepKey(step, i) === section) : -1;
   const area = isAtlasSupplement(path, index) ? "発展" : "代謝経路図";
-  return { id, href: "#" + route, title: title ?? path.title, note, area };
+  return { id, href, title: title ?? path.title, note, area };
 }
 
 function labStudyLink(id, title, note) {
@@ -2048,6 +2095,51 @@ function studyLinksForPath(id) {
   return [...suggestions, ...existing].filter(Boolean);
 }
 
+function pathwayIntroduction(id, path) {
+  const [location, role] = pathwayIntroductions[id] ?? [path.location, path.summary];
+  const intro = element("dl", "", "pathway-introduction");
+  for (const [title, text] of [["概要", role], ["主な部位", location]]) {
+    const description = element("dd");
+    appendStudyText(description, text);
+    intro.append(element("dt", title), description);
+  }
+  return intro;
+}
+
+function renderPathwayOverview(id, panel) {
+  const [title, flow, explanation, diagrams] = pathwayOverviews[id];
+  const header = element("header", "", "path-heading");
+  header.append(element("h2",title));
+  const scroll = element("div","","path-scroll");
+  const article = element("article","","pathway-overview");
+  article.append(pathwayIntroduction(id), element("p",flow,"pathway-overview-flow"));
+  for (const text of explanation.split("\n")) {
+    const paragraph = element("p");
+    appendStudyText(paragraph, text);
+    article.append(paragraph);
+  }
+  article.append(element("h3","経路図で詳しく見る"));
+  const list = element("ul");
+  const paths = diagrams.map(id => byId.get(id));
+  for (const path of paths) {
+    const item = element("li");
+    const link = element("a",path.title);
+    link.href = "#" + path.id;
+    link.addEventListener("click",event => {
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      navigate(path.id,{overviewBack:{route:"pathway/"+id,state:history.state}});
+    });
+    item.append(link);
+    list.append(item);
+  }
+  article.append(list);
+  const primary = paths[0];
+  if (primary.refs.length) article.append(annotationDisclosure(element("h3","参照スライド"),references(primary)));
+  scroll.append(article);
+  panel.replaceChildren(header,scroll);
+}
+
 function select(id, lecture = false) {
   if (selected === id && id && selectedLecture === lecture) return;
   panelZoom?.disconnect();
@@ -2057,23 +2149,30 @@ function select(id, lecture = false) {
   get("overview").hidden = Boolean(id);
   const panel = get("detail");
   panel.hidden = !id;
+  panel.scrollTop = 0;
   if (!id) {
     panel.replaceChildren();
+    return;
+  }
+  if (id.startsWith("pathway/")) {
+    renderPathwayOverview(id.slice("pathway/".length),panel);
     return;
   }
   if (id.startsWith("compound/")) {
     const compound = id.split("/")[1];
     const header = element("header", "", "path-heading");
-    header.append(element("h2", termName({ compound }) + "の周辺"));
+    header.append(element("h2", termName({ compound })));
     panel.replaceChildren(header);
     const scroll = element("div", "", "path-scroll");
-    const abbreviations = abbreviationDetails(termName({compound}));
-    if (abbreviations) scroll.append(abbreviations);
-    if (Object.hasOwn(mapCofactors,compound)) scroll.append(cofactorStructure(compound));
+    scroll.append(compoundOverview(compound));
     const network = compoundFigure(compound);
     const locations = compoundAtlasLocations(compound);
     if (locations) scroll.append(locations);
-    scroll.append(network.panel,network.links);
+    if (network.links.childElementCount) {
+      scroll.append(element("h3", "関連反応", "compound-reactions-heading"));
+    }
+    scroll.append(network.panel);
+    if (network.links.childElementCount) scroll.append(network.links);
     panel.append(scroll);
     panelZoom = network.attach();
     return;
@@ -2088,9 +2187,7 @@ function select(id, lecture = false) {
   header.append(element("h2", path.title), importanceBadge(id));
   if (supplemental) header.append(element("span", "発展", "scope-badge"));
   if (supplementalPathIds.has(id)) header.append(element("p", supplementalPathNotice, "path-scope"));
-  header.append(element("p", path.location, "subtle"), element("p", path.summary, "path-summary"));
   const abbreviations = abbreviationDetails(path.title,path.summary);
-  if (abbreviations) header.append(abbreviations);
   const relatedLinks = studyLinksForPath(id);
   function addRelated(title, href) {
     const link = href.startsWith("#") && pathwayStudyLink(href.slice(1), title);
@@ -2140,6 +2237,9 @@ function select(id, lecture = false) {
   }
   const exam = atlasExamScope[path.id];
   const additionalSteps = additionalStudySteps.get(id);
+  const scopeLimited = Boolean(exam || additionalSteps);
+  const lipidSignal = id === "lipid-signaling-and-messengers";
+  const detailMap = pathDetailMaps.get(id);
   const used = exam ? examIndices(path) : [...path.steps.keys()].filter(index =>
     !additionalSteps || additionalSteps.has(stepKey(path.steps[index], index)));
   const supplementalSteps = !supplemental && path.steps.some((step,index) => isAtlasSupplement(path,index));
@@ -2151,16 +2251,22 @@ function select(id, lecture = false) {
       exam.pool?.length && "2025年度プール " + exam.pool.map(n => "第"+n+"問").join("・")].filter(Boolean);
     scroll.append(element("p",sources.join(" ／ "),"exam-evidence"));
   }
-  const figure = exam || additionalSteps ? flowFigure(path,used) : pathwayFigure(path);
-  if (atlasCellLectureIds.has(id)) figure.prepend(drawCellLecture(id));
-  if (exam) {
-    const cycle = {
-      tca: citrateCycleMap, urea: ureaCycleMap, lactate: coriCycleMap,
-      shuttles: shuttleMap, "folate-sulfur": folateCycleMaps,
-      "carnitine-shuttle": carnitineCycleMap,
-    }[id];
-    if (cycle) figure.prepend(cycle(path));
+  const detailedDiagram = scopeLimited && !detailMap ? scopedPathwayDiagram(path) : null;
+  const drawnEvents = new Set([...(detailedDiagram?.course.querySelectorAll("[data-diagram-event]") ?? [])]
+    .map(link => link.getAttribute("href").slice(1)));
+  const figure = detailMap ? detailMap(path)
+    : scopeLimited ? flowFigure(path,used.filter(index => !drawnEvents.has(studyRoute(stageRoute(path,index)))))
+      : pathwayFigure(path);
+  if (detailedDiagram?.supplemental.childElementCount) {
+    addRelated("経路構造の補足図", "#advanced/" + path.id);
   }
+  const cycle = exam && {
+    tca: citrateCycleMap, urea: ureaCycleMap, lactate: coriCycleMap,
+    shuttles: shuttleMap, "folate-sulfur": folateCycleMaps,
+    "carnitine-shuttle": carnitineCycleMap,
+  }[id];
+  if (detailedDiagram?.course.childElementCount) figure.prepend(detailedDiagram.course);
+  else if (cycle) figure.prepend(cycle(path));
   const pathNote = {
     tca: "1周でアセチルCoA 1分子、NAD⁺ 3分子、FAD 1分子、GDPまたはADP 1分子と無機リン酸を使い、CO₂ 2分子、NADH 3分子、FADH₂ 1分子、GTPまたはATP 1分子を生じます。",
     urea: "尿素の窒素はアンモニアとアスパラギン酸に1つずつ由来します。CPS IとOTCはミトコンドリア基質、ASS1・ASL・アルギナーゼは細胞質で働きます。",
@@ -2169,17 +2275,43 @@ function select(id, lecture = false) {
   }[id];
   if (pathNote) figure.prepend(element("p",pathNote,"path-summary"));
   const width = circularPathIds.has(id) ? Math.max(780, Math.min(1050, window.innerWidth - 45)) : 780;
-  const diagram = zoomable(figure, width);
+  const diagram = zoomable(figure, width, {continuous:true});
   scroll.append(diagram.panel);
+  if (abbreviations) {
+    abbreviations.classList.add("pathway-abbreviations");
+    scroll.append(abbreviations);
+  }
   if (path.refs.length) scroll.append(annotationDisclosure(references(path)));
   if (id === "gly") {
     addRelated("解糖系の連続図", "glycolysis-review.html");
   }
+  if (lipidSignal) {
+    const mechanisms = used.filter(index => hasAdvanced(path, index)).map(index => ({
+      title: path.steps[index].title,
+      href: "#" + stageRoute(path, index) + "/advanced",
+      area: "機構図（発展）",
+    }));
+    relatedLinks.unshift(
+      pathwayStudyLink(id + "/lipid-inositol-positions", "ホスホイノシチドのリン酸位置"),
+      pathwayStudyLink(id + "/lipid-phospholipase-sites", "ホスホリパーゼの切断位置"),
+      ...mechanisms,
+    );
+  }
   const related = window.studySearch.relatedStudySection(
     supplemental ? supplementRelatedLinks(relatedLinks) : relatedLinks, importanceData);
-  if (related) scroll.prepend(related);
-  if (path.steps.length > 1) {
-    const stages = element("select");
+  if (related) {
+    if (detailMap) diagram.panel.after(related);
+    else scroll.prepend(related);
+  }
+  const introduction = pathwayIntroduction(id, path);
+  scroll.prepend(introduction);
+  if (Object.hasOwn(pathwayIntroductions, id)) {
+    const detail = element("details", "", "pathway-explanation-detail");
+    detail.append(element("summary", "反応の要点"), element("p", path.summary));
+    introduction.after(detail);
+  }
+  if (path.steps.length > 1 && !detailMap) {
+    const stages = element("select", "", "pathway-stage-select");
     stages.setAttribute("aria-label", "反応段階へ移動");
     const placeholder = element("option", "反応段階へ移動");
     placeholder.value = "";
@@ -2195,7 +2327,7 @@ function select(id, lecture = false) {
       if (stages.value !== "") showStep(path, Number(stages.value), stages);
       stages.value = "";
     });
-    header.append(stages);
+    introduction.after(stages);
   }
   markStudyDetail(header.querySelector("h2"), id);
   markStudyDetail(scroll, id);
@@ -2220,16 +2352,73 @@ function fillPathPriority(label, id) {
 function fillLecturePriority(intro, id) {
   const [, foundation, reason] = lectureChapters.get(id);
   const rating = importanceData[id];
-  const summary = element("summary", "学習優先度 ");
-  summary.append(lecturePriority(rating?.studyStars ?? foundation));
+  const stars = rating?.studyStars ?? foundation;
+  const summary = element("summary", "学習優先度 " + "★".repeat(stars) + "☆".repeat(5 - stars));
   intro.replaceChildren(summary, element("p", rating?.studyReason ?? reason));
   if (rating) for (const line of window.studySearch.priorityEvidence(rating)) {
     intro.append(element("p", line));
   }
 }
 
+const studyProgressPrefix = "biochem-reviewed:";
+const unsavedStudyProgress = new Map();
+
+function isStudyComplete(route) {
+  if (unsavedStudyProgress.has(route)) return unsavedStudyProgress.get(route);
+  try { return localStorage.getItem(studyProgressPrefix + route) === "1"; }
+  catch { return false; }
+}
+
+function saveStudyCompletion(route, complete) {
+  const key = studyProgressPrefix + route;
+  try {
+    if (complete) localStorage.setItem(key, "1");
+    else localStorage.removeItem(key);
+    unsavedStudyProgress.delete(route);
+  } catch {
+    unsavedStudyProgress.set(route, complete);
+  }
+  get("study-progress-warning").hidden = !unsavedStudyProgress.size;
+}
+
+function updateLectureProgress(checklist, progress) {
+  const complete = [...checklist].filter(check => check.checked).length;
+  progress.textContent = "復習済み " + complete + " / " + checklist.length;
+}
+
+const studyInlineLink = /\[([^\]\n]+)\]\(([a-zA-Z0-9-]+(?:\/[a-zA-Z0-9-]+)*)\)/g;
+
+function appendStudyText(container, text) {
+  let offset = 0;
+  for (const match of text.matchAll(studyInlineLink)) {
+    const [markup, label, route] = match;
+    const link = element("a", label);
+    link.href = route.startsWith("lab/")
+      ? window.studySearch.labMethodUrl(route.slice(4))
+      : "#" + studyRoute(route);
+    container.append(text.slice(offset, match.index), link);
+    offset = match.index + markup.length;
+  }
+  container.append(text.slice(offset));
+}
+
+function lectureFlow([caption, ...stages]) {
+  const figure = element("figure", "", "lecture-flow");
+  const list = element("ol", "", "lecture-flow-stages");
+  list.setAttribute("role", "list");
+  for (const stage of stages) {
+    const item = element("li");
+    const label = element("span");
+    appendStudyText(label, stage);
+    item.append(label);
+    list.append(item);
+  }
+  figure.append(element("figcaption", caption), list);
+  return figure;
+}
+
 function renderLectureChapter(path, panel) {
-  const [title, , , entries] = lectureChapters.get(path.id);
+  const [title, , , entries, reading, introduction] = lectureChapters.get(path.id);
   const header = element("header", "", "path-heading lecture-chapter-heading");
   const scroll = element("div", "", "path-scroll lecture-reading lecture-chapter-scroll");
   const intro = element("details", "", "lecture-chapter-intro importance");
@@ -2250,17 +2439,15 @@ function renderLectureChapter(path, panel) {
   });
   const progress = element("output", "", "lecture-progress");
   header.append(element("h2", title), backToContents, progress);
-  scroll.append(intro);
-  const related = window.studySearch.relatedStudySection(studyLinksForPath(path.id), importanceData);
-  if (related) scroll.append(related);
-  if (atlasCellLectureIds.has(path.id)) scroll.append(drawCellLecture(path.id));
-  scroll.append(outline);
+  const introductionText = element("p", "", "lecture-introduction");
+  appendStudyText(introductionText, introduction);
+  scroll.append(introductionText, intro, outline);
+  const detailMap = pathDetailMaps.get(path.id);
+  const diagram = detailMap && zoomable(detailMap(path), 780, {continuous:true});
+  if (diagram) scroll.append(diagram.panel);
 
   const checklist = [];
-  const updateProgress = () => {
-    progress.textContent = "復習済み " + checklist.filter(check => check.checked).length + " / " + checklist.length;
-  };
-  for (const [id, topic, explanation, diagram] of entries) {
+  for (const [id, topic, explanation, diagram, flow] of entries) {
     const route = path.id + "/" + id;
     const item = element("li");
     const link = element("a", topic);
@@ -2278,7 +2465,12 @@ function renderLectureChapter(path, panel) {
     section.id = route;
     const heading = element("h3", topic);
     heading.tabIndex = -1;
-    section.append(heading, element("p", explanation, "lecture-explanation"));
+    section.append(heading);
+    for (const text of explanation.split("\n")) {
+      const paragraph = element("p", "", "lecture-explanation");
+      appendStudyText(paragraph, text);
+      section.append(paragraph);
+    }
     if (diagram) {
       const image = element("img", "", "lecture-diagram");
       image.src = "mechanisms/authored-" + diagram + ".svg";
@@ -2287,17 +2479,21 @@ function renderLectureChapter(path, panel) {
       image.height = 380;
       section.append(image);
     }
+    if (flow) section.append(lectureFlow(flow));
+    const index = path.steps.findIndex((step, number) => stepKey(step, number) === id);
+    if (index >= 0 && hasAdvanced(path, index)) {
+      const mechanism = element("a", "機構図（発展）");
+      mechanism.href = "#" + route + "/advanced";
+      section.append(mechanism);
+    }
 
     const checkbox = element("input");
     checkbox.type = "checkbox";
-    const key = "biochem-reviewed:" + route;
-    try { checkbox.checked = localStorage.getItem(key) === "1"; } catch {}
+    checkbox.dataset.lectureProgress = route;
+    checkbox.checked = isStudyComplete(route);
     checkbox.addEventListener("change", () => {
-      try {
-        if (checkbox.checked) localStorage.setItem(key, "1");
-        else localStorage.removeItem(key);
-      } catch {}
-      updateProgress();
+      saveStudyCompletion(route, checkbox.checked);
+      updateLectureProgress(checklist, progress);
     });
     checklist.push(checkbox);
     const status = element("label", "", "lecture-check");
@@ -2305,12 +2501,26 @@ function renderLectureChapter(path, panel) {
     section.append(status);
     scroll.append(section);
   }
-  updateProgress();
+  updateLectureProgress(checklist, progress);
+  const related = window.studySearch.relatedStudySection(studyLinksForPath(path.id), importanceData);
+  if (related) scroll.append(related);
   if (path.refs.length) scroll.append(annotationDisclosure(
     element("h3", "参照スライド"), references(path)));
+  if (reading?.length) {
+    const list = element("ul");
+    for (const [label, url] of reading) {
+      const row = element("li");
+      const link = element("a", label);
+      link.href = url;
+      row.append(link);
+      list.append(row);
+    }
+    scroll.append(annotationDisclosure(element("h3", "参照文献"), list));
+  }
   markStudyDetail(header.querySelector("h2"), path.id);
   markStudyDetail(scroll, path.id);
   panel.replaceChildren(header, scroll);
+  if (diagram) panelZoom = diagram.attach();
 }
 
 function jumpToLectureSection(fragment) {
@@ -2430,7 +2640,6 @@ function pathwayFigure(path, { includeSteps = true, includeLecture = false } = {
   if (id === "antitrypsin-er-phagy") figure.prepend(antitrypsinErPhagyMap(path));
   if (id === "protein-posttranslational-modifications") figure.prepend(proteinModificationsMap(path));
   if (id === "protein-folding-and-observation") figure.prepend(proteinFoldingMap(path));
-  if (id === "receptor-second-messengers") figure.prepend(receptorSignalingMap(path));
   if (id === "gpr30-bicarbonate-signaling") figure.prepend(gpr30SignalingMap(path));
   if (id === "heme-degradation") figure.prepend(hemeDegradationMap(path));
   if (id === "biogenic-amines") figure.prepend(
@@ -2449,6 +2658,108 @@ function pathwayFigure(path, { includeSteps = true, includeLecture = false } = {
   if (id === "choline-methyl-cycle") figure.prepend(methionineCycleMap(path));
   if (id === "folate-sulfur") figure.prepend(folateCycleMaps(path));
   return figure;
+}
+
+function yeastFermentationMap(path) {
+  return structureBranchFigure(path, [
+    ["C00022",420,64,"ピルビン酸"],
+    ["C00084",420,218,"アセトアルデヒド"],
+    ["C00469",155,386,"エタノール"],
+    ["C00033",685,386,"酢酸"],
+    ["C00024",685,547,"アセチルCoA"],
+    [null,158,448,"NAD⁺を解糖系に再供給"],
+  ], [
+    ["yeast-pdc",{
+      main:"M420 118 V169",
+      partners:{compounds:["C00011"], point:[420,136], tangent:[0,1], normal:[-1,0]},
+    },602,143,"ピルビン酸脱炭酸酵素"],
+    ["yeast-adh","M420 270 V285 Q420 304 398 304 H155 V338",166,284,"アルコール脱水素酵素",true],
+    ["yeast-ald","M420 270 V285 Q420 304 442 304 H685 V338",667,284,"アルデヒド脱水素酵素"],
+    ["yeast-acs",{
+      main:"M685 438 V498",
+      partners:{compounds:["C00002","C00010","C00020","C00013"], point:[685,466], tangent:[0,1], normal:[-1,0]},
+    },738,465,"ACS"],
+  ],610,190,"酵母の発酵と酢酸への分岐","-fermentation");
+}
+
+function ketoneProductionMap(path) {
+  return structureBranchFigure(path, [
+    ["C00024",328,65,"アセチルCoA × 2"],
+    ["C00332",328,214,"アセトアセチルCoA"],
+    ["C00356",328,363,"HMG-CoA"],
+    ["C00164",328,512,"アセト酢酸"],
+    ["C01089",687,512,"D-β-ヒドロキシ酪酸"],
+  ], [
+    ["R00238-1",{
+      main:"M328 118 V165",
+      partners:{compounds:["C00010"], point:[328,133], tangent:[0,1], normal:[-1,0]},
+    },459,141,"チオラーゼ"],
+    ["R01978-2",{
+      main:"M328 267 V314",
+      partners:{compounds:["C00024","C00001","C00010"], point:[328,288], tangent:[0,1], normal:[-1,0]},
+    },482,290,"HMG-CoAシンターゼ2"],
+    ["R01360-3",{
+      main:"M328 416 V463",
+      partners:{compounds:["C00024"], point:[328,433], tangent:[0,1], normal:[-1,0]},
+    },465,440,"HMG-CoAリアーゼ"],
+    ["R01361-4",{
+      main:"M420 512 H592",
+      partners:{compounds:["C00004","C00080","C00003"], point:[506,512], tangent:[1,0], normal:[0,1], partnerSpread:49},
+    },506,495,"BDH1（還元）",true],
+  ],577,186,"肝ミトコンドリアでのケトン体合成","-production");
+}
+
+function ketoneUtilizationMap(path) {
+  return structureBranchFigure(path, [
+    ["C01089",420,65,"D-β-ヒドロキシ酪酸"],
+    ["C00164",420,214,"アセト酢酸"],
+    ["C00332",420,363,"アセトアセチルCoA"],
+    ["C00024",420,512,"アセチルCoA × 2"],
+    [null,420,589,"クエン酸回路へ"],
+  ], [
+    ["ketolysis-bdh1",{
+      main:"M420 118 V165",
+      partners:{compounds:["C00003","C00004","C00080"], point:[420,139], tangent:[0,1], normal:[-1,0]},
+    },532,140,"BDH1（酸化）",true],
+    ["R00410-6",{
+      main:"M420 267 V314",
+      partners:{compounds:["C00091","C00042"], point:[420,291], tangent:[0,1], normal:[-1,0]},
+    },503,288,"SCOT"],
+    ["ketolysis-thiolase",{
+      main:"M420 416 V463",
+      partners:{compounds:["C00010"], point:[420,438], tangent:[0,1], normal:[-1,0]},
+    },539,439,"チオラーゼ"],
+    [null,"M420 558 V575",331,572,"クエン酸回路",false,false,"tca"],
+  ],612,182,"肝外組織でのケトン体の利用","-utilization");
+}
+
+function scopedPathwayDiagram(path) {
+  if (!atlasExamSteps.has(path.id) && !additionalStudySteps.get(path.id)) return null;
+  const figure = pathwayFigure(path, {includeSteps:false});
+  if (!figure.querySelector("svg")) return null;
+  const course = element("div");
+  const supplemental = element("div");
+  const isSupplementalRoute = route => {
+    const [id, stage] = route.split("/");
+    if (id !== path.id || !stage) return false;
+    const index = path.steps.findIndex((step, number) => stepKey(step, number) === stage);
+    return index >= 0 && isAtlasSupplement(path, index);
+  };
+  let heading;
+  for (const part of figure.matches("figure") ? [figure] : [...figure.children]) {
+    if (part.matches("h3")) {
+      heading = part;
+      continue;
+    }
+    const routes = [...part.querySelectorAll('a[href^="#"], [data-atlas-route]')]
+      .map(link => link.dataset.atlasRoute ?? link.getAttribute("href").slice(1));
+    if (part.matches('a[href^="#"]')) routes.push(part.getAttribute("href").slice(1));
+    const destination = routes.some(isSupplementalRoute) ? supplemental : course;
+    if (heading) destination.append(heading);
+    destination.append(part);
+    heading = null;
+  }
+  return {course, supplemental};
 }
 
 function compoundFigure(compound) {
@@ -2501,14 +2812,15 @@ function compoundFigure(compound) {
         const drawing = structureSvg(id);
         for (const [key,value] of Object.entries({x:at-43,y:y-42,width:86,height:73}))
           drawing.setAttribute(key,value);
-        svg.append(drawing);
         const name = svgElement("foreignObject",{x:at-52,y:y+36,width:104,height:36});
-        name.append(element("div",termName({compound:id}),"compound-figure-name"));
-        svg.append(name);
+        const label = termName({compound:id});
+        name.append(element("div",label,"compound-figure-name"));
+        if (id === selected) svg.append(drawing, name);
+        else svg.append(linkedCompoundDrawing(id, label, drawing, name));
       });
       if (ids.length>3) tag(`ほか${ids.length-3}種`,x,top+156,13);
     }
-    const href = "#" + atlasRoute(pathID,step);
+    const href = "#" + studyRoute(atlasRoute(pathID,step));
     const link = svgElement("a",{href,"aria-label":title,class:"compound-arrow"});
     const d = `M347 ${y} H433`;
     const arrow = {d,fill:"none",stroke:"#222","stroke-width":1.4,"marker-end":"url(#compound-reaction-head)"};
@@ -2623,10 +2935,9 @@ function cofactorMap(path) {
     for (const [key,value] of Object.entries({x:x-83,y:y-49,width:166,height:78})) {
       drawing.setAttribute(key,value);
     }
-    svg.append(drawing);
     const caption = svgElement("text",{x,y:y+45,"text-anchor":"middle",class:"cofactor-label"});
     caption.textContent = label;
-    svg.append(caption);
+    svg.append(linkedCompoundDrawing(id, label, drawing, caption));
   }
   figure.append(svg);
   return figure;
@@ -2665,8 +2976,8 @@ function hexoseEntryMap(path) {
     const structure = structureSvg(compound);
     for (const [key,value] of Object.entries({x:x-92,y:y-54,width:184,height:86})) structure.setAttribute(key,value);
     const label = svgElement("text",{x,y:y+45,class:"cofactor-label","text-anchor":"middle"});
-    label.textContent = names[compound];
-    svg.append(structure,label);
+    label.textContent = termName({compound});
+    svg.append(linkedCompoundDrawing(compound, label.textContent, structure, label));
   }
   for (const [id,d,x,y,title] of edges) {
     const index = path.steps.findIndex(step => step.id === id);
@@ -3107,7 +3418,7 @@ function endocannabinoidMap(path) {
   ]) {
     const drawing = structureSvg(id);
     for (const [key,value] of Object.entries({x:x-110,y:y-44,width:220,height:68})) drawing.setAttribute(key,value);
-    svg.append(drawing,label(x,y+42,caption));
+    svg.append(linkedCompoundDrawing(id, termName({compound:id}), drawing, label(x,y+42,caption)));
   }
   for (const [id,d,x,y,value] of [
     ["plc-pi","M68 48 L123 98",53,83,"PLC"],
@@ -4316,42 +4627,87 @@ function gpr30SignalingMap(path) {
   return container;
 }
 
+function membraneTransportMap(path) {
+  return structureBranchFigure(path, [
+    ["C00031",220,65,"グルコース（腸管腔）"],
+    ["C00031",220,230,"グルコース（小腸上皮細胞）"],
+    ["C00031",220,395,"グルコース（間質・血液）"],
+    [null,575,161,"側底膜"],
+    [null,575,207,"細胞内の3 Na⁺ ＋ 間質側の2 K⁺"],
+    [null,575,392,"間質側の3 Na⁺ ＋ 細胞内の2 K⁺"],
+    [null,575,431,"Na⁺勾配を維持"],
+  ], [
+    ["intestine-glucose-transport","M220 119 V176",0,0,"SGLT1でNa⁺と共輸送"],
+    ["intestine-glucose-transport","M220 286 V343",0,0,"GLUT2で放出"],
+    ["membrane-carrier-coupling",{
+      main:"M575 222 V373",
+      partners:{point:[575,253], tangent:[0,1], normal:[1,0], partnerReach:108,
+        inputs:[{compound:"C00002",count:"1"},{compound:"C00001",count:"1"}],
+        outputs:[{compound:"C00008",count:"1"},{compound:"C00009",count:"1"}]},
+    },0,0,"Na⁺/K⁺ポンプ"],
+  ],456,145,"小腸上皮のグルコースとイオンの輸送");
+}
+
 function receptorSignalingMap(path) {
   const container = element("div");
   container.append(structureBranchFigure(path, [
-    [null,420,43,"細胞間を伝わるシグナル"], [null,420,131,"細胞膜の受容体・核内受容体"],
-    [null,117,241,"GPCR"], [null,318,241,"チロシンキナーゼ型"],
-    [null,536,241,"Ser・Thrキナーゼ型"], [null,754,241,"核内受容体"],
-    [null,117,369,"Gα–GTP"], [null,318,369,"IRS-1とPI3K"],
-    [null,536,369,"Smad2・Smad4"], [null,754,369,"DNAと転写調節"],
-    [null,318,479,"PIP₃"],
+    [null,105,34,"リガンド"], [null,305,34,"インスリン"],
+    [null,515,34,"TGF-β"], [null,725,34,"ステロイド"],
+    [null,105,121,"活性化したGPCR"], [null,305,121,"リン酸化受容体"],
+    [null,515,121,"活性化したTGF-β受容体"], [null,725,121,"核内受容体との複合体"],
+    [null,105,223,"Gα–GTP"], [null,305,223,"リン酸化IRS-1"],
+    [null,515,223,"リン酸化Smad2"], [null,725,223,"転写調節"],
+    [null,305,309,"膜に動員されたPI3K"], [null,515,309,"Smad2・Smad4が核へ"],
+    [null,305,395,"PI(3,4,5)P₃"],
   ], [
-    ["receptor-signal-modes","M420 61 V110",554,91,"神経・内分泌・傍分泌・接着"],
-    ["receptor-gpcr-gdp-exchange","M366 152 V174 H117 V220",169,196,"7回膜貫通"],
-    ["receptor-rtk-tyrosine","M398 152 V190 H318 V220",349,211,"Tyr"],
-    ["receptor-tgfb-smad","M441 152 V190 H536 V220",490,211,"Ser・Thr"],
-    ["receptor-nuclear-lipids","M477 152 V174 H754 V220",678,196,"脂質などが結合"],
-    ["receptor-gpcr-gdp-exchange","M117 264 V348",197,309,"GDPをGTPに交換"],
-    ["receptor-insulin-irs","M318 264 V348",374,308,"インスリン"],
-    ["receptor-tgfb-smad","M536 264 V348",595,308,"TGF-β"],
-    ["receptor-nuclear-lipids","M754 264 V348",795,308,"核で作用"],
-    ["receptor-pi3k","M318 392 V460",399,433,"PI3Kが3位に付加"],
-  ],513,0,"代表的な受容体の比較","-receptors"));
-  container.append(structureBranchFigure(path, [
-    [null,166,43,"Gαs／Gαi"], [null,166,137,"アデニル酸シクラーゼ"], [null,166,234,"cAMP"],
-    [null,166,334,"PKAとグリコーゲン"], [null,166,383,"GPCR・RTK・インテグリン"], [null,166,473,"Ras–Raf–MEK–ERK"],
-    [null,584,43,"膜のPI"], [null,584,137,"PI(4)P"], [null,584,234,"PIP₂"],
-    [null,584,334,"IP₃・DAGとCa²⁺の応答"], [null,584,381,"Gα–GTP"], [null,584,482,"Gα–GDP"],
+    ["receptor-gpcr-gdp-exchange","M105 47 V105",0,0,"GPCRに結合"],
+    ["receptor-rtk-tyrosine","M305 47 V105",0,0,"受容体が自己リン酸化"],
+    ["receptor-tgfb-smad","M515 47 V105",0,0,"受容体を活性化"],
+    ["receptor-nuclear-lipids","M725 47 V105",0,0,"核内受容体に結合"],
+    ["receptor-gpcr-gdp-exchange","M105 134 V207",0,0,"GDPをGTPに交換"],
+    ["receptor-insulin-irs","M305 134 V207",0,0,"IRS-1をリン酸化"],
+    ["receptor-tgfb-smad","M515 134 V207",0,0,"Smad2をリン酸化"],
+    ["receptor-nuclear-lipids","M725 134 V207",0,0,"DNA結合を介する"],
+    ["receptor-insulin-irs","M305 236 V293",0,0,"PI3Kを膜へ動員"],
+    ["receptor-tgfb-smad","M515 236 V293",0,0,"Smad4と複合体を作る"],
+    ["receptor-pi3k",{
+      main:"M305 322 V379",
+      partners:{compounds:["C00002","C00008"], point:[305,346], tangent:[0,1], normal:[-1,0]},
+    },420,355,"PI(4,5)P₂をリン酸化"],
+  ],423,0,"受容体の活性化から細胞内応答へ","-receptors"));
+  container.append(element("h3","Gタンパク質からの分岐"), structureBranchFigure(path, [
+    [null,105,32,"Gαs–GTP"], [null,365,32,"Gαi–GTP"], [null,650,32,"Gαq–GTP"],
+    [null,235,139,"アデニル酸シクラーゼの活性"], [null,650,139,"活性化したPLCβ"],
+    ["C00002",235,217,"ATP"], ["pubchem-5497157",650,217,"PI(4,5)P₂"],
+    ["C00575",235,353,"cAMP"], ["C01245",545,353,"IP₃（細胞質）"],
+    ["chebi-75728",755,353,"DAG（細胞膜）"], [null,650,360,"＋"],
+    [null,235,474,"活性化したPKA"], [null,545,474,"小胞体からのCa²⁺放出"],
+    [null,650,565,"Ca²⁺依存性PKC"],
+    [null,235,552,"リン酸化ホスホリラーゼキナーゼ"],
+    [null,235,635,"グリコーゲン分解を促進"],
   ], [
-    ["receptor-gs-gi","M166 61 V117",242,94,"活性を調節"],
-    ["receptor-camp","M166 155 V214",245,187,"ATPから合成"],
-    ["receptor-pka-glycogen","M166 252 V313",249,286,"PKAを活性化"],
-    ["receptor-mapk-convergence","M166 402 V452",260,435,"複数の入力が合流"],
-    ["receptor-pi4k","M584 61 V117",656,94,"4位に付加"],
-    ["receptor-pip5k","M584 155 V214",656,187,"5位に付加"],
-    ["receptor-gq-plc","M584 252 V313",674,286,"GαqがPLCβを活性化"],
-    ["receptor-galpha-hydrolysis","M584 401 V460",662,432,"GTPを加水分解"],
-  ],507,0,"セカンドメッセンジャーとGαの調節","-messengers"));
+    ["receptor-gs-gi","M105 45 V99 H187 V123",0,0,"活性化"],
+    ["receptor-gs-gi","M365 45 V99 H283 V123",0,0,"抑制"],
+    ["receptor-gq-plc","M650 45 V123",0,0,"PLCβを活性化"],
+    ["receptor-camp",{
+      main:"M235 269 V301",
+      partners:{compounds:["C00013"], point:[235,280], tangent:[0,1], normal:[1,0], partnerSpread:10},
+    },136,289,"アデニル酸シクラーゼ"],
+    ["plc-beta",{
+      inputs:["M650 269 V284"],
+      outputs:["M650 284 H545 V301","M650 284 H755 V301"],
+      partners:{compounds:["C00001"], point:[650,278], tangent:[0,1], normal:[1,0], partnerSpread:12},
+    },575,268,"PLCβ",false,false,"endocannabinoid"],
+    ["receptor-pka-glycogen","M235 407 V458",0,0,"PKAを活性化"],
+    ["receptor-gq-plc","M545 407 V458",0,0,"小胞体IP₃受容体に結合"],
+    ["receptor-gq-plc",{
+      inputs:["M545 487 V506 H650","M755 407 V506 H650"],
+      outputs:["M650 506 V549"],
+      eventLabelOnOutput:true,
+    },0,0,"活性化"],
+    ["receptor-pka-glycogen","M235 487 V536",0,0,"PKAがリン酸化"],
+    ["receptor-pka-glycogen","M235 565 V619",0,0,"ホスホリラーゼを活性化"],
+  ],665,132,"セカンドメッセンジャーと細胞内応答","-messengers"));
   return container;
 }
 
@@ -5497,6 +5853,19 @@ function ferroControlTable(path) {
 function ferroptosisMap(path) {
   const figure = element("div");
   figure.append(structureBranchFigure(path, [
+    ["pubchem-5289133",155,108,"アラキドン酸を含むPE"],
+    ["literature-313801402",420,108,"15(S)-HpETE-PE"],
+    ["literature-313801401",685,108,"15(S)-HETE-PE"],
+    [null,288,175,"図は過酸化物の一例"],
+  ], [
+    ["peroxidation","M237 107 H331",284,88,"脂質過酸化"],
+    ["gpx4",{
+      main:"M509 107 H598",
+      partners:{compounds:["C00051","C00127","C00001"], point:[553,107], tangent:[1,0], normal:[0,1], partnerSpread:49, partnerReach:52,
+        labels:{C00051:"GSH",C00127:"GSSG"}},
+    },553,88,"GPX4"],
+  ],211,164,"膜リン脂質の過酸化とGPX4による還元","-core"));
+  figure.append(structureBranchFigure(path, [
     ["C00219",139,81,"アラキドン酸"], ["C02249",420,81,"アラキドノイルCoA"],
     ["pubchem-5289133",701,81,"アラキドン酸を含むPE"],
     ["literature-313801402",701,233,"15(S)-HpETE-PE"],
@@ -5633,12 +6002,12 @@ function sterolHomeostasisMap(path) {
 
 function saturatedMonoChainMap(path) {
   return structureBranchFigure(path, [
-    [null,92,33,"飽和脂肪酸"], [null,290,33,"n-7"], [null,502,33,"n-9"],
+    [null,108,33,"飽和脂肪酸"], [null,290,33,"n-7"], [null,502,33,"n-9"],
     [null,720,33,"ミード酸の分岐"],
-    ["C00412",92,111,"ステアロイルCoA（18:0）"],
-    ["C02041",92,254,"20:0-CoA"], ["C16528",92,397,"22:0-CoA"],
-    ["C16529",92,540,"24:0-CoA"], ["C21932",92,683,"26:0-CoA"],
-    ["C21934",92,826,"28:0-CoA"], [null,92,965,"＞C30:0（講義図）"],
+    ["C00412",108,111,"ステアロイルCoA（18:0）"],
+    ["C02041",108,254,"20:0-CoA"], ["C16528",108,397,"22:0-CoA"],
+    ["C16529",108,540,"24:0-CoA"], ["C21932",108,683,"26:0-CoA"],
+    ["C21934",108,826,"28:0-CoA"], [null,108,965,"＞C30:0（講義図）"],
     ["chebi-53152",290,111,"16:1 Δ9"],
     ["C21945",290,254,"18:1 Δ11（バクセノイル）"],
     ["C00510",502,111,"18:1 Δ9（オレオイル）"],
@@ -5647,12 +6016,12 @@ function saturatedMonoChainMap(path) {
     ["C21935",720,111,"18:2 Δ6,9"],
     ["C21937",720,254,"20:2 Δ8,11"], ["C21939",720,397,"20:3 Δ5,8,11"],
   ], [
-    ["chain-sat-20","M92 166 V205",165,190,"ELOVL3・7・1"],
-    ["chain-sat-22","M92 309 V348",165,333,"ELOVL3・1・7"],
-    ["chain-sat-24","M92 452 V491",155,476,"ELOVL1・3"],
-    ["chain-sat-26","M92 595 V634",155,619,"ELOVL1・4"],
-    ["chain-sat-28","M92 738 V777",155,762,"ELOVL1・4"],
-    ["chain-sat-beyond","M92 881 V943",153,915,"ELOVL4"],
+    ["chain-sat-20","M108 166 V205",165,190,"ELOVL3・7・1"],
+    ["chain-sat-22","M108 309 V348",165,333,"ELOVL3・1・7"],
+    ["chain-sat-24","M108 452 V491",155,476,"ELOVL1・3"],
+    ["chain-sat-26","M108 595 V634",155,619,"ELOVL1・4"],
+    ["chain-sat-28","M108 738 V777",155,762,"ELOVL1・4"],
+    ["chain-sat-beyond","M108 881 V943",153,915,"ELOVL4"],
     ["chain-n7-18","M290 166 V205",357,190,"ELOVL6・5"],
     ["chain-n9-20","M502 166 V205",570,190,"ELOVL3・7"],
     ["chain-n9-22","M502 309 V348",563,333,"ELOVL1"],
@@ -5771,17 +6140,12 @@ function reactionCycleFigure(path, nodes, edges, caption = path.title) {
       line(group, `M${junction} C${trunkControl} ${branchControl} ${endpoint}`, "cycle-output", "end");
     }
     const [x, y] = point(angle, radius + 108, spread);
-    const text = label(x, y + 5, "", "cycle-partner");
-    if (Math.cos(angle) > .5) text.setAttribute("text-anchor", "start");
-    if (Math.cos(angle) < -.5) text.setAttribute("text-anchor", "end");
+    const anchor = Math.cos(angle) > .5 ? "start" : Math.cos(angle) < -.5 ? "end" : "middle";
     const names = terms.map(term => typeof term === "string" ? term : atlasSideText(term));
     names.forEach((name, index) => {
       const offset = Math.sin(angle) < 0 ? index - names.length + 1 : index;
-      const span = svgElement("tspan", {x, y:y + 5 + 19 * offset});
-      span.textContent = name;
-      text.append(span);
+      group.append(chemistrySvgLabel([{value:name}],{x,y:y+5+19*offset,size:16,anchor,className:"cycle-partner"}));
     });
-    group.append(text);
   }
 
   nodes.forEach(([compound, name], i) => {
@@ -5840,16 +6204,18 @@ function reactionCycleFigure(path, nodes, edges, caption = path.title) {
 
   for (const [i, [compound, title]] of nodes.entries()) {
     const [x, y] = point(start + i * delta);
-    svg.append(svgElement("rect", {x:x-71,y:y-43,width:142,height:88,rx:8, class:"cycle-molecule-bg"}));
+    const parts = [svgElement("rect", {x:x-71,y:y-43,width:142,height:88,rx:8, class:"cycle-molecule-bg"})];
     if (compound) {
       const drawing = structureSvg(compound);
       fitStructureBox(drawing, compound, 110, 53);
       for (const [key, value] of Object.entries({x:x-55, y:y-39, width:110, height:53})) {
         drawing.setAttribute(key, value);
       }
-      svg.append(drawing);
+      parts.push(drawing);
     }
-    svg.append(label(x, y + (compound ? 32 : 5), title || termName({compound}), "cycle-metabolite"));
+    const caption = title || termName({compound});
+    parts.push(label(x, y + (compound ? 32 : 5), caption, "cycle-metabolite"));
+    svg.append(linkedCompoundDrawing(compound, caption, ...parts));
   }
   const cycleTitle = label(centerX, centerY + 7, "", "cycle-title");
   const titleLines = {
@@ -6112,12 +6478,12 @@ function gluconeogenesisMap(path) {
   const side = 152;
   const interval = 130;
   const firstRow = 62;
-  function chain(nodes, steps, title, suffix, height, branchNodes = [], branchEdges = []) {
+  function chain(nodes, steps, title, suffix, height, branchNodes = [], branchEdges = [], rowInterval = interval) {
     const compounds = nodes.map(([compound, caption, marks], index) =>
-      [compound, center, firstRow + index * interval, caption, marks]);
+      [compound, center, firstRow + index * rowInterval, caption, marks]);
     const edges = steps.map(([id, label, junction], index) => {
-      const row = firstRow + index * interval;
-      return [id, junction || `M${center} ${row + 52} V${row + interval - 49}`,
+      const row = firstRow + index * rowInterval;
+      return [id, junction || `M${center} ${row + 52} V${row + rowInterval - 49}`,
         625, row + 71, label];
     });
     return structureBranchFigure(path, [...compounds, ...branchNodes], [...edges, ...branchEdges],
@@ -6141,13 +6507,13 @@ function gluconeogenesisMap(path) {
       ["neo-malate-export", "L-リンゴ酸の搬出"],
       ["neo-mdh1", "MDH1（NADHを生成）"],
       ["R00431-2", "PEPカルボキシキナーゼ（GTP）"],
-    ], "ピルビン酸からPEP", "pep", 898, [
+    ], "ピルビン酸からPEP", "pep", 1078, [
       ["C00186", 148, firstRow, "L-乳酸（Cori回路）"],
       ["C00041", 692, firstRow, "L-アラニン（筋由来）"],
     ], [
       ["neo-lactate-oxidation", "M228 50 H342", 284, 34, "LDH"],
       ["alanine-liver", "M612 50 H498", 556, 34, "ALT", false, false, "glucose-alanine"],
-    ]),
+    ], 160),
     element("h3", "PEPからグルコース6-リン酸"),
     chain([
       ["C00074", "ホスホエノールピルビン酸（PEP）"],
@@ -6240,6 +6606,45 @@ function ceramideBranchMap(path) {
   ], 470, 198);
 }
 
+function lipidSignalingMap(path) {
+  return structureBranchFigure(path, [
+    ["pubchem-5497157",420,68,"PI(4,5)P₂"],
+    ["C01245",115,307,"IP₃（細胞質）"],
+    [null,230,307,"＋"],
+    ["chebi-75728",345,307,"DAG（細胞膜）"],
+    ["literature-1308302",640,307,"PI(3,4,5)P₃"],
+    [null,115,436,"小胞体のIP₃受容体"],
+    [null,115,528,"Ca²⁺（細胞質）"],
+    [null,640,436,"膜に動員されたAkt"],
+    [null,640,528,"リン酸化されたAkt"],
+    [null,345,650,"Ca²⁺依存性PKC"],
+  ], [
+    ["plc-beta",{
+      inputs:["M420 116 V130 H230 V226"],
+      outputs:["M230 226 H115 V255","M230 226 H345 V255"],
+      partners:{compounds:["C00001"], point:[230,177], tangent:[0,1], normal:[-1,0]},
+    },282,174,"PLCβ",false,false,"endocannabinoid"],
+    ["receptor-pi3k",{
+      main:"M420 130 H590 V255",
+      partners:{compounds:["C00002","C00008"], point:[590,190], tangent:[0,1], normal:[-1,0]},
+    },641,184,"PI3K",
+      false,false,"receptor-second-messengers"],
+    ["lipid-pten-hydrolysis",{
+      main:"M700 255 V83 H490",
+      partners:{compounds:["C00001","C00009"], point:[700,184], tangent:[0,-1], normal:[1,0]},
+    },650,224,"PTEN"],
+    ["lipid-plc-two-signals","M115 360 V415",0,0,"IP₃が受容体に結合"],
+    ["lipid-plc-two-signals","M115 448 V508",0,0,"小胞体からCa²⁺放出"],
+    ["lipid-plc-two-signals",{
+      inputs:["M115 540 V565 H345","M345 360 V565"],
+      outputs:["M345 565 V630"],
+      eventLabelOnOutput:true,
+    },0,0,"活性化"],
+    ["lipid-pi3k-akt-response","M640 360 V415",0,0,"Aktを膜へ動員"],
+    ["lipid-pi3k-akt-response","M640 448 V508",0,0,"PDK1などがリン酸化"],
+  ], 674, 140);
+}
+
 function structureBranchFigure(path, nodes, edges, height, moleculeWidth, labelText = path.title, markerSuffix = "") {
   const figure = element("figure", "", "cofactor-map");
   const arrowId = path.id + markerSuffix + "-arrow";
@@ -6257,43 +6662,73 @@ function structureBranchFigure(path, nodes, edges, height, moleculeWidth, labelT
     return caption;
   }
   for (const [compound,x,y,caption,marks] of nodes) {
+    const name = caption || termName({ compound });
+    const text = label(x,y+(compound ? 42 : 5),name);
     if (compound) {
       const drawing = markCarbons(structureSvg(compound), marks);
       fitStructureBox(drawing, compound, moleculeWidth, 75);
       for (const [key,value] of Object.entries({x:x-moleculeWidth/2,y:y-47,width:moleculeWidth,height:75})) {
         drawing.setAttribute(key,value);
       }
-      svg.append(drawing);
+      svg.append(linkedCompoundDrawing(compound, name, drawing, text));
+    } else {
+      svg.append(text);
     }
-    svg.append(label(x,y+(compound ? 42 : 5),caption || termName({ compound })));
   }
   for (const [id,d,x,y,title,reversible,association,targetId] of edges) {
     const target = targetId ? byId.get(targetId) : path;
     const index = id == null ? null : target.steps.findIndex((step) => step.id === id);
-    const href = index === null ? target.id : stageRoute(target,index);
+    const step = index === null ? null : target.steps[index];
+    const event = Boolean(step && !step.substrates && !association);
+    const href = index === null ? target.id : studyRoute(stageRoute(target,index));
     const link = svgElement("a", {href:"#" + href,class:"cofactor-edge",
-      "aria-label":index === null ? title + " / " + target.title : target.steps[index].title});
+      "aria-label":step ? step.title : title + " / " + target.title});
     const width = Math.max(56,title.length * 15);
     const marker = "url(#" + arrowId + ")";
     const wires = [];
     function wire(segment, start, end) {
       const visible = svgElement("path", {d:segment,fill:"none",stroke:"#23394a","stroke-width":1.6});
       wires.push(visible);
-      if (association) visible.setAttribute("stroke-dasharray", "5 4");
+      if (event || association) visible.setAttribute("stroke-dasharray", "5 4");
       if (start && !association) visible.setAttribute("marker-start", marker);
       if (end && !association) visible.setAttribute("marker-end", marker);
       link.append(visible, svgElement("path", {d:segment,fill:"none",stroke:"transparent",
         "stroke-width":22}));
     }
-    const junction = typeof d !== "string";
+    const junction = typeof d !== "string" && !d.main;
     if (junction) {
       d.inputs.forEach(segment => wire(segment, reversible, false));
       d.outputs.forEach(segment => wire(segment, false, true));
       if (d.transfer) wire(d.transfer, false, true);
     } else {
-      wire(d, reversible, true);
+      wire(d.main ?? d, reversible, true);
     }
-    if (index !== null && target.steps[index].substrates && !association) {
+    if (d.partners) {
+      const {compounds, point, tangent, normal, partnerSpread, partnerReach, inputs, outputs, labels} = d.partners;
+      const terms = records => records.filter(term => compounds.includes(term.compound)).map(term =>
+        labels?.[term.compound]
+          ? {...term,label:(term.count === "1" ? "" : term.count + " ") + labels[term.compound]}
+          : term);
+      const partners = svgElement("g", {"data-reaction-partners":id});
+      appendAtlasPartners(partners, inputs ?? terms(step.substrates), outputs ?? terms(step.products),
+        point, tangent, normal, {route:stageRoute(target,index), partnerMarker:marker,
+          partnerContactGap:8, partnerSpread, partnerReach});
+      svg.append(partners);
+    }
+    if (event) {
+      const eventWires = junction && d.eventLabelOnOutput ? wires.slice(d.inputs.length) : wires;
+      const main = eventWires.reduce((longest, next) =>
+        next.getTotalLength() > longest.getTotalLength() ? next : longest);
+      const middle = main.getPointAtLength(main.getTotalLength() / 2);
+      const titleWidth = Math.max(54, [...title].reduce((sum, char) => sum + (char.charCodeAt(0) < 128 ? 10 : 16), 0) + 14);
+      const labelX = Math.max(titleWidth / 2 + 2, Math.min(838 - titleWidth / 2, middle.x));
+      link.dataset.diagramEvent = step.id;
+      link.append(svgElement("rect", {x:labelX-titleWidth/2,y:middle.y-11,width:titleWidth,height:22,
+        class:"atlas-overview-summary-bg"}), label(labelX,middle.y+5,title));
+      svg.append(link);
+      continue;
+    }
+    if (step?.substrates && !association) {
       const right = x + width / 2;
       const left = x - width / 2;
       let closest = 92;
@@ -6459,23 +6894,25 @@ const representationNotes = new Map([
   ["2 [H]", "外れた水素2個分の還元当量"],
 ]);
 
-function molecule(term, marks) {
-  const endModel = term.compound === "G10495" ? glucanEndModels.get(term.count) : undefined;
+function molecule(term, marks, {linked = true} = {}) {
+  const route = linked && compoundRoute(term.compound);
+  const card = element(route ? "a" : "div", "", "molecule");
+  if (route) card.href = "#" + route;
+  const endModel = term.compound === "C00182" ? glucanEndModels.get("(n)")
+    : term.compound === "G10495" ? glucanEndModels.get(term.count) : undefined;
   if (endModel) {
     const [model, length] = endModel;
-    const card = externalLink("", "https://www.kegg.jp/entry/" + model, "molecule");
     appendMoleculeStructure(card, model, "グリコーゲンのα1→4結合で連なる鎖末端の例");
     card.append(
       element("span", "グリコーゲン鎖（" + length + "残基）"),
       element("span", "α1→4結合・鎖末端の一部", "subtle"));
     return card;
   }
-  const cmp = data.compounds[term.compound];
+  const cmp = compoundCatalog[term.compound];
   const protein = proteinStructureReferences.get(term.compound);
   const label = (term.count === "1" ? "" : term.count + " × ") + termName(term);
   if (protein) {
     const [pdb, caption] = protein;
-    const card = externalLink("", "https://www.rcsb.org/structure/" + pdb, "molecule");
     const image = element("img", "", "structure-drawing protein-structure");
     image.src = "structures/pdb-" + pdb.toLowerCase() + ".png";
     image.alt = termName(term) + "の立体構造の参照図";
@@ -6484,19 +6921,50 @@ function molecule(term, marks) {
       element("span", caption + "（PDB " + pdb + "）", "subtle"));
     return card;
   }
-  const card = cmp
-    ? externalLink("", cmp.sourceUrl || "https://www.kegg.jp/entry/" + cmp.id, "molecule")
-    : element("div", "", "molecule");
-  if (term.compound === "C00080") {
-    card.append(element("span", label));
+  const formula = atlasMolecularFormulas[term.compound];
+  if (formula) {
+    card.append(molecularFormulaGraphic(formula,{width:196,height:58}));
+    if (label !== formula) card.append(element("span", label));
     return card;
   }
-  const hasStructure = cmp?.image && window.structureVectors[cmp.id]?.paths.length;
-  if (hasStructure) appendMoleculeStructure(card, cmp.id, termName(term) + "の構造", marks);
+  if (cmp?.image) {
+    const alt = termName(term) + "の構造";
+    if (window.structureVectors[cmp.id]?.paths.length) {
+      appendMoleculeStructure(card, cmp.id, alt, marks);
+    } else {
+      const image = element("img", "", "structure-drawing");
+      image.src = cmp.image;
+      image.alt = alt;
+      card.append(image);
+    }
+  }
   card.append(element("span", label));
-  if (!hasStructure) card.append(element("span", representationNotes.get(term.compound || term.label) || "構造未登録", "subtle"));
+  if (!cmp?.image) card.append(element("span", representationNotes.get(term.compound || term.label) || "構造未登録", "subtle"));
   else if (cmp.generic) card.append(element("span", "部分構造・変動基あり", "subtle"));
   return card;
+}
+
+function compoundOverview(id) {
+  const record = compoundCatalog[id];
+  const label = termName({compound: id});
+  const section = element("section", "", "compound-overview");
+  const aliases = participantDetails(id);
+  const [, name, english] = aliases || [];
+  const alternateNames = [...new Set([name, english])].filter(value => value && value !== label);
+  if (alternateNames.length) section.append(element("p", alternateNames.join(" ／ "), "subtle"));
+  const card = molecule({compound: id, count: id === "G10495" ? "(n)" : "1"}, undefined, {linked: false});
+  for (const span of card.querySelectorAll(":scope > span")) {
+    if (span.textContent === label) span.remove();
+  }
+  section.append(card);
+  if (aliases?.[3]) section.append(element("p", aliases[3]));
+  const abbreviations = name === label || !name ? abbreviationDetails(label) : null;
+  if (abbreviations) section.append(abbreviations);
+  const protein = proteinStructureReferences.get(id);
+  const source = protein ? "https://www.rcsb.org/structure/" + protein[0]
+    : record.sourceUrl || (/^[CG]\d{5}$/.test(id) ? "https://www.kegg.jp/entry/" + id : "");
+  if (source) section.append(externalLink("構造・化合物情報の出典", source));
+  return section;
 }
 
 function appendMoleculeStructure(card, id, label, marks) {
@@ -6510,7 +6978,7 @@ function appendMoleculeStructure(card, id, label, marks) {
     drawing.classList.add("scaled-structure");
     drawing.setAttribute("width", width);
     drawing.setAttribute("height", height);
-    drawing.style.setProperty("--structure-stroke-scale", .68 / scale);
+    drawing.style.setProperty("--structure-stroke-scale", Math.max(1,.68 / scale));
     card.style.setProperty("--molecule-width", width + 10 + "px");
   }
   card.append(drawing);
@@ -6617,7 +7085,8 @@ function renderReaction(path, index, advanced, ...items) {
   }
   if (supplemental) header.append(element("span","発展","scope-badge"));
   if (hasAdvanced(path, index)) {
-    link(tabs, reviewing ? "解説" : supplemental ? "反応詳細（発展）" : "反応詳細", stageRoute(path, index), !advanced);
+    const detailRoute = stageRoute(path, index) + (reviewing ? "/reaction" : "");
+    link(tabs, supplemental ? "反応詳細（発展）" : "反応詳細", detailRoute, !advanced);
     link(tabs, "機構図（発展）", stageRoute(path, index) + "/advanced", advanced);
     header.append(tabs);
   }
@@ -7415,7 +7884,7 @@ function openStep(path, index, advanced) {
   }
   const { items, views } = stepContent(path, index);
   renderReaction(path, index, false, ...items);
-  stepZooms.push(...views.map(view => view.attach()));
+  stepZooms.push(...views.filter(view => view.attach).map(view => view.attach()));
 }
 
 function stepContent(path, index) {
@@ -8135,6 +8604,25 @@ function stepContent(path, index) {
   const courseRecords = mechanismRecords(step, true);
   const courseView = courseRecords.length ? mechanismView(step, courseRecords, false) : null;
   if (courseView) items.push(courseView.content);
+  if (step.id === "neo-glycerol-balance") {
+    const steps = element("ol");
+    for (const [id, title] of [
+      ["R00847-5", "グリセロールキナーゼ"],
+      ["R00842-6", "グリセロール3-リン酸デヒドロゲナーゼ"],
+      ["neo-tpi", "トリオースリン酸イソメラーゼ（DHAPとGAP）"],
+      ["neo-aldolase", "アルドラーゼ（DHAPとGAPの縮合）"],
+      ["R00762-3", "フルクトース1,6-ビスホスファターゼ"],
+      ["neo-pgi", "ホスホグルコースイソメラーゼ"],
+      ["R00303-4", "グルコース6-ホスファターゼ"],
+    ]) {
+      const row = element("li");
+      const link = element("a", title);
+      link.href = "#neo/" + id + "/advanced";
+      row.append(link);
+      steps.append(row);
+    }
+    items.push(element("h3", "収支を構成する反応の機構"), steps);
+  }
   const notes = annotationDisclosure();
   if (step.reaction) {
     notes.append(element("p", "反応式・構造はKEGG登録表記。生理的なプロトン化状態は条件に依存します。照合結果 " + step.audit + "。" + (step.representation || ""), "subtle"));
@@ -8688,8 +9176,10 @@ function stepContent(path, index) {
   return { items, views: [comparisonView, courseView].filter(Boolean) };
 }
 
-// Vertical bounds in the reviewed, continuous vector figure. The source
-// viewBox is kept here so a crop cannot silently drift after a figure update.
+// The crop fractions refer to the original height, before the bibliography
+// gained extra space at the bottom of the continuous figure.
+const glycolysisCropReferenceHeight = 27575;
+const glycolysisReviewHeight = 27655;
 const glycolysisPanels = [
   [["グルコースへのリン酸基転移", .2514959202, .3000906618]],
   [["環の開裂とアノマー", .3000906618, .3552130553],
@@ -8712,7 +9202,7 @@ function loadGlycolysisFigure() {
     if (!response.ok) throw new Error("解糖系の図が見つかりません。");
     const doc = new DOMParser().parseFromString(await response.text(), "text/html");
     const figure = doc.getElementById("figure");
-    if (figure?.getAttribute("viewBox") !== "0 0 2400 27575") {
+    if (figure?.getAttribute("viewBox") !== `0 0 2400 ${glycolysisReviewHeight}`) {
       throw new Error("解糖系の図と切り出し位置を照合できませんでした。");
     }
     return figure;
@@ -8728,8 +9218,30 @@ function hasAdvanced(path, index) {
     mechanismRecords(path.steps[index], false).length > 0;
 }
 
+const sharedMechanismSources = {
+  "lipid-inositol-positions": [
+    "receptor-second-messengers/receptor-pi4k",
+    "receptor-second-messengers/receptor-pip5k",
+    "receptor-second-messengers/receptor-pi3k",
+  ],
+  "lipid-phospholipase-sites": [
+    "lysophosphatidic-acid/pc-pla1-lpc",
+    "cytosolic-pla2/cpla-alpha-aa",
+    "endocannabinoid/plc-beta",
+    "cytosolic-pla2/nape-pld-nae",
+  ],
+  "lipid-plc-two-signals": ["endocannabinoid/plc-beta"],
+  "lipid-pi3k-akt-response": ["receptor-second-messengers/receptor-pi3k"],
+  "R00256-5": ["glutamate-amino-acids/glu-aa-gls"],
+  "R00177-8": ["folate-sulfur/folate-mat"],
+};
+
 function mechanismRecords(step, inLecture) {
-  const matches = (step.mechanisms || []).filter((record) =>
+  const shared = inLecture ? [] : (sharedMechanismSources[step.id] ?? []).flatMap(route => {
+    const [pathId, stepId] = route.split("/");
+    return byId.get(pathId).steps.find(source => source.id === stepId)?.mechanisms ?? [];
+  });
+  const matches = [...(step.mechanisms ?? []), ...shared].filter((record) =>
     Boolean(record.inLecture) === inLecture && (record.panels?.length || record.image));
   return [...new Map(matches.map((record) => [record.id, record])).values()];
 }
@@ -8747,22 +9259,19 @@ function mechanismOverview(step) {
 function openAdvanced(path, index) {
   const step = path.steps[index];
   const records = mechanismRecords(step, false);
-  const view = mechanismView(step, records, true);
   const choices = path.id === "gly" ? glycolysisPanels[index] : null;
+  const preview = choices ? element("div", "", "mechanism-preview") : null;
+  if (preview) preview.append(element("p", "機構図を読み込み中"));
+  const view = mechanismView(step, records, true, preview);
   if (path.id === "gly") {
     const review = element("a", "解糖系の連続図と参考文献");
     review.href = "glycolysis-review.html";
     view.notes.append(review);
   }
-  const preview = element("div", "", "mechanism-preview");
-  if (choices) {
-    preview.append(element("p", "機構図を読み込み中"));
-    view.figure.prepend(preview);
-  }
   renderReaction(path, index, true, view.content);
-  stepZooms.push(view.attach());
+  if (view.attach) stepZooms.push(view.attach());
 
-  if (choices) {
+  if (preview) {
     loadGlycolysisFigure().then((original) => {
       if (!preview.isConnected) return;
       // Adjacent parts already share the source SVG. Preserve them as one crop.
@@ -8787,8 +9296,8 @@ function openAdvanced(path, index) {
       drawing.append(defs);
       let offset = 0;
       for (const {first, last} of ranges) {
-        const top = Math.round(first * 27575);
-        const height = Math.round(last * 27575) - top;
+        const top = Math.round(first * glycolysisCropReferenceHeight);
+        const height = Math.round(last * glycolysisCropReferenceHeight) - top;
         const clip = document.createElementNS(svgNS, "svg");
         clip.setAttribute("viewBox", `0 ${top} 2400 ${height}`);
         clip.setAttribute("width", "2400");
@@ -8808,32 +9317,37 @@ function openAdvanced(path, index) {
   }
 }
 
-function mechanismView(step, records, advanced) {
+function mechanismView(step, records, advanced, preview = null) {
   const content = element("section", "", advanced ? "advanced-content" : "course-mechanism");
   content.append(advanced ? mechanismOverview(step) :
     element("h3", records.every(record => record.conceptDiagram) ? "講義の概念図" : "講義の反応機構図"));
   const notes = annotationDisclosure();
   if (advanced) notes.append(element("p", "発展 · 講義での取り扱い未確認の参考図", "subtle"));
   const figure = element("div", "", "mechanism-flow");
+  if (preview) figure.append(preview);
   const cofactors = new Set();
-  for (const record of records) {
+  const artworkByRecord = records.map(record => {
+    const panels = record.panels?.length ? record.panels : [{image: record.image}];
+    return [record, panels.filter(panel => panel.image?.startsWith("mechanisms/authored-") && panel.image.endsWith(".svg"))];
+  });
+  const authoredCount = artworkByRecord.filter(([, panels]) => panels.length).length;
+  for (const [record, authoredPanels] of artworkByRecord) {
     const label = record.label || record.name;
     for (const cofactor of record.cofactors || []) cofactors.add(cofactor);
     const proposals = new Map();
-    for (const panel of record.panels?.length ? record.panels : [{image: record.image}]) {
+    for (const panel of authoredPanels) {
       const proposal = panel.proposal || 1;
       if (!proposals.has(proposal)) proposals.set(proposal, []);
       proposals.get(proposal).push(panel);
     }
     for (const [proposal, panels] of proposals) {
       const artwork = element("figure", "", "mechanism-artwork");
-      if (records.length > 1 || proposals.size > 1) {
+      if (authoredCount > 1 || proposals.size > 1) {
         artwork.append(element("figcaption", proposals.size > 1 ? label + " / 機構案 " + proposal : label));
       }
       for (const panel of panels) {
         const image = element("img");
         image.src = panel.image;
-        image.classList.toggle("mechanism-source-artwork", !panel.image.startsWith("mechanisms/authored-"));
         image.alt = panel.title || (panel.step ? `${label} / ${panel.step}` : label);
         artwork.append(image);
       }
@@ -8858,8 +9372,13 @@ function mechanismView(step, records, advanced) {
     notes.append(recordNotes);
   }
 
-  const view = zoomable(figure, 780, {mapStyle: true, continuous: true});
-  content.append(view.panel);
+  const view = figure.childElementCount ? zoomable(figure, 780, {continuous: true}) : null;
+  if (view) {
+    content.append(view.panel);
+  } else {
+    if (step.substrates?.length && step.products?.length) content.append(equation(step));
+    content.append(element("p", "作図済みの機構図は未収録。参照機構は「注釈・出典」から確認できる。", "subtle"));
+  }
   if (cofactors.size) {
     const cofactorDetails = element("details", "", "mechanism-equation");
     const cofactorList = element("div", "", "molecule-list");
@@ -8869,33 +9388,47 @@ function mechanismView(step, records, advanced) {
       "リポイル腕の酸化型・還元型は、タンパク質部分を省いたリポアミドで示す。", "subtle"));
     content.append(cofactorDetails);
   }
-  if (advanced && step.substrates && records.some(record => record.provider)) {
+  if (view && advanced && step.substrates && records.some(record => record.provider)) {
     const fullEquation = element("details", "", "mechanism-equation");
     fullEquation.append(element("summary", "反応式と分子の全体構造"), equation(step));
     content.append(fullEquation);
   }
   content.append(notes);
-  return {content, figure, notes, attach: view.attach};
+  return {content, notes, attach: view?.attach};
 }
 
 let courseSearchIndex;
 let methodSearchIndex;
+let labMethodsRequest;
 let lastSearch = 0;
+
+function loadLabMethods() {
+  labMethodsRequest ??= fetch("lab/methods.json?v=exam-coverage")
+    .then(response => {
+      if (!response.ok) throw new Error("Could not load lab methods");
+      return response.json();
+    })
+    .then(({ methods }) => methods)
+    .catch(error => {
+      labMethodsRequest = undefined;
+      throw error;
+    });
+  return labMethodsRequest;
+}
 
 function loadMethodSearchIndex() {
   const { labRecord, labMethodScope, labMethodUrl } = window.studySearch;
-  methodSearchIndex ??= fetch("lab/methods.json?v=exam-coverage")
-    .then(response => {
-      if (!response.ok) return [];
-      return response.json().then(({ methods }) => methods.map(method => ({
-        id: method.id,
-        record: labRecord(method),
-        title: method.title,
-        destination: { course: "実験手法", note: "顕微鏡の補足",
-          reference: "講義の研究例・補足" }[labMethodScope(method.id)],
-        select: () => { location.href = labMethodUrl(method.id); },
-      })));
-    }).catch(() => []);
+  methodSearchIndex ??= loadLabMethods().then(methods => methods.map(method => ({
+    id: method.id,
+    record: labRecord(method),
+    title: method.title,
+    destination: { course: "実験手法", note: "顕微鏡の補足",
+      reference: "講義の研究例・補足" }[labMethodScope(method.id)],
+    select: () => { location.href = labMethodUrl(method.id); },
+  }))).catch(() => {
+    methodSearchIndex = undefined;
+    return [];
+  });
   return methodSearchIndex;
 }
 
@@ -8908,7 +9441,7 @@ function buildCourseSearchIndex() {
     if (!mapNames.has(id)) mapNames.set(id, []);
     mapNames.get(id).push(label);
   }
-  for (const [id, compound] of Object.entries(data.compounds)) {
+  for (const [id, compound] of Object.entries(compoundCatalog)) {
     const record = makeRecord(id, [id, compound.name, names[id], ...(mapNames.get(id) ?? [])]);
     compounds.set(id, record);
     records.push({ record, title: names[id] || compound.name, destination: "代謝物の周辺図",
@@ -8918,12 +9451,12 @@ function buildCourseSearchIndex() {
     if (isLectureReview(path.id)) {
       const chapter = lectureChapters.get(path.id);
       if (!chapter) continue;
-      const [title, , , sections] = chapter;
-      records.push({ record: makeRecord(path.id, [title, path.id]), title,
+      const [title, , , sections, , introduction] = chapter;
+      records.push({ record: makeRecord(path.id, [title, path.id], [introduction.replace(studyInlineLink, "$1")]), title,
         destination: "講義の復習", select: () => navigate(path.id) });
       for (const [id, topic, explanation] of sections) {
         const route = path.id + "/" + id;
-        records.push({ record: makeRecord(id, [topic, title], [explanation]), title: topic,
+        records.push({ record: makeRecord(id, [topic, title], [explanation.replace(studyInlineLink, "$1")]), title: topic,
           destination: title + " · 講義の復習", select: () => navigate(route) });
       }
       continue;
@@ -9063,24 +9596,6 @@ const atlasLectureNumber = path => path.refs?.[0]?.doc ?? Infinity;
 const atlasTopicRoute = id => circularPathIds.has(id) || additionalStudySteps.has(id) ? id : "map/" + id;
 const atlasLectureTopics = [...atlasExamPathways].sort((a,b) =>
   atlasLectureNumber(a) - atlasLectureNumber(b));
-const listedAtlasTopics = [...atlasLectureTopics, ...[...additionalStudySteps.keys()].map(id => byId.get(id))]
-  .sort((a,b) => atlasLectureNumber(a) - atlasLectureNumber(b));
-for (const path of listedAtlasTopics) {
-  const row = element("li");
-  const link = element("a", atlasTopicTitle(path));
-  link.href = "#" + (additionalStudySteps.has(path.id) ? path.id : "map/" + path.id);
-  link.addEventListener("click", () => { get("atlas-topic-menu").open = false; });
-  const badge = element("span", "", "atlas-star");
-  badge.dataset.headingPriority = path.id;
-  row.append(link, badge);
-  get("atlas-topic-list").append(row);
-}
-const atlasMenus = ["atlas-topic-menu", "atlas-priority", "atlas-guide"].map(get);
-for (const menu of atlasMenus) {
-  menu.addEventListener("toggle", () => {
-    if (menu.open) for (const other of atlasMenus) if (other !== menu) other.open = false;
-  });
-}
 const atlasCore = new Map(atlasMapNodes.map((node) => [node[0], node]));
 const reactionRecords = new Map(data.pathways.flatMap(path => path.steps
   .map((step, index) => [stageRoute(path, index), { path, step }])));
@@ -9095,12 +9610,6 @@ const atlasReactionNotes = {
   "neo/neo-aldolase": "橙で示したDHAPと青緑で示したGAPをつなぎ、炭素6個のフルクトース1,6-ビスリン酸を作る。",
 };
 
-function atlasLink(label, fragment) {
-  const link = element("a", label);
-  link.href = "#" + atlasTopicRoute(fragment);
-  return link;
-}
-
 function atlasItemStars(id) {
   return importanceData[id]?.studyStars ?? lectureChapters.get(id)?.[1];
 }
@@ -9111,17 +9620,17 @@ function markAtlasStudyItem(item, ...paths) {
 }
 
 function showAtlasImportance() {
-  const list = get("atlas-priority-list");
   const headingItems = new Map();
   for (const badge of document.querySelectorAll("[data-related-priority], [data-heading-priority]")) {
     const id = badge.dataset.headingPriority || badge.dataset.relatedPriority;
     const stars = atlasItemStars(id);
     if (stars == null) continue;
     badge.textContent = "★" + stars;
+    badge.dataset.stars = stars;
     const description = (lectureChapters.has(id) ? "講義" : "経路") + "の学習優先度 " + stars + "つ星";
     if (badge instanceof HTMLElement) badge.title = description;
     badge.setAttribute("aria-label",description);
-    const item = badge.closest("li, a, .atlas-related-item") ?? badge.parentElement;
+    const item = badge.closest("li, a, .atlas-related-item, .atlas-rated-label") ?? badge.parentElement;
     if (!headingItems.has(item)) headingItems.set(item, []);
     headingItems.get(item).push(stars);
   }
@@ -9136,41 +9645,8 @@ function showAtlasImportance() {
     const id = frame.dataset.topicFrame;
     setStudyStars(frame, atlasItemStars(id), id === "gly" ? atlasItemStars("neo") : undefined);
   }
-  const paths = Object.entries(importanceData)
-    .filter(([id]) => atlasExamSteps.has(id) || additionalStudySteps.has(id))
-    .sort(([, a], [, b]) => b.studyStars - a.studyStars || (b.rate ?? 0) - (a.rate ?? 0));
-  for (const [id, rating] of paths) {
-    const stars = rating.studyStars ?? rating.stars;
-    const path = byId.get(id);
-    const label = "★" + stars;
-    const row = element("li");
-    setStudyStars(row, stars);
-    const link = atlasLink(path.title, id);
-    link.addEventListener("click", () => { get("atlas-priority").open = false; });
-    row.append(element("span", label, "atlas-star"), link);
-    list.append(row);
-  }
-  get("atlas-priority").hidden = paths.length === 0;
-}
-
-async function showCoreStudy({ main, retake }) {
-  showCoreCoverage({ main, retake });
-  const methods = new Map((await loadMethodSearchIndex()).map(method => [method.id, method.title]));
-  const entries = Object.entries(importanceData)
-    .filter(([, rating]) => rating.studyStars === 5)
-    .sort(([, a], [, b]) => Boolean(b.currentExamReason) - Boolean(a.currentExamReason) || b.rate - a.rate);
-  for (const [id] of entries) {
-    const path = byId.get(id);
-    const title = lectureChapters.get(id)?.[0] ?? path?.title ?? methods.get(id);
-    if (!title) continue;
-    const row = element("li");
-    const link = element("a", title);
-    link.href = path ? `#${id}` : window.studySearch.labMethodUrl(id);
-    link.addEventListener("click", () => { get("core-study").open = false; });
-    row.append(link);
-    get("core-study-list").append(row);
-  }
-  get("core-study").hidden = !get("core-study-list").childElementCount;
+  positionAtlasStarBackgrounds();
+  document.fonts?.ready.then(positionAtlasStarBackgrounds);
 }
 
 function atlasCompoundId(id) {
@@ -9348,7 +9824,7 @@ function atlasNetwork({refine=true,repeatCompounds=true}={}) {
   const rightOfCore = Math.ceil(width/atlasCell.width);
   const fields = {
     sugar:{min:-3,max:-1,row:0}, nitrogen:{min:-2,max:-1,row:10},
-    fed:{min:-1,max:-1,row:0}, tumor:{min:-2,max:-1,row:0},
+    fed:{min:-1,max:-1,row:0}, tumor:{min:-3,max:-1,row:0},
     energy:{min:0,max:6,row:Math.ceil(height/atlasCell.height)},
     nucleic:{min:rightOfCore,max:rightOfCore+1,row:0},
     lipid:{min:rightOfCore+5,max:rightOfCore+9,row:0},
@@ -9373,7 +9849,7 @@ function atlasNetwork({refine=true,repeatCompounds=true}={}) {
     coreReactions.set(route, matches);
   }
   for (const [alias,route] of Object.entries(atlasAminoAliases)) coreReactions.set(alias,coreReactions.get(route));
-  const coreLeft = Math.max(2*atlasCell.width,...atlasCoreFrames.map(([,left]) => -left)) + 28;
+  const coreLeft = Math.max(-fields.tumor.min*atlasCell.width,...atlasCoreFrames.map(([,left]) => -left)) + 28;
   const coreNotes = new Map(atlasRelatedGroups.flatMap(({x,y,items}) =>
     items.filter(([,step]) => step != null)
       .map(([id,step]) => [atlasRoute(id,step),{x:x-185,y:y-16}])));
@@ -9386,11 +9862,10 @@ function atlasNetwork({refine=true,repeatCompounds=true}={}) {
     if (stateRoute) coreNotes.set(stateRoute,{x:x+51,y:y+35});
   }
   for (const [panel,routes] of [
-    ["ketone",["ketone/R00238-1","ketone/R01978-2","ketone/R01360-3"]],
+    ["ketone",["ketone/R00238-1","ketone/R01978-2","ketone/R01360-3","ketone/R00410-6","ketone/ketolysis-thiolase"]],
     ["chol",["chol/R00238-1","chol/R01978-2","chol/concept-15"]],
     ["adipocyte-lipolysis",["adipocyte-lipolysis/adipose-hsl","adipocyte-lipolysis/adipose-mgl"]],
     ["cytosolic-pla2",["mediator/concept-1"]],
-    ["mediator",["mediator/R01590-2","mediator/R00073-3"]],
     ["prostanoids",["mediator/concept-4"]],
     ["leukotrienes",["mediator/concept-5","leukotrienes/5lox-oxygenation","leukotrienes/5lox-epoxidation",
       "leukotrienes/ltd4-formation","leukotrienes/lte4-formation"]],
@@ -9399,10 +9874,14 @@ function atlasNetwork({refine=true,repeatCompounds=true}={}) {
     for (const route of routes) coreNotes.set(route,{x:(left+right)/2,y:top+100});
   }
   const studyOrder = ["gly","glycogen","neo","ppp","pdh","tca","urea","aa","control","cancer","ox","shuttles"];
+  const figureOnlyRoutes = new Set(atlasSupplementFigures.flatMap(({id,arrows,links=[]}) => [
+      ...arrows.map(([, , , ,route]) => route),
+      ...links.map(([, , ,href]) => href.slice(1)),
+    ].filter(route => route?.startsWith(id+"/"))));
   const order = [...studyOrder.filter(id => atlasExamSteps.has(id)).map(id => byId.get(id)),
     ...atlasExamPathways.filter(path => !studyOrder.includes(path.id))];
   for (const path of order) {
-    if (atlasCellLectureIds.has(path.id) || ["sterol-homeostasis","lipoprotein-transport",
+    if (pathDetailMaps.has(path.id) || ["sterol-homeostasis","lipoprotein-transport",
       "steroid-hormones","lipid-fates"].includes(path.id)) continue;
     const group = {control:"fed",cancer:"tumor",fa:"lipogenesis",
       "pufa-n3":"polyunsaturated","pufa-n6":"polyunsaturated"}[path.id] ||
@@ -9411,6 +9890,7 @@ function atlasNetwork({refine=true,repeatCompounds=true}={}) {
     path.steps.forEach((step, index) => {
       if (!isAtlasExamStep(path,index)) return;
       const route = stageRoute(path, index);
+      if (figureOnlyRoutes.has(route) && !coreReactions.has(route) && !coreNotes.has(route)) return;
       const shared = stepPositions.get(atlasReverseSteps[route]);
       if (shared?.reversible && step.reversible) {
         shared.routes.push(route);
@@ -9769,21 +10249,27 @@ function atlasNetwork({refine=true,repeatCompounds=true}={}) {
 }
 
 const atlasGraph = atlasNetwork();
+const atlasCoreEdgePaths = new Map();
 const atlasCoreCompoundPaths = new Map();
-for (const [from, to, path] of atlasMapEdges) {
+const atlasSharedCorePaths = new Map(Object.entries(atlasReverseSteps)
+  .map(([reverse,forward]) => [forward, reverse.split("/")[0]]));
+for (const edge of atlasMapEdges) {
+  const [from,to,path,step,,,,,reversible,options] = edge;
+  const paths = [path, options?.studyPath,
+    reversible ? atlasSharedCorePaths.get(atlasRoute(path,step)) : undefined].filter(Boolean);
+  atlasCoreEdgePaths.set(edge, paths);
   for (const key of [from, to]) {
     if (!atlasCoreCompoundPaths.has(key)) atlasCoreCompoundPaths.set(key, new Set());
-    atlasCoreCompoundPaths.get(key).add(path);
+    for (const id of paths) atlasCoreCompoundPaths.get(key).add(id);
   }
 }
 const atlasNetworkCompoundPaths = new Map();
-for (const [path, reactions] of atlasGraph.pathPoints) {
-  for (const { from, to } of reactions) {
-    for (const compound of [...from, ...to]) {
-      if (!atlasNetworkCompoundPaths.has(compound)) atlasNetworkCompoundPaths.set(compound, new Set());
-      atlasNetworkCompoundPaths.get(compound).add(path);
-    }
-  }
+for (const {start,end,reaction,incoming} of atlasGraph.connections) {
+  const compound = incoming ? start : end;
+  const memberships = compound.core ? atlasCoreCompoundPaths : atlasNetworkCompoundPaths;
+  const key = compound.core ? compound.key : compound;
+  if (!memberships.has(key)) memberships.set(key, new Set());
+  for (const route of reaction.routes) memberships.get(key).add(route.split("/")[0]);
 }
 const atlasOccurrences = [];
 const atlasOccurrencesByCompound = new Map();
@@ -9802,8 +10288,10 @@ if (atlasExamSteps.has("control")) {
   for (const row of atlasFedFastedRows) {
     const occurrences = row.compounds.map((compound,index) => ({
       id:atlasCompoundId(compound),
-      label:compound === "C00031" ? "血中グルコース" : termName({compound}),
-      lecture:"control", x:atlasGraph.coreLeft+atlasFedLayout.x+left+index*spacing,y:top+y,
+      label:compound === "C00031" ? "血中グルコース" : compound === "C00074" ? atlasPepLabel : termName({compound}),
+      lecture:"control",
+      x:atlasGraph.coreLeft+atlasFedLayout.x+(row.compoundXs?.[index] ?? left+index*spacing),
+      y:top+y,
     }));
     occurrences.forEach(registerAtlasOccurrence);
     atlasFedOccurrences.set(row,occurrences);
@@ -9919,7 +10407,7 @@ function atlasSideText(term) {
     if (term.count === "(n)") return "グリコーゲンₙ";
     if (term.count === "(n-1)") return "グリコーゲンₙ₋₁";
   }
-  const name = atlasSideNames[term.compound] || termName(term);
+  const name = atlasSideNames[term.compound] || atlasMolecularFormulas[term.compound] || termName(term);
   return (term.count === "1" ? "" : term.count + " ") + name;
 }
 
@@ -10450,7 +10938,8 @@ function layoutAtlasNetworkFrames() {
     frames.push({id,bounds,heading});
     const items = atlasNetworkRelatedItems[id];
     if (!items || atlasNetworkRelatedPositions.has(id)) return;
-    bounds[3] += (items.length+1)*25+16;
+    // Reserve the heading, link rows, gaps, and padding below the diagram.
+    bounds[3] += (items.length+1)*30+22;
     const position = {id,x:bounds[2]-16,y:bottom+8,items,stacked:true};
     atlasNetworkRelatedPositions.set(id,position);
     for (const [pathId,step] of items) {
@@ -10494,8 +10983,10 @@ function layoutAtlasNetworkFrames() {
     const frameLeft = Math.min(x-Math.max(132,sideLabelWidth),hasHorizontalBranch || hasLocalStructures ? left : x);
     const frameRight = hasHorizontalBranch ? Math.max(x+190,right) : x+190;
     const box = pad([frameLeft,top,frameRight,bottom],5);
-    const label = id==="cancer" && [...nodes].some(node => node.id==="C01087")
-      ? "変異IDHによる2-HGの生成" : undefined;
+    let label;
+    if (id === "cancer") {
+      label = [...nodes].some(node => node.id === "C01087") ? "変異IDHによる2-HGの生成" : "ワールブルグ効果";
+    }
     addFrame(id,box,label);
     for (const node of nodes) covered.add(node);
   }
@@ -10584,9 +11075,8 @@ const atlasWireFrames = [...atlasWorld.querySelectorAll("rect[data-topic-frame]"
 });
 const atlasWireLayer = get("atlas-wire-layer");
 const atlasItemLayer = get("atlas-item-layer");
-const atlasZoom = FigureZoom.attach(get("viewport"), get("diagram"), atlasWorld, get("map-controls"), {
+const atlasZoom = FigureZoom.attach(get("viewport"), get("diagram"), atlasWorld, {
   width:atlasGraph.width, height: () => atlasGraph.height,
-  groupedControls:true, scaleSlider:true, preserveVerticalOnFit:true,
 });
 
 const mountedAtlasItems = new Map();
@@ -10918,6 +11408,11 @@ get("overview").addEventListener("click", (event) => {
     return;
   }
   if (!atlasWorld.contains(link)) return;
+  if (link.matches(".atlas-frame-link") || fragment.startsWith("advanced/figure/")) {
+    event.preventDefault();
+    openAtlasReaction(fragment);
+    return;
+  }
   if (fragment.startsWith("compound/")) {
     event.preventDefault();
     const scale = atlasZoom.scale();
@@ -10944,21 +11439,44 @@ returnButton.id = "home";
 returnButton.type = "button";
 const pageReturn = element("div", "", "page-return");
 pageReturn.append(returnButton);
+document.addEventListener("click", event => {
+  if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const link = event.target.closest('a[href^="#compound/"]');
+  if (!link?.closest("#detail, #reaction-view, #atlas-supplements, #dialog")) return;
+  const route = link.getAttribute("href").slice(1);
+  if (location.hash === "#" + route) return;
+  event.preventDefault();
+  navigate(route, {compoundBack: {route: location.hash.slice(1), state: history.state}});
+});
 returnButton.addEventListener("click", () => {
-  if (get("advanced-nav-link").hasAttribute("aria-current") && history.state?.mapBack === undefined) {
+  const {mapBack, mapCamera,figureBack,overviewBack,compoundBack} = history.state || {};
+  const returnTarget = compoundBack || figureBack || overviewBack;
+  if (returnTarget) {
+    navigate(returnTarget.route,returnTarget.state);
+    return;
+  }
+  if (mapBack !== undefined) {
+    navigate(mapBack, mapCamera ? {atlasCamera:mapCamera} : null);
+    return;
+  }
+  if (get("advanced-nav-link").hasAttribute("aria-current")) {
     const id = location.hash.slice(1).split("/")[0];
     navigate("advanced/"+id);
     return;
   }
   if (get("review-nav-link").hasAttribute("aria-current")) {
-    navigate("review");
+    const [id, stage] = location.hash.slice(1).split("/");
+    const section = id + "/" + stage;
+    navigate(currentReaction && lectureChapters.has(id)
+      ? (lectureSections.has(section) ? section : id)
+      : "review");
     return;
   }
-  const { mapBack = "", mapCamera } = history.state || {};
-  navigate(mapBack, mapCamera ? { atlasCamera: mapCamera } : null);
+  navigate("");
 });
 
 function focusAtlas(route) {
+  positionAtlasStarBackgrounds();
   clearAtlasPreview();
   const [kind, segment] = route.split("/");
   // Treat bookmarks from the former frame titles as pathway links.
@@ -10989,6 +11507,7 @@ function focusAtlas(route) {
     const cycleRadius = atlasCitrateRing.radius;
     const glucoseX = atlasCore.get("glucose")[3];
     const [,oxLeft,oxTop,oxRight,oxBottom] = atlasRespirationFrame;
+    const [,ketoneLeft,ketoneTop,ketoneRight,ketoneBottom] = atlasCoreFrames.find(([id]) => id === "ketone");
     const coreFocus = {
       control:{x:atlasGraph.coreLeft+atlasFedLayout.x+atlasFedLayout.width/2,
         y:atlasFedLayout.top-72,span:atlasFedLayout.width+90},
@@ -10996,7 +11515,8 @@ function focusAtlas(route) {
       ppp:{x:atlasGraph.coreLeft+2305,y:6,span:1450},
       tca:{x:atlasGraph.coreLeft+cycleX-28,y:2580,centered:true,
         span:2*cycleRadius+590,minHeight:1150},
-      ketone:{x:atlasGraph.coreLeft+1910,y:2220,centered:true,span:1230,minHeight:470},
+      ketone:{x:atlasGraph.coreLeft+(ketoneLeft+ketoneRight)/2,y:(ketoneTop+ketoneBottom)/2,
+        centered:true,span:ketoneRight-ketoneLeft+64,minHeight:470},
       gly:{x:atlasGraph.coreLeft+glucoseX+195,y:12,span:atlasViewport.clientWidth<600 ? 1350 : 1590},
       neo:{x:atlasGraph.coreLeft+1775,y:1410,span:970,minHeight:570},
       ox:{x:atlasGraph.coreLeft+(oxLeft+oxRight)/2,y:(oxTop+oxBottom)/2,
@@ -11051,8 +11571,8 @@ function focusAtlas(route) {
     };
     const lipidFrame = key ? undefined : atlasLipidPanels.find(([id]) => id===pathId);
     const combinedLipidViews = {
-      mediator:[3220+atlasUpperLipidShift,354,4900+atlasUpperLipidShift],
-      prostanoids:[3870+atlasUpperLipidShift,443,4900+atlasUpperLipidShift],
+      mediator:[3220+atlasUpperLipidShift,354,4900+atlasUpperLipidShift,1100],
+      prostanoids:[3870+atlasUpperLipidShift,630,4900+atlasUpperLipidShift,1100],
       leukotrienes:[3220+atlasUpperLipidShift,427,3960+atlasUpperLipidShift],
       beta:[1360,1910,4350,2700],
       "carnitine-shuttle":[4260,1860,6450,2310],
@@ -11074,7 +11594,15 @@ function focusAtlas(route) {
       y:(nucleotideFrame[3]+nucleotideFrame[5])/2,centered:true,
       span:nucleotideFrame[4]-nucleotideFrame[2]+60,minHeight:nucleotideFrame[5]-nucleotideFrame[3]+50,
     };
-    const target = nucleotideFocus || relatedFocus || shuttleFocus || fermentationFocus || aminoFocus || lipidFocus ||
+    const cancerBounds = pathId === "cancer" && !key ? atlasNetworkFrames.filter(frame => frame.id === pathId) : [];
+    const cancerFocus = cancerBounds.length && (() => {
+      const left = Math.min(...cancerBounds.map(({bounds}) => bounds[0]));
+      const right = Math.max(...cancerBounds.map(({bounds}) => bounds[2]));
+      const top = Math.min(...cancerBounds.map(({bounds}) => bounds[1]));
+      const bottom = Math.max(...cancerBounds.map(({bounds}) => bounds[3]));
+      return {x:(left+right)/2,y:(top+bottom)/2,span:right-left+64,minHeight:bottom-top+64,centered:true};
+    })();
+    const target = cancerFocus || nucleotideFocus || relatedFocus || shuttleFocus || fermentationFocus || aminoFocus || lipidFocus ||
       (!key && (coreFocus[pathId] || topicFocus)) || point;
     if (target) {
       const span = Math.max(target.span || (atlasViewport.clientWidth < 600 ? 780 : 1080),
@@ -11125,15 +11653,264 @@ function renderLectureReview() {
 }
 renderLectureReview();
 
+const progressCategories = ["代謝経路図", "講義の復習", "実験手法", "発展"];
+const studyProgressPrerequisites = new Map([
+  ["dna-replication", ["dna-structure"]],
+  ["dna-repair", ["dna-replication"]],
+  ["nuclear-transcription", ["dna-structure"]],
+  ["chromatin-expression", ["nuclear-transcription"]],
+  ["rna-splicing", ["nuclear-transcription"]],
+  ["translation-decoding", ["rna-splicing"]],
+  ["translation-cycle", ["translation-decoding"]],
+  ["protein-sorting", ["translation-cycle"]],
+  ["ubiquitin-proteasome", ["protein-sorting"]],
+  ["macroautophagy", ["ubiquitin-proteasome"]],
+  ["oncogenic-drivers", ["receptor-second-messengers"]],
+  ["genome-chromosomes", ["dna-structure"]],
+  ["population-genome-analysis", ["genome-chromosomes"]],
+  ["single-cell-disease-omics", ["population-genome-analysis", "nuclear-transcription"]],
+  ["genome-karyotype-band-review", ["genome-chromosomes"]],
+  ["genome-bdna-coordinate-reading", ["genome-chromosomes"]],
+  ["genomics-drug-discovery", ["population-genome-analysis"]],
+  ["stroke-pqtl-mendelian-randomization", ["genomics-drug-discovery"]],
+  ["tca", ["gly"]],
+  ["ox", ["tca"]],
+  ["neo", ["gly"]],
+  ["glycogen", ["gly"]],
+  ["control", ["neo", "glycogen"]],
+  ["glucokinase-substrate-response-curve", ["enzyme-kinetics", "gly"]],
+  ["urea", ["aa"]],
+  ["folate-sulfur", ["aa"]],
+  ["prostanoids", ["mediator"]],
+  ["microscopy-resolution", ["microscopy-comparison"]],
+  ["epifluorescence", ["intracellular-imaging-method-selection"]],
+  ["gfp-fusion-imaging", ["epifluorescence"]],
+  ["nitrogen-transport", ["glutamate-amino-acids"]],
+  ["ketone", ["beta"]],
+  ["leukotrienes", ["cytosolic-pla2"]],
+  ["steroid-hormones", ["chol"]],
+  ["vesicle-transport", ["er-protein-entry"]],
+  ["endocytic-cargo-sorting", ["vesicle-transport"]],
+]);
+let studyProgressRequest;
+let refreshStudyProgress;
+
+function orderStudyProgress(items) {
+  // rate is expressed as a percentage in importance.json.
+  const examScore = exam => 0.7 * (exam?.rate ?? 0) + 30 * Number(Boolean(exam?.inPool));
+  const ranked = items.sort((a, b) =>
+    b.stars - a.stars ||
+    examScore(b.exam) - examScore(a.exam) ||
+    Number(Boolean(b.exam?.currentExamReason)) - Number(Boolean(a.exam?.currentExamReason)) ||
+    (b.exam?.rate ?? 0) - (a.exam?.rate ?? 0) ||
+    (b.exam?.poolQuestions?.length ?? 0) - (a.exam?.poolQuestions?.length ?? 0) ||
+    Number(Boolean(b.exam)) - Number(Boolean(a.exam)));
+  const byItemId = new Map(items.map(item => [item.id, item]));
+  const seen = new Set();
+  const ordered = [];
+  function add(item) {
+    if (seen.has(item.id)) return;
+    seen.add(item.id);
+    for (const id of studyProgressPrerequisites.get(item.id) ?? []) {
+      const prerequisite = byItemId.get(id);
+      // Each star group is displayed independently.
+      if (prerequisite?.stars === item.stars) add(prerequisite);
+    }
+    ordered.push(item);
+  }
+  for (const item of ranked) add(item);
+  return ordered;
+}
+
+function studyProgressItems(methods) {
+  const [metabolism, lecture, lab, advanced] = progressCategories;
+  const rated = (id, title, category, href, routes = [id]) => {
+    const exam = importanceData[id];
+    return { id, title, category, href, routes, stars: exam?.studyStars, exam };
+  };
+  const pathways = data.pathways.map(path => {
+    const chapter = lectureChapters.get(path.id);
+    if (chapter) {
+      const [title, , , sections] = chapter;
+      const routes = sections.map(([id]) => path.id + "/" + id);
+      return rated(path.id, title, lecture, "#" + path.id, routes);
+    }
+    const supplemental = isAtlasSupplement(path, -1);
+    return rated(path.id, atlasTopicTitle(path), supplemental ? advanced : metabolism,
+      "#" + (supplemental ? "advanced/" : "") + path.id);
+  });
+  const methodsWithPriority = methods.map(({ id, title }) =>
+    rated(id, title, lab, window.studySearch.labMethodUrl(id)));
+  const figures = atlasSupplementFigures.map(({ id, title }) => {
+    const route = "advanced/figure/" + id;
+    return { id: route, title, category: advanced, href: "#" + route, routes: [route], stars: 1 };
+  });
+  return orderStudyProgress([...pathways, ...methodsWithPriority, ...figures]);
+}
+
+function renderStudyProgress(items) {
+  const content = get("study-progress-groups");
+  const category = get("study-progress-category");
+  const status = get("study-progress-status");
+  for (const name of progressCategories) category.add(new Option(name, name));
+  const ranks = [5, 4, 3, 2, 1].map(stars => {
+    const group = element("details", "", "study-progress-rank");
+    group.open = stars === 5;
+    const summary = element("summary");
+    const count = element("span");
+    const progress = element("progress", "", "study-progress-bar");
+    progress.setAttribute("aria-hidden", "true");
+    summary.append(lecturePriority(stars), count, progress);
+    const list = element("ul");
+    group.append(summary, list);
+    content.append(group);
+    const rows = items.filter(item => item.stars === stars).map(item => {
+      const row = element("li", "", "study-progress-row");
+      const checkbox = element("input");
+      checkbox.type = "checkbox";
+      checkbox.setAttribute("aria-label", item.title + "を学習済みにする");
+      const check = element("label");
+      check.append(checkbox);
+      const link = element("a", item.title);
+      link.href = item.href;
+      const meta = element("small");
+      const label = element("div", "", "study-progress-item");
+      label.append(link, meta);
+      row.append(check, label);
+      list.append(row);
+      checkbox.addEventListener("change", () => {
+        for (const route of item.routes) saveStudyCompletion(route, checkbox.checked);
+        refreshStudyProgress();
+      });
+      return { item, row, checkbox, meta };
+    });
+    return { group, count, progress, rows };
+  });
+  refreshStudyProgress = () => {
+    let completed = 0;
+    let visible = 0;
+    for (const { group, count, progress, rows } of ranks) {
+      let rankTotal = 0;
+      let rankCompleted = 0;
+      let rankVisible = 0;
+      for (const { item, row, checkbox, meta } of rows) {
+        const checked = item.routes.filter(isStudyComplete).length;
+        const complete = checked === item.routes.length;
+        checkbox.checked = complete;
+        checkbox.indeterminate = checked > 0 && !complete;
+        meta.textContent = item.category + (item.routes.length > 1 ? " · 復習済み " + checked + " / " + item.routes.length : "");
+        completed += Number(complete);
+        const matchingCategory = !category.value || category.value === item.category;
+        if (matchingCategory) {
+          rankTotal++;
+          rankCompleted += Number(complete);
+        }
+        row.hidden = !matchingCategory ||
+          (status.value === "completed" && !complete) || (status.value === "remaining" && complete);
+        rankVisible += Number(!row.hidden);
+      }
+      count.textContent = "学習済み " + rankCompleted + " / " + rankTotal;
+      progress.max = Math.max(1, rankTotal);
+      progress.value = rankCompleted;
+      group.hidden = !rankVisible;
+      visible += rankVisible;
+    }
+    get("study-progress-summary").textContent = "全体の学習済み " + completed + " / " + items.length;
+    get("study-progress-empty").hidden = Boolean(visible);
+  };
+  for (const filter of [category, status]) filter.addEventListener("change", () => refreshStudyProgress());
+  get("study-progress-filters").hidden = false;
+  refreshStudyProgress();
+}
+
+function showStudyProgress() {
+  if (refreshStudyProgress) {
+    refreshStudyProgress();
+    return;
+  }
+  get("study-progress-summary").textContent = "学習項目を読み込み中";
+  studyProgressRequest ??= Promise.all([importanceReady, loadLabMethods()]).then(([, methods]) => {
+    const items = studyProgressItems(methods);
+    if (items.some(item => !Number.isInteger(item.stars) || item.stars < 1 || item.stars > 5)) {
+      throw new Error("Missing study priority");
+    }
+    renderStudyProgress(items);
+  }).catch(() => {
+    studyProgressRequest = undefined;
+    const retry = element("a", "再読み込み");
+    retry.href = "#progress";
+    retry.addEventListener("click", event => {
+      event.preventDefault();
+      if (Object.keys(importanceData).length) showStudyProgress();
+      else location.reload();
+    });
+    get("study-progress-summary").replaceChildren("学習項目を読み込めませんでした。", retry);
+  });
+}
+
+window.addEventListener("storage", event => {
+  if (event.key !== null && !event.key.startsWith(studyProgressPrefix)) return;
+  if (event.storageArea !== localStorage) return;
+  if (event.key === null) unsavedStudyProgress.clear();
+  else unsavedStudyProgress.delete(event.key.slice(studyProgressPrefix.length));
+  get("study-progress-warning").hidden = !unsavedStudyProgress.size;
+  if (!get("study-progress").hidden) refreshStudyProgress?.();
+  const detail = get("detail");
+  const progress = detail.querySelector(".lecture-progress");
+  if (!progress) return;
+  const checklist = detail.querySelectorAll("[data-lecture-progress]");
+  for (const checkbox of checklist) checkbox.checked = isStudyComplete(checkbox.dataset.lectureProgress);
+  updateLectureProgress(checklist, progress);
+});
+
+let supplementZoom;
+function renderAtlasSupplementFigure(figure) {
+  const content = get("atlas-supplements-content");
+  const heading = get("atlas-supplements-title");
+  heading.textContent = "発展 · " + figure.title;
+  setStudyStars(heading, 1);
+  const [left,top,right,bottom] = figure.bounds;
+  const width = right-left, height = bottom-top;
+  const svg = svgElement("svg",{width,height,viewBox:`0 0 ${width} ${height}`,role:"group","aria-label":figure.title});
+  const defs = svgElement("defs",{});
+  const marker = get("atlas-network-arrow").cloneNode(true);
+  marker.id = "atlas-supplement-arrow";
+  defs.append(marker);
+  svg.append(defs,atlasTopicFrame(figure.id,[2,2,width-2,height-2]));
+  drawAtlasOverviewDiagrams(svg,figure);
+  for (const arrow of svg.querySelectorAll('[marker-end="url(#atlas-network-arrow)"]')) {
+    arrow.setAttribute("marker-end","url(#atlas-supplement-arrow)");
+  }
+  svg.addEventListener("click",event => {
+    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const href = event.target.closest("a[href^='#']")?.getAttribute("href");
+    if (!href) return;
+    const route = href.slice(1);
+    if (route.startsWith("map/") || route.startsWith("advanced/")) return;
+    event.preventDefault();
+    navigate(route,{figureBack:{route:location.hash.slice(1),state:history.state}});
+  });
+  const view = zoomable(svg,width);
+  setStudyStars(view.panel, 1);
+  const back = element("a","← 補足図の一覧へ");
+  back.href = "#advanced";
+  if (history.state?.mapBack !== undefined) content.replaceChildren(pageReturn,view.panel);
+  else content.replaceChildren(back,view.panel);
+  supplementZoom = view.attach();
+  get("atlas-supplements").querySelector(".path-scroll").scrollTop = 0;
+  heading.focus();
+}
+
 function renderAtlasSupplements(pathId, focusHeading = true) {
   const panel = get("atlas-supplements");
   const heading = get("atlas-supplements-title");
   const content = get("atlas-supplements-content");
   content.replaceChildren();
+  setStudyStars(heading, undefined);
   const path = byId.get(pathId);
   const supplementTitle = entry => isAtlasSupplement(entry, -1) ? entry.title : entry.title + "の補足";
   heading.textContent = path ? "発展 · " + supplementTitle(path) : "発展";
-  setStudyStars(heading, path ? supplementStars(path) : undefined);
+  if (path) setStudyStars(heading, supplementStars(path));
   const link = (label, route, stars) => {
     const item = element("a");
     item.href = "#"+route;
@@ -11154,9 +11931,26 @@ function renderAtlasSupplements(pathId, focusHeading = true) {
     });
     const related = window.studySearch.relatedStudySection(
       supplementRelatedLinks(studyLinksForPath(path.id)), importanceData);
+    const diagram = window.structureVectors ? scopedPathwayDiagram(path) : null;
+    if (diagram?.supplemental.childElementCount) {
+      supplementZoom?.disconnect();
+      const view = zoomable(diagram.supplemental);
+      setStudyStars(view.panel, supplementStars(path));
+      content.append(view.panel);
+      supplementZoom = view.attach();
+    }
     content.append(list);
     if (related) content.append(related);
   } else {
+    const figures = element("ul", "", "lecture-topic-list");
+    for (const figure of atlasSupplementFigures) {
+      const row = element("li");
+      row.append(link(figure.title,"advanced/figure/"+figure.id,1));
+      figures.append(row);
+    }
+    const figureHeading = element("h3","代謝経路の補足図");
+    setStudyGroupHeading(figureHeading, figures.querySelectorAll("a"));
+    content.append(figureHeading, figures);
     for (const [,groupName] of atlasGroups) {
       const rows = element("ul", "", "lecture-topic-list");
       for (const entry of atlasPathways) {
@@ -11184,7 +11978,7 @@ let pendingVectorRoute;
 function loadDetailVectors() {
   if (!vectorLoad) {
     const script = document.createElement("script");
-    script.src = "structure-vectors.js?v=repeat-brackets";
+    script.src = "structure-vectors.js?v=balanced-bond-strokes";
     vectorLoad = new Promise((resolve,reject) => {
       script.onload = resolve;
       script.onerror = () => {
@@ -11201,10 +11995,15 @@ function loadDetailVectors() {
 function routeFromHash() {
   const [id, slug, tab] = location.hash.slice(1).split("/");
   const path = byId.get(id);
+  const index = path?.steps.findIndex((step, number) => stepKey(step, number) === slug) ?? -1;
+  const advanced = index >= 0 && tab === "advanced" && hasAdvanced(path, index);
   const chapterRoute = id + (slug ? "/" + slug : "");
-  const lecture = lectureChapters.has(id);
+  const figure = id === "advanced" && slug === "figure" ? atlasSupplementFigures.find(entry => entry.id === tab) : null;
+  const mapReaction = (history.state?.mapBack !== undefined || history.state?.figureBack) && atlasExamSteps.get(id)?.has(slug);
+  const explicitReaction = index >= 0 && (tab === "reaction" || advanced);
+  const lecture = lectureChapters.has(id) && !mapReaction && !explicitReaction;
   const lectureSection = lectureSections.has(chapterRoute);
-  if (isLectureReview(id, chapterRoute) &&
+  if (!mapReaction && !explicitReaction && isLectureReview(id, chapterRoute) &&
       (!lecture || (slug && !lectureSection) || tab)) {
     const fallback = lectureSection ? chapterRoute : lecture ? id : "review";
     const migrated = chapterRoute === "ox/ox-maternal-mtdna" ? "genome-chromosomes/genome-inheritance-patterns" : fallback;
@@ -11216,6 +12015,11 @@ function routeFromHash() {
     const pathId = {sugar:"gly", nitrogen:"aa", energy:"tca", lipid:"beta", nucleic:"nuc",
       regulation:"receptor-second-messengers"}[tab];
     history.replaceState(history.state,"","#map/"+(pathId || "top"));
+    routeFromHash();
+    return;
+  }
+  if (id === "map" && atlasSupplementFigures.some(entry => entry.id === slug && entry.id !== "mediator" && (entry.key ? entry.key === tab : !tab))) {
+    history.replaceState(history.state,"","#advanced/figure/"+slug);
     routeFromHash();
     return;
   }
@@ -11240,9 +12044,10 @@ function routeFromHash() {
     routeFromHash();
     return;
   }
-  const compound = id === "compound" && Object.hasOwn(data.compounds, slug) ? "compound/" + slug : "";
-  const to = path?.id || compound;
-  if (to && !lecture && !window.structureVectors) {
+  const compound = id === "compound" ? compoundRoute(slug) : "";
+  const pathway = id === "pathway" && Object.hasOwn(pathwayOverviews, slug) ? "pathway/" + slug : "";
+  const to = path?.id || compound || pathway;
+  if (((path || compound) && (!lecture || pathDetailMaps.has(to)) || id === "advanced" && byId.has(slug)) && !window.structureVectors) {
     const before = location.hash;
     if (pendingVectorRoute !== before) {
       pendingVectorRoute = before;
@@ -11260,25 +12065,30 @@ function routeFromHash() {
     }
     return;
   }
-  const index = path?.steps.findIndex((step, n) => stepKey(step, n) === slug) ?? -1;
-  const advanced = index >= 0 && tab === "advanced" && hasAdvanced(path, index);
   const stepRoute = index < 0 ? "" : stageRoute(path, index);
   const stepFragment = stepRoute + (advanced ? "/advanced" : "");
   const reviewIndex = id === "review";
   const supplementIndex = id === "advanced";
-  const reviewing = reviewIndex || lecture;
+  const progressIndex = id === "progress";
+  const reviewing = reviewIndex || lecture || (explicitReaction && !mapReaction && lectureChapters.has(id));
   const changed = selected !== to || selectedLecture !== lecture;
   const reaction = lecture ? "" : stepFragment;
   const reactionChanged = reaction !== currentReaction;
   const wasReviewIndex = !get("lecture-review").hidden;
-  const mapRoute = to || reviewIndex || supplementIndex ? null : id === "map" ? [slug, tab].filter(Boolean).join("/") || "index" : "top";
+  const wasProgressIndex = !get("study-progress").hidden;
+  const mapRoute = to || reviewIndex || supplementIndex || progressIndex ? null : id === "map" ? [slug, tab].filter(Boolean).join("/") || "index" : "top";
   get("review-nav-link").removeAttribute("aria-current");
   get("advanced-nav-link").removeAttribute("aria-current");
   get("map-nav-link").removeAttribute("aria-current");
+  get("progress-nav-link").removeAttribute("aria-current");
   const supplemental = supplementIndex || Boolean(path && isAtlasSupplement(path,index));
-  get(reviewing ? "review-nav-link" : supplemental ? "advanced-nav-link" : "map-nav-link").setAttribute("aria-current", "page");
-  returnButton.textContent = reviewing ? "← 講義の復習に戻る"
-    : supplemental && history.state?.mapBack === undefined ? "← 発展一覧に戻る" : "← 全体図に戻る";
+  get(progressIndex ? "progress-nav-link" : reviewing ? "review-nav-link" : supplemental ? "advanced-nav-link" : "map-nav-link").setAttribute("aria-current", "page");
+  returnButton.textContent = history.state?.compoundBack ? "← 元のページに戻る"
+    : history.state?.figureBack ? "← 補足図に戻る"
+    : history.state?.overviewBack ? "← 経路の解説に戻る"
+    : history.state?.mapBack !== undefined ? "← 全体図に戻る"
+    : reviewing ? "← 講義の復習に戻る"
+    : supplemental ? "← 発展一覧に戻る" : "← 全体図に戻る";
   if (changed || reactionChanged) {
     if (get("dialog").open) get("dialog").close();
     select(to, lecture);
@@ -11303,11 +12113,19 @@ function routeFromHash() {
       if (reactionChanged) stepOrigin = null;
     }
   }
-  get("overview").hidden = Boolean(to || reviewIndex || supplementIndex);
+  get("overview").hidden = Boolean(to || reviewIndex || supplementIndex || progressIndex);
   get("atlas-supplements").hidden = !supplementIndex;
-  if (supplementIndex) renderAtlasSupplements(slug);
+  supplementZoom?.disconnect();
+  supplementZoom = undefined;
+  if (figure) renderAtlasSupplementFigure(figure);
+  else if (supplementIndex) renderAtlasSupplements(slug);
   get("lecture-review").hidden = !reviewIndex;
   if (reviewIndex && !wasReviewIndex) get("lecture-review-title").focus();
+  get("study-progress").hidden = !progressIndex;
+  if (progressIndex && !wasProgressIndex) {
+    showStudyProgress();
+    get("study-progress-title").focus({ preventScroll: true });
+  }
   const lectureFragment = lecture ? chapterRoute : undefined;
   if (lecture && lectureFragment !== visibleLectureFragment) jumpToLectureSection(lectureFragment);
   visibleLectureFragment = lectureFragment;
