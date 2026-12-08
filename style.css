@@ -741,7 +741,7 @@ dialog::backdrop { background: #20283270; }
 .topbar, .brand, .toolbar, .map-footer, .zoom-controls { flex-wrap: wrap; }
 .site-nav { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
 .site-nav [aria-current="page"] { font-weight: 700; color: inherit; }
-.figure-viewport { position: relative; overflow: auto; touch-action: none; overscroll-behavior: contain; }
+.figure-viewport { position: relative; overflow: auto; touch-action: none; overscroll-behavior: contain; cursor: grab; }
 .figure-viewport:active { cursor: grabbing; }
 .figure-stage { position: relative; margin-inline: auto; }
 .figure-artwork { position: absolute; inset: 0 auto auto 0; transform-origin: 0 0; }

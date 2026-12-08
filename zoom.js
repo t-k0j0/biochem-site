@@ -3,6 +3,8 @@
 const FigureZoom = (() => {
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
   const maxScale = 4;
+  const platform = navigator.userAgentData?.platform || navigator.platform;
+  const wheelNeedsControl = /^Mac/i.test(platform);
 
   // Track pointers without capturing taps on the controls inside the artwork.
   function gestures(surface, { pan, zoom, shouldPan = () => true }) {
@@ -27,6 +29,10 @@ const FigureZoom = (() => {
         if (!surface.hasPointerCapture(id)) surface.setPointerCapture(id);
       }
     }
+    surface.addEventListener("dragstart", event => event.preventDefault(), listener);
+    surface.addEventListener("selectstart", (event) => {
+      if (points.size) event.preventDefault();
+    }, listener);
     surface.addEventListener("pointerdown", (event) => {
       if ((event.pointerType !== "touch" && event.button !== 0) || points.size >= 2) return;
       if (!points.size) {
@@ -71,6 +77,16 @@ const FigureZoom = (() => {
       points.clear();
       nativeGesture = undefined;
     }, listener);
+
+    surface.addEventListener("wheel", (event) => {
+      if (event.defaultPrevented || !event.cancelable || !event.deltaY) return;
+      if (wheelNeedsControl && !event.ctrlKey) return;
+      event.preventDefault();
+      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1;
+      const factor = Math.exp(clamp(-event.deltaY * unit * .003, -.35, .35));
+      const point = { x: event.clientX, y: event.clientY };
+      zoom(factor, point, point);
+    }, { ...listener, passive: false });
 
     // Safari also supplies scale changes through GestureEvent, including trackpad pinches.
     surface.addEventListener("gesturestart", (event) => {
@@ -261,12 +277,6 @@ const FigureZoom = (() => {
       },
       zoom: (factor, from, to) => change(scale * factor, from, to),
     });
-    viewport.addEventListener("wheel", (event) => {
-      if (!event.ctrlKey || !event.cancelable) return;
-      event.preventDefault();
-      change(scale * Math.exp(clamp(-event.deltaY * .004, -.4, .4)),
-        { x: event.clientX, y: event.clientY });
-    }, { passive: false });
     fit();
     return { fit, focus, scale: () => scale, disconnect() { observer.disconnect(); gesture(); } };
   }

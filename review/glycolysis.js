@@ -703,16 +703,6 @@ original.type = "button";
 original.textContent = "原寸";
 original.addEventListener("click", () => setReadingScale(100));
 zoomIn.parentElement.append(original);
-image.addEventListener('wheel',event=>{
-  if(!event.ctrlKey||!event.cancelable||!figureWidth)return;
-  const mode=event.deltaMode;
-  const delta=event.deltaY;
-  if(!delta)return;
-  event.preventDefault();
-  const pixels=delta*(mode===1?16:mode===2?viewport.clientHeight:1);
-  const increment=Math.max(-.35,Math.min(.35,-pixels*.002));
-  stepZoom(Math.exp(increment),{x:event.clientX,y:event.clientY});
-},{passive:false});
 function setReadingScale(value,fitToWidth=false){
   if(!figureWidth)return;
   const box=image.getBoundingClientRect();
