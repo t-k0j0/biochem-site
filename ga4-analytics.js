@@ -1,0 +1,60 @@
+(() => {
+  if (location.origin !== "https://t-k0j0.github.io" ||
+      !location.pathname.startsWith("/biochem-site/")) return;
+
+  const {measurementId, page} = document.currentScript.dataset;
+  const sections = new Map([
+    ["map-nav-link", "/map"],
+    ["review-nav-link", "/review"],
+    ["advanced-nav-link", "/advanced"],
+    ["progress-nav-link", "/progress"],
+  ]);
+  const siteUrl = "https://t-k0j0.github.io/biochem-site";
+  window.dataLayer ??= [];
+  function gtag() {
+    window.dataLayer.push(arguments);
+  }
+  gtag("js", new Date());
+  gtag("config", measurementId, {
+    send_page_view: false,
+    page_location: siteUrl + "/",
+    page_referrer: "",
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false,
+  });
+  const tag = document.createElement("script");
+  tag.async = true;
+  tag.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(measurementId);
+  tag.referrerPolicy = "no-referrer";
+  document.head.append(tag);
+
+  let previousSection;
+
+  function record(section) {
+    if (!section || section === previousSection) return;
+    previousSection = section;
+    gtag("event", "page_view", {
+      page_location: siteUrl + section,
+      page_referrer: "",
+    });
+  }
+
+  if (page === "index.html") {
+    const navigation = document.getElementById("map-nav-link")?.closest("nav");
+    if (!navigation) return;
+    function recordCurrentSection() {
+      const current = navigation.querySelector('a[aria-current="page"]');
+      record(sections.get(current?.id));
+    }
+    new MutationObserver(recordCurrentSection).observe(navigation, {
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["aria-current"],
+    });
+    recordCurrentSection();
+  } else if (page === "lab.html") {
+    record("/lab");
+  } else if (page === "glycolysis-review.html") {
+    record("/glycolysis-review");
+  }
+})();
