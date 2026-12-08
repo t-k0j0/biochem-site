@@ -683,7 +683,7 @@ if(returnButton){
   });
 }
 FigureZoom.gestures(image, {
-  pan: panFigure,
+  beginPan: () => FigureZoom.scrollPan(figureScroll,[document.scrollingElement]),
   zoom: stepZoom,
   beginPinch: from => {
     const box=image.getBoundingClientRect();

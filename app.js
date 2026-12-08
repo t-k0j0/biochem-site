@@ -11965,6 +11965,7 @@ function updateAtlasTiles() {
   if (!atlasViewport.clientWidth) return;
   const scale = atlasZoom.scale();
   const pinching = atlasZoom.pinching();
+  const touchTarget = atlasZoom.touchTarget();
   const world = atlasWorld.getBoundingClientRect();
   const view = atlasViewport.getBoundingClientRect();
   const detailed = scale >= .18 || Boolean(atlasWorld.dataset.pathSelection);
@@ -11995,12 +11996,12 @@ function updateAtlasTiles() {
     mountedAtlasRouting = selection;
   }
   for (const [node,item] of mountedAtlasItems) {
-    if (attached.has(node) || pinching || item.contains(document.activeElement)) continue;
+    if (attached.has(node) || pinching || item.contains(touchTarget) || item.contains(document.activeElement)) continue;
     item.remove();
     mountedAtlasItems.delete(node);
   }
   for (const [wire,link] of mountedAtlasWires) {
-    if (nearbyWires.has(wire) || pinching) continue;
+    if (nearbyWires.has(wire) || pinching || link.contains(touchTarget)) continue;
     wireSetChanged = true;
     link.remove();
     mountedAtlasWires.delete(wire);

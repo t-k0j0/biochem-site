@@ -6,13 +6,40 @@ const FigureZoom = (() => {
   const platform = navigator.userAgentData?.platform || navigator.platform;
   const wheelNeedsControl = /^Mac/i.test(platform);
 
+  function scrollPan(horizontal, vertical) {
+    let fractionX = 0;
+    let fractionY = 0;
+    return (dx, dy) => {
+      const x = fractionX - dx;
+      const y = fractionY - dy;
+      const pixelsX = Math.round(x);
+      let remainingY = Math.round(y);
+      fractionX = x - pixelsX;
+      fractionY = y - remainingY;
+      if (pixelsX) horizontal.scrollLeft += pixelsX;
+      for (const element of vertical) {
+        if (!remainingY) break;
+        const before = element.scrollTop;
+        const limit = Math.max(0, element.scrollHeight - element.clientHeight);
+        const target = clamp(before + remainingY, 0, limit);
+        if (target === before) continue;
+        element.scrollTop = target;
+        remainingY -= target - before;
+      }
+    };
+  }
+
   // Track pointers without capturing taps on the controls inside the artwork.
-  function gestures(surface, { pan, zoom, beginPinch, shouldPan = () => true, zoomWithPlainWheel = false }) {
+  function gestures(surface, { beginPan, zoom, beginPinch, zoomWithPlainWheel = false }) {
     const touches = new Map();
     let touchStart;
     let pinch;
     let pinchFrame = 0;
     let afterPinch = false;
+    let pan;
+    let panFrame = 0;
+    let panX = 0;
+    let panY = 0;
     let lastTouchEnd = -Infinity;
     let pointer;
     let nativeGesture;
@@ -21,6 +48,7 @@ const FigureZoom = (() => {
     const controller = new AbortController();
     const listener = { signal: controller.signal };
     const point = (event) => ({ x: event.clientX, y: event.clientY });
+    const touchPoint = (touch) => ({ ...point(touch), target: touch.target });
     const measure = () => {
       const [first, second] = touches.values();
       return second ? {
@@ -31,12 +59,22 @@ const FigureZoom = (() => {
     };
     function updateTouches(activeTouches) {
       for (const touch of activeTouches) {
-        if (touches.has(touch.identifier)) touches.set(touch.identifier, point(touch));
+        if (touches.has(touch.identifier)) touches.set(touch.identifier, touchPoint(touch));
       }
       return measure();
     }
     function suppressClick() {
       suppressUntil = performance.now() + 420;
+    }
+    function paintPan() {
+      panFrame = 0;
+      if (panX || panY) pan(panX, panY);
+      panX = panY = 0;
+    }
+    function finishPan() {
+      cancelAnimationFrame(panFrame);
+      paintPan();
+      pan = undefined;
     }
     function paintPinch() {
       pinchFrame = 0;
@@ -69,13 +107,17 @@ const FigureZoom = (() => {
       const dy = next.y - pointer.y;
       if (!moved && Math.hypot(dx, dy) < 6) return;
       if (!moved && event.isTrusted) surface.setPointerCapture(event.pointerId);
-      if (!nativeGesture && shouldPan(event)) pan(dx, dy, event);
+      if (!nativeGesture) {
+        pan ??= beginPan();
+        pan(dx, dy);
+      }
       moved = true;
       Object.assign(pointer, next);
     }, listener);
     function endPointer(event) {
       if (pointer?.id !== event.pointerId) return;
       pointer = undefined;
+      finishPan();
       if (moved) suppressClick();
     }
     window.addEventListener("pointerup", endPointer, listener);
@@ -92,10 +134,11 @@ const FigureZoom = (() => {
       }
       for (const touch of event.changedTouches) {
         if (touches.size === 2) break;
-        touches.set(touch.identifier, point(touch));
+        touches.set(touch.identifier, touchPoint(touch));
       }
       touchStart = updateTouches(event.touches);
       if (touches.size === 2) {
+        finishPan();
         if (!pinch && touchStart.distance) {
           pinch = { distance: touchStart.distance, view: beginPinch(touchStart) };
         }
@@ -105,7 +148,7 @@ const FigureZoom = (() => {
         suppressClick();
       }
     }, { ...listener, passive: false });
-    surface.addEventListener("touchmove", (event) => {
+    window.addEventListener("touchmove", (event) => {
       if (!touchStart) return;
       const next = updateTouches(event.touches);
       const dx = next.x - touchStart.x;
@@ -116,31 +159,43 @@ const FigureZoom = (() => {
           pinch.next = next;
           if (!pinchFrame) pinchFrame = requestAnimationFrame(paintPinch);
         }
-      } else if (!afterPinch && event.touches.length === 1) {
-        if (!moved && Math.hypot(dx, dy) < 6) return;
-        if (shouldPan(event)) pan(dx, dy, event);
+      } else if (event.touches.length === 1) {
+        const threshold = afterPinch ? 12 : moved ? 0 : 6;
+        const distance = Math.hypot(dx, dy);
+        if (distance <= threshold) {
+          if (afterPinch && event.cancelable) event.preventDefault();
+          return;
+        }
+        const ratio = (distance - threshold) / distance;
+        afterPinch = false;
+        pan ??= beginPan();
+        panX += dx * ratio;
+        panY += dy * ratio;
+        if (!panFrame) panFrame = requestAnimationFrame(paintPan);
       }
       event.preventDefault();
       moved = true;
       touchStart = next;
-    }, { ...listener, passive: false });
+    }, { ...listener, capture: true, passive: false });
     function endTouch(event) {
       let ended = false;
       for (const touch of event.changedTouches) ended = touches.delete(touch.identifier) || ended;
       if (!ended) return;
       if (afterPinch && event.cancelable) event.preventDefault();
+      finishPan();
       finishPinch();
       if (!touches.size) lastTouchEnd = performance.now();
       if (moved) suppressClick();
       touchStart = updateTouches(event.touches);
     }
-    surface.addEventListener("touchend", endTouch, { ...listener, passive: false });
-    surface.addEventListener("touchcancel", endTouch, listener);
+    window.addEventListener("touchend", endTouch, { ...listener, capture: true, passive: false });
+    window.addEventListener("touchcancel", endTouch, { ...listener, capture: true });
     window.addEventListener("blur", () => {
       if (pointer && surface.hasPointerCapture(pointer.id)) surface.releasePointerCapture(pointer.id);
       pointer = undefined;
       touches.clear();
       touchStart = undefined;
+      finishPan();
       finishPinch();
       lastTouchEnd = performance.now();
       nativeGesture = undefined;
@@ -188,9 +243,13 @@ const FigureZoom = (() => {
         event.stopImmediatePropagation();
       }
     }, { ...listener, capture: true });
-    return () => {
-      finishPinch();
-      controller.abort();
+    return {
+      touchTarget: () => touchStart?.target ?? null,
+      disconnect() {
+        finishPan();
+        finishPinch();
+        controller.abort();
+      },
     };
   }
 
@@ -271,19 +330,16 @@ const FigureZoom = (() => {
     observer.observe(artwork);
     const gesture = gestures(viewport, {
       zoomWithPlainWheel: isAtlas && !wheelNeedsControl,
-      pan: (dx, dy, event) => {
-        if (pageScroll) {
-          const top = viewport.scrollTop;
-          viewport.scrollBy(-dx, reactionScroll ? -dy : 0);
-          pageScroll.scrollBy(0, top - viewport.scrollTop - dy);
-          return;
+      beginPan: () => {
+        if (isAtlas) return scrollPan(viewport, [viewport]);
+        const scrollers = pageScroll && !reactionScroll ? [] : [viewport];
+        for (let parent = viewport.parentElement; parent; parent = parent.parentElement) {
+          const overflow = getComputedStyle(parent).overflowY;
+          if (parent === document.scrollingElement || /^(auto|scroll|overlay)$/.test(overflow)) {
+            scrollers.push(parent);
+          }
         }
-        if (reactionScroll && event.type === "touchmove" && Math.abs(dy) > Math.abs(dx) &&
-          viewport.scrollHeight <= viewport.clientHeight + 1) {
-          reactionScroll.scrollBy(0, -dy);
-          return;
-        }
-        viewport.scrollBy(-dx, -dy);
+        return scrollPan(viewport, scrollers);
       },
       zoom: (factor, from, to) => change(scale * factor, artworkPoint(from), to),
       beginPinch: (from) => {
@@ -346,8 +402,9 @@ const FigureZoom = (() => {
       focus,
       scale: () => pinchScale ?? scale,
       pinching: () => pinchScale !== undefined,
-      disconnect() { observer.disconnect(); gesture(); },
+      touchTarget: gesture.touchTarget,
+      disconnect() { observer.disconnect(); gesture.disconnect(); },
     };
   }
-  return { attach, gestures };
+  return { attach, gestures, scrollPan };
 })();
