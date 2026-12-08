@@ -11960,17 +11960,19 @@ function updateAtlasCrossings() {
 }
 
 let mountedAtlasRouting;
+let atlasCrossingsPending = false;
 function updateAtlasTiles() {
   if (!atlasViewport.clientWidth) return;
   const scale = atlasZoom.scale();
+  const pinching = atlasZoom.pinching();
   const world = atlasWorld.getBoundingClientRect();
   const view = atlasViewport.getBoundingClientRect();
   const detailed = scale >= .18 || Boolean(atlasWorld.dataset.pathSelection);
-  atlasWorld.classList.toggle("atlas-close-view", detailed);
+  if (!pinching) atlasWorld.classList.toggle("atlas-close-view", detailed);
   const attached = new Map();
   const nearbyWires = new Set();
   const selection = atlasWorld.dataset.pathSelection;
-  if (detailed) {
+  if (detailed && atlasWorld.classList.contains("atlas-close-view")) {
     const beginX = Math.floor(((view.left-world.left)/scale-240)/tileSize);
     const endX = Math.floor(((view.right-world.left)/scale+240)/tileSize);
     const beginY = Math.floor(((view.top-world.top)/scale-240)/tileSize);
@@ -11993,12 +11995,12 @@ function updateAtlasTiles() {
     mountedAtlasRouting = selection;
   }
   for (const [node,item] of mountedAtlasItems) {
-    if (attached.has(node) || item.contains(document.activeElement)) continue;
+    if (attached.has(node) || pinching || item.contains(document.activeElement)) continue;
     item.remove();
     mountedAtlasItems.delete(node);
   }
   for (const [wire,link] of mountedAtlasWires) {
-    if (nearbyWires.has(wire)) continue;
+    if (nearbyWires.has(wire) || pinching) continue;
     wireSetChanged = true;
     link.remove();
     mountedAtlasWires.delete(wire);
@@ -12012,7 +12014,11 @@ function updateAtlasTiles() {
     mountedAtlasWires.set(wire,artwork);
     atlasWireLayer.append(artwork);
   }
-  if (wireSetChanged) updateAtlasCrossings();
+  atlasCrossingsPending ||= wireSetChanged;
+  if (atlasCrossingsPending && !pinching) {
+    updateAtlasCrossings();
+    atlasCrossingsPending = false;
+  }
   for (const [node,draw] of attached) {
     if (mountedAtlasItems.has(node)) continue;
     const item = draw(node);
@@ -12088,6 +12094,7 @@ function clearAtlasPreview() {
 }
 
 atlasViewport.addEventListener("scroll", updateAtlasContext, { passive: true });
+atlasViewport.addEventListener("figurezoom", updateAtlasContext);
 for (const type of ["pointerover", "pointermove"]) {
   atlasViewport.addEventListener(type, (event) => {
     if (event.pointerType === "touch" || event.buttons) return;

@@ -11,6 +11,9 @@ const FigureZoom = (() => {
     const touches = new Map();
     let touchStart;
     let pinch;
+    let pinchFrame = 0;
+    let afterPinch = false;
+    let lastTouchEnd = -Infinity;
     let pointer;
     let nativeGesture;
     let moved = false;
@@ -34,6 +37,20 @@ const FigureZoom = (() => {
     }
     function suppressClick() {
       suppressUntil = performance.now() + 420;
+    }
+    function paintPinch() {
+      pinchFrame = 0;
+      if (!pinch?.next) return;
+      const next = pinch.next;
+      pinch.next = undefined;
+      pinch.view.update(next.distance / pinch.distance, next);
+    }
+    function finishPinch() {
+      if (!pinch) return;
+      cancelAnimationFrame(pinchFrame);
+      paintPinch();
+      pinch.view.finish();
+      pinch = undefined;
     }
     surface.addEventListener("dragstart", event => event.preventDefault(), listener);
     surface.addEventListener("selectstart", (event) => {
@@ -70,6 +87,7 @@ const FigureZoom = (() => {
       if (!touches.size) {
         nativeGesture = undefined;
         moved = false;
+        afterPinch = false;
         suppressUntil = 0;
       }
       for (const touch of event.changedTouches) {
@@ -79,8 +97,9 @@ const FigureZoom = (() => {
       touchStart = updateTouches(event.touches);
       if (touches.size === 2) {
         if (!pinch && touchStart.distance) {
-          pinch = { distance: touchStart.distance, update: beginPinch(touchStart) };
+          pinch = { distance: touchStart.distance, view: beginPinch(touchStart) };
         }
+        afterPinch = true;
         moved = true;
         event.preventDefault();
         suppressClick();
@@ -92,9 +111,12 @@ const FigureZoom = (() => {
       const dx = next.x - touchStart.x;
       const dy = next.y - touchStart.y;
       if (touches.size === 2) {
-        if (!pinch && next.distance) pinch = { distance: next.distance, update: beginPinch(next) };
-        if (pinch && next.distance) pinch.update(next.distance / pinch.distance, next);
-      } else {
+        if (!pinch && next.distance) pinch = { distance: next.distance, view: beginPinch(next) };
+        if (pinch && next.distance) {
+          pinch.next = next;
+          if (!pinchFrame) pinchFrame = requestAnimationFrame(paintPinch);
+        }
+      } else if (!afterPinch && event.touches.length === 1) {
         if (!moved && Math.hypot(dx, dy) < 6) return;
         if (shouldPan(event)) pan(dx, dy, event);
       }
@@ -106,18 +128,21 @@ const FigureZoom = (() => {
       let ended = false;
       for (const touch of event.changedTouches) ended = touches.delete(touch.identifier) || ended;
       if (!ended) return;
-      pinch = undefined;
+      if (afterPinch && event.cancelable) event.preventDefault();
+      finishPinch();
+      if (!touches.size) lastTouchEnd = performance.now();
       if (moved) suppressClick();
       touchStart = updateTouches(event.touches);
     }
-    surface.addEventListener("touchend", endTouch, listener);
+    surface.addEventListener("touchend", endTouch, { ...listener, passive: false });
     surface.addEventListener("touchcancel", endTouch, listener);
     window.addEventListener("blur", () => {
       if (pointer && surface.hasPointerCapture(pointer.id)) surface.releasePointerCapture(pointer.id);
       pointer = undefined;
       touches.clear();
       touchStart = undefined;
-      pinch = undefined;
+      finishPinch();
+      lastTouchEnd = performance.now();
       nativeGesture = undefined;
     }, listener);
 
@@ -135,7 +160,7 @@ const FigureZoom = (() => {
     surface.addEventListener("gesturestart", (event) => {
       if (event.defaultPrevented) return;
       event.preventDefault();
-      if (touches.size) return;
+      if (touches.size || performance.now() - lastTouchEnd < 420) return;
       const { left, top, width, height } = surface.getBoundingClientRect();
       nativeGesture = {
         x: event.clientX ?? left + width / 2,
@@ -163,7 +188,10 @@ const FigureZoom = (() => {
         event.stopImmediatePropagation();
       }
     }, { ...listener, capture: true });
-    return () => controller.abort();
+    return () => {
+      finishPinch();
+      controller.abort();
+    };
   }
 
   function attach(viewport, stage, artwork, { width, height, continuous = false, isAtlas = false }) {
@@ -172,9 +200,11 @@ const FigureZoom = (() => {
     let previousWidth = 0;
     let previousHeight = 0;
     let previousArtworkHeight = 0;
+    let pinchScale;
     const reactionScroll = viewport.closest(".advanced-content, .course-mechanism")
       ?.closest(".reaction-content, .lecture-chapter-scroll");
     const pageScroll = continuous ? reactionScroll || viewport.closest(".lecture-chapter-scroll, #detail") : null;
+    const outerScroll = pageScroll || reactionScroll;
     const fitScale = () => Math.min(viewport.clientWidth / width, 1);
     function resize(value) {
       scale = value;
@@ -200,7 +230,6 @@ const FigureZoom = (() => {
       const dy = rect.top + y * scale - to.y;
       viewport.scrollTo(viewport.scrollLeft + rect.left + x * scale - to.x,
         viewport.scrollTop + (pageScroll && !reactionScroll ? 0 : dy));
-      const outerScroll = pageScroll || reactionScroll;
       if (outerScroll) {
         const remaining = artwork.getBoundingClientRect().top + y * scale - to.y;
         if (Math.abs(remaining) > 1) outerScroll.scrollBy(0, remaining);
@@ -223,7 +252,7 @@ const FigureZoom = (() => {
       viewport.scrollTo(left * scale, top * scale);
     }
     const observer = new ResizeObserver(() => {
-      if (!viewport.clientWidth) return;
+      if (!viewport.clientWidth || pinchScale !== undefined) return;
       if (viewport.clientWidth === previousWidth && viewport.clientHeight === previousHeight &&
         height() === previousArtworkHeight) return;
       if (fitted) resize(fitScale());
@@ -258,14 +287,67 @@ const FigureZoom = (() => {
       },
       zoom: (factor, from, to) => change(scale * factor, artworkPoint(from), to),
       beginPinch: (from) => {
-        // Keep the same point of the artwork even if the browser adjusts scroll mid-gesture.
         const anchor = artworkPoint(from);
         const initialScale = scale;
-        return (factor, to) => change(initialScale * factor, anchor, to);
+        const origin = artwork.getBoundingClientRect();
+        const viewWidth = viewport.clientWidth;
+        const viewHeight = viewport.clientHeight;
+        const contentLeft = viewport.getBoundingClientRect().left + viewport.clientLeft;
+        const originalOuterTop = outerScroll?.scrollTop ?? 0;
+        const contentTop = origin.top + viewport.scrollTop + originalOuterTop;
+        const minScale = fitScale();
+        const artworkHeight = height();
+        const verticalOnPage = pageScroll && !reactionScroll;
+        const visibleOuterHeight = outerScroll?.clientHeight ?? 0;
+        const outerContentHeight = outerScroll?.scrollHeight ?? 0;
+        let scrollTarget;
+        pinchScale = initialScale;
+        return {
+          update(factor, to) {
+            const value = clamp(initialScale * factor, minScale, maxScale);
+            const artworkWidth = Math.ceil(width * value);
+            const stageHeight = Math.ceil(artworkHeight * value);
+            const rightLimit = contentLeft + Math.max(0, viewWidth - artworkWidth) / 2;
+            const leftLimit = rightLimit - Math.max(0, artworkWidth - viewWidth);
+            const innerRoom = verticalOnPage ? 0 : Math.max(0, stageHeight - viewHeight);
+            const outerGrowth = verticalOnPage ? stageHeight - viewHeight : 0;
+            const outerRoom = Math.max(0, outerContentHeight + outerGrowth - visibleOuterHeight);
+            const left = clamp(to.x - anchor.x * value, leftLimit, rightLimit);
+            const top = clamp(to.y - anchor.y * value, contentTop - innerRoom - outerRoom, contentTop);
+            const combinedTop = contentTop - top;
+            const outerTop = clamp(originalOuterTop, Math.max(0, combinedTop - innerRoom),
+              Math.min(combinedTop, outerRoom));
+            scrollTarget = { left: rightLimit - left, innerTop: combinedTop - outerTop, outerTop };
+            pinchScale = value;
+            // Keep the layout and scroll offsets stable while the two fingers move.
+            artwork.style.transform =
+              `translate(${left - origin.left}px, ${top - origin.top}px) scale(${value})`;
+            viewport.dispatchEvent(new Event("figurezoom"));
+          },
+          finish() {
+            const value = pinchScale;
+            pinchScale = undefined;
+            if (scrollTarget) {
+              fitted = false;
+              resize(value);
+              viewport.scrollTo(scrollTarget.left, scrollTarget.innerTop);
+              if (outerScroll) outerScroll.scrollTop = scrollTarget.outerTop;
+              previousWidth = viewport.clientWidth;
+              previousHeight = viewport.clientHeight;
+            }
+            viewport.dispatchEvent(new Event("figurezoom"));
+          },
+        };
       },
     });
     fit();
-    return { fit, focus, scale: () => scale, disconnect() { observer.disconnect(); gesture(); } };
+    return {
+      fit,
+      focus,
+      scale: () => pinchScale ?? scale,
+      pinching: () => pinchScale !== undefined,
+      disconnect() { observer.disconnect(); gesture(); },
+    };
   }
   return { attach, gestures };
 })();

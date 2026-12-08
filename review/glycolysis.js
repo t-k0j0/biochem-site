@@ -92,10 +92,13 @@ function panFigure(dx,dy){
   figureScroll.scrollLeft-=dx;
   window.scrollBy(0,-dy);
 }
-function stepZoom(factor,anchor,destination,initialScale=scale){
+function clampZoom(value,initialScale){
   const fit=fitScale();
-  const next=Math.max(Math.min(10,fit,initialScale),Math.min(Math.max(250,fit,initialScale),initialScale*factor));
-  if(next===scale&&anchor.fractionX===undefined){
+  return Math.max(Math.min(10,fit,initialScale),Math.min(Math.max(250,fit,initialScale),value));
+}
+function stepZoom(factor,anchor,destination){
+  const next=clampZoom(scale*factor,scale);
+  if(next===scale){
     panFigure(destination.x-anchor.x,destination.y-anchor.y);
     return;
   }
@@ -686,7 +689,36 @@ FigureZoom.gestures(image, {
     const box=image.getBoundingClientRect();
     const anchor={...from,fractionX:(from.x-box.left)/box.width,fractionY:(from.y-box.top)/box.height};
     const initialScale=scale;
-    return (factor,to)=>stepZoom(factor,anchor,to,initialScale);
+    const baseLeft=box.left+figureScroll.scrollLeft;
+    const baseTop=box.top+window.scrollY;
+    const scrollWidth=figureScroll.clientWidth;
+    const documentHeight=viewport.scrollHeight;
+    const visibleHeight=viewport.clientHeight;
+    let value,scrollTarget;
+    return {
+      update(factor,to){
+        value=clampZoom(initialScale*factor,initialScale);
+        const ratio=value/initialScale;
+        const x=anchor.fractionX*box.width*ratio;
+        const y=anchor.fractionY*box.height*ratio;
+        const rightward=Math.max(0,box.width*ratio-scrollWidth);
+        const downward=Math.max(0,documentHeight+box.height*(ratio-1)-visibleHeight);
+        const left=Math.max(baseLeft-rightward,Math.min(baseLeft,to.x-x));
+        const top=Math.max(baseTop-downward,Math.min(baseTop,to.y-y));
+        scrollTarget={left:baseLeft-left,top:baseTop-top};
+        image.style.transform=`translate(${left-box.left}px, ${top-box.top}px) scale(${ratio})`;
+      },
+      finish(){
+        if(!scrollTarget)return;
+        image.style.transform='';
+        fitted=false;
+        setScale(value,false);
+        reserveJumpSpace(scrollTarget.top);
+        scrollToFigure(scrollTarget.left,scrollTarget.top);
+        updateSectionActions();
+        rememberHistoryView();
+      },
+    };
   },
 });
 window.addEventListener('resize',()=>{
