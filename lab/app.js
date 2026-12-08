@@ -1542,6 +1542,19 @@ Promise.all([
     const byId = new Map(methods.map(method => [method.id, method]));
     const initialMethod = location.hash.slice(1);
     const url = new URL(location.href);
+    try {
+      const key = "biochem:progress-lab-link";
+      const entry = JSON.parse(sessionStorage.getItem(key));
+      sessionStorage.removeItem(key);
+      if (entry?.from === document.referrer && entry.to === url.href && history.length > 1) {
+        history.replaceState({ ...history.state, studyProgressBack: true }, "");
+      }
+    } catch {}
+    const pageReturn = node("div", "", "page-return");
+    const backButton = node("button", "← 学習の進捗に戻る");
+    backButton.type = "button";
+    backButton.addEventListener("click", () => history.back());
+    pageReturn.append(backButton);
     const referenceView = byId.has(initialMethod) ? labMethodScope(initialMethod) === "reference"
       : url.searchParams.get("view") === "reference";
     if (byId.has(initialMethod) && referenceView !== (url.searchParams.get("view") === "reference")) {
@@ -1584,7 +1597,9 @@ Promise.all([
         else link.removeAttribute("aria-current");
       }
       const target = document.getElementById(id);
+      pageReturn.remove();
       if (target?.classList.contains("lab-method")) {
+        if (history.state?.studyProgressBack) target.prepend(pageReturn);
         const note = target.closest(".lab-method-note");
         if (note) note.open = true;
         target.scrollIntoView();
