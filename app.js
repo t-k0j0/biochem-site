@@ -252,9 +252,15 @@ const stepZooms = [];
 let stepOrigin;
 let currentReaction = "";
 let importanceData = {};
+const { setStudyStars, setupPriorityFilters, copyPriorityGuide, showCoreCoverage } = window.studySearch;
+setupPriorityFilters();
+copyPriorityGuide(get("atlas-guide").querySelector("[data-study-guide-content]"));
 fetch("importance.json?v=2026-exam-focus-supplement-priority-amine-priority").then((response) => response.ok ? response.json() : {})
   .then(({ items, coreCoverage }) => {
     importanceData = items || {};
+    for (const item of document.querySelectorAll("[data-study-detail]")) {
+      updateStudyDetailStars(item);
+    }
     const badge = get("detail").querySelector(".path-heading .importance");
     if (badge) badge.replaceWith(importanceBadge(selected));
     if (importanceData[selected]?.examAuditComplete) get("detail").querySelector(".exam-evidence")?.remove();
@@ -268,6 +274,17 @@ fetch("importance.json?v=2026-exam-focus-supplement-priority-amine-priority").th
     if (reactionBadge) fillPathPriority(reactionBadge, reactionBadge.dataset.pathPriority);
     window.studySearch.updateRelatedPriorities(document, importanceData);
   }).catch(() => {});
+
+function updateStudyDetailStars(item) {
+  const { studyDetail, studyDetailFallback } = item.dataset;
+  setStudyStars(item, atlasItemStars(studyDetail) ?? Number(studyDetailFallback));
+}
+
+function markStudyDetail(item, id, fallback) {
+  item.dataset.studyDetail = id;
+  if (fallback) item.dataset.studyDetailFallback = fallback;
+  updateStudyDetailStars(item);
+}
 
 function importanceBadge(id, caption = "学習優先度") {
   const value = importanceData[id];
@@ -926,7 +943,9 @@ function drawAtlasLeader(layer,boxes,arrow,occupied,frames,branches) {
   }
   if (!best) return;
   const {x,y,point} = best;
-  layer.append(svgElement("path",{d:`M${x},${y} L${point.x},${point.y}`,class:"atlas-label-leader"}));
+  const leader = svgElement("path",{d:`M${x},${y} L${point.x},${point.y}`,class:"atlas-label-leader"});
+  markAtlasStudyItem(leader, ...arrow.dataset.atlasStudyPaths.split(" "));
+  layer.append(leader);
 }
 
 function drawAtlasOverviewDiagrams(svg) {
@@ -1008,6 +1027,11 @@ function drawAtlasOverviewDiagrams(svg) {
       panel.append(compound);
     }
     if (continuation) panel.append(reactionLink("map/"+continuation,"糖新生の続き →",position(compounds.length-1)-112,y+91));
+    for (const item of panel.children) {
+      if (!item.querySelector("[data-heading-priority], [data-related-priority]")) {
+        markAtlasStudyItem(item, priorityPath);
+      }
+    }
     fed.append(panel);
     fedTop += panelHeight+fedLayout.gap;
   }
@@ -1383,6 +1407,7 @@ function drawMap() {
     if (step == null && !options?.transport) caption.classList.add("atlas-pathway-label");
     button.append(caption);
     button.dataset.pathway = id;
+    markAtlasStudyItem(button, id);
     if (options?.main) button.dataset.studyMain = "major";
     const route = atlasRoute(id, step);
     button.dataset.atlasRoute = route;
@@ -1404,6 +1429,7 @@ function drawMap() {
   for (const [from,to,id,step,d,,,label,reversible,options] of atlasMapEdges) {
     const line = svgElement("path", {d,class:"atlas-core-arrow",
       "data-chemical-route":atlasRoute(id,step),"data-from":from,"data-to":to});
+    markAtlasStudyItem(line, id);
     if (options?.summary) line.classList.add("atlas-summary-arrow");
     if (options?.main) line.dataset.studyMain = "major";
     if (options?.end !== false) line.setAttribute("marker-end","url(#atlas-network-arrow)");
@@ -1441,8 +1467,14 @@ function drawMap() {
   activation.textContent = activationLabel;
   svg.append(activation);
   for (const [key, id, label, x, y] of atlasMapNodes) {
+    const framePaths = atlasCoreFrames.filter(([, left, top, right, bottom]) =>
+      x >= left && x <= right && y >= top && y <= bottom).map(([path]) => path);
+    const connectedPaths = atlasCoreCompoundPaths.get(key) ?? [];
+    const owners = atlasHighlightedCompounds.has(atlasCompoundId(id)) || !framePaths.length
+      ? [...framePaths, ...connectedPaths] : framePaths;
     if (id == null) {
       const caption = svgElement("text",{x,y:y-3,"text-anchor":"middle",class:"atlas-carrier-name","data-compound":key});
+      markAtlasStudyItem(caption, ...owners);
       caption.textContent = label;
       svg.append(caption);
       continue;
@@ -1451,6 +1483,7 @@ function drawMap() {
     const occurrence = atlasOccurrencesByCompound.get(compound)?.find(node => node.key === key);
     const node = svgElement("g", {"data-compound":key, "data-compound-id":compound,
       "data-atlas-occurrence":occurrence?.occurrence,class:"atlas-node"});
+    markAtlasStudyItem(node, ...owners);
     const artwork = atlasCompoundMarkup({id:compound,label,x,y,core:true,highlighted:atlasHighlightedCompounds.has(compound),
       inlineStructure:x>=atlasLipidPanels[0][2],
       ring:Object.values(atlasRings).some(({nodes}) => nodes.includes(key))});
@@ -1468,13 +1501,17 @@ function drawMap() {
   ]) {
     const [x,y] = atlasRings[ringId].center;
     const text = svgElement("text",{x,y:y-39,"text-anchor":"middle",class:"atlas-shuttle-compartment"});
+    markAtlasStudyItem(text, "shuttles");
     text.textContent = membrane;
     svg.append(text);
   }
   drawAtlasOverviewDiagrams(svg);
-  svg.append(atlasCitrateBalance());
+  const balance = atlasCitrateBalance();
+  markAtlasStudyItem(balance, "tca");
+  svg.append(balance);
   for (const [x,y,label,source] of atlasUreaNitrogen.sources) {
     const marker = svgElement("text",{x,y,class:"atlas-urea-nitrogen","data-topic":"urea"});
+    markAtlasStudyItem(marker, "urea");
     marker.textContent = label;
     const origin = svgElement("tspan",{x,dy:20});
     origin.textContent = source;
@@ -1604,6 +1641,7 @@ function drawMap() {
         (id === "neo" && options?.main) || Boolean(ring) || options?.principalPartners;
       const group = svgElement("g",{class:"atlas-core-fork","data-fork-path":id,
         "data-atlas-route":route,"data-principal-fork":direct ? "true" : "false"});
+      markAtlasStudyItem(group, id);
       appendAtlasPartners(group,inputs,products,[at.x,at.y],tangent,normal,{...options,route});
       forks.append(group);
     }
@@ -2159,6 +2197,8 @@ function select(id, lecture = false) {
     });
     header.append(stages);
   }
+  markStudyDetail(header.querySelector("h2"), id);
+  markStudyDetail(scroll, id);
   panel.replaceChildren(header, scroll);
   panelZoom = diagram.attach();
 }
@@ -2268,6 +2308,8 @@ function renderLectureChapter(path, panel) {
   updateProgress();
   if (path.refs.length) scroll.append(annotationDisclosure(
     element("h3", "参照スライド"), references(path)));
+  markStudyDetail(header.querySelector("h2"), path.id);
+  markStudyDetail(scroll, path.id);
   panel.replaceChildren(header, scroll);
 }
 
@@ -6564,7 +6606,7 @@ function renderReaction(path, index, advanced, ...items) {
   if (supplemental) link(nav, "発展一覧", "advanced/" + path.id);
   header.append(title, nav);
   if (supplemental || advanced) {
-    const label = element("span", "発展資料の優先度 ", "reaction-study-priority");
+    const label = element("span", "発展資料の学習優先度 ", "reaction-study-priority");
     label.append(lecturePriority(advanced ? 1 : supplementStars(path, index)));
     header.append(label);
   } else {
@@ -6585,6 +6627,14 @@ function renderReaction(path, index, advanced, ...items) {
     if (supplementalPathIds.has(path.id)) scroll.append(element("p", supplementalPathNotice, "path-scope"));
   }
   scroll.append(...items);
+  if (advanced) {
+    setStudyStars(title, 1);
+    setStudyStars(scroll, 1);
+  } else {
+    const studyId = supplemental ? stageRoute(path, index) : path.id;
+    markStudyDetail(title, studyId, supplemental ? 1 : undefined);
+    markStudyDetail(scroll, studyId, supplemental ? 1 : undefined);
+  }
   frame.replaceChildren(header, scroll);
   frame.hidden = false;
   title.focus({ preventScroll: true });
@@ -9051,17 +9101,37 @@ function atlasLink(label, fragment) {
   return link;
 }
 
+function atlasItemStars(id) {
+  return importanceData[id]?.studyStars ?? lectureChapters.get(id)?.[1];
+}
+
+function markAtlasStudyItem(item, ...paths) {
+  item.dataset.atlasStudyPaths = [...new Set(paths)].join(" ");
+  setStudyStars(item, ...paths.map(atlasItemStars));
+}
+
 function showAtlasImportance() {
   const list = get("atlas-priority-list");
+  const headingItems = new Map();
   for (const badge of document.querySelectorAll("[data-related-priority], [data-heading-priority]")) {
     const id = badge.dataset.headingPriority || badge.dataset.relatedPriority;
-    const rating = importanceData[id];
-    const stars = rating?.studyStars ?? lectureChapters.get(id)?.[1];
+    const stars = atlasItemStars(id);
     if (stars == null) continue;
     badge.textContent = "★" + stars;
     const description = (lectureChapters.has(id) ? "講義" : "経路") + "の学習優先度 " + stars + "つ星";
     if (badge instanceof HTMLElement) badge.title = description;
     badge.setAttribute("aria-label",description);
+    const item = badge.closest("li, a, .atlas-related-item") ?? badge.parentElement;
+    if (!headingItems.has(item)) headingItems.set(item, []);
+    headingItems.get(item).push(stars);
+  }
+  for (const [item, stars] of headingItems) setStudyStars(item, ...stars);
+  for (const item of get("diagram").querySelectorAll("[data-atlas-study-paths]")) {
+    setStudyStars(item, ...item.dataset.atlasStudyPaths.split(" ").map(atlasItemStars));
+  }
+  for (const frame of get("diagram").querySelectorAll("[data-topic-frame]")) {
+    const id = frame.dataset.topicFrame;
+    setStudyStars(frame, atlasItemStars(id), id === "gly" ? atlasItemStars("neo") : undefined);
   }
   const paths = Object.entries(importanceData)
     .filter(([id]) => atlasExamSteps.has(id) || additionalStudySteps.has(id))
@@ -9071,6 +9141,7 @@ function showAtlasImportance() {
     const path = byId.get(id);
     const label = "★" + stars;
     const row = element("li");
+    setStudyStars(row, stars);
     const link = atlasLink(path.title, id);
     link.addEventListener("click", () => { get("atlas-priority").open = false; });
     row.append(element("span", label, "atlas-star"), link);
@@ -9080,13 +9151,7 @@ function showAtlasImportance() {
 }
 
 async function showCoreStudy({ main, retake }) {
-  const summary = get("core-study-coverage");
-  const range = exams => {
-    const percentages = exams.map(({ covered, total }) => covered * 100 / total);
-    return `${Math.min(...percentages).toFixed(1)}〜${Math.max(...percentages).toFixed(1)}%`;
-  };
-  summary.textContent = `過去問を根拠とする★5の解答欄カバー率は、本試験5回で各年${range(main)}、確認済みの再試験4回で${range(retake)}。`;
-  summary.hidden = false;
+  showCoreCoverage({ main, retake });
   const methods = new Map((await loadMethodSearchIndex()).map(method => [method.id, method.title]));
   const entries = Object.entries(importanceData)
     .filter(([, rating]) => rating.studyStars === 5)
@@ -9701,6 +9766,22 @@ function atlasNetwork({refine=true,repeatCompounds=true}={}) {
 }
 
 const atlasGraph = atlasNetwork();
+const atlasCoreCompoundPaths = new Map();
+for (const [from, to, path] of atlasMapEdges) {
+  for (const key of [from, to]) {
+    if (!atlasCoreCompoundPaths.has(key)) atlasCoreCompoundPaths.set(key, new Set());
+    atlasCoreCompoundPaths.get(key).add(path);
+  }
+}
+const atlasNetworkCompoundPaths = new Map();
+for (const [path, reactions] of atlasGraph.pathPoints) {
+  for (const { from, to } of reactions) {
+    for (const compound of [...from, ...to]) {
+      if (!atlasNetworkCompoundPaths.has(compound)) atlasNetworkCompoundPaths.set(compound, new Set());
+      atlasNetworkCompoundPaths.get(compound).add(path);
+    }
+  }
+}
 const atlasOccurrences = [];
 const atlasOccurrencesByCompound = new Map();
 function registerAtlasOccurrence(node) {
@@ -9808,6 +9889,7 @@ function atlasPathSelection(pathId) {
 
 function drawNetworkCompound(node) {
   const link = atlasCompoundMarkup({...node,highlighted:atlasHighlightedCompounds.has(node.id)});
+  markAtlasStudyItem(link, ...(atlasNetworkCompoundPaths.get(node) ?? []));
   link.dataset.compoundId = node.id;
   link.dataset.atlasOccurrence = node.occurrence;
   return link;
@@ -9843,6 +9925,7 @@ function drawNetworkReaction(reaction) {
   const vertical = direction[0] === 0;
   const labelOffset = direction[1] * 24;
   const group = svgElement("g",{class:"atlas-reaction-artwork"});
+  markAtlasStudyItem(group, ...reaction.routes.map(route => route.split("/")[0]));
   const link = svgElement("a", {href:"#"+reaction.route, class:"atlas-graph-reaction",
     "data-atlas-route":reaction.route, "data-paths": reaction.routes.join(" "),
     "data-field":reaction.group, "aria-label":reaction.label});
@@ -10179,6 +10262,7 @@ function drawAtlasWire(wire,geometry) {
   const {route,routes,reversible} = wire.reaction;
   const group = svgElement("g",{class:"atlas-graph-wire","data-paths":routes.join(" "),
     "data-chemical-route":route,"aria-hidden":"true"});
+  markAtlasStudyItem(group, ...routes.map(route => route.split("/")[0]));
   const pathFor = leg => geometry?.get(leg) || atlasWirePath(leg);
   atlasReactionStrokes(wire,pathFor,(d,from,to,branch) => {
     const arrow = {d, class:"atlas-wire-stroke"};
@@ -10605,6 +10689,9 @@ function drawAtlasCrossingBridges({path,offset,length,points,d,straight,bridges}
   }
   defs.append(mask);
   path.setAttribute("mask","url(#"+id+")");
+  if (path.dataset.atlasStudyPaths) {
+    markAtlasStudyItem(arcs, ...path.dataset.atlasStudyPaths.split(" "));
+  }
   path.after(arcs);
   atlasBridgeCleanup.push(() => { path.removeAttribute("mask"); arcs.remove(); });
 }
@@ -11010,6 +11097,7 @@ function lectureReviewGroup(title, chapters) {
     link.href = "#" + route;
     link.append(element("span", chapter), lecturePriority(stars));
     const item = element("li");
+    setStudyStars(item, stars);
     item.append(link);
     list.append(item);
   }
@@ -11040,11 +11128,13 @@ function renderAtlasSupplements(pathId, focusHeading = true) {
   const path = byId.get(pathId);
   const supplementTitle = entry => isAtlasSupplement(entry, -1) ? entry.title : entry.title + "の補足";
   heading.textContent = path ? "発展 · " + supplementTitle(path) : "発展";
+  setStudyStars(heading, path ? supplementStars(path) : undefined);
   const link = (label, route, stars) => {
     const item = element("a");
     item.href = "#"+route;
     item.append(element("span", label));
     if (stars) item.append(lecturePriority(stars));
+    setStudyStars(item, stars);
     return item;
   };
   const list = element("ul", "", "lecture-topic-list");

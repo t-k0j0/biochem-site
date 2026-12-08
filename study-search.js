@@ -209,9 +209,141 @@
     const query = labMethodScope(id) === "reference" ? "?view=reference" : "";
     return `lab.html${query}#${id}`;
   }
+  function setStudyStars(item, ...ratings) {
+    const stars = [...new Set(ratings.filter(value => [1, 2, 3, 4, 5].includes(value)))];
+    if (!stars.length) {
+      delete item.dataset.studyStars;
+      item.style.removeProperty("--study-item-opacity");
+      return;
+    }
+    item.dataset.studyStars = stars.join(" ");
+    const opacities = stars.map(value => `var(--study-star-${value}-opacity)`);
+    item.style.setProperty("--study-item-opacity",
+      stars.length === 1 ? opacities[0] : `max(${opacities.join(", ")})`);
+  }
+
+  function copyPriorityGuide(source) {
+    for (const guide of document.querySelectorAll("[data-priority-guide-copy]")) {
+      guide.querySelector("div")?.remove();
+      const panel = source.cloneNode(true);
+      panel.classList.add("study-popover");
+      guide.append(panel);
+    }
+  }
+
+  function showCoreCoverage({ main, retake }) {
+    const range = exams => {
+      const percentages = exams.map(({ covered, total }) => covered * 100 / total);
+      return `${Math.min(...percentages).toFixed(1)}〜${Math.max(...percentages).toFixed(1)}%`;
+    };
+    const text = `過去問を根拠とする★5の解答欄カバー率は、本試験5回で各年${range(main)}、確認済みの再試験4回で${range(retake)}。`;
+    for (const summary of document.querySelectorAll("[data-core-study-coverage]")) {
+      summary.textContent = text;
+      summary.hidden = false;
+    }
+  }
+
+  function setupPriorityFilters() {
+    const levels = ["5", "4", "3", "2", "1"];
+    const storageKey = "biochem-study-priority-selection-v2";
+    let saved = "";
+    try { saved = sessionStorage.getItem(storageKey) || ""; } catch {}
+    const savedLevels = levels.filter(level => saved.split(" ").includes(level));
+    const selected = new Set(saved === "none" || savedLevels.length ? savedLevels : levels);
+    const filters = [...document.querySelectorAll("[data-priority-filter]")].map(filter => {
+      const choices = document.createElement("fieldset");
+      const legend = document.createElement("legend");
+      legend.textContent = "表示設定";
+      const options = document.createElement("div");
+      options.className = "study-priority-options";
+      choices.append(legend, options);
+      const inputs = levels.map(level => {
+        const label = document.createElement("label");
+        const input = document.createElement("input");
+        input.type = "checkbox";
+        input.value = level;
+        const stars = document.createElement("span");
+        stars.textContent = "★" + level;
+        label.append(input, stars);
+        options.append(label);
+        input.addEventListener("change", () => {
+          if (input.checked) selected.add(level);
+          else selected.delete(level);
+          apply();
+          try {
+            if (selected.size === levels.length) sessionStorage.removeItem(storageKey);
+            else sessionStorage.setItem(storageKey, levels.filter(level => selected.has(level)).join(" ") || "none");
+          } catch {}
+        });
+        return input;
+      });
+      const summary = document.createElement("summary");
+      const svgNamespace = "http://www.w3.org/2000/svg";
+      const icon = document.createElementNS(svgNamespace, "svg");
+      icon.setAttribute("class", "study-priority-icon");
+      icon.setAttribute("viewBox", "0 0 24 24");
+      icon.setAttribute("aria-hidden", "true");
+      const outline = document.createElementNS(svgNamespace, "path");
+      outline.setAttribute("d", "M4 5h16l-6 7v7l-4-2v-5L4 5Z");
+      outline.setAttribute("fill", "none");
+      outline.setAttribute("stroke", "currentColor");
+      outline.setAttribute("stroke-width", "1.65");
+      outline.setAttribute("stroke-linejoin", "round");
+      icon.append(outline);
+      summary.append(icon);
+      const panel = document.createElement("div");
+      panel.className = "study-popover";
+      panel.append(choices);
+      filter.replaceChildren(summary, panel);
+      return { filter, summary, inputs };
+    });
+    const menus = filters.map(({ filter }) => filter);
+    for (const guide of document.querySelectorAll(".study-guide-toggle")) {
+      const summary = document.createElement("summary");
+      const label = guide.dataset.guideLabel || "学習優先度の基準と成績の目安";
+      summary.setAttribute("aria-label", label);
+      summary.title = label;
+      summary.innerHTML = `<svg class="study-guide-icon" viewBox="0 0 24 24" aria-hidden="true"
+        fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round">
+        <circle cx="12" cy="12" r="9"></circle>
+        <path d="M9.7 9.3a2.3 2.3 0 1 1 3.6 1.9c-.9.6-1.3 1-1.3 2.2M12 16.5h.01"></path>
+      </svg>`;
+      guide.prepend(summary);
+      menus.push(guide);
+    }
+    document.addEventListener("click", event => {
+      const clicked = event.composedPath();
+      for (const menu of menus) {
+        if (menu.open && !clicked.includes(menu)) menu.open = false;
+      }
+    }, { capture: true });
+    document.addEventListener("keydown", event => {
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      const menu = menus.find(menu => menu.open && menu.contains(event.target));
+      if (!menu) return;
+      event.preventDefault();
+      menu.open = false;
+      menu.querySelector("summary").focus();
+    });
+    function apply() {
+      const active = levels.filter(level => selected.has(level));
+      const dimmed = levels.filter(level => !selected.has(level));
+      document.documentElement.dataset.studyDim = dimmed.join(" ");
+      const range = dimmed.length ? active.map(level => "★" + level).join("・") || "選択なし" : "すべて";
+      for (const { summary, inputs } of filters) {
+        const label = "表示設定（学習優先度 " + range + "）";
+        summary.setAttribute("aria-label", label);
+        summary.title = label;
+        for (const input of inputs) input.checked = selected.has(input.value);
+      }
+    }
+    apply();
+  }
+
   function updateRelatedPriorities(root, ratings) {
     for (const badge of root.querySelectorAll("[data-related-study-id]")) {
       const stars = ratings[badge.dataset.relatedStudyId]?.studyStars;
+      setStudyStars(badge.parentElement, stars);
       badge.hidden = !stars;
       if (!stars) continue;
       badge.dataset.stars = stars;
@@ -288,6 +420,6 @@
   }
   window.studySearch = {
     tokens, makeRecord, score, labRecord, labExamEvidence, labNotes, labMethodScope, labMethodUrl, priorityEvidence,
-    relatedStudySection, updateRelatedPriorities,
+    relatedStudySection, updateRelatedPriorities, setStudyStars, setupPriorityFilters, copyPriorityGuide, showCoreCoverage,
   };
 })();

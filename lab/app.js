@@ -653,6 +653,7 @@ function setupLabSearch(methods, lessons, importance) {
       const link = node("a");
       link.append(node("span", item.title, "match-title"));
       link.href = "#" + item.id;
+      window.studySearch.setStudyStars(link, importance[item.id]?.studyStars);
       const badge = labPriorityBadge(importance[item.id]);
       if (badge) link.append(badge);
       searchResults.append(link);
@@ -733,6 +734,7 @@ function labContents(methods, importance) {
           link.href = "#" + item.id;
           if (location.hash === link.hash) link.setAttribute("aria-current", "location");
           const entry = node("li");
+          window.studySearch.setStudyStars(entry, importance[item.id]?.studyStars);
           entry.append(link);
           const badge = labPriorityBadge(importance[item.id]);
           if (badge) entry.append(badge);
@@ -773,7 +775,14 @@ function renderLabDocument(methods, byId, importance, referenceView, lessons) {
   const scopeLink = node("a", label);
   scopeLink.href = referenceView ? "lab.html" : "lab.html?view=reference";
   const page = document.createDocumentFragment();
-  page.append(node("h2", title));
+  const heading = node("header", "", "study-controls-heading");
+  const filter = node("details", "", "study-priority-filter");
+  filter.dataset.priorityFilter = "";
+  const guide = node("details", "", "study-guide-toggle");
+  guide.dataset.priorityGuideCopy = "";
+  guide.append(node("div", "学習優先度の基準を読み込み中", "study-popover"));
+  heading.append(node("h2", title), filter, guide);
+  page.append(heading);
   if (!referenceView) {
     page.append(node("p", "生化学・栄養学の講義で、原理や使い方を扱った実験・解析手法です。過去問やプール問題での出題を確認した項目には設問番号を付けています。"));
   }
@@ -793,8 +802,9 @@ function renderLabDocument(methods, byId, importance, referenceView, lessons) {
           if (parentId !== method.id || !byId.has(noteId)) continue;
           const note = byId.get(noteId);
           const panel = node("details", "", "lab-method-note");
-          panel.append(node("summary", "補足 · " + note.title),
-            renderLabMethod(note, byId, importance, referenceView));
+          const summary = node("summary", "補足 · " + note.title);
+          window.studySearch.setStudyStars(summary, importance[noteId]?.studyStars);
+          panel.append(summary, renderLabMethod(note, byId, importance, referenceView));
           article.append(panel);
         }
         group.append(article);
@@ -1349,6 +1359,7 @@ function renderLabMethod(method, byId, importance, referenceView, lesson) {
   const heading = node("h5", method.title);
   heading.tabIndex = -1;
   const priority = importanceLabel(importance[method.id]);
+  window.studySearch.setStudyStars(article, importance[method.id]?.studyStars);
   article.append(heading, priority);
   const exam = window.studySearch.labExamEvidence[method.id];
   if (exam && !importance[method.id]?.examAuditComplete
@@ -1518,7 +1529,7 @@ Promise.all([
   load("importance.json?v=2026-exam-focus").catch(() => ({})),
   load("lab/method-lessons.json"),
 ])
-  .then(([{ methods }, { items = {} }, lessons]) => {
+  .then(([{ methods }, { items = {}, coreCoverage }, lessons]) => {
     const { labMethodScope, labMethodUrl } = window.studySearch;
     const byId = new Map(methods.map(method => [method.id, method]));
     const initialMethod = location.hash.slice(1);
@@ -1588,6 +1599,22 @@ Promise.all([
     tocResults.addEventListener("click", selectMethod);
     searchResults.addEventListener("click", selectMethod);
     renderLabDocument(visible, byId, items, referenceView, lessons);
+    window.studySearch.setupPriorityFilters();
+    const guide = content.querySelector("[data-priority-guide-copy]");
+    fetch("index.html").then(response => {
+      if (!response.ok) throw new Error("Priority guide unavailable");
+      return response.text();
+    }).then(html => {
+      const page = new DOMParser().parseFromString(html, "text/html");
+      const source = page.querySelector("#atlas-guide [data-study-guide-content]");
+      if (!source) throw new Error("Priority guide missing");
+      window.studySearch.copyPriorityGuide(source);
+      if (coreCoverage) window.studySearch.showCoreCoverage(coreCoverage);
+    }).catch(() => {
+      const link = node("a", "代謝経路図で学習優先度の基準を見る");
+      link.href = "./";
+      guide.querySelector("div").replaceChildren(link);
+    });
     requestAnimationFrame(syncCurrentMethod);
     window.addEventListener("hashchange", syncCurrentMethod);
   })
