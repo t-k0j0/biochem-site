@@ -3092,7 +3092,7 @@ function hexoseEntryMap(path) {
     ["C00577",645,416],["C00118",645,585],
   ] : [
     ["C00962",190,63],["C00984",190,216],["C00446",190,369],
-    ["C00103",190,558],["C00668",190,705],["C00029",646,366],["C00052",646,556],
+    ["C00103",190,558],["C00092",190,705],["C00029",646,366],["C00052",646,556],
   ];
   const edges = fructose ? [
     ["fructose-khk","M420 111 V180",528,155,"ケトヘキソキナーゼ"],
@@ -6945,8 +6945,10 @@ function flowFigure(path, indices = path.steps.keys(), { includeLecture = false 
     return major.length ? major : terms;
   };
   const signature = terms => terms.map(term => term.count + ":" + (term.compound || term.label)).sort().join("|");
-  const poolTerms = terms => path.id === "gly"
-    ? terms.map(term => atlasPool.has(term.compound)
+  const showSharedSugarPools = ["gly", "neo", "galactose", "glycogen", "ppp"].includes(path.id);
+  const anomerSpecificSugars = new Set(["C00668", "C01172", "C05345"]);
+  const poolTerms = (terms, step) => showSharedSugarPools && step.id !== "R02739-1"
+    ? terms.map(term => anomerSpecificSugars.has(term.compound)
       ? {...term, compound:atlasCompoundId(term.compound)} : term)
     : terms;
   function compounds(terms, marks) {
@@ -6974,8 +6976,8 @@ function flowFigure(path, indices = path.steps.keys(), { includeLecture = false 
     if (step.substrates) {
       const reactants = backbone(step.substrates);
       const products = backbone(step.products);
-      const overviewReactants = poolTerms(reactants);
-      const overviewProducts = poolTerms(products);
+      const overviewReactants = poolTerms(reactants, step);
+      const overviewProducts = poolTerms(products, step);
       const shared = previousProducts && signature(previousProducts) === signature(overviewReactants);
       if (!shared) {
         if (figure.childElementCount) figure.append(element("hr", "", "flow-break"));
