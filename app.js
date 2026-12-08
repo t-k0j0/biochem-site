@@ -62,6 +62,7 @@ const get = (id) => document.getElementById(id);
 const svgNS = "http://www.w3.org/2000/svg";
 const { width, height } = atlasSize;
 const names = {
+  C00053: "PAPS", C00054: "PAP", C00059: "無機硫酸",
   C03090: "5-ホスホリボシルアミン", C03794: "アデニロコハク酸",
   C03838: "5′-ホスホリボシルグリシンアミド",
   C04376: "5′-ホスホリボシル-N-ホルミルグリシンアミド",
@@ -6974,7 +6975,7 @@ const representationNotes = new Map([
   ["2 [H]", "外れた水素2個分の還元当量"],
 ]);
 
-function molecule(term, marks, {linked = true} = {}) {
+function molecule(term, marks, {linked = true, chemicalMarks} = {}) {
   const route = linked && compoundRoute(term.compound);
   const card = element(route ? "a" : "div", "", "molecule");
   if (route) card.href = "#" + route;
@@ -7010,7 +7011,7 @@ function molecule(term, marks, {linked = true} = {}) {
   if (cmp?.image) {
     const alt = termName(term) + "の構造";
     if (window.structureVectors[cmp.id]?.paths.length) {
-      appendMoleculeStructure(card, cmp.id, alt, marks);
+      appendMoleculeStructure(card, cmp.id, alt, marks, chemicalMarks);
     } else {
       const image = element("img", "", "structure-drawing");
       image.src = cmp.image;
@@ -7041,7 +7042,7 @@ function compoundOverview(id) {
     if (span.textContent === label) span.remove();
   }
   section.append(card);
-  const example = compoundRoleFigure(id) ?? (Object.hasOwn(compoundSymbolFigures, id) ? compoundContextFigure(id)
+  const example = papsTransferFigure(id) ?? compoundRoleFigure(id) ?? (Object.hasOwn(compoundSymbolFigures, id) ? compoundContextFigure(id)
     : compoundReactionFigure(id) ?? compoundContextFigure(id));
   if (example) section.append(example);
   const abbreviations = name === label || !name ? abbreviationDetails(label) : null;
@@ -7102,18 +7103,257 @@ function indexCompoundReactions() {
   return uses;
 }
 
+function colorStructureSites(drawing, [atoms, bonds], variant = "reaction") {
+  const changedAtoms = new Set(atoms);
+  const changedBonds = new Set(bonds);
+  for (const path of drawing.querySelectorAll("path[class]")) {
+    const classes = (path.getAttribute("class") || "").split(/\s+/);
+    const bond = classes.find(value => value.startsWith("bond-"));
+    const marked = bond ? changedBonds.has(Number(bond.slice(5)))
+      : classes.some(value => value.startsWith("atom-") && changedAtoms.has(Number(value.slice(5))));
+    if (marked) {
+      path.classList.add("structure-site-mark", "structure-site-" + variant);
+    }
+  }
+  return drawing;
+}
+
+function structureReactionSide(terms, side, active, marks) {
+  const group = element("div", "", "structure-reaction-side");
+  const list = element("div", "", "structure-reaction-molecules");
+  for (const term of terms) {
+    const change = marks.get(term.compound);
+    let card;
+    if (term.asset) {
+      card = element("div", "", "molecule");
+      const image = lectureAsset(term.asset, term.alt);
+      image.classList.add("structure-drawing");
+      card.append(image, element("span", term.label));
+    } else {
+      card = molecule(term, undefined, {
+        linked: term.compound !== active,
+        chemicalMarks: change,
+      });
+    }
+    if (term.compound === active && active) card.classList.add("structure-reaction-current");
+    if (term.detail) card.append(element("small", term.detail, "structure-reaction-note"));
+    list.append(card);
+  }
+  group.append(element("span", side, "structure-reaction-side-label"), list);
+  return group;
+}
+
+function structuralReactionDiagram(before, after, active, {label, reversible, reactantMarks = new Map(), productMarks = new Map()} = {}) {
+  const frame = element("div", "", "structure-reaction");
+  const arrow = element("div", "", "structure-reaction-connection");
+  if (label) arrow.append(element("span", label));
+  const symbol = element("span", reversible ? "⇄" : "→", "structure-reaction-symbol");
+  symbol.setAttribute("aria-label", reversible ? "可逆反応" : "反応の向き");
+  arrow.append(symbol);
+  frame.append(structureReactionSide(before, "反応物", active, reactantMarks), arrow,
+    structureReactionSide(after, "生成物", active, productMarks));
+  return frame;
+}
+
+const sulfationReference = "https://reactome.org/content/detail/R-HSA-1971483";
+
+function sulfateBondCloseup() {
+  const figure = element("figure", "", "sulfate-bond-closeup");
+  figure.append(element("figcaption", "結合が変わる位置の拡大"));
+  const row = element("div", "", "sulfate-bond-panels");
+  for (const before of [true, false]) {
+    const panel = element("div");
+    panel.append(element("strong", before ? "供与体 PAPS" : "硫酸化後の糖鎖"));
+    const svg = svgElement("svg", {viewBox:"0 0 298 122", role:"img", "aria-label":before
+      ? "PAPSのリン酸に結合していた酸素と硫黄との結合が切れる。"
+      : "GalNAcの炭素4に結合する酸素と硫黄の間に新たな結合ができる。"});
+    function line(d, className) {
+      svg.append(svgElement("path", {d, class:className}));
+    }
+    function label(text,x,y,className = "sulfate-atom") {
+      const atom = svgElement("text", {x,y,class:className, "text-anchor":"middle"});
+      atom.textContent = text;
+      svg.append(atom);
+    }
+    line(before ? "M70 65H96 M124 65H146" : "M124 65H146", "sulfate-local-line");
+    line("M171 65H194 M208 54V38 M214 54V38 M208 76V92 M214 76V92 M223 65H244", "sulfate-local-line sulfate-local-colored");
+    label("O",159,71);
+    label("S",211,71,"sulfate-atom sulfate-local-colored");
+    label("O",211,30,"sulfate-atom sulfate-local-colored");
+    label("O",211,111,"sulfate-atom sulfate-local-colored");
+    label("OH",265,71,"sulfate-atom sulfate-local-colored");
+    if (before) {
+      label("5′側",37,46);
+      label("O",61,71);
+      label("P",110,71);
+      line("M107 53V38 M113 53V38 M110 78V91", "sulfate-local-line");
+      label("O",110,30);
+      label("OH",110,112);
+      svg.append(svgElement("ellipse", {cx:182,cy:65,rx:17,ry:12,class:"sulfate-cut-ring"}));
+    } else {
+      label("GalNAc",64,47);
+      label("C4",109,71);
+      svg.append(svgElement("ellipse", {cx:182,cy:65,rx:17,ry:12,class:"sulfate-formed-ring"}));
+    }
+    panel.append(svg, element("p", before ? "破線で囲んだO–S結合が切れる。" : "実線で囲んだO–S結合ができる。"));
+    row.append(panel);
+    if (before) row.append(element("span", "→", "structure-reaction-symbol"));
+  }
+  figure.append(row);
+  return figure;
+}
+
+function symbolRoleFigure(id, symbol) {
+  const figure = lectureFlow([symbol[0], ...symbol[1].split(" → ")]);
+  figure.classList.add("lecture-visual", "compound-symbol-figure");
+  if (id === "C00028" || id === "C00030") {
+    const route = "gly/R01061-6";
+    const term = (compound, detail) => ({compound,count:"1",detail});
+    figure.append(element("p", "実際の電子受容体の例。解糖系では、NAD⁺のニコチンアミド環がヒドリド（H⁻）を受け取り、NADHになる。"));
+    const [,,a,b] = (compoundStructureMarks[route] ?? []).find(([start,end]) => start==="C00003" && end==="C00004") ?? [];
+    figure.append(structuralReactionDiagram([term("C00003","酸化型。受け取り側。")], [term("C00004","還元型。")], id, {
+      label:"ヒドリドを受け取る", reactantMarks:a ? new Map([["C00003",a]]) : new Map(),
+      productMarks:b ? new Map([["C00004",b]]) : new Map(),
+    }));
+    const entry = byId.get("gly").steps.find(step => step.id === "R01061-6");
+    const preview = reactionStructurePreview(entry, route);
+    if (preview) figure.append(preview);
+  } else {
+    const panels = id === "C00205"
+      ? [["vitamin-d-photothermal-1","光によって7-デヒドロコレステロールの環が開く。"]]
+      : [["complex-iii-q-cycle-1","複合体Ⅲから酸化型シトクロムcへ電子が渡る段階。"]];
+    for (const [asset, label] of panels) {
+      figure.append(lectureAsset(asset, label), element("p", label));
+    }
+  }
+  return figure;
+}
+
+function papsTransferFigure(id) {
+  if (!["C00053", "C00054", "C00059", "literature-1284709102"].includes(id)) return null;
+  const figure = element("figure", "", "lecture-visual compound-role-figure sulfate-transfer-figure");
+  figure.dataset.compoundRole = id;
+  const caption = element("figcaption", "PAPSからコンドロイチンの4位へ硫酸基を移す");
+  figure.append(caption, element("p",
+    "PAPSのO–S結合が切れ、糖鎖のGalNAcの4位の酸素と硫黄の間に新しいO–S結合ができる。供与体はPAPになる。"));
+  const term = (compound, detail) => ({compound, count: "1", detail});
+  const reactantMarks = new Map([["C00053", compoundSiteMarks.C00053[2]]]);
+  const productMarks = new Map([["literature-1284709102", compoundSiteMarks["literature-1284709102"][2]]]);
+  const group = structuralReactionDiagram([
+    term("C00053", "供与体。赤は外れる硫酸基と切れるO–S結合。"),
+    {asset:"compound-sulfate-acceptor-1", label:"コンドロイチンの二糖部分",
+      alt:"4位のOHを青で示したコンドロイチンの部分構造。", detail:"受容体。青はGalNAcの4位のOH。"},
+  ], [
+    term("C00054", "硫酸基を渡した後に残る。"),
+    term("literature-1284709102", "赤は移った硫酸基と新しいO–S結合。"),
+  ], id, {label:"コンドロイチン4-O-硫酸転移酵素", reactantMarks, productMarks});
+  figure.append(sulfateBondCloseup(), group);
+  if (id === "C00059") figure.append(element("p", "無機硫酸からPAPSを作る段階は、この転移反応より上流にある。"));
+  const reference = element("p", "", "compound-role-reference");
+  const related = element("a", "糖鎖の硫酸化");
+  related.href = "#matrix-glycans/gag-chain-branches";
+  reference.append(related, "　", externalLink("反応の出典", sulfationReference));
+  figure.append(reference);
+  return figure;
+}
+
+const compoundRolePreviews = {
+  "glycogen/R06051-3": ["gys1-chain-extension-1", "UDP-グルコースのグルコシル基が鎖末端の4位に結合する。"],
+  "heme-degradation/heme-urobilin": ["heme-urobilin-oxidation-1", "ウロビリノゲンからウロビリンへの酸化"],
+  "platelet-activating-factor/paf-acyl": ["paf-acetyl-hydrolase-1", "エーテル型PAFのsn-2位のアセチル基に作用する加水分解の例"],
+  "ferroptosis/ferro-gpx4-inhibitors": ["gpx4-1", "阻害される側の反応。GPX4がリン脂質ヒドロペルオキシドへ作用する位置"],
+  "ferroptosis/ferro-fin56": ["gpx4-1", "GPX4が減少すると影響を受けるリン脂質の還元反応"],
+  "base-degradation/decay-allopurinol": ["decay-allopurinol-1", "ヒポキサンチンとアロプリノールの環の窒素の位置"],
+  "dna-structure/dna-base-pairing": ["dna-watson-crick-course-1", "二本鎖DNAでGとCの間にできる水素結合"],
+  "gpcr-structure-and-pharmacology/gpcr-family-architecture/reaction": ["blt1-biil260-pocket-1", "BLT1の結合ポケット内のBIIL260"],
+};
+
+const compoundBindingTargets = {
+  "pubchem-11214940": ["xCT", "シスチン流入を阻害", "膜輸送体"],
+  "pubchem-91824786": ["xCT", "シスチン流入を阻害", "膜輸送体"],
+  "pubchem-5339": ["xCT", "シスチン流入を阻害", "膜輸送体"],
+  "pubchem-150311": ["NPC1L1", "コレステロール取り込みを阻害", "膜輸送体"],
+  "pubchem-51529932": ["BLT2", "受容体を活性化", "膜受容体"],
+  "pubchem-11626560": ["ALK", "ATP結合部位を占有", "キナーゼ"],
+  "pubchem-49806720": ["ALK", "ATP結合部位を占有", "キナーゼ"],
+  "pubchem-71731823": ["ALK", "ATP結合部位を占有", "キナーゼ"],
+};
+
+function bindingTargetFigure(id) {
+  const binding = compoundBindingTargets[id];
+  if (!binding) return null;
+  const [target, effect, kind] = binding;
+  const figure = element("figure", "", "compound-binding-visual");
+  figure.append(element("figcaption", effect + "（模式図）"));
+  const illustration = element("div", "", "compound-binding-row");
+  const ligand = molecule({compound:id, count:"1"}, undefined, {linked:false});
+  const contact = element("span", "", "compound-binding-contact");
+  contact.setAttribute("aria-label", "結合する位置を指す点線");
+  const drawing = svgElement("svg", {viewBox:"0 0 146 125", role:"img", "aria-label":target + "の作用部位を示した模式図"});
+  if (kind.startsWith("膜")) {
+    drawing.append(svgElement("path", {d:"M2 28H143M2 92H143",class:"binding-target-membrane"}));
+  }
+  drawing.append(svgElement("path", {d:"M39 105 Q103 122 126 90 Q141 72 130 41 Q113 14 80 13 Q62 9 38 21 V39 Q44 52 70 52 Q88 54 86 68 Q86 79 68 81 Q49 83 39 74Z",class:"binding-target-pocket"}));
+  drawing.append(svgElement("path",{d:"M1 63H65 M61 59L65 63L61 67",class:"binding-target-line"}));
+  const title = svgElement("text", {x:101,y:98,"text-anchor":"middle",class:"binding-target-label"});
+  title.textContent = target;
+  drawing.append(title);
+  illustration.append(ligand, contact, drawing);
+  figure.append(illustration, element("small", "受容体・酵素の形と結合位置を概略で示す。"));
+  return figure;
+}
+
+function reactionStructurePreview(entry, detail, open = false) {
+  const panels = (entry.mechanisms ?? []).flatMap(mechanism => mechanism.panels ?? []);
+  const panel = panels.find(item => item.image?.startsWith("mechanisms/authored-"))
+    ?? panels.find(item => item.image?.startsWith("mechanisms/mcsa-"));
+  if (!panel) return null;
+  const figure = element("details", "", "compound-mechanism-preview");
+  figure.open = open;
+  figure.append(element("summary", "機構図で結合の変化を見る"));
+  const image = element("img", "", "lecture-diagram");
+  image.loading = "lazy";
+  image.src = panel.image;
+  image.alt = entry.title + "の機構図";
+  const linked = element("a", "反応の詳細を開く");
+  linked.href = "#" + detail;
+  figure.append(image, linked);
+  return figure;
+}
+
 const compoundRoles = new Map(compoundRoleFigures.flatMap(([route, title, notes, rows, source, qualifier]) =>
   Object.entries(notes).map(([id, note]) => [id, {route, title, note, rows, source, qualifier}])));
 
-function roleDiagramNode(text, id) {
+function roleDiagramNode(text, id, seen) {
   const node = element("li", "", "compound-role-node");
-  appendStudyText(node, text.replaceAll("{{compound}}", "[対象化合物](compound/" + id + ")"));
-  for (const anchor of node.querySelectorAll("a")) {
-    if (anchor.hash !== "#" + compoundRoute(id)) continue;
-    const label = anchor.textContent === "対象化合物" ? termName({compound:id}) : anchor.textContent;
-    anchor.replaceWith(element("strong", label));
-    node.classList.add("compound-role-focus");
+  const label = element("div", "", "compound-role-node-label");
+  appendStudyText(label, text.replaceAll("{{compound}}", "[対象化合物](compound/" + id + ")"));
+  for (const anchor of label.querySelectorAll("a")) {
+    if (!anchor.hash.startsWith("#compound/")) continue;
+    const target = anchor.hash.slice("#compound/".length);
+    if (target === id) {
+      const name = anchor.textContent === "対象化合物" ? termName({compound:id}) : anchor.textContent;
+      anchor.replaceWith(element("strong", name));
+      node.classList.add("compound-role-focus");
+    }
+    if (seen.has(target)) continue;
+    seen.add(target);
+    const [model, site, chemicalMarks] = compoundSiteMarks[target] ?? [target];
+    if (!compoundCatalog[model]?.image) continue;
+    const structure = element("a", "", "compound-role-structure");
+    structure.href = "#" + compoundRoute(target);
+    if (window.structureVectors[model]) {
+      appendMoleculeStructure(structure, model, termName({compound:target}) + "の構造", undefined, chemicalMarks);
+    } else {
+      const img = element("img", "", "structure-drawing");
+      img.src = compoundCatalog[model].image;
+      img.alt = termName({compound:target}) + "の構造";
+      structure.append(img);
+    }
+    if (site && chemicalMarks) structure.setAttribute("title", site);
+    node.append(structure);
   }
+  node.append(label);
   return node;
 }
 
@@ -7126,10 +7366,11 @@ function compoundRoleFigure(id) {
   const caption = element("figcaption", title);
   const description = element("p", note, "compound-role-description");
   figure.append(caption, description);
+  const seen = new Set();
   for (const [start, ...connections] of rows) {
     const line = element("ol", "", "compound-role-row");
     line.setAttribute("role", "list");
-    line.append(roleDiagramNode(start, id));
+    line.append(roleDiagramNode(start, id, seen));
     for (const [label, next, kind = "forward"] of connections) {
       const edge = element("li", "", "compound-role-edge");
       edge.dataset.relation = kind;
@@ -7138,10 +7379,20 @@ function compoundRoleFigure(id) {
       const arrow = element("span", "", "compound-role-arrow");
       arrow.setAttribute("aria-hidden", "true");
       edge.append(annotation, arrow);
-      line.append(edge, roleDiagramNode(next, id));
+      line.append(edge, roleDiagramNode(next, id, seen));
     }
     figure.append(line);
   }
+  const binding = bindingTargetFigure(id);
+  if (binding) figure.append(binding);
+  const preview = compoundRolePreviews[route];
+  if (preview) {
+    const annotation = element("figure", "", "compound-role-preview");
+    annotation.append(lectureAsset(...preview), element("figcaption", preview[1]));
+    figure.append(annotation);
+  }
+  const site = compoundSiteMarks[id]?.[1];
+  if (site) figure.append(element("p", "着色部位　" + site, "structure-reaction-legend"));
   if (qualifier) figure.append(element("p", qualifier, "subtle"));
   const reference = element("p", "", "compound-role-reference");
   const related = element("a", "関連する反応・解説");
@@ -7157,7 +7408,9 @@ function compoundReactionFigure(id) {
   const uses = compoundReactionIndex.get(id) ?? [];
   const curated = [...(compoundNotes[id]?.[1] ?? "").matchAll(studyInlineLink)].map(([, , route]) => studyRoute(route));
   const candidates = uses.filter(({left, right}) => left.length > 0 && right.length > 0);
+  const marksFor = detail => compoundStructureMarks[detail.replace(/\/reaction$/, "")] ?? [];
   const example = candidates.find(({detail}) => curated.includes(detail))
+    ?? candidates.find(({detail}) => marksFor(detail).some(([before, after]) => before === id || after === id))
     ?? candidates.find(({role}) => role === "product")
     ?? candidates.find(({role}) => role === "substrate")
     ?? candidates.find(({role}) => role === "both" || role === "cofactor");
@@ -7174,23 +7427,17 @@ function compoundReactionFigure(id) {
     cofactor.append("図中の補因子　", element("strong", termName({compound:id})));
     figure.append(cofactor);
   }
-  const strip = element("div", "", "pathway-summary-row compound-reaction-strip");
-  for (const [index, terms] of [step.substrates, step.products].entries()) {
-    if (index) strip.append(element("span", step.reversible ? "⇄" : "→", "pathway-summary-arrow"));
-    const side = element("div", "", "pathway-summary-stage");
-    side.setAttribute("aria-label", index ? "生成物" : "反応物");
-    for (const [termIndex, term] of terms.entries()) {
-      if (termIndex) side.append(" ＋ ");
-      const name = termName(term);
-      const target = compoundRoute(term.compound);
-      const label = element(term.compound === id ? "strong" : target ? "a" : "span", name);
-      if (label.tagName === "A") label.href = "#" + target;
-      if (term.count && term.count !== "1") side.append(term.count + " ");
-      side.append(label);
-    }
-    strip.append(side);
+  const marks = marksFor(detail);
+  const reactantMarks = new Map(marks.map(([before, , start]) => [before, start]));
+  const productMarks = new Map(marks.map(([, after, , end]) => [after, end]));
+  figure.append(structuralReactionDiagram(step.substrates, step.products, id, {
+    reversible: step.reversible, reactantMarks, productMarks,
+  }));
+  if (marks.length) {
+    figure.append(element("p", "着色した結合・原子は、掲載する反応物と生成物の対応する構造を比べたときの差を示す。", "structure-reaction-legend"));
   }
-  figure.append(strip);
+  const preview = reactionStructurePreview(step, detail, !reactantMarks.get(id)?.[1].length && !productMarks.get(id)?.[1].length);
+  if (preview) figure.append(preview);
   return figure;
 }
 
@@ -7202,15 +7449,65 @@ const compoundSymbolFigures = {
   C00205: ["光が作用する段階", "[7-デヒドロコレステロール](compound/C01164) ＋ 光（hν） → プレビタミンD₃ → [ビタミンD₃](vitamin-d/skin-d3)"],
 };
 
+const compoundContextPreviews = {
+  "pubchem-4775": ["urea-phenylacetyl-coa-amidation-1", "フェニル酪酸から生じたフェニル酢酸は、フェニルアセチルCoAを経てグルタミン由来の窒素を受け取る。"],
+  "pubchem-999": ["urea-phenylacetyl-coa-amidation-1", "フェニル酢酸が活性化された形（フェニルアセチルCoA）で、グルタミン由来の窒素を受け取る。"],
+};
+
+function pgemStructureFigure() {
+  const id = "pubchem-161468";
+  const figure = element("figure", "", "lecture-visual compound-role-figure");
+  figure.append(element("figcaption", "PGE₂の代謝で変わる側鎖の両端"));
+  const before = {compound:"C04671", count:"1", detail:"13,14-ジヒドロ-15-ケトPGE₂。"};
+  const after = {compound:id, count:"1", detail:"両側の末端がカルボキシ基になる。"};
+  figure.append(structuralReactionDiagram([before], [after], id, {
+    label:"β酸化・ω酸化", productMarks:new Map([[id, compoundSiteMarks[id][2]]]),
+  }), element("p", "β酸化で元のカルボキシ基側の鎖が4炭素分短くなり、反対側ではω酸化で末端がカルボキシ基になる。"));
+  const reference = element("p", "");
+  const related = element("a", "プロスタグランジンの不活性化");
+  related.href = "#prostanoid-inactivation/pge2-urinary-pgem";
+  reference.append(related, "　", externalLink("代謝物の出典", "https://pmc.ncbi.nlm.nih.gov/articles/PMC7286543/"));
+  figure.append(reference);
+  return figure;
+}
+
 function compoundContextFigure(id) {
+  if (id === "pubchem-161468") return pgemStructureFigure();
   const symbol = compoundSymbolFigures[id];
-  if (symbol) return lectureFlow([symbol[0], ...symbol[1].split(" → ")]);
+  if (symbol) return symbolRoleFigure(id, symbol);
   const context = compoundNotes[id]?.[1] ?? "";
   for (const [, , route] of context.matchAll(studyInlineLink)) {
     const [pathId, stepId] = route.split("/");
     const entry = byId.get(pathId)?.steps.find((step, index) => stepKey(step, index) === stepId);
     if (!entry?.flow || !/\s+[→⇄]\s+/.test(entry.flow)) continue;
     const figure = pathwaySummaryFigure(entry.flow, "関連する経路");
+    const comparison = entry.comparison?.filter(term => compoundCatalog[term.compound]?.image) ?? [];
+    const linkedIds = [...context.matchAll(studyInlineLink)]
+      .map(([, , target]) => target.startsWith("compound/") && target.slice(9))
+      .filter(target => target && compoundCatalog[target]?.image);
+    const structures = comparison.length ? comparison : [...new Set([id, ...linkedIds])]
+      .filter(target => compoundCatalog[target]?.image).map(compound => ({compound, count:"1"}));
+    if (structures.length) {
+      const marks = new Map(structures.filter(({compound}) => compoundSiteMarks[compound])
+        .map(({compound}) => [compound, compoundSiteMarks[compound][2]]));
+      figure.append(structureReactionSide(structures, "この経路で参照する構造", id, marks));
+      if (compoundSiteMarks[id]) figure.append(element("p", "着色部位　" + compoundSiteMarks[id][1], "structure-reaction-legend"));
+    }
+    if (id === "pubchem-447347" || id === "pubchem-439576") {
+      const pair = element("div", "", "lecture-sugar-pair");
+      pair.append(lectureSugar("pubchem-447347"), lectureSugar("pubchem-439576"));
+      figure.append(pair, element("p", "色を付けた2′位が、リボースではOH、2-デオキシリボースではHである。"));
+    }
+    const binding = bindingTargetFigure(id);
+    if (binding) figure.append(binding);
+    const preview = reactionStructurePreview(entry, studyRoute(route), !compoundSiteMarks[id]);
+    if (preview) figure.append(preview);
+    const cue = compoundContextPreviews[id];
+    if (cue) {
+      const annotation = element("figure", "", "compound-role-preview");
+      annotation.append(lectureAsset(...cue), element("figcaption", cue[1]));
+      figure.append(annotation);
+    }
     const caption = figure.querySelector("figcaption");
     const link = element("a", entry.title);
     link.href = "#" + studyRoute(route);
@@ -7270,8 +7567,9 @@ function compoundExplanation(id) {
   return section;
 }
 
-function appendMoleculeStructure(card, id, label, marks) {
+function appendMoleculeStructure(card, id, label, marks, chemicalMarks) {
   const drawing = markCarbons(structureSvg(id, label), marks);
+  if (chemicalMarks) colorStructureSites(drawing, chemicalMarks);
   const bounds = measureStructure(id);
   if (bounds) {
     const scale = Math.min(1.45, 24 / bounds.bond);

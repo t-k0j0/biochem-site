@@ -1326,3 +1326,95 @@ a.atlas-cofactor-link:focus-visible { outline: 2px solid var(--link); outline-of
     transform: rotate(90deg);
   }
 }
+.structure-reaction {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(3.2rem, .23fr) minmax(0, 1fr);
+  gap: .5rem;
+  align-items: center;
+  margin-block: .7rem;
+}
+.structure-reaction-side { align-self: stretch; min-width: 0; }
+.structure-reaction-side-label { display: block; margin-bottom: .35rem; color: #3b526b; font-weight: 650; }
+.structure-reaction-molecules {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.4rem), 1fr));
+  gap: .45rem;
+}
+.structure-reaction-molecules .molecule {
+  display: grid;
+  grid-template-rows: minmax(4rem, auto) auto;
+  align-items: center;
+  min-width: 0;
+  padding: .35rem;
+  overflow-wrap: anywhere;
+}
+.structure-reaction-molecules :is(svg,img).structure-drawing,
+.compound-role-structure :is(svg,img).structure-drawing {
+  display: block;
+  width: 100%;
+  height: clamp(4rem, 14vw, 8.6rem);
+  max-height: none;
+  object-fit: contain;
+  margin: 0;
+}
+.structure-reaction-molecules .structure-reaction-current { border-color: #37688d; }
+.structure-reaction-note { margin-block-start: .3rem; color: #465366; font-size: .76rem; line-height: 1.35; }
+.structure-reaction-connection { display: grid; justify-items: center; gap: .3rem; min-width: 0; color: #324e69; text-align: center; font-size: .78rem; }
+.structure-reaction-symbol { font-size: 2.25rem; line-height: 1; }
+.structure-drawing .structure-site-mark[class*="bond-"] { stroke: #a13744 !important; }
+.structure-drawing .structure-site-mark[class*="atom-"]:not([class*="bond-"]) { fill: #a13744 !important; }
+.structure-drawing polygon.structure-site-mark, .structure-drawing .structure-site-mark[fill]:not([fill="none"]) { fill: #a13744 !important; }
+.structure-reaction-legend { color: #6e343d; font-size: .89rem; }
+.compound-mechanism-preview { margin-block: .9rem .3rem; }
+.compound-mechanism-preview summary { cursor: pointer; color: var(--link); }
+.compound-role-preview { margin: .8rem 0; }
+.compound-role-preview figcaption { font-size: .85rem; color: #465366; }
+.compound-role-structure { display: block; margin-bottom: .25rem; }
+.compound-role-structure + .compound-role-structure { border-top: 1px solid var(--line); }
+.compound-role-row:has(.compound-role-structure) .compound-role-node { align-self: stretch; }
+.sulfate-transfer-figure .structure-reaction-molecules {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 640px) {
+  .structure-reaction { grid-template-columns: minmax(0, 1fr); }
+  .structure-reaction-connection { gap: .15rem; }
+  .structure-reaction-symbol { rotate: 90deg; }
+  .compound-role-structure :is(svg,img).structure-drawing { height: 6rem; }
+}
+.sulfate-bond-closeup { margin: .8rem 0; padding: .5rem; border: 1px solid var(--line); border-radius: .35rem; }
+.sulfate-bond-closeup > figcaption { font-weight: 650; margin-bottom: .4rem; }
+.sulfate-bond-panels { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: .4rem; }
+.sulfate-bond-panels > div { min-width: 0; }
+.sulfate-bond-panels strong { display: block; }
+.sulfate-bond-panels p { margin: 0 0 .4rem; font-size: .86rem; }
+.sulfate-bond-panels svg { display: block; width: 100%; max-width: 19rem; }
+.sulfate-atom { fill: #20232b; font-size: 18px; }
+.sulfate-local-line { fill: none; stroke: #20232b; stroke-width: 2; }
+.sulfate-local-colored.sulfate-atom { fill: #a13744; }
+.sulfate-local-colored.sulfate-local-line { stroke: #a13744; stroke-width: 2.8; }
+.sulfate-cut-ring, .sulfate-formed-ring { stroke: #a13744; stroke-width: 1.5; fill: none; }
+.sulfate-cut-ring { stroke-dasharray: 2.5 2.5; }
+@media (max-width: 520px) {
+  .sulfate-bond-panels { grid-template-columns: minmax(0, 1fr); }
+  .sulfate-bond-panels > .structure-reaction-symbol { justify-self: center; }
+}
+.compound-binding-visual { margin: .8rem 0 .4rem; padding: .5rem; border: 1px solid var(--line); }
+.compound-binding-visual figcaption { font-weight: 650; }
+.compound-binding-row { display: grid; grid-template-columns: minmax(0, 1fr) 1.4rem minmax(0, .72fr); align-items: center; max-width: 29rem; }
+.compound-binding-row .molecule { min-width: 0; padding: .3rem; }
+.compound-binding-row .structure-drawing { width: 100%; height: 6rem; }
+.compound-binding-row > svg { width: 100%; height: auto; max-height: 8rem; }
+.compound-binding-contact { border-bottom: 2px dashed #37688d; }
+.binding-target-pocket { fill: #e2eef6; stroke: #305a78; stroke-width: 2; }
+.binding-target-membrane { fill: none; stroke: #977b53; stroke-width: 4; }
+.binding-target-line { fill: none; stroke: #37688d; stroke-width: 2; stroke-dasharray: 5 3; }
+.binding-target-label { fill: #203646; font-size: 16px; font-weight: 650; }
+.sulfate-transfer-figure .structure-reaction-molecules .molecule + .molecule { position: relative; }
+.sulfate-transfer-figure .structure-reaction-molecules .molecule + .molecule::before {
+  position: absolute;
+  content: "＋";
+  left: -.77rem;
+  top: 31%;
+  color: #405976;
+  font-size: 1.12rem;
+}
