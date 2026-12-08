@@ -12174,6 +12174,13 @@ document.addEventListener("click", (event) => {
 });
 window.addEventListener("hashchange", routeFromHash);
 window.addEventListener("popstate", routeFromHash);
+window.addEventListener("pageshow", (event) => {
+  if (!event.persisted || location.hash !== "#progress" || !refreshStudyProgress) return;
+  // WebKit can reset nested scrollers after the first frame of a restored page.
+  setTimeout(() => {
+    if (location.hash === "#progress") restoreStudyProgressView();
+  }, 0);
+});
 window.addEventListener("pagehide", () => {
   if (visibleMapRoute) saveAtlasCamera();
   saveStudyProgressView();
