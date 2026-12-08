@@ -1164,8 +1164,8 @@
       "poolYear": 2025,
       "inPool": true,
       "examAuditComplete": true,
-      "studyStars": 3,
-      "studyReason": "この分野の主経路や基礎を押さえた後に学ぶ個別経路・各論。",
+      "studyStars": 4,
+      "studyReason": "尿酸生成と代謝阻害をつなげる。",
       "poolQuestionCount": 1
     },
     "bbaj-brain-biobank-integration": {
@@ -1320,7 +1320,7 @@
       "poolYear": 2025,
       "inPool": false,
       "examAuditComplete": true,
-      "studyStars": 2,
+      "studyStars": 4,
       "poolQuestionCount": 0
     },
     "biomolecular-condensate-concepts": {
@@ -1342,8 +1342,8 @@
       "poolYear": 2025,
       "inPool": true,
       "examAuditComplete": true,
-      "studyStars": 3,
-      "studyReason": "膜による区画化を学んだ後に扱う概念。",
+      "studyStars": 4,
+      "studyReason": "膜で囲む区画と、膜を使わず分子が集まる区画を比べる。",
       "poolQuestionCount": 1
     },
     "bisulfite-dna-methylation": {
@@ -3908,8 +3908,8 @@
       "poolYear": 2025,
       "inPool": true,
       "examAuditComplete": true,
-      "studyStars": 3,
-      "studyReason": "通常の複製を押さえた後に、線状染色体の末端の問題を説明する。",
+      "studyStars": 4,
+      "studyReason": "線状DNAで末端複製が必要になる理由を説明する。",
       "poolQuestionCount": 1
     },
     "doubly-labeled-water": {
@@ -7447,8 +7447,8 @@
       "poolYear": 2025,
       "inPool": false,
       "examAuditComplete": true,
-      "studyStars": 3,
-      "studyReason": "協同性を結合曲線と生理機能に結び付ける。",
+      "studyStars": 4,
+      "studyReason": "協同性と酸素の受け渡しを曲線から読む。",
       "poolQuestionCount": 0
     },
     "hepatic-erk-beta-cell-comparison": {
@@ -7602,8 +7602,8 @@
       "poolYear": 2025,
       "inPool": false,
       "examAuditComplete": true,
-      "studyStars": 2,
-      "studyReason": "この分野の主経路や基礎を押さえた後に学ぶ個別経路・各論。",
+      "studyStars": 4,
+      "studyReason": "低酸素の感知を転写応答につなげる。",
       "poolQuestionCount": 0
     },
     "hla-imputation": {
@@ -7713,7 +7713,7 @@
       "poolYear": 2025,
       "inPool": false,
       "examAuditComplete": true,
-      "studyStars": 1,
+      "studyStars": 4,
       "poolQuestionCount": 0
     },
     "human-promoter-prediction-result-reading": {
@@ -8422,8 +8422,8 @@
       "poolYear": 2025,
       "inPool": true,
       "examAuditComplete": true,
-      "studyStars": 3,
-      "studyReason": "この分野の主経路や基礎を押さえた後に学ぶ個別経路・各論。",
+      "studyStars": 4,
+      "studyReason": "分枝鎖アミノ酸の共通反応と代謝異常を結び付ける。",
       "poolQuestionCount": 1
     },
     "leukocyte-selectin-flow-assay": {
@@ -8711,8 +8711,8 @@
       "poolYear": 2025,
       "inPool": true,
       "examAuditComplete": true,
-      "studyStars": 3,
-      "studyReason": "主経路を学んだ後に、分野内の経路や調節のつながりを押さえる。",
+      "studyStars": 4,
+      "studyReason": "貯蔵、膜、情報伝達、皮膚バリアへの脂質の使い分けを押さえる。",
       "poolQuestionCount": 5
     },
     "lipid-fluorescent-probe": {
@@ -10218,8 +10218,8 @@
       "poolYear": 2025,
       "inPool": false,
       "examAuditComplete": true,
-      "studyStars": 3,
-      "studyReason": "転写後にもタンパク質の産生量を調節できる理由を押さえる。",
+      "studyStars": 4,
+      "studyReason": "miRNAの成熟と標的認識をつなげる。",
       "poolQuestionCount": 0
     },
     "mitochondrial-oxygen-consumption": {
@@ -11945,8 +11945,8 @@
       "poolYear": 2025,
       "inPool": true,
       "examAuditComplete": true,
-      "studyStars": 3,
-      "studyReason": "この分野の主経路や基礎を押さえた後に学ぶ個別経路・各論。",
+      "studyStars": 4,
+      "studyReason": "代謝経路の障害を症状や食事管理の原理につなげる。",
       "poolQuestionCount": 1
     },
     "pheweb-gwas-result-lookup": {
@@ -12857,8 +12857,8 @@
       "poolYear": 2025,
       "inPool": true,
       "examAuditComplete": true,
-      "studyStars": 3,
-      "studyReason": "細胞外基質を学んだ後に押さえる糖鎖の各論。",
+      "studyStars": 4,
+      "studyReason": "細胞外基質の機能と、糖鎖合成の異常をつなげる。",
       "poolQuestionCount": 1
     },
     "proteolysis-atp-two-roles": {
@@ -14894,8 +14894,8 @@
       "poolYear": 2025,
       "inPool": true,
       "examAuditComplete": true,
-      "studyStars": 3,
-      "studyReason": "この分野の主経路や基礎を押さえた後に学ぶ個別経路・各論。",
+      "studyStars": 4,
+      "studyReason": "コレステロールの摂取・合成・取り込みを同じ調節系として読む。",
       "poolQuestionCount": 1
     },
     "sterol-maturation": {
@@ -16009,7 +16009,7 @@
       "poolYear": 2025,
       "inPool": true,
       "examAuditComplete": true,
-      "studyStars": 3,
+      "studyStars": 4,
       "poolQuestionCount": 1
     },
     "visceral-fat-leptin-feeding": {

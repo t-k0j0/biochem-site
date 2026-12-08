@@ -1532,8 +1532,8 @@ const labBasicCourseSources = {
 
 Promise.all([
   load("lab/methods.json?v=grade-targets"),
-  load("importance.json?v=2026-exam-focus").catch(() => ({})),
-  load("lab/method-lessons.json"),
+  load("importance.json?v=20261209-foundations-coverage").catch(() => ({})),
+  load("lab/method-lessons.json?v=20261209-foundations-coverage"),
 ])
   .then(([{ methods }, { items = {}, coreCoverage }, lessons]) => {
     const { labMethodScope, labMethodUrl, labNotes } = window.studySearch;
