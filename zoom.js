@@ -7,9 +7,10 @@ const FigureZoom = (() => {
   const wheelNeedsControl = /^Mac/i.test(platform);
 
   // Track pointers without capturing taps on the controls inside the artwork.
-  function gestures(surface, { pan, zoom, shouldPan = () => true, zoomWithPlainWheel = false }) {
+  function gestures(surface, { pan, zoom, beginPinch, shouldPan = () => true, zoomWithPlainWheel = false }) {
     const touches = new Map();
     let touchStart;
+    let pinch;
     let pointer;
     let nativeGesture;
     let moved = false;
@@ -77,6 +78,9 @@ const FigureZoom = (() => {
       }
       touchStart = updateTouches(event.touches);
       if (touches.size === 2) {
+        if (!pinch && touchStart.distance) {
+          pinch = { distance: touchStart.distance, update: beginPinch(touchStart) };
+        }
         moved = true;
         event.preventDefault();
         suppressClick();
@@ -88,8 +92,8 @@ const FigureZoom = (() => {
       const dx = next.x - touchStart.x;
       const dy = next.y - touchStart.y;
       if (touches.size === 2) {
-        const factor = next.distance && touchStart.distance ? next.distance / touchStart.distance : 1;
-        zoom(factor, touchStart, next);
+        if (!pinch && next.distance) pinch = { distance: next.distance, update: beginPinch(next) };
+        if (pinch && next.distance) pinch.update(next.distance / pinch.distance, next);
       } else {
         if (!moved && Math.hypot(dx, dy) < 6) return;
         if (shouldPan(event)) pan(dx, dy, event);
@@ -102,6 +106,7 @@ const FigureZoom = (() => {
       let ended = false;
       for (const touch of event.changedTouches) ended = touches.delete(touch.identifier) || ended;
       if (!ended) return;
+      pinch = undefined;
       if (moved) suppressClick();
       touchStart = updateTouches(event.touches);
     }
@@ -112,6 +117,7 @@ const FigureZoom = (() => {
       pointer = undefined;
       touches.clear();
       touchStart = undefined;
+      pinch = undefined;
       nativeGesture = undefined;
     }, listener);
 
@@ -182,16 +188,18 @@ const FigureZoom = (() => {
         viewport.style.setProperty("--figure-fit-height", Math.ceil(previousArtworkHeight * fitScale()) + "px");
       }
     }
-    function change(value, from, to = from) {
+    function artworkPoint({ x, y }) {
+      const rect = artwork.getBoundingClientRect();
+      return { x: (x - rect.left) / scale, y: (y - rect.top) / scale };
+    }
+    function change(value, { x, y }, to) {
       if (!viewport.clientWidth) return;
       fitted = false;
-      const oldRect = artwork.getBoundingClientRect();
-      const x = (from.x - oldRect.left) / scale;
-      const y = (from.y - oldRect.top) / scale;
       resize(clamp(value, fitScale(), maxScale));
       const rect = artwork.getBoundingClientRect();
       const dy = rect.top + y * scale - to.y;
-      viewport.scrollBy(rect.left + x * scale - to.x, pageScroll && !reactionScroll ? 0 : dy);
+      viewport.scrollTo(viewport.scrollLeft + rect.left + x * scale - to.x,
+        viewport.scrollTop + (pageScroll && !reactionScroll ? 0 : dy));
       const outerScroll = pageScroll || reactionScroll;
       if (outerScroll) {
         const remaining = artwork.getBoundingClientRect().top + y * scale - to.y;
@@ -248,7 +256,13 @@ const FigureZoom = (() => {
         }
         viewport.scrollBy(-dx, -dy);
       },
-      zoom: (factor, from, to) => change(scale * factor, from, to),
+      zoom: (factor, from, to) => change(scale * factor, artworkPoint(from), to),
+      beginPinch: (from) => {
+        // Keep the same point of the artwork even if the browser adjusts scroll mid-gesture.
+        const anchor = artworkPoint(from);
+        const initialScale = scale;
+        return (factor, to) => change(initialScale * factor, anchor, to);
+      },
     });
     fit();
     return { fit, focus, scale: () => scale, disconnect() { observer.disconnect(); gesture(); } };

@@ -92,10 +92,10 @@ function panFigure(dx,dy){
   figureScroll.scrollLeft-=dx;
   window.scrollBy(0,-dy);
 }
-function stepZoom(factor,anchor,destination){
+function stepZoom(factor,anchor,destination,initialScale=scale){
   const fit=fitScale();
-  const next=Math.max(Math.min(10,fit,scale),Math.min(Math.max(250,fit,scale),scale*factor));
-  if(next===scale){
+  const next=Math.max(Math.min(10,fit,initialScale),Math.min(Math.max(250,fit,initialScale),initialScale*factor));
+  if(next===scale&&anchor.fractionX===undefined){
     panFigure(destination.x-anchor.x,destination.y-anchor.y);
     return;
   }
@@ -112,7 +112,7 @@ function setScale(value,keepCentre=true,anchor,destination){
   const x=Math.max(old.left,Math.min(old.right,anchor?.x??centreX));
   const y=anchor?.fractionY===undefined
     ? Math.max(old.top,Math.min(old.bottom,anchor?.y??centreY)) : anchor.y;
-  const fx=(x-old.left)/old.width,fy=anchor?.fractionY??(y-old.top)/old.height;
+  const fx=anchor?.fractionX??(x-old.left)/old.width,fy=anchor?.fractionY??(y-old.top)/old.height;
   scale=value;
   image.style.width=(figureWidth*scale/100)+'px';
   if(keepCentre&&old.width&&old.height){
@@ -682,6 +682,12 @@ if(returnButton){
 FigureZoom.gestures(image, {
   pan: panFigure,
   zoom: stepZoom,
+  beginPinch: from => {
+    const box=image.getBoundingClientRect();
+    const anchor={...from,fractionX:(from.x-box.left)/box.width,fractionY:(from.y-box.top)/box.height};
+    const initialScale=scale;
+    return (factor,to)=>stepZoom(factor,anchor,to,initialScale);
+  },
 });
 window.addEventListener('resize',()=>{
   if(!figureWidth)return;
