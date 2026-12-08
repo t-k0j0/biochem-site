@@ -967,7 +967,7 @@ function drawAtlasOverviewDiagrams(svg, supplement) {
   }
   function reactionLink(route,caption,x,y) {
     const lines = caption.split("\n");
-    const link = svgElement("a",{href:"#"+route,class:"atlas-overview-reaction","aria-label":lines.join(""),
+    const link = svgElement("a",{href:"#"+figureReactionRoute(route),class:"atlas-overview-reaction","aria-label":lines.join(""),
       "data-atlas-route":route});
     const text = label(x,y,"","atlas-overview-label","middle");
     lines.forEach((line,index) => {
@@ -1132,7 +1132,7 @@ function markAtlasHeading(title, id) {
 }
 
 function atlasRatedLink(route,label,priority,x,y,anchor="start") {
-  const link = svgElement("a",{href:"#"+route,class:"atlas-overview-reaction atlas-overview-detail"});
+  const link = svgElement("a",{href:"#"+figureReactionRoute(route),class:"atlas-overview-reaction atlas-overview-detail"});
   const text = svgElement("text",{x,y,"text-anchor":anchor});
   const caption = svgElement("tspan",{class:"atlas-overview-label"});
   caption.textContent = label;
@@ -1240,7 +1240,7 @@ function atlasRelatedMarkup({id,x,y,items,stacked=false}) {
     const target = atlasRoute(path,step);
     const route = destination === "figure" ? "advanced/figure/"+path : target;
     const link = element("a",label,"atlas-link atlas-overview-detail");
-    link.href = "#" + route;
+    link.href = "#" + figureReactionRoute(route);
     link.dataset.atlasRoute = route;
     const badge = element("small","","atlas-star");
     badge.dataset.relatedPriority = path;
@@ -1543,7 +1543,16 @@ function saveAtlasCamera() {
 }
 
 function openAtlasReaction(route) {
-  navigate(route, { mapBack: true });
+  navigate(figureReactionRoute(route), { mapBack: true });
+}
+
+function figureReactionRoute(route) {
+  const [id, slug, tab] = route.split("/");
+  if (!tab && (lectureChapters.has(id) || isLectureReview(id, route)) &&
+      byId.get(id)?.steps.some((step, index) => stepKey(step, index) === slug)) {
+    return route + "/reaction";
+  }
+  return route;
 }
 
 function atlasRoute(id, step) {
@@ -1559,7 +1568,7 @@ function currentPageLabel() {
   if (!get("study-progress").hidden) return "学習の進捗";
   if (!get("atlas-supplements").hidden) return get("atlas-supplements-title").textContent;
   const section = visibleLectureFragment ? document.getElementById(visibleLectureFragment) : null;
-  return (get("reaction-title") || section?.querySelector("h3") ||
+  return ((!get("reaction-view").hidden && get("reaction-title")) || section?.querySelector("h3") ||
     get("detail").querySelector(".path-heading h2"))?.textContent || "前のページ";
 }
 
@@ -1575,11 +1584,11 @@ function navigate(fragment, state = null) {
     return;
   }
   if (location.hash !== hash) {
-    if (visibleMapRoute) saveAtlasCamera();
-    saveStudyProgressView();
+    saveStudyView();
     const url = new URL(location.href);
     url.hash = fragment;
-    history.pushState({ ...state, studyBackLabel: currentPageLabel() }, "", url);
+    history.pushState({ mapBack: state?.mapBack, figureBack: state?.figureBack,
+      studyBackLabel: currentPageLabel() }, "", url);
   }
   routeFromHash();
 }
@@ -2187,7 +2196,7 @@ function select(id, lecture = false) {
     .map(link => link.getAttribute("href").slice(1)));
   const figure = detailMap ? detailMap(path)
     : scopeLimited ? flowFigure(path,used.filter(index => !drawnEvents.has(studyRoute(stageRoute(path,index)))))
-      : pathwayFigure(path);
+      : pathwayFigure(path, { includeLecture: isLectureReview(id) && !lectureChapters.has(id) });
   if (detailedDiagram?.supplemental.childElementCount) {
     addRelated("経路構造の補足図", "#advanced/" + path.id);
   }
@@ -11010,7 +11019,7 @@ function updateAtlasReactionLink(link,pathId) {
   if (!routes || routes.length<2) return;
   const route = routes.find(item => item.startsWith(pathId+"/")) || routes[0];
   link.dataset.atlasRoute = route;
-  link.setAttribute("href","#"+route);
+  link.setAttribute("href","#"+figureReactionRoute(route));
 }
 
 function atlasPathSelection(pathId) {
@@ -11069,7 +11078,7 @@ function drawNetworkReaction(reaction) {
   const labelOffset = direction[1] * 24;
   const group = svgElement("g",{class:"atlas-reaction-artwork"});
   markAtlasStudyItem(group, ...reaction.routes.map(route => route.split("/")[0]));
-  const link = svgElement("a", {href:"#"+reaction.route, class:"atlas-graph-reaction",
+  const link = svgElement("a", {href:"#"+figureReactionRoute(reaction.route), class:"atlas-graph-reaction",
     "data-atlas-route":reaction.route, "data-paths": reaction.routes.join(" "),
     "data-field":reaction.group, "aria-label":reaction.label});
   if (reaction.studyTrack) link.dataset.studyMain = reaction.studyPriority;
@@ -12069,14 +12078,14 @@ get("overview").addEventListener("click", (event) => {
     openAtlasReaction(fragment);
     return;
   }
-  const [id, slug] = fragment.split("/");
+  const [id, slug, tab] = fragment.split("/");
   const path = byId.get(id);
   if (!path) return;
   event.preventDefault();
   if (!slug && link.matches(".atlas-overview-detail")) {
     openAtlasReaction(id);
   } else if (slug && path.steps.some((step, i) => stepKey(step, i) === slug)) {
-    openAtlasReaction(id + "/" + slug);
+    openAtlasReaction(id + "/" + slug + (tab ? "/" + tab : ""));
   } else {
     navigate("map/" + id);
   }
@@ -12095,15 +12104,16 @@ document.addEventListener("click", event => {
   event.preventDefault();
   navigate(route);
 });
-get("study-progress-groups").addEventListener("click", event => {
+document.addEventListener("click", event => {
   if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   const link = event.target.closest('a[href^="lab.html"]');
-  if (!link || (link.target && link.target !== "_self")) return;
-  saveStudyProgressView();
+  if (!link || link.hasAttribute("download") || (link.target && link.target !== "_self")) return;
   const from = new URL(location.href);
   from.hash = "";
   try {
-    sessionStorage.setItem("biochem:progress-lab-link", JSON.stringify({ from: from.href, to: link.href }));
+    sessionStorage.setItem("biochem:study-lab-link", JSON.stringify({
+      from: from.href, to: link.href, label: currentPageLabel(),
+    }));
   } catch {}
 });
 
@@ -12112,7 +12122,7 @@ function rememberPreviousStudyDocument() {
       performance.getEntriesByType("navigation")[0]?.type !== "navigate") return;
   const referrer = new URL(document.referrer);
   const studyDocuments = [
-    ["lab.html", "実験手法"],
+    ["lab.html", referrer.searchParams.get("view") === "reference" ? "講義の研究例・補足" : "実験手法"],
     ["glycolysis-review.html", "解糖系の復習"],
   ];
   for (const [file, label] of studyDocuments) {
@@ -12133,12 +12143,13 @@ function fallbackReturnRoute() {
     if (currentReaction && lectureChapters.has(id)) return lectureSections.has(section) ? section : id;
     return "review";
   }
+  if (isLectureReview(id, id + "/" + stage)) return "review";
   return "";
 }
 
 returnButton.addEventListener("click", () => {
   if (history.state?.studyBackLabel) {
-    saveStudyProgressView();
+    saveStudyView();
     history.back();
     return;
   }
@@ -12677,6 +12688,31 @@ function renderAtlasSupplements(pathId, focusHeading = true) {
 
 let visibleMapRoute;
 let visibleLectureFragment;
+let renderedStudyEntry;
+let renderedStudyHash;
+let studyEntrySequence = 0;
+const studyScrolls = new Map();
+
+function studyScroller() {
+  if (!get("detail").hidden) return get("detail").querySelector(".lecture-chapter-scroll") || get("detail");
+  return document.querySelector(
+    "#reaction-view:not([hidden]) .path-scroll, #lecture-review:not([hidden]) .path-scroll, " +
+    "#atlas-supplements:not([hidden]) .path-scroll"
+  );
+}
+
+function saveStudyView() {
+  if (visibleMapRoute) saveAtlasCamera();
+  saveStudyProgressView();
+  const scroll = studyScroller();
+  if (scroll) history.replaceState({ ...history.state, studyScrollTop: scroll.scrollTop }, "");
+}
+
+document.addEventListener("scroll", event => {
+  if (renderedStudyEntry === history.state?.studyEntry && renderedStudyHash === location.hash &&
+      event.target === studyScroller()) studyScrolls.set(renderedStudyEntry, event.target.scrollTop);
+}, { capture: true, passive: true });
+
 let vectorLoad;
 let pendingVectorRoute;
 function loadDetailVectors() {
@@ -12707,10 +12743,11 @@ function routeFromHash() {
   const explicitReaction = index >= 0 && (tab === "reaction" || advanced);
   const lecture = lectureChapters.has(id) && !mapReaction && !explicitReaction;
   const lectureSection = lectureSections.has(chapterRoute);
-  if (!mapReaction && !explicitReaction && isLectureReview(id, chapterRoute) &&
-      (!lecture || (slug && !lectureSection) || tab)) {
-    const fallback = lectureSection ? chapterRoute : lecture ? id : "review";
-    const migrated = chapterRoute === "ox/ox-maternal-mtdna" ? "genome-chromosomes/genome-inheritance-patterns" : fallback;
+  const lectureTopic = isLectureReview(id, chapterRoute);
+  if (!mapReaction && !explicitReaction && lectureTopic && (slug || !path) && (!lectureSection || tab)) {
+    const migrated = chapterRoute === "ox/ox-maternal-mtdna" ? "genome-chromosomes/genome-inheritance-patterns"
+      : index >= 0 && !lectureSection ? stageRoute(path, index) + "/reaction"
+      : lectureSection ? chapterRoute : lecture ? id : "review";
     history.replaceState(history.state, "", "#" + migrated);
     routeFromHash();
     return;
@@ -12781,6 +12818,12 @@ function routeFromHash() {
   const wasReviewIndex = !get("lecture-review").hidden;
   const wasProgressIndex = !get("study-progress").hidden;
   const mapRoute = to || reviewIndex || supplementIndex || progressIndex ? null : id === "map" ? [slug, tab].filter(Boolean).join("/") || "index" : "top";
+  if (!history.state?.studyEntry) history.replaceState({
+    ...history.state, studyEntry: performance.timeOrigin + ":" + ++studyEntrySequence,
+  }, "");
+  const entry = history.state.studyEntry;
+  const sameView = entry === renderedStudyEntry && location.hash === renderedStudyHash;
+  if (sameView) return;
   get("review-nav-link").removeAttribute("aria-current");
   get("advanced-nav-link").removeAttribute("aria-current");
   get("map-nav-link").removeAttribute("aria-current");
@@ -12788,7 +12831,7 @@ function routeFromHash() {
   const supplemental = supplementIndex || Boolean(path && isAtlasSupplement(path,index));
   get(progressIndex ? "progress-nav-link" : reviewing ? "review-nav-link" : supplemental ? "advanced-nav-link" : "map-nav-link").setAttribute("aria-current", "page");
   const backLabel = history.state?.studyBackLabel ||
-    (figure ? "補足図の一覧" : reviewing ? "講義の復習" : supplemental ? "発展一覧" : "全体図");
+    (figure ? "補足図の一覧" : reviewing || lectureTopic ? "講義の復習" : supplemental ? "発展一覧" : "全体図");
   returnButton.textContent = "← " + backLabel + "に戻る";
   if (changed || reactionChanged) {
     if (get("dialog").open) get("dialog").close();
@@ -12805,14 +12848,6 @@ function routeFromHash() {
         get("reaction-view").replaceChildren();
       }
     }
-    if (to) get(reaction ? "reaction-view" : "detail").firstElementChild.prepend(pageReturn);
-    else pageReturn.remove();
-    if (!reaction) {
-      const fallback = to ? returnButton : get("map-nav-link");
-      const origin = reactionChanged && stepOrigin?.isConnected ? stepOrigin : fallback;
-      origin.focus({ preventScroll: true });
-      if (reactionChanged) stepOrigin = null;
-    }
   }
   get("overview").hidden = Boolean(to || reviewIndex || supplementIndex || progressIndex);
   get("atlas-supplements").hidden = !supplementIndex;
@@ -12821,24 +12856,40 @@ function routeFromHash() {
   if (figure) renderAtlasSupplementFigure(figure);
   else if (supplementIndex) renderAtlasSupplements(slug);
   get("lecture-review").hidden = !reviewIndex;
-  if (reviewIndex && !wasReviewIndex) get("lecture-review-title").focus();
+  if (reviewIndex && !wasReviewIndex) get("lecture-review-title").focus({ preventScroll: true });
   get("study-progress").hidden = !progressIndex;
   if (progressIndex) {
     const title = get("study-progress-title");
-    if (history.state?.studyBackLabel) title.before(pageReturn);
     if (!wasProgressIndex) {
       showStudyProgress();
       title.focus({ preventScroll: true });
     }
-  } else if (wasProgressIndex && pageReturn.closest("#study-progress")) {
-    pageReturn.remove();
+  }
+  if (to) get(reaction ? "reaction-view" : "detail").firstElementChild.prepend(pageReturn);
+  else if (history.state?.studyBackLabel && (reviewIndex || supplementIndex || progressIndex)) {
+    get(reviewIndex ? "lecture-review-title" : supplementIndex ? "atlas-supplements-title" : "study-progress-title").before(pageReturn);
+  } else if (!figure) pageReturn.remove();
+  if ((changed || reactionChanged) && !reaction) {
+    const origin = reactionChanged && stepOrigin?.isConnected ? stepOrigin
+      : to ? returnButton : get("map-nav-link");
+    origin.focus({ preventScroll: true });
+    if (reactionChanged) stepOrigin = null;
   }
   const lectureFragment = lecture ? chapterRoute : undefined;
   if (lecture && lectureFragment !== visibleLectureFragment) jumpToLectureSection(lectureFragment);
   visibleLectureFragment = lectureFragment;
   if (mapRoute && mapRoute !== visibleMapRoute) focusAtlas(mapRoute);
   visibleMapRoute = mapRoute;
+  const scroll = studyScroller();
+  if (scroll) {
+    const saved = studyScrolls.get(entry) ?? history.state.studyScrollTop;
+    if (saved !== undefined) scroll.scrollTop = saved;
+    else if (!lecture) scroll.scrollTop = 0;
+  }
+  renderedStudyEntry = entry;
+  renderedStudyHash = location.hash;
 }
+history.scrollRestoration = "manual";
 rememberPreviousStudyDocument();
 routeFromHash();
 get("close").addEventListener("click", () => get("dialog").close());
@@ -12863,8 +12914,7 @@ window.addEventListener("pageshow", (event) => {
   }, 0);
 });
 window.addEventListener("pagehide", () => {
-  if (visibleMapRoute) saveAtlasCamera();
-  saveStudyProgressView();
+  saveStudyView();
   // Leave the cached page ready to display the reaction without a stale modal.
   get("dialog").close();
 });

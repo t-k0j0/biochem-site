@@ -206,7 +206,7 @@
     return labCourseMethods.has(id) ? "course" : "reference";
   }
   function labMethodUrl(id) {
-    const query = labMethodScope(id) === "reference" ? "?view=reference" : "";
+    const query = labMethodScope(labNotes[id] || id) === "reference" ? "?view=reference" : "";
     return `lab.html${query}#${id}`;
   }
   function setStudyStars(item, ...ratings) {

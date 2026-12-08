@@ -1473,9 +1473,9 @@ function renderLabMethod(method, byId, importance, referenceView, lesson) {
   }));
   const related = (relatedMethods[method.id] || []).map(id => byId.get(id)).filter(Boolean);
   for (const item of related) {
-    const { labMethodScope, labMethodUrl } = window.studySearch;
-    const targetInReference = labMethodScope(item.id) === "reference";
-    const href = targetInReference === referenceView ? "#" + item.id : labMethodUrl(item.id);
+    const destination = window.studySearch.labMethodUrl(item.id);
+    const targetInReference = destination.startsWith("lab.html?");
+    const href = targetInReference === referenceView ? "#" + item.id : destination;
     relatedLinks.push({
       id: item.id, title: item.title, href, area: targetInReference ? "研究例・補足" : "実験手法",
     });
@@ -1545,25 +1545,41 @@ Promise.all([
   load("lab/method-lessons.json"),
 ])
   .then(([{ methods }, { items = {}, coreCoverage }, lessons]) => {
-    const { labMethodScope, labMethodUrl } = window.studySearch;
+    const { labMethodScope, labMethodUrl, labNotes } = window.studySearch;
     const byId = new Map(methods.map(method => [method.id, method]));
+    const isReference = id => labMethodScope(labNotes[id] || id) === "reference";
     const initialMethod = location.hash.slice(1);
     const url = new URL(location.href);
+    const referenceView = byId.has(initialMethod) ? isReference(initialMethod)
+      : url.searchParams.get("view") === "reference";
     try {
-      const key = "biochem:progress-lab-link";
+      const key = "biochem:study-lab-link";
       const entry = JSON.parse(sessionStorage.getItem(key));
       sessionStorage.removeItem(key);
-      if (entry?.from === document.referrer && entry.to === url.href && history.length > 1) {
-        history.replaceState({ ...history.state, studyProgressBack: true }, "");
+      if (document.referrer && history.length > 1 &&
+          performance.getEntriesByType("navigation")[0]?.type === "navigate") {
+        const referrer = new URL(document.referrer);
+        const home = new URL("./", url);
+        let label;
+        if (entry?.from === referrer.href && entry.to === url.href) label = entry.label;
+        else if (referrer.origin === home.origin) {
+          if (referrer.pathname === home.pathname || referrer.pathname === home.pathname + "index.html") {
+            label = "前のページ";
+          } else if (referrer.pathname === url.pathname) {
+            label = referrer.searchParams.get("view") === "reference" ? "講義の研究例・補足" : "実験手法";
+          }
+        }
+        if (label) history.replaceState({ ...history.state, labBackLabel: label }, "");
       }
     } catch {}
     const pageReturn = node("div", "", "page-return");
-    const backButton = node("button", "← 学習の進捗に戻る");
+    const backButton = node("button");
     backButton.type = "button";
-    backButton.addEventListener("click", () => history.back());
+    backButton.addEventListener("click", () => {
+      saveLabView();
+      history.back();
+    });
     pageReturn.append(backButton);
-    const referenceView = byId.has(initialMethod) ? labMethodScope(initialMethod) === "reference"
-      : url.searchParams.get("view") === "reference";
     if (byId.has(initialMethod) && referenceView !== (url.searchParams.get("view") === "reference")) {
       if (referenceView) url.searchParams.set("view", "reference");
       else url.searchParams.delete("view");
@@ -1593,41 +1609,61 @@ Promise.all([
         closeToc();
       }
     });
+    let labEntrySequence = 0;
+    let displayedEntry;
+    const labScrolls = new Map();
+    function saveLabView() {
+      history.replaceState({ ...history.state, labScrollY: window.scrollY }, "");
+    }
     function syncCurrentMethod() {
       const id = location.hash.slice(1);
-      if (byId.has(id) && (labMethodScope(id) === "reference") !== referenceView) {
+      if (byId.has(id) && isReference(id) !== referenceView) {
         location.replace(labMethodUrl(id));
         return;
       }
+      if (!history.state?.labEntry) history.replaceState({
+        ...history.state, labEntry: performance.timeOrigin + ":" + ++labEntrySequence,
+      }, "");
+      displayedEntry = history.state.labEntry;
       for (const link of tocResults.querySelectorAll(".lab-list a")) {
         if (link.hash === location.hash) link.setAttribute("aria-current", "location");
         else link.removeAttribute("aria-current");
       }
       const target = document.getElementById(id);
       pageReturn.remove();
+      const label = history.state.labBackLabel;
+      if (label) {
+        backButton.textContent = "← " + label + "に戻る";
+        (target?.classList.contains("lab-method") ? target : content.firstElementChild).prepend(pageReturn);
+      }
       if (target?.classList.contains("lab-method")) {
-        if (history.state?.studyProgressBack) target.prepend(pageReturn);
         const note = target.closest(".lab-method-note");
         if (note) note.open = true;
         target.scrollIntoView();
       }
+      const saved = labScrolls.get(displayedEntry) ?? history.state.labScrollY;
+      if (saved !== undefined) window.scrollTo(0, saved);
     }
     function selectMethod(event) {
-      const link = event.target.closest("a");
-      if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = event.target.closest('a[href^="#"]');
+      if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
+          (link.target && link.target !== "_self") || !byId.has(link.hash.slice(1))) return;
       event.preventDefault();
       closeLabToc();
-      if (event.currentTarget === searchResults) {
+      if (searchResults.contains(link)) {
         labSearch.value = "";
         searchResults.hidden = true;
       }
-      if (location.hash !== link.hash) history.pushState(null, "", link.hash);
+      if (location.hash !== link.hash) {
+        saveLabView();
+        const label = document.getElementById("lab-toc-title").textContent.replace(/の目次$/, "");
+        history.pushState({ labBackLabel: label }, "", link.hash);
+      }
       syncCurrentMethod();
       const target = document.getElementById(link.hash.slice(1));
       target?.querySelector("h5")?.focus({ preventScroll: true });
     }
-    tocResults.addEventListener("click", selectMethod);
-    searchResults.addEventListener("click", selectMethod);
+    document.addEventListener("click", selectMethod);
     renderLabDocument(visible, byId, items, referenceView, lessons);
     window.studySearch.setupPriorityFilters();
     const guide = content.querySelector("[data-priority-guide-copy]");
@@ -1647,6 +1683,11 @@ Promise.all([
     });
     requestAnimationFrame(syncCurrentMethod);
     window.addEventListener("hashchange", syncCurrentMethod);
+    history.scrollRestoration = "manual";
+    window.addEventListener("scroll", () => {
+      if (displayedEntry && displayedEntry === history.state?.labEntry) labScrolls.set(displayedEntry, window.scrollY);
+    }, { passive: true });
+    window.addEventListener("pagehide", saveLabView);
   })
   .catch(error => {
     console.error(error);

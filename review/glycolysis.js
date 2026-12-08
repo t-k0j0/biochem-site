@@ -518,7 +518,11 @@ function navigateReview(action){
   const departure=history.state?.reviewEntry??newReviewEntry();
   const arrival=newReviewEntry();
   history.replaceState({...history.state,reviewEntry:departure},'',from);
-  history.pushState({reviewEntry:arrival},'',to);
+  const siteDepth=history.state?.reviewSiteDepth;
+  history.pushState({
+    reviewEntry:arrival,
+    reviewSiteDepth:Number.isInteger(siteDepth)?siteDepth+1:undefined,
+  },'',to);
   cacheHistoryView(departure,previous);
   cacheHistoryView(arrival,next);
 }
@@ -695,6 +699,26 @@ if('scrollRestoration' in history)history.scrollRestoration='manual';
 document.addEventListener('visibilitychange',()=>{
   if(document.visibilityState==='hidden')savePosition();
 });
+const siteReturn=document.getElementById('review-site-return');
+const referrer=document.referrer&&new URL(document.referrer);
+const site=new URL('./',location.href);
+if(referrer&&referrer.origin===site.origin&&
+   [site.pathname,site.pathname+'index.html'].includes(referrer.pathname)&&history.length>1&&
+   performance.getEntriesByType('navigation')[0]?.type==='navigate'){
+  history.replaceState({...history.state,reviewSiteDepth:0},'');
+}
+function updateSiteReturn(){
+  const hasSource=Number.isInteger(history.state?.reviewSiteDepth);
+  siteReturn.textContent=hasSource?'← 前のページに戻る':'← 解糖系の経路図へ';
+}
+siteReturn.addEventListener('click',event=>{
+  const depth=history.state?.reviewSiteDepth;
+  if(!Number.isInteger(depth)||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  event.preventDefault();
+  history.go(-depth-1);
+});
+window.addEventListener('popstate',updateSiteReturn);
+updateSiteReturn();
 window.addEventListener('pagehide',()=>{
   closeReviewDialogs();
   savePosition();
