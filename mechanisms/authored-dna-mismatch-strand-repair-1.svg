@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="390" viewBox="0 0 640 390" role="img" aria-labelledby="title desc">
+  <title id="title">ミスマッチ修復で取り除くDNAの範囲</title>
+  <desc id="desc">灰色の親鎖は三段ともつながっている。赤い誤対合を含む新生鎖の一部を除き、すき間を青い相補鎖で補う。</desc>
+  <rect width="640" height="390" rx="16" fill="#fff"/>
+  <path d="M22 130H618M22 245H618" fill="none" stroke="#d7e1eb"/>
+  <g font-family="system-ui, sans-serif" font-size="24" fill="#26384b">
+    <text x="28" y="43" font-size="26">誤対合</text>
+    <text x="28" y="158" font-size="26">部分切除</text>
+    <text x="28" y="273" font-size="26">補充と連結</text>
+    <text x="168" y="85" text-anchor="end">親鎖</text>
+    <text x="168" y="118" text-anchor="end">新生鎖</text>
+    <text x="403" y="56" text-anchor="middle" fill="#a73735">誤対合の位置</text>
+    <text x="403" y="236" font-size="20" text-anchor="middle">切除後のすき間</text>
+    <text x="403" y="351" text-anchor="middle" fill="#155b93">補った部分</text>
+    <text x="312" y="376" font-size="19" text-anchor="middle" fill="#506174">鎖と塩基対の位置を示す模式図</text>
+  </g>
+  <g fill="none" stroke-linecap="round">
+    <path d="M184 78H604M184 185H604M184 290H604" stroke="#657687" stroke-width="5"/>
+    <path d="M184 110H604M184 217H321M484 217H604M184 322H321M484 322H604" stroke="#26384b" stroke-width="5"/>
+    <path d="M321 322H484" stroke="#206da7" stroke-width="7"/>
+    <g stroke="#8594a3" stroke-width="3">
+      <path d="M218 80V108M274 80V108M330 80V108M366 80V108M440 80V108M476 80V108M520 80V108M573 80V108"/>
+      <path d="M218 187V215M274 187V215M520 187V215M573 187V215"/>
+      <path d="M218 292V320M274 292V320M520 292V320M573 292V320"/>
+    </g>
+    <path d="M403 81L395 88L410 101L403 107" stroke="#a73735" stroke-width="4"/>
+    <path d="M330 292V320M366 292V320M403 292V320M440 292V320M476 292V320" stroke="#206da7" stroke-width="3"/>
+  </g>
+</svg>

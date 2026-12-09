@@ -2415,7 +2415,19 @@ function lectureFigure(asset, label, caption, sources = []) {
   if (details) {
     for (const [title, url] of sources) details.append(" ", externalLink(title, url));
   }
-  figure.append(image, FigureZoom.previewButton(image, details));
+  if (["dna-mismatch-strand-repair-1", "dna-excision-comparison-1", "dna-break-repair-course-1",
+    "telomere-end-replication-1", "telomerase-extension-course-1"].includes(asset)) {
+    const hint = element("p", "図は左右にスクロールできます。", "lecture-wide-diagram-hint");
+    const frame = element("div", "", "lecture-wide-diagram");
+    frame.tabIndex = 0;
+    frame.setAttribute("role", "region");
+    frame.setAttribute("aria-label", image.alt);
+    frame.append(image);
+    figure.append(hint, frame);
+  } else {
+    figure.append(image);
+  }
+  figure.append(FigureZoom.previewButton(image, details));
   if (details) figure.append(details);
   return figure;
 }

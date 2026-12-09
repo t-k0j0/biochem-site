@@ -868,6 +868,12 @@ a.molecule:is(:hover, :focus-visible) { background: #f1f6fd; }
 .figure-preview-description { margin: 0; padding: .55rem .75rem; line-height: 1.6; }
 .figure-preview-dialog > .figure-preview-status { padding: 1rem; }
 .figure-preview-status { margin: 0; }
+.lecture-wide-diagram-hint { display: none; }
+@media (max-width: 660px) {
+  .lecture-wide-diagram-hint { display: block; margin: .75rem 0 .25rem; font-size: .9rem; }
+  .lecture-wide-diagram { overflow-x: auto; }
+  .lecture-wide-diagram .lecture-diagram { min-width: 640px; margin-block-start: 0; }
+}
 .figure-preview-button { margin-block-start: .4rem; }
 .figure-preview-controls { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; padding: .65rem; }
 .figure-preview-controls button, .figure-preview-button { min-block-size: 2rem; }
