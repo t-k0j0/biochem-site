@@ -2897,7 +2897,7 @@ function lectureTree(caption, root) {
 const lectureCurveModels = {
   michaelis: ["基質濃度 [S] / Km", "初速度 v₀ / Vmax", 4,
     [["ミカエリス・メンテン式", 1, 1]], .5, 1],
-  cooperativity: ["基質濃度（相対値）", "初速度（相対値）", 4,
+  cooperativity: ["基質濃度／半最大速度に達する濃度", "初速度／最大速度", 4,
     [["双曲線型", 1, 1], ["正の協同性の例", 1, 2.8]]],
   hemoglobin: ["酸素分圧（mmHg）", "酸素飽和度（%）", 100,
     [["ミオグロビン", 3, 1], ["ヘモグロビン", 26, 2.8]], .5],
@@ -2941,7 +2941,21 @@ function lectureCurve(caption, kind) {
   }
   label(yLabel, 12, 26, "start");
   label(xLabel, 257, 273);
-  figure.append(graph, legend, element("p", percent ? "酸素分圧と飽和度の関係を表した模式例。" : "式に基づく模式曲線。", "subtle"));
+  let note = percent ? "酸素分圧と飽和度の関係を表した模式例。" : "式に基づく模式曲線。";
+  if (kind === "michaelis" || kind === "cooperativity") {
+    const plot = zoomable(graph, 480, {showControls: true});
+    plot.panel.querySelector(".figure-viewport").setAttribute("aria-label", alt);
+    figure.append(plot.panel);
+    requestAnimationFrame(() => {
+      if (plot.panel.isConnected) plot.attach();
+    });
+    note = kind === "michaelis"
+      ? "両軸は比で、単位はない。横軸の1と縦軸の0.5の交点は、基質濃度がKmのときに初速度が最大速度の半分になることを示す。"
+      : "横軸は各曲線の半最大速度に達する濃度を1、縦軸は各曲線の最大速度を1とした比である。1の前後ではS字型の曲線の傾きが大きい。";
+  } else {
+    figure.append(graph);
+  }
+  figure.append(legend, element("p", note, "subtle"));
   return figure;
 }
 

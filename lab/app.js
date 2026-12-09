@@ -1429,7 +1429,10 @@ function renderLabMethod(method, byId, importance, referenceView, lesson) {
     article.append(microscopyComparison(), labProcedure(method.steps, true));
   } else if (method.id === "microscopy-resolution") {
     article.append(node("p", "分解能は、二点を別々に識別できる最小距離を指す。画像の表示倍率だけを上げても、撮影時に区別できなかった二点は分離しない。", "lab-method-summary"),
-      labProcedure(method.steps));
+      labProcedure(method.steps, true));
+  } else if (method.id === "glucokinase-substrate-response-curve") {
+    if (!lesson) article.append(node("p", method.summary, "lab-method-summary"));
+    article.append(labProcedure(method.steps, true));
   } else if (method.id === "cohort-versus-case-control") {
     article.append(cohortDesignComparison(method));
   } else if (comparison) {
