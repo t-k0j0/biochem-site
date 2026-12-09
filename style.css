@@ -620,6 +620,40 @@ a .atlas-urea-nitrogen { fill: var(--link); text-decoration: underline; pointer-
     transform: rotate(135deg);
   }
 }
+.lecture-loop-stages {
+  position: relative;
+  flex-direction: column;
+  gap: 1.15rem;
+  padding-inline-end: 1.45rem;
+}
+.lecture-loop-stages li + li::before {
+  inset-block-start: -.9rem;
+  inset-inline-start: calc(50% - .29rem);
+  transform: rotate(135deg);
+}
+.lecture-loop-stages::after {
+  content: "";
+  position: absolute;
+  inset-block: 1.1rem;
+  inset-inline-end: .15rem;
+  width: 1.3rem;
+  border: solid #375f86;
+  border-width: 2px 2px 2px 0;
+  border-radius: 0 .4rem .4rem 0;
+  pointer-events: none;
+}
+.lecture-loop-stages li:first-child::after {
+  content: "";
+  position: absolute;
+  inset-block-start: calc(1.1rem - .25rem);
+  inset-inline-end: -.35rem;
+  width: .42rem;
+  height: .42rem;
+  border: solid #375f86;
+  border-width: 0 0 2px 2px;
+  transform: rotate(45deg);
+}
+.lecture-loop-caption { margin: .55rem 0 0; line-height: 1.55; }
 .lecture-visual { max-width: 46rem; margin: .8rem 0 .95rem; padding: .85rem; border: 1px solid var(--line); border-radius: .35rem; }
 .lecture-visual > figcaption { margin-bottom: .7rem; font-weight: 700; line-height: 1.45; }
 .lecture-visual > p { margin: .6rem 0 0; line-height: 1.6; }
@@ -654,6 +688,9 @@ a .atlas-urea-nitrogen { fill: var(--link); text-decoration: underline; pointer-
   text-align: center;
 }
 .lecture-structure-comparison p { margin-block: .25rem; }
+@media (max-width: 620px) {
+  .gly-gapdh-structures .lecture-structure-comparison { grid-template-columns: 1fr; }
+}
 .cofactor-redox-structures .lecture-structure-comparison {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
 }

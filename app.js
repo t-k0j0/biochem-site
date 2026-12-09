@@ -2477,8 +2477,48 @@ function pathwayLandingStudy(id) {
     );
   }
   if (id === "gly") {
+    const gapdhStructures = lectureChemicalFigure("GAPDHの反応前後の構造式", {
+      compounds: [
+        {compound: "C00118", label: "グリセルアルデヒド3-リン酸（GAP）", depiction: window.metabolicBackboneVectors?.gly?.C00118,
+          marks: window.metabolicBackboneVectors?.gly?.C00118?.carbonPositions.slice(0, 1),
+          detail: "橙の1位にアルデヒド基がある。"},
+        {compound: "C00236", label: "1,3-ビスホスホグリセリン酸", depiction: window.metabolicBackboneVectors?.gly?.C00236,
+          marks: window.metabolicBackboneVectors?.gly?.C00236?.carbonPositions.slice(0, 1),
+          detail: "酸化された1位に無機リン酸が結合する。"},
+      ],
+      note: "2つの構造式は共通の炭素骨格を同じ向き・縮尺で示す。グリセルアルデヒド3-リン酸デヒドロゲナーゼ（GAPDH）の反応では、GAPの酸化に伴ってNAD⁺が電子を受け取り、NADHになる。",
+      references: [["GAPDHの登録反応", "https://www.kegg.jp/entry/R01061"]],
+    });
+    gapdhStructures.classList.add("gly-gapdh-structures");
     section.append(
       pathwayCompoundPreview("C00022", "ピルビン酸"),
+      element("h3", "解糖系でATPを使う段階と作る段階"),
+      lectureTable("グルコース1分子あたりのATPの出入り", [
+        ["段階", "リン酸基の移動", "ATPの数"],
+        [
+          [["ヘキソキナーゼ"], ["ATPからグルコースへ"], ["1分子を使う"]],
+          [["ホスホフルクトキナーゼ1（PFK-1）"], ["ATPからフルクトース6-リン酸へ"], ["1分子を使う"]],
+          [["ホスホグリセリン酸キナーゼ"], ["1,3-ビスホスホグリセリン酸の1位からADPへ"], ["2分子を作る"]],
+          [["ピルビン酸キナーゼ"], ["ホスホエノールピルビン酸からADPへ"], ["2分子を作る"]],
+        ], "前半で炭素6個の糖が二つの三炭糖に分かれる。ジヒドロキシアセトンリン酸（DHAP）もグリセルアルデヒド3-リン酸（GAP）に変わるため、後半の反応は二組分進む。前半に使う2分子を、後半にできる4分子から引くとATPは正味2分子増える。ホスホグリセリン酸キナーゼの反応後は、糖の3位にリン酸基が残る。",
+        [["ヒトの解糖系の反応一覧", "https://reactome.org/content/detail/R-HSA-70171"],
+         ["ホスホグリセリン酸キナーゼの基質結合構造", "https://pubmed.ncbi.nlm.nih.gov/9521762/"],
+         ["ピルビン酸キナーゼの基質を用いた実験", "https://pubmed.ncbi.nlm.nih.gov/3878724/"]],
+      ], true),
+      element("h3", "GAPの酸化とNAD⁺の再生"),
+      gapdhStructures,
+      lectureFlow([
+        "細胞質で繰り返し使うNAD⁺",
+        "GAPDHがGAPを酸化すると、NAD⁺がNADHになる",
+        "乳酸デヒドロゲナーゼ（LDH）がピルビン酸を乳酸へ還元すると、NADHからNAD⁺が再生する",
+      ], "同じ細胞質で再生したNAD⁺を、GAPDHが次のGAPの酸化に使う。"),
+      lectureText("p", "酸素の利用が制約されるときや、ミトコンドリアを持たない赤血球では、乳酸を作る反応がNAD⁺を補い、解糖を続けることができる。LDHの反応でNAD⁺が再生し、ATPは解糖の後半に生じる。"),
+      lectureText("p", "ミトコンドリアを持つ細胞では、細胞質のNADHの電子を別の分子へ渡す仕組み（シャトル）でもNAD⁺が再生する。細胞質でNADHができる速さがシャトルの処理を上回ると、酸素がある状態でも乳酸を作る反応がNAD⁺の再生を補うことがある。"),
+      annotationDisclosure(
+        externalLink("乳酸デヒドロゲナーゼの登録反応", "https://www.kegg.jp/entry/R00703"),
+        externalLink("ヒトのピルビン酸代謝", "https://reactome.org/content/detail/R-HSA-70268"),
+        externalLink("酸素がある状態で乳酸生成とシャトルを測った実験", "https://pubmed.ncbi.nlm.nih.gov/35973426/"),
+      ),
       element("h3", "解糖の流れを調節する段階"),
       lectureText("p", "ホスホフルクトキナーゼ1（PFK-1）は、フルクトース6-リン酸にATPのリン酸基を移して、フルクトース1,6-ビスリン酸を作る。この反応は細胞内では逆向きに進みにくく、糖を解糖に送り込む主な調節点である。経路全体の流れには、ほかの酵素や糖の取り込みも関わる。"),
       lectureTable("PFK-1の活性を変える分子", [
@@ -2929,7 +2969,7 @@ function lectureText(tag, text, className) {
   return node;
 }
 
-function lectureFlow([caption, ...stages]) {
+function lectureFlow([caption, ...stages], returnLabel) {
   const figure = element("figure", "", "lecture-flow");
   const list = element("ol", "", "lecture-flow-stages");
   list.setAttribute("role", "list");
@@ -2939,6 +2979,10 @@ function lectureFlow([caption, ...stages]) {
     list.append(item);
   }
   figure.append(lectureText("figcaption", caption), list);
+  if (returnLabel) {
+    list.classList.add("lecture-loop-stages");
+    figure.append(lectureText("p", returnLabel, "lecture-loop-caption"));
+  }
   return figure;
 }
 
@@ -3160,13 +3204,19 @@ function lectureSugar(id) {
   return figure;
 }
 
-function lectureCompoundStructure(id, label, asset, alt) {
+function lectureCompoundStructure(id, label, asset, alt, {depiction, marks} = {}) {
   const link = element("a", "", "molecule");
   link.href = "#" + compoundRoute(id);
-  const image = element("img", "", "structure-drawing");
-  image.src = asset ? "mechanisms/authored-" + asset + ".svg" : compoundCatalog[id].image;
-  image.alt = alt || label + "の構造";
-  link.append(image, element("span", label));
+  const description = alt || label + "の構造";
+  if (depiction) {
+    link.append(markCarbons(structureSvg(id, description, depiction), marks));
+  } else {
+    const image = element("img", "", "structure-drawing");
+    image.src = asset ? "mechanisms/authored-" + asset + ".svg" : compoundCatalog[id].image;
+    image.alt = description;
+    link.append(image);
+  }
+  link.append(element("span", label));
   return link;
 }
 
@@ -3252,7 +3302,7 @@ function lectureChemicalFigure(caption, {route, before, after, compounds, cofact
       const item = element("div");
       item.append(term.asset
         ? lectureAsset(term.asset, term.alt)
-        : lectureCompoundStructure(term.compound, term.label));
+        : lectureCompoundStructure(term.compound, term.label, undefined, term.alt, term));
       if (term.asset) item.append(element("strong", term.label));
       if (term.detail) item.append(lectureText("p", term.detail));
       structures.append(item);
