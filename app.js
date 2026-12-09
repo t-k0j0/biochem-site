@@ -2290,12 +2290,18 @@ function pathwayLandingStudy(id) {
         ], "臓器の働きを実験で比べるときは、血糖だけでなく、分泌の応答と肝臓での糖利用を分けて見る。",
         [["マウスで膵β細胞と肝細胞のグルコキナーゼの働きを分けた実験", "https://pubmed.ncbi.nlm.nih.gov/9867845/"]],
       ], true),
+      lectureText("p", "血液から膵β細胞に入ったグルコースをグルコキナーゼがリン酸化する。ラットでは取り込みを担う輸送体としてGLUT2が多く、成人ヒトの膵β細胞ではGLUT1が主に見られる。"),
+      annotationDisclosure(
+        externalLink("ヒトとラットの膵β細胞で糖輸送体を比べた実験", "https://pubmed.ncbi.nlm.nih.gov/7593639/"),
+        externalLink("成人ヒトの膵島でGLUT1の働きを調べた実験", "https://pubmed.ncbi.nlm.nih.gov/38775784/"),
+      ),
       element("h3", "インスリン刺激で筋・脂肪細胞に糖が入る"),
       lectureText("p", "インスリンが受容体に結合すると、細胞内のIRSを介してPI3Kが働く。PI3Kは膜脂質PIP₂のイノシトール環の3位にリン酸を付け、PIP₃を作る。続いてAktが働き、GLUT4を含む小胞が細胞膜へ移る。細胞膜のGLUT4が増えると、グルコースが細胞内に入りやすくなる。"),
       lectureFigure("insulin-glut4-translocation-1",
         "インスリン受容体からIRS、PI3K、Aktを経てGLUT4が細胞膜へ移る",
-        "膜にあるGLUT4の量が増えるまでを示す。PIP₃は細胞内の信号伝達に使われ、GLUT4はグルコースを運ぶ。",
-        [["脂肪細胞の実験でPI3Kの働きとGLUT4の膜移行を確認", "https://pubmed.ncbi.nlm.nih.gov/8663595/"]]),
+        "図の前半は受容体からの信号伝達、後半はGLUT4を含む小胞の膜への移動を示す。膜に増えたGLUT4を通って、グルコースは細胞外から細胞内へ入る。",
+        [["脂肪細胞の実験でPI3Kの働きとGLUT4の膜移行を確認", "https://pubmed.ncbi.nlm.nih.gov/8663595/"],
+         ["脂肪細胞でTBC1D4のリン酸化とGLUT4の膜移行を調べた原著", "https://pubmed.ncbi.nlm.nih.gov/12637568/"]]),
     );
   }
   if (id === "nuc") {
@@ -2689,12 +2695,15 @@ function select(id, lecture = false) {
     "ox", "neo", "tca", "mediator", "aa", "glycogen", "urea", "nuc", "prostanoids",
     "receptor-second-messengers", "folate-sulfur", "ubiquitin-proteasome", "ferroptosis", "nitrogen-transport",
   ].includes(id);
-  const diagram = zoomable(figure, width, {
+  const textOnlyControl = id === "control" && !supplemental &&
+    Array.from(figure.children).every(child => child.classList.contains("conceptual-step"));
+  const diagram = textOnlyControl ? null : zoomable(figure, width, {
     continuous: true,
     showControls: hasPathwayZoomControls,
     restorePageOnFit: hasPathwayZoomControls,
   });
-  scroll.append(diagram.panel);
+  if (textOnlyControl) figure.classList.add("control-signal-flow");
+  scroll.append(diagram?.panel ?? figure);
   const study = pathwayLandingStudy(id);
   if (id === "steroid-hormones") scroll.append(steroidCarbonOverview());
   if (study) scroll.append(study);
@@ -2753,7 +2762,7 @@ function select(id, lecture = false) {
   markStudyDetail(header.querySelector("h2"), id);
   markStudyDetail(scroll, id);
   panel.replaceChildren(header, scroll);
-  panelZoom = diagram.attach();
+  panelZoom = diagram?.attach();
   if (id === "tca") {
     panelZoom.toolbar.append(pathwayCompoundPreview("C00091", "サクシニルCoA"));
   }
@@ -5151,8 +5160,8 @@ function organFuelComparison() {
   head.append(columns);
   const body = element("tbody");
   const rows = [
-    ["肝臓", "グルコースを取り込み、グリコーゲンや脂肪に回す。アミノ酸をタンパク質の合成やエネルギー代謝に使う。", "初期はグリコーゲン分解。乳酸・グリセロール・アラニンを糖新生に使い、脂肪酸からケトン体を作って放出する。", "neo"],
-    ["骨格筋", "グルコースを取り込み、酸化するかグリコーゲンとして蓄える。", "脂肪酸を利用し、乳酸やアラニンの炭素を肝へ渡す。筋グリコーゲンは筋自身で使う。", "glucose-alanine"],
+    ["肝臓", "グルコースを取り込み、グリコーゲンや脂肪に回す。アミノ酸をタンパク質の合成やエネルギー代謝に使う。", "絶食初期はグリコーゲン分解が血糖維持を支える。乳酸・グリセロール・アラニンを糖新生に使い、できたグルコースを血液へ出す。脂肪酸からはケトン体も作る。", "neo"],
+    ["骨格筋", "グルコースを取り込み、酸化するかグリコーゲンとして蓄える。", "筋グリコーゲンは主に筋内の解糖に使う。脂肪酸も利用し、乳酸やアラニンは肝へ渡る。", "glucose-alanine"],
     ["脂肪組織", "流入した脂肪酸を中性脂肪として貯蔵する。取り込んだグルコースの炭素も貯蔵に使う。", "中性脂肪を分解する。遊離脂肪酸は肝や筋などへ、グリセロールは糖新生に回る。", "lipid-digestion"],
     ["脳", "主にグルコースを使う。", "グルコースに加えて、絶食が長引くにつれてケトン体の利用が増える。", "ketone"],
     ["赤血球", "ミトコンドリアを持たず、解糖でATPを得て乳酸を放出する。", "グルコースを使い続け、放出する乳酸は糖新生の材料になる。", "lactate"],
@@ -5172,7 +5181,15 @@ function organFuelComparison() {
   table.append(head, body);
   const notes = element("p", "講義図では、絶食に伴いインスリンと肝グリコーゲンが低下し、グルカゴン・血中遊離脂肪酸・ケトン体は上昇する。血糖は低下しつつ維持される。図は変化の傾向を示しており、臓器への配分や切り替わる時間は条件により異なる。");
   const carbon = element("p", "中性脂肪のグリセロールは3炭素のDHAPに変わって糖新生に入る。偶数鎖脂肪酸はβ酸化で2炭素のアセチルCoAを生じる。ヒトのクエン酸回路では流入した2炭素に対応するCO₂が生じ、糖新生に使うオキサロ酢酸は正味では増えない。絶食時の肝では、脂肪酸が糖新生に必要なエネルギーも供給する。");
-  section.append(table, notes, carbon);
+  const routing = element("p", "グルコース6-リン酸は、グルコースにリン酸基が付いた形である。そのままでは細胞膜のグルコース輸送体を通れない。肝細胞ではグルコース6-ホスファターゼ（G6Pase）がリン酸基を外すため、遊離グルコースを血液へ送り出せる。骨格筋には血糖供給を担う型のG6Paseを使う経路がなく、筋グリコーゲン由来のグルコース6-リン酸は主に筋の解糖に入る。");
+  const glucagon = element("p", "膵α細胞が分泌したグルカゴンは、血液を通って肝細胞膜のグルカゴン受容体に結合する。受容体は細胞内に信号を渡すGタンパク質のGsを活性化する。Gsがアデニル酸シクラーゼを刺激すると、この酵素がATPから環状AMP（cAMP）を作る。cAMPがcAMP依存性プロテインキナーゼ（PKA）を活性化する。PKAが下流の酵素にリン酸基を付けると、肝グリコーゲンの分解が進む。");
+  const sources = element("p");
+  sources.append(
+    externalLink("肝臓と骨格筋で異なるグリコーゲンの使い方", "https://pmc.ncbi.nlm.nih.gov/articles/PMC3331699/"),
+    " / ",
+    externalLink("グルカゴン受容体と肝臓の糖放出", "https://www.ncbi.nlm.nih.gov/books/NBK279127/"),
+  );
+  section.append(table, routing, glucagon, notes, carbon, sources);
   return section;
 }
 
