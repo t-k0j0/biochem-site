@@ -662,6 +662,10 @@ a .atlas-urea-nitrogen { fill: var(--link); text-decoration: underline; pointer-
   height: auto;
   margin-inline: auto;
 }
+.nad-ring-detail h4 { margin: 0 0 .3rem; }
+.nad-ring-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; text-align: center; }
+.nad-ring-pair .structure-drawing { width: min(100%, 10rem); }
+.nad-ring-carbon-label { font: 12px var(--study-japanese-font, sans-serif); fill: #6d3607; }
 .lecture-figure-sources { margin-block-start: .6rem; font-size: .88rem; }
 .lecture-figure-sources summary { cursor: pointer; color: var(--link); }
 .lecture-visual-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.4rem), 1fr)); gap: .6rem; margin: 0; padding: 0; list-style: none; }

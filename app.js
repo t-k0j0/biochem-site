@@ -2340,22 +2340,49 @@ function pathwayLandingStudy(id) {
       references: [["NAD⁺の登録構造", "https://www.kegg.jp/entry/C00003"], ["NADHの登録構造", "https://www.kegg.jp/entry/C00004"]],
     });
     cofactors.classList.add("cofactor-redox-structures");
-    for (const drawing of cofactors.querySelectorAll(".structure-drawing")) {
+    const ringDetail = element("div", "", "nad-ring-detail");
+    ringDetail.append(element("h4", "ニコチンアミド環の拡大"));
+    const ringPair = element("div", "", "nad-ring-pair");
+    for (const [id, name, description] of [
+      ["C00003", "NAD⁺", "窒素に正電荷があり、4位には水素が1個ある"],
+      ["C00004", "NADH", "窒素の正電荷が消え、4位には水素が2個ある"],
+    ]) {
+      const item = element("div");
+      const ring = structureSvg(id, name + "のニコチンアミド環。" + description);
+      // The site and crop use the common coordinates of the aligned structures.
+      ring.setAttribute("viewBox", "9 84 108 108");
+      markCarbons(ring, [[49.7, 154.2]]);
+      const c4 = svgElement("text", {x:27, y:179, "text-anchor":"middle", class:"nad-ring-carbon-label"});
+      c4.textContent = "C4";
+      ring.append(c4);
+      item.append(element("strong", name), ring);
+      ringPair.append(item);
+    }
+    ringDetail.append(ringPair, lectureText("p", "橙の印は環の4位（C4）。この炭素に付くHは、NAD⁺では1個、NADHでは2個である。炭素に付くHは図では省いた。呼吸鎖ではNADHが電子を渡してNAD⁺に戻る。"));
+    const fullStructures = cofactors.querySelector(".lecture-structure-comparison");
+    fullStructures.before(ringDetail);
+    for (const drawing of fullStructures.querySelectorAll(".structure-drawing")) {
       drawing.closest(".molecule").after(FigureZoom.previewButton(drawing));
     }
     section.append(
       cofactors,
       lectureFlow(["NADHから渡された電子の経路", "NADH → 複合体I", "ユビキノン（Q） → 複合体III", "シトクロムc → 複合体IV", "酸素を還元して水を作る"]),
-      lectureText("p", "コハク酸からの電子は複合体IIを経てユビキノンに入る。電子2個あたり、複合体I・III・IVはそれぞれ4個・4個・2個のH⁺を基質から膜間腔へ移す。複合体IIはH⁺をくみ出さない。膜間腔から基質へH⁺が戻るとき、ATP合成酵素がその流れを使う。"),
+      lectureText("p", "コハク酸を酸化すると、複合体IIに結合しているFADを介して電子がユビキノン（Q）へ渡る。膜間腔側から複合体IVに電子が2個届くと、基質側のH⁺2個を使って酸素から水を1分子作る。水の生成に使うH⁺2個は、同じ反応で膜間腔へ移るH⁺2個と分けて数える。膜間腔から基質へH⁺が戻る流れをATP合成酵素が使う。"),
+      annotationDisclosure(externalLink("複合体IVで水をつくるH⁺と膜を移るH⁺の研究", "https://pmc.ncbi.nlm.nih.gov/articles/PMC23610/")),
       nadhShuttleComparison(),
       element("h3", "グルコースの酸化で得られるATPを見積もる"),
+      lectureText("p", "この見積もりでは、ATP合成と、ADP・無機リン酸の取り込みやATPの搬出にかかるエネルギーを合わせ、ATP1分子あたりH⁺約4個分として数える。電子2個が膜間腔へのH⁺移動にどれだけ寄与するかを、入口ごとに比べる。"),
+      lectureComparison("電子2個あたりに膜間腔へ移るH⁺とATPの目安", [
+        ["複合体Iから入る", "複合体Iで4個、IIIで4個、IVで2個。合計10個。", "10 ÷ 4 ≈ 2.5 ATP"],
+        ["Qから入る", "複合体IIを経る場合、IIでの移動は0個。IIIで4個、IVで2個。合計6個。", "6 ÷ 4 ≈ 1.5 ATP"],
+      ]),
       lectureTable("グルコース1分子から直接得られるATPと、呼吸鎖へ渡す電子", [
         ["段階", "直接得られるATP相当", "電子を渡す補酵素"],
         [
           [["解糖系"], ["ATPが正味2分子"], ["細胞質でNADHが2分子"]],
           [["ピルビン酸の酸化"], ["直接には作らない"], ["基質でNADHが2分子"]],
           [["クエン酸回路を2周"], ["GTPまたはATPが2分子"], ["基質でNADHが6分子。コハク酸からは2回、複合体IIを経て電子がQへ渡る"]],
-        ], "基質で生じたNADHは複合体Iに入り、1分子あたり約2.5 ATPを見込む。複合体IIなどからQへ直接入る電子は、電子2個あたり約1.5 ATPを見込む。",
+        ], "ミトコンドリア基質に生じたNADHは複合体Iに電子を渡す。細胞質で生じたNADHの電子はシャトルの種類によって入口が変わる。",
         [["電子の入口とATPの換算を比較した総説", "https://pubmed.ncbi.nlm.nih.gov/15620362/"]],
       ], true),
       lectureText("p", "この換算では、直接得られる4 ATP相当、基質で生じた8 NADHからの約20 ATP、複合体IIを経る分の約3 ATPを足す。さらに細胞質に生じた2 NADHについて、リンゴ酸–アスパラギン酸シャトルなら約5 ATP、グリセロール3-リン酸シャトルなら約3 ATPを足す。合計はそれぞれ約32 ATP、約30 ATPになる。これらは換算係数を使った見積もりで、実際の収量は条件に依存する。"),
@@ -4190,9 +4217,11 @@ function respirationMap(path) {
   label(256,358,"コハク酸");
   label(351,219,"Q／QH₂");
   label(553,136,"シトクロムc");
-  label(663,350,"½ O₂ → H₂O");
+  label(663,349,"½ O₂ ＋ 2 e⁻ ＋ 2 H⁺");
+  label(663,372,"→ H₂O");
   label(847,363,"ADP ＋ Pi → ATP");
-  label(467,422,"H⁺の個数は電子2個あたり");
+  label(847,394,"H⁺は基質側へ戻る");
+  label(467,422,"膜間腔に移るH⁺は電子2個あたり");
   edge("M117 330 V275"); edge("M256 330 V275");
   edge("M166 206 H310 Q325 206 325 227");
   edge("M305 246 H320"); edge("M382 234 H412");
