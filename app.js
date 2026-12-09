@@ -2434,7 +2434,34 @@ function pathwayLandingStudy(id) {
     );
   }
   if (id === "urea") {
+    const structures = window.ureaNitrogenSites && lectureChemicalFigure("反応をたどって尿素の窒素を見分ける", {
+      compounds: [
+        {compound: "C00327", label: "シトルリン", depiction: window.pathwayComparisonVectors.C00327, marks: ureaNitrogenMarks("C00327"),
+          detail: "橙はアンモニウムから入った窒素である。"},
+        {compound: "C03406", label: "アルギニノコハク酸", depiction: window.pathwayComparisonVectors.C03406, marks: ureaNitrogenMarks("C03406"),
+          detail: "橙の窒素が残り、青緑の窒素がアスパラギン酸から加わる。"},
+        {compound: "C00062", label: "アルギニン", depiction: window.pathwayComparisonVectors.C00062, marks: ureaNitrogenMarks("C00062"),
+          detail: "フマル酸が外れた後、尿素に入る二つの窒素を橙で示す。"},
+      ],
+      note: "オルニチンに由来する骨格を同じ向き・縮尺で並べた。最後にアルギナーゼ1が水を使ってアルギニンから尿素を切り出し、オルニチンが再生する。",
+      references: [["尿素サイクルの各反応", "https://reactome.org/content/detail/R-HSA-70635"],
+        ["アルギニンを尿素とオルニチンに分ける反応", "https://reactome.org/content/detail/R-HSA-70569"]],
+    });
+    structures?.classList.add("urea-nitrogen-structures");
     section.append(
+      element("h3", "尿素の二つの窒素が入る段階"),
+      lectureText("p", "尿素には窒素が二つある。最初の窒素はミトコンドリア基質でアンモニア・アンモニウムから入り、もう一つは細胞質でアスパラギン酸のアミノ基から入る。ミトコンドリア基質はミトコンドリアの内膜に囲まれた区画である。"),
+      lectureTable("窒素を取り込む二つの反応とATP", [
+        ["区画・酵素", "窒素の行き先", "ATPの変化"],
+        [
+          [["ミトコンドリア基質・カルバモイルリン酸合成酵素1（CPS1）"], ["アンモニウム由来の窒素がカルバモイルリン酸に入る。カルバモイル基がオルニチンに移り、シトルリンになる。"], ["ATP 2分子を使い、ADP 2分子と無機リン酸ができる。"]],
+          [["細胞質・アルギニノコハク酸合成酵素1（ASS1）"], ["アスパラギン酸のアミノ基がシトルリンに加わり、アルギニノコハク酸になる。"], ["ATP 1分子を使い、AMPとピロリン酸（PPᵢ）ができる。"]],
+        ], "尿素の炭素は炭酸水素イオン（HCO₃⁻）に由来する。反応列では、これと平衡にある二酸化炭素と水を使って全体を表す。尿素1分子あたりATPを計3分子使う。PPᵢをさらに加水分解するところまで数えると、ATPをADPにする反応4回分に相当する。アルギニノコハク酸からフマル酸が外れた後も、二つの窒素はアルギニンに残り、最後に尿素として外れる。",
+        [["ヒトの尿素サイクル", "https://reactome.org/content/detail/R-HSA-70635"],
+         ["CPS1の反応", "https://reactome.org/content/detail/R-HSA-70555"],
+         ["ASS1の反応", "https://www.kegg.jp/entry/R01954"]],
+      ], true),
+      ...(structures ? [structures] : []),
       element("h3", "反応や輸送が滞ったときの読み方"),
       lectureText("p", "止まった矢印の前後で、使われにくくなる物質と作られにくくなる物質を見分ける。輸送が滞った場合は、同じ物質でも膜の手前と向こう側で濃度の変化が異なる。"),
       lectureTable("尿素サイクルのどこで流れが滞るか", [
@@ -2809,6 +2836,13 @@ function select(id, lecture = false) {
   }
   if (id === "urea") {
     addRelated("尿素サイクル異常症の検査所見を比較", "#urea/urea-deficiency-findings");
+    const compartments = lectureFlow([
+      "ミトコンドリア基質と細胞質をつなぐ尿素サイクル",
+      "基質での反応。CPS1がカルバモイルリン酸を作り、オルニチントランスカルバミラーゼ（OTC）がカルバモイル基をオルニチンに移してシトルリンを作る",
+      "内膜を越える輸送。シトルリンが基質から細胞質へ移る",
+      "細胞質での反応。アルギニノコハク酸合成酵素1（ASS1）とアルギニノコハク酸リアーゼ（ASL）が順に働いてアルギニンができ、アルギナーゼ1が尿素とオルニチンに分ける",
+    ], "戻る矢印は内膜を越える輸送を示す。内膜のオルニチン輸送体（ORNT1）が、細胞質のオルニチンを基質から出るシトルリンと交換する。");
+    scroll.append(compartments, annotationDisclosure(externalLink("オルニチンとシトルリンを交換するヒトの輸送反応", "https://reactome.org/content/detail/R-HSA-70634")));
   }
   const exam = atlasExamScope[path.id];
   const additionalSteps = additionalStudySteps.get(id);
@@ -6126,14 +6160,23 @@ function asparagineMap(path) {
   ],505,208);
 }
 
+function ureaNitrogenMarks(compound) {
+  return window.ureaNitrogenSites?.[compound]?.map((point, index) =>
+    [...point, compound === "C03406" && index === 1 ? "gap" : "donor"]);
+}
+
 function ureaCycleMap(path) {
-  return reactionCycleFigure(path, [
+  const figure = reactionCycleFigure(path, [
     ["C00077", "オルニチン"], ["C00327", "シトルリン"],
     ["C03406", "アルギニノコハク酸"], ["C00062", "アルギニン"],
   ], [
     ["R01398-2", "OTC・ミトコンドリア"], ["R01954-3", "ASS1・細胞質"],
     ["R01086-4", "ASL・細胞質"], ["R00551-5", "アルギナーゼ・細胞質"],
   ]);
+  if (window.ureaNitrogenSites) {
+    figure.append(lectureText("figcaption", "橙はアンモニウムから入り、青緑はアスパラギン酸から入る窒素を示す。アルギニンでは、尿素に入る二つの窒素を橙で示す。", "subtle"));
+  }
+  return figure;
 }
 
 function ureaFindingsTable() {
@@ -7310,7 +7353,8 @@ function reactionCycleFigure(path, nodes, edges, caption = path.title) {
     if (compound) {
       const depiction = path.id === "urea" ? window.pathwayComparisonVectors?.[compound]
         : window.metabolicBackboneVectors?.[path.id]?.[compound];
-      const drawing = structureSvg(compound, undefined, depiction);
+      const drawing = markCarbons(structureSvg(compound, undefined, depiction),
+        path.id === "urea" ? ureaNitrogenMarks(compound) : undefined);
       if (!depiction) fitStructureBox(drawing, compound, 110, 53);
       for (const [key, value] of Object.entries({x:x-55, y:y-39, width:110, height:53})) {
         drawing.setAttribute(key, value);
