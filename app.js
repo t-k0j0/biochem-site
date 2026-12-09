@@ -2610,7 +2610,11 @@ function select(id, lecture = false) {
   }[id];
   if (detailedDiagram?.course.childElementCount) figure.prepend(detailedDiagram.course);
   else if (cycle) figure.prepend(cycle(path));
+  if (id === "prostanoids" && scopeLimited && !detailMap) {
+    figure.prepend(eicosanoidMap(path), thromboxaneProductsMap(path));
+  }
   const pathNote = {
+    prostanoids: "PGH₂から、トロンボキサン合成酵素（TXS）はTXA₂を作る。TXA₂が加水分解されるとTXB₂になる。同じ酵素には、PGH₂を開裂して12(S)-HHTとマロンジアルデヒドを同時に生じる反応もある。",
     tca: "1周でアセチルCoA 1分子、NAD⁺ 3分子、FAD 1分子、GDPまたはADP 1分子と無機リン酸を使い、CO₂ 2分子、NADH 3分子、FADH₂ 1分子、GTPまたはATP 1分子を生じる。",
     urea: "尿素の窒素はアンモニアとアスパラギン酸に1つずつ由来する。CPS IとOTCはミトコンドリア基質、ASS1・ASL・アルギナーゼは細胞質で働く。",
     "isoleucine-valine-degradation": "イソロイシンは糖原性・ケト原性、バリンは糖原性である。",
@@ -2618,7 +2622,7 @@ function select(id, lecture = false) {
   }[id];
   if (pathNote) figure.prepend(element("p",pathNote,"path-summary"));
   const width = circularPathIds.has(id) ? Math.max(780, Math.min(1050, window.innerWidth - 45)) : 780;
-  const hasPathwayZoomControls = ["ox", "neo", "tca", "mediator", "aa", "glycogen"].includes(id);
+  const hasPathwayZoomControls = ["ox", "neo", "tca", "mediator", "aa", "glycogen", "urea", "nuc", "prostanoids"].includes(id);
   const diagram = zoomable(figure, width, {
     continuous: true,
     showControls: hasPathwayZoomControls,
@@ -3297,7 +3301,8 @@ function pathwayFigure(path, { includeSteps = true, includeLecture = false } = {
   if (id === "prostanoid-receptors") figure.prepend(prostanoidReceptorMap(path));
   if (id === "prostanoids") figure.prepend(woundMediatorMap(path));
   if (id === "leukotrienes") figure.prepend(leukotrieneReceptorMap(path), blt1PhenotypeMap(path));
-  if (id === "prostanoids" || id === "leukotrienes") figure.prepend(eicosanoidMap(path));
+  if (id === "prostanoids") figure.prepend(eicosanoidMap(path), thromboxaneProductsMap(path));
+  if (id === "leukotrienes") figure.prepend(eicosanoidMap(path));
   if (["lysophosphatidic-acid", "platelet-activating-factor", "sphingosine-phosphate"].includes(id)) {
     figure.prepend(lysolipidMap(path));
   }
@@ -4352,7 +4357,6 @@ function eicosanoidMap(path) {
   const nodes = prostanoids ? [
     ["C00427",420,63], ["C01312",92,326], ["C00696",255,326],
     ["C00639",420,326], ["C00584",585,326], ["C02198",748,326],
-    ["C05963",562,503], ["C20388",748,503],
   ] : [
     ["C00219",415,50], ["C05356",415,190], ["C00909",415,330],
     ["C02165",207,492], ["C02166",625,492], ["C04853",100,683],
@@ -4365,8 +4369,6 @@ function eicosanoidMap(path) {
     ["pgf-synthase","M420 112 V275",450,248,"PGFS"],
     ["pge-synthase","M429 112 L585 275",567,223,"mPGES-1"],
     ["txa-synthase","M438 112 L748 275",700,218,"TXS"],
-    ["txb2-hydrolysis","M736 377 L562 452",637,394,"加水分解"],
-    ["tx-hht","M482 104 L810 224 V421 L748 452",694,157,"TXS：開裂"],
   ] : [
     ["5lox-oxygenation","M415 95 V142",490,132,"5-LOX"],
     ["5lox-epoxidation","M415 235 V282",487,269,"5-LOX"],
@@ -4379,7 +4381,25 @@ function eicosanoidMap(path) {
     ["ltb4-omega-alcohol-oxidation","M100 729 V802",226,768,"C20アルコールを酸化"],
     ["ltb4-omega-aldehyde-oxidation","M100 896 V972",195,936,"FALDHで酸化"],
   ];
-  return structureBranchFigure(path, nodes, edges, prostanoids ? 558 : 1075, prostanoids ? 155 : 190);
+  return structureBranchFigure(path, nodes, edges, prostanoids ? 386 : 1075, prostanoids ? 155 : 190);
+}
+
+function thromboxaneProductsMap(path) {
+  const figure = structureBranchFigure(path, [
+    ["C02198",136,67,"TXA₂"],
+    ["C05963",136,265,"TXB₂"],
+    ["C00427",563,67,"PGH₂"],
+    ["C20388",448,265,"12-HHT"],
+    ["C19440",698,265,"マロンジアルデヒド"],
+  ], [
+    ["txb2-hydrolysis","M136 115 V212",198,166,"加水分解"],
+    ["tx-hht",{inputs:["M563 115 V171"],outputs:["M563 171 L448 212","M563 171 L698 212"]},
+      563,145,"TXS：開裂"],
+  ], 319, 165, "TXA₂の加水分解とPGH₂の開裂", "-tx-products");
+  const caption = element("figcaption", "左はTXA₂ができた後の加水分解。右はPGH₂から別の生成物へ分かれる反応で、TXA₂を経由しない。");
+  caption.append(" ", externalLink("トロンボキサン合成酵素の生成物を測った研究", "https://pubmed.ncbi.nlm.nih.gov/3579292/"));
+  figure.append(caption);
+  return figure;
 }
 
 function leukotrieneReceptorMap(path) {
@@ -6962,8 +6982,9 @@ function reactionCycleFigure(path, nodes, edges, caption = path.title) {
     const [x, y] = point(start + i * delta);
     const parts = [svgElement("rect", {x:x-71,y:y-43,width:142,height:88,rx:8, class:"cycle-molecule-bg"})];
     if (compound) {
-      const drawing = structureSvg(compound);
-      fitStructureBox(drawing, compound, 110, 53);
+      const depiction = path.id === "urea" ? window.pathwayComparisonVectors?.[compound] : undefined;
+      const drawing = structureSvg(compound, undefined, depiction);
+      if (!depiction) fitStructureBox(drawing, compound, 110, 53);
       for (const [key, value] of Object.entries({x:x-55, y:y-39, width:110, height:53})) {
         drawing.setAttribute(key, value);
       }
@@ -7571,7 +7592,7 @@ function flowFigure(path, indices = path.steps.keys(), { includeLecture = false 
     const row = element("div", "", "flow-compounds");
     terms.forEach((term, i) => {
       if (i) row.append(element("span", "＋", "compound-plus"));
-      const comparisonDrawings = ["mediator", "aa", "glycogen"].includes(path.id)
+      const comparisonDrawings = ["mediator", "aa", "glycogen", "urea"].includes(path.id)
         ? window.pathwayComparisonVectors : undefined;
       const depiction = comparisonDrawings?.[term.compound] ?? (
         path.id === "gly" || path.id === "neo" ? window.phosphoglycerateVectors?.[term.compound] : undefined
