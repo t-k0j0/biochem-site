@@ -2445,15 +2445,35 @@ function pathwayLandingStudy(id) {
   }
   if (id === "neo") {
     section.append(
-      element("h3", "NADHを使う反応と作る反応"),
+      element("h3", "ピルビン酸からPEPまでの炭素の変化"),
+      lectureText("p", "ミトコンドリアの内膜に囲まれた区画を基質という。基質でピルビン酸カルボキシラーゼはATPを使い、3炭素のピルビン酸に炭酸水素イオン（HCO₃⁻）由来の炭素を1個加える。こうしてできる4炭素のオキサロ酢酸は、図の経路ではリンゴ酸になって内膜を越える。細胞質でオキサロ酢酸に戻ると、PEPカルボキシキナーゼがGTPを使ってCO₂を放出し、3炭素のホスホエノールピルビン酸（PEP）を作る。"),
+      annotationDisclosure(
+        externalLink("ピルビン酸カルボキシラーゼの登録反応", "https://www.kegg.jp/entry/R00344"),
+        externalLink("PEPカルボキシキナーゼの登録反応", "https://www.kegg.jp/entry/R00431"),
+      ),
+      element("h3", "細胞質でNADHができる反応"),
       lectureTable("リンゴ酸を介した細胞質への還元当量の移動", [
         ["場所", "物質の変化", "NADH・NAD⁺の変化"],
         [
-          [["ミトコンドリア基質"], ["オキサロ酢酸 → リンゴ酸"], ["NADH → NAD⁺"]],
-          [["細胞質"], ["リンゴ酸 → オキサロ酢酸"], ["NAD⁺ → NADH"]],
-        ], "内膜を越えるのはリンゴ酸。細胞質にできたNADHは、糖新生で1,3-ビスホスホグリセリン酸をグリセルアルデヒド3-リン酸に変えるときに使われる。",
-        [["糖新生でのNADHの供給をラット肝臓で調べた研究", "https://pubmed.ncbi.nlm.nih.gov/24497630/"]],
+          [["ミトコンドリア基質（MDH2）"], ["オキサロ酢酸 → リンゴ酸"], ["NADH → NAD⁺"]],
+          [["細胞質（MDH1）"], ["リンゴ酸 → オキサロ酢酸"], ["NAD⁺ → NADH"]],
+        ], "基質のMDH2と細胞質のMDH1は、それぞれの区画で働くリンゴ酸デヒドロゲナーゼである。内膜を越えるのはリンゴ酸である。細胞質のNADHは、1,3-ビスホスホグリセリン酸をグリセルアルデヒド3-リン酸に還元するときに使う。",
+        [["ヒトの糖新生の経路と細胞内の区画", "https://reactome.org/content/detail/R-HSA-70263"]],
       ], true),
+      lectureText("p", "肝細胞では、乳酸デヒドロゲナーゼ（LDH）が乳酸をピルビン酸に酸化するときにも細胞質でNADHができる。アラニンをピルビン酸に変えるアラニンアミノ基転移酵素（ALT）の反応ではアミノ基を移すので、その段階ではNADHを生じない。細胞質でNADHを確保できる場合には、基質側のPEPカルボキシキナーゼで作ったPEPを細胞質へ運ぶ経路も使われる。"),
+      annotationDisclosure(externalLink("ミトコンドリア型PEPカルボキシキナーゼを調べた研究", "https://pubmed.ncbi.nlm.nih.gov/24497630/")),
+      element("h3", "どこでATP・GTP・NADHを使うか"),
+      lectureTable("ピルビン酸1分子あたりに使うATP・GTP・NADH", [
+        ["消費するもの", "図で該当する段階"],
+        [
+          [["ATP 2分子"], ["ピルビン酸カルボキシラーゼとホスホグリセリン酸キナーゼで各1分子"]],
+          [["GTP 1分子"], ["PEPカルボキシキナーゼで1分子"]],
+          [["細胞質のNADH 1分子"], ["グリセルアルデヒド3-リン酸デヒドロゲナーゼ（GAPDH）の還元反応で1分子"]],
+        ], "グルコース1分子は炭素を6個含む。ピルビン酸から作る場合は、3炭素分の各反応を2回ずつ数える。グリセロールは途中のジヒドロキシアセトンリン酸（DHAP）から合流するため、ピルビン酸から数えた収支はそのまま使えない。",
+        [["ヒトの糖新生の反応一覧", "https://reactome.org/content/detail/R-HSA-70263"]],
+      ], true),
+      element("h3", "小胞体で作ったグルコースの行き先"),
+      lectureText("p", "細胞質でできたグルコース6-リン酸は、小胞体の内腔に取り込まれる。グルコース6-ホスファターゼが水を使ってリン酸基を外すと、グルコースと無機リン酸が生じる。肝細胞では、内腔から細胞質へ戻ったグルコースを血液へ放出できる。"),
     );
   }
   if (id === "gly") {
@@ -7449,12 +7469,43 @@ function gluconeogenesisMap(path) {
       return [id, junction || `M${center} ${row + 52} V${row + rowInterval - 49}`,
         625, row + 71, label];
     });
-    return structureBranchFigure(path, [...compounds, ...branchNodes], [...edges, ...branchEdges],
-      height, 146, title, "-" + suffix, {bondSizes:{C00022:24}, depictions:window.phosphoglycerateVectors});
+    const aligned = window.gluconeogenesisBackboneVectors;
+    const depictions = {...window.phosphoglycerateVectors, ...aligned};
+    const diagramNodes = [...compounds, ...branchNodes].map(([compound, x, y, caption, marks]) => {
+      const positions = aligned?.[compound]?.carbonPositions;
+      const alignedMarks = marks && positions
+        ? marks.map(([, , group], index) => [...positions[index], group]) : marks;
+      return [compound, x, y, caption, alignedMarks];
+    });
+    const diagram = structureBranchFigure(path, diagramNodes, [...edges, ...branchEdges],
+      height, 146, title, "-" + suffix, {bondSizes:{C00022:24}, depictions});
+    if (suffix === "hexose") {
+      diagram.append(lectureText("figcaption",
+        "グリセロールはジヒドロキシアセトンリン酸（DHAP）として合流する。DHAPとグリセルアルデヒド3-リン酸（GAP）の炭素3個ずつがつながり、炭素6個の糖になる。",
+        "subtle"));
+    }
+    if (suffix === "er") {
+      // Keep the course structure diagram intact when its transport details are supplemental.
+      diagram.dataset.courseDiagram = "";
+      const svg = diagram.querySelector("svg");
+      const compartments = svgElement("g", {"pointer-events":"none"});
+      for (const [name, top, bottom, fill] of [
+        ["細胞質", 8, 128, "#f6f8fa"],
+        ["小胞体内腔", 128, 387, "#e9f3fb"],
+        ["細胞質", 387, 517, "#f6f8fa"],
+        ["血液", 517, height - 8, "#fdf2eb"],
+      ]) {
+        const label = svgElement("text", {x:26,y:top+25,class:"cofactor-label"});
+        label.textContent = name;
+        compartments.append(svgElement("rect", {x:16,y:top,width:808,height:bottom-top,fill,stroke:"#a9bccd"}), label);
+      }
+      svg.insertBefore(compartments, svg.querySelector("defs").nextSibling);
+    }
+    return diagram;
   }
   const glycerolBalance = element("a", "グリセロールからグルコースまでの収支");
   glycerolBalance.href = "#neo/neo-glycerol-balance";
-  figure.append(element("h3", "ピルビン酸からPEP"),
+  figure.append(element("h3", "ピルビン酸からPEPへ（リンゴ酸を経由）"),
     chain([
       ["C00022", "ピルビン酸（細胞質）"],
       ["C00022", "ピルビン酸（ミトコンドリア基質）"],
@@ -7470,7 +7521,7 @@ function gluconeogenesisMap(path) {
       ["neo-malate-export", "L-リンゴ酸の搬出"],
       ["neo-mdh1", "MDH1（NADHを生成）"],
       ["R00431-2", "PEPカルボキシキナーゼ（GTP）"],
-    ], "ピルビン酸からPEP", "pep", 1078, [
+    ], "ピルビン酸からPEP（リンゴ酸を経由）", "pep", 1078, [
       ["C00186", 148, firstRow, "L-乳酸（Cori回路）"],
       ["C00041", 692, firstRow, "L-アラニン（筋由来）"],
     ], [
@@ -7500,26 +7551,28 @@ function gluconeogenesisMap(path) {
     ], "PEPからグルコース6-リン酸", "hexose", 1032, [
       ["C00116", side, 322, "グリセロール"],
       ["C00093", side, 452, "グリセロール3-リン酸"],
-      ["C00111", side, 582, "ジヒドロキシアセトンリン酸（DHAP）", aldolaseCarbons.C00111],
+      ["C00111", side, 582, "DHAP", aldolaseCarbons.C00111],
     ], [
       ["R00847-5", "M152 374 V403", 240, 391, "キナーゼ（ATP）"],
       ["R00842-6", "M152 504 V533", 255, 521, "脱水素酵素（NAD⁺）"],
       ["neo-tpi", "M344 570 H228", 286, 555, "異性化（可逆）", true],
     ]),
     glycerolBalance,
-    element("h3", "小胞体での脱リン酸化"),
+    element("h3", "小胞体での脱リン酸化と血液への放出"),
     chain([
       ["C00092", "グルコース6-リン酸（細胞質）"],
       ["C00092", "グルコース6-リン酸（小胞体内腔）"],
       ["C00031", "グルコース（小胞体内腔）"],
       ["C00031", "グルコース（細胞質）"],
+      ["C00031", "グルコース（血液）"],
     ], [
       ["neo-g6p-er", "グルコース6-リン酸の取り込み"],
       ["R00303-4", "グルコース6-ホスファターゼ", {
         inputs: ["M420 244 V258"], outputs: ["M420 258 V273", "M420 258 H152 V273"],
       }],
-      ["neo-er-release", "グルコースと無機リン酸の搬出"],
-    ], "小胞体での脱リン酸化", "er", 510, [
+      ["neo-er-release", "グルコースの搬出"],
+      ["neo-er-release", "肝細胞から血液への放出"],
+    ], "小胞体での脱リン酸化から血液への放出", "er", 645, [
       ["C00009", side, 322, "無機リン酸（小胞体内腔）"],
       ["C00009", side, 452, "無機リン酸（細胞質）"],
     ], [
