@@ -2091,8 +2091,17 @@ function pathwayCompoundPreview(compound, label) {
 function pathwayLandingStudy(id) {
   const section = element("section", "", "pathway-landing-study");
   section.dataset.pathwayStudy = id;
+  if (id === "mediator") {
+    section.append(lectureText("p", "PGG₂とPGH₂は同じ向きと縮尺で描いている。両方に残るのは五員環と、環をまたいで二つの炭素をつなぐ過酸化結合。PGG₂からPGH₂になるときに変わるのは側鎖の15位で、ヒドロペルオキシ基（–OOH）がヒドロキシ基（–OH）になる。"));
+  }
   if (id === "glycogen") {
     section.append(
+      element("h3", "枝の付け根は脱分枝酵素が外す"),
+      lectureFigure("glycogen-debranching",
+        "グリコーゲンの枝から3残基を移し、グルコースが結合しているα1→6結合を加水分解する",
+        "枝に近づくとグリコーゲンホスホリラーゼはα1→4結合を切れなくなる。脱分枝酵素は枝の外側の3残基を別の鎖の末端へ移す。それから、枝の付け根に残ったα1→6結合を水で切る。この反応では、リン酸が付いていない遊離グルコースが出る。",
+        [["ヒトの脱分枝酵素の構造と二つの働きを調べた実験", "https://pmc.ncbi.nlm.nih.gov/articles/PMC12219210/"]],
+        "mechanisms/authored-glycogen-debranching.svg"),
       element("h3", "分解でできた糖リン酸を解糖系へつなぐ"),
       lectureText("p", "グリコーゲンホスホリラーゼは、グリコーゲンの鎖の端からグルコース1-リン酸を切り出す。ホスホグルコムターゼは、これをグルコース6-リン酸に変える。肝臓ではグルコース6-リン酸からリン酸基を外して血液に糖を供給でき、骨格筋では主に解糖系に入ってATPの産生に使われる。"),
       lectureFigure("pgm-phosphate-comparison",
@@ -2514,7 +2523,7 @@ function select(id, lecture = false) {
   }[id];
   if (pathNote) figure.prepend(element("p",pathNote,"path-summary"));
   const width = circularPathIds.has(id) ? Math.max(780, Math.min(1050, window.innerWidth - 45)) : 780;
-  const hasPathwayZoomControls = id === "ox" || id === "neo" || id === "tca";
+  const hasPathwayZoomControls = ["ox", "neo", "tca", "mediator", "aa", "glycogen"].includes(id);
   const diagram = zoomable(figure, width, {
     continuous: true,
     showControls: hasPathwayZoomControls,
@@ -4072,7 +4081,7 @@ function coxPathwayMap(path) {
   ], [
     ["R01590-2", "M405 114 V171", 538, 148, "COX · 2 O₂"],
     ["R00073-3", "M405 276 V333", 550, 310, "ペルオキシダーゼ"],
-  ], 448, 240);
+  ], 448, 240, path.title, "", {depictions:window.pathwayComparisonVectors});
 }
 
 function pentoseOxidationMap(path) {
@@ -7453,8 +7462,11 @@ function flowFigure(path, indices = path.steps.keys(), { includeLecture = false 
     const row = element("div", "", "flow-compounds");
     terms.forEach((term, i) => {
       if (i) row.append(element("span", "＋", "compound-plus"));
-      const depiction = path.id === "gly" || path.id === "neo"
-        ? window.phosphoglycerateVectors?.[term.compound] : undefined;
+      const comparisonDrawings = ["mediator", "aa", "glycogen"].includes(path.id)
+        ? window.pathwayComparisonVectors : undefined;
+      const depiction = comparisonDrawings?.[term.compound] ?? (
+        path.id === "gly" || path.id === "neo" ? window.phosphoglycerateVectors?.[term.compound] : undefined
+      );
       row.append(molecule(term, marks?.[term.compound], {depiction}));
     });
     figure.append(row);
