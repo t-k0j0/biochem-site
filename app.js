@@ -2417,7 +2417,8 @@ function lectureFigure(asset, label, caption, sources = [], imagePath) {
   }
   if (["dna-mismatch-strand-repair-1", "dna-excision-comparison-1", "dna-break-repair-course-1",
     "telomere-end-replication-1", "telomerase-extension-course-1", "glycogen-debranching", "lecture-k-filter-coordination",
-    "lecture-tight-junction-routes", "intestine-glucose-transport-1"].includes(asset)) {
+    "lecture-tight-junction-routes", "intestine-glucose-transport-1",
+    "rna-splicing-sites-1", "rna-splicing-lariat-1"].includes(asset)) {
     const hint = element("p", "図は左右にスクロールできます。", "lecture-wide-diagram-hint");
     const frame = element("div", "", "lecture-wide-diagram");
     frame.tabIndex = 0;
