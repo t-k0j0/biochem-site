@@ -2144,6 +2144,29 @@ function pathwayLandingStudy(id) {
       ),
     );
   }
+  if (id === "glutamate-amino-acids") {
+    section.append(
+      element("h3", "グルタミン酸に集まる炭素と窒素を分けて追う"),
+      lectureText("p", "炭素骨格は分子内で炭素同士がつながった部分である。オルニチンとプロリンの炭素5個は、グルタミン酸5-セミアルデヒドで合流する。このセミアルデヒドの側鎖末端が酸化されるとグルタミン酸になる。一方、オルニチンの側鎖のアミノ基は、別の5炭素分子である2-オキソグルタル酸に移ってグルタミン酸を作る。"),
+      lectureTable("反応ごとの炭素骨格と窒素の行き先", [
+        ["反応", "炭素骨格", "窒素の行き先"],
+        [
+          [["オルニチンのアミノ基転移"], ["オルニチンの炭素5個はセミアルデヒドに、受け手の2-オキソグルタル酸の炭素5個はグルタミン酸に残る。"], ["側鎖末端のδ-アミノ基は移り、受け手からできるグルタミン酸のα-アミノ基になる。カルボキシ基の隣にあるα-アミノ基はセミアルデヒドに残る。"]],
+          [["グルタミンの加水分解"], ["炭素5個はグルタミン酸に残る。"], ["側鎖末端のアミドの窒素が遊離する。α-アミノ基はグルタミン酸に残る。"]],
+          [["グルタミン酸の酸化的脱アミノ"], ["炭素5個が2-オキソグルタル酸（α-ケトグルタル酸）になり、クエン酸回路につながる。"], ["α-アミノ基の窒素が遊離する。体内では主にアンモニウムイオン（NH₄⁺）として存在する。"]],
+        ], "転移では窒素を別の分子へ渡す。脱アミノでは窒素が遊離する。グルタミナーゼで遊離する窒素は側鎖のアミドにあり、グルタミン酸脱水素酵素で遊離する窒素はα-アミノ基にある。",
+        [["ヒトのオルニチンアミノトランスフェラーゼの基質選択性", "https://pmc.ncbi.nlm.nih.gov/articles/PMC9136103/"],
+         ["ヒトのグルタミナーゼの反応", "https://reactome.org/content/detail/R-HSA-70609"],
+         ["ヒトのグルタミン酸脱水素酵素の反応", "https://reactome.org/content/detail/R-HSA-70589"]],
+      ], true),
+      lectureText("p", "図の酸化的脱アミノでは、水を使い、NAD⁺またはNADP⁺が電子を受け取る。肝臓のミトコンドリアでは、遊離した窒素の一部がカルバモイルリン酸に入り、尿素サイクルにつながる。尿素のもう一方の窒素はアスパラギン酸から入る。ヒスチジンの経路では、出発物質のα-アミノ基が初めに遊離し、後の段階でホルムイミノ基（炭素と窒素を含む基）がテトラヒドロ葉酸（THF）に渡る。"),
+      annotationDisclosure(
+        externalLink("2-オキソグルタル酸がクエン酸回路で使われる反応", "https://reactome.org/content/detail/R-HSA-9853506"),
+        externalLink("ヒトの肝臓で遊離窒素を尿素へつなぐ反応", "https://reactome.org/content/detail/R-HSA-9955698"),
+        externalLink("ヒトのヒスチジン分解の段階", "https://reactome.org/content/detail/R-HSA-70921"),
+      ),
+    );
+  }
   if (id === "phenylalanine-tyrosine") {
     section.append(
       element("h3", "フェニルアラニンが増える二つの理由"),
@@ -2163,15 +2186,42 @@ function pathwayLandingStudy(id) {
       ),
     );
   }
+  if (id === "nitrogen-transport") {
+    section.append(
+      element("h3", "アラニンとグルタミンに窒素が入る場所"),
+      lectureText("p", "アラニンが運ぶ窒素は、カルボキシ基の隣にあるα-アミノ基にある。グルタミンは、グルタミン酸にあったα-アミノ基の窒素に加え、側鎖末端のアミドにも窒素を一つ持つ。アミドはカルボニル基に窒素が結合した構造で、図ではこの窒素を橙で示す。"),
+      lectureTable("組織ごとに炭素と窒素の行き先を追う", [
+        ["場所", "反応", "炭素と窒素の行き先"],
+        [
+          [["骨格筋から肝臓へ"], ["アラニンアミノトランスフェラーゼ（ALT）が、グルタミン酸のアミノ基をピルビン酸に移す。"], ["ピルビン酸の炭素3個と移った窒素がアラニンになる。肝臓では逆向きに進み、炭素は糖新生に使えるピルビン酸に、窒素はグルタミン酸に入る。"]],
+          [["末梢組織から肝臓や腎臓へ"], ["グルタミン合成酵素（GS）がATPを使い、グルタミン酸にアンモニウム由来の窒素を付ける。"], ["炭素5個とα-アミノ基はそのままグルタミンに残り、付け加わった窒素が側鎖のアミドに入る。"]],
+          [["肝臓と腎臓でのグルタミン分解"], ["グルタミナーゼがアミドを加水分解してアンモニウムを放出する。残ったグルタミン酸からも、グルタミン酸脱水素酵素が別の窒素を遊離させうる。"], ["肝臓では遊離した窒素を尿素合成に使える。腎臓では生じたアンモニウムの一部が尿に排泄され、体内の酸を除くのに役立つ。"]],
+        ], "図の肝臓への経路と、表の腎臓でのアンモニウム排泄を区別する。尿素は肝臓で合成され、血液で腎臓に運ばれて尿に出る。",
+        [["臓器間のアラニン・グルタミン代謝", "https://pmc.ncbi.nlm.nih.gov/articles/PMC11241752/"],
+         ["腎臓でのグルタミン輸送とアンモニウム生成", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4919214/"]],
+      ], true),
+    );
+  }
   if (id === "leucine-degradation") {
     section.append(
       element("h3", "三つの分岐鎖アミノ酸に共通する分解段階"),
-      lectureText("p", "ロイシン、イソロイシン、バリンはいずれも炭素鎖に枝がある必須アミノ酸。最初に分岐鎖アミノ基転移酵素（BCAT）がアミノ基を移し、それぞれに対応するα-ケト酸を作る。次の段階では同じ分岐鎖α-ケト酸脱水素酵素複合体（BCKDH）が、各ケト酸を酸化しながら二酸化炭素を外し、別々のアシルCoAに変える。"),
+      lectureText("p", "ロイシン、イソロイシン、バリンはいずれも炭素鎖に枝がある必須アミノ酸である。最初に分岐鎖アミノ基転移酵素（BCAT）がアミノ基を移し、それぞれに対応するα-ケト酸を作る。次の段階では同じ分岐鎖α-ケト酸脱水素酵素複合体（BCKDH）が、各ケト酸を酸化しながら二酸化炭素を外し、別々のアシルCoAに変える。"),
       lectureComparison("三つの基質がそれぞれ異なる産物になる", [
         ["ロイシン", "α-ケトイソカプロン酸になる", "BCKDHでイソバレリルCoAになる"],
         ["イソロイシン", "α-ケト-β-メチル吉草酸になる", "BCKDHで2-メチルブチリルCoAになる"],
         ["バリン", "α-ケトイソ吉草酸になる", "BCKDHでイソブチリルCoAになる"],
       ], "最初はアミノ基転移。その次に同じ酵素複合体が働く"),
+      element("h3", "炭素骨格が行き着く物質"),
+      lectureText("p", "ロイシンの分解では、脱炭酸で炭素が一つ減った後、メチルクロトニルCoAカルボキシラーゼ（MCC）が重炭酸から炭素を一つ加える。水が加わってできるHMG-CoAは、HMG-CoAリアーゼによってアセチルCoAとアセト酢酸に分かれる。"),
+      lectureTable("分岐鎖アミノ酸の分解で生じる物質", [
+        ["アミノ酸", "分解で行き着く物質", "糖原性とケト原性"],
+        [
+          [["ロイシン"], ["アセチルCoAとアセト酢酸"], ["ケト原性"]],
+          [["イソロイシン"], ["アセチルCoAとスクシニルCoA"], ["糖原性とケト原性"]],
+          [["バリン"], ["スクシニルCoA"], ["糖原性"]],
+        ], "スクシニルCoAの炭素はクエン酸回路を経て糖新生に利用できる。アセチルCoAとアセト酢酸からは、ヒトの細胞でグルコースを正味に作ることはできない。",
+        [["ヒトでの分岐鎖アミノ酸の分解", "https://reactome.org/content/detail/R-HSA-70895"]],
+      ], true),
       lectureText("p", "メープルシロップ尿症ではBCKDHの活性が低く、分岐鎖α-ケト酸と対応するアミノ酸がたまりやすい。とくに血中ロイシンの上昇は脳への影響と関係する。食事管理は分解しにくいアミノ酸の流入を調節するもので、成長やタンパク質合成に必要な量は確保する。"),
       annotationDisclosure(
         externalLink("分解段階、代謝異常と食事管理", "https://www.ncbi.nlm.nih.gov/books/NBK1319/"),
@@ -2951,6 +3001,7 @@ function select(id, lecture = false) {
   const width = circularPathIds.has(id) ? Math.max(780, Math.min(1050, window.innerWidth - 45)) : 780;
   const hasPathwayZoomControls = [
     "ox", "neo", "tca", "mediator", "aa", "glycogen", "urea", "nuc", "prostanoids",
+    "glutamate-amino-acids", "leucine-degradation",
     "receptor-second-messengers", "folate-sulfur", "ubiquitin-proteasome", "ferroptosis", "nitrogen-transport",
   ].includes(id);
   const textOnlyControl = id === "control" && !supplemental &&
@@ -5617,26 +5668,51 @@ function pyruvateAminoAcidsMap(path) {
 }
 
 function glutamateAminoAcidsMap(path) {
-  return structureBranchFigure(path, [
+  const depictions = window.glutamateBackboneComparisonVectors;
+  const marks = id => depictions?.[id]?.marks;
+  const figure = structureBranchFigure(path, [
     ["C00062",127,64,"アルギニン"], ["C00148",411,64,"プロリン"], ["C00135",697,64,"ヒスチジン"],
-    ["C00077",127,220,"オルニチン"], ["C03912",411,220,"(S)-ピロリン5-カルボン酸"],
-    ["C00785",697,220,"ウロカニン酸"], ["C01165",411,384,"グルタミン酸5-セミアルデヒド"],
+    ["C00077",127,220,"オルニチン",marks("C00077")], ["C03912",411,220,"(S)-ピロリン5-カルボン酸"],
+    ["C00785",697,220,"ウロカニン酸"], ["C01165",411,384,"グルタミン酸5-セミアルデヒド",marks("C01165")],
     ["C03680",697,384,"イミダゾロンプロピオン酸"], ["C00439",697,552,"FIGLU"],
-    ["C00064",127,708,"グルタミン"], ["C00025",411,708,"グルタミン酸"],
+    ["C00064",127,708,"グルタミン",marks("C00064")], ["C00025",411,708,"グルタミン酸",marks("C00025")],
     ["C00026",411,872,"2-オキソグルタル酸（糖原性）"],
   ], [
-    ["glu-aa-arginase","M127 112 V167",218,141,"アルギナーゼ"],
+    ["glu-aa-arginase",{
+      main:"M127 112 V167",
+      partners:{compounds:["C00001","C00086"], point:[127,139], tangent:[0,1], normal:[-1,0],
+        partnerSpread:17, partnerReach:37, labels:{C00001:"H₂O", C00086:"尿素"}},
+    },218,141,"アルギナーゼ"],
     ["glu-aa-prodh","M411 112 V167",477,141,"PRODH"],
-    ["glu-aa-hal","M697 112 V167",760,141,"HAL"],
+    ["glu-aa-hal",{
+      main:"M697 112 V167",
+      partners:{compounds:["C00014"], point:[697,137], tangent:[0,1], normal:[-1,0],
+        partnerReach:40, labels:{C00014:"NH₄⁺"}},
+    },760,141,"HAL"],
     ["glu-aa-oat","M127 268 V300 L336 368",188,324,"OAT"],
     ["glu-aa-p5c","M411 268 V331",486,303,"開環"],
     ["glu-aa-uroc","M697 268 V331",763,302,"水和"],
     ["glu-aa-amdhd","M697 432 V499",764,466,"開環"],
     ["glu-aa-aldh4","M411 432 V655",494,560,"ALDH4A1"],
-    ["glu-aa-gls","M217 708 H320",266,688,"グルタミナーゼ"],
-    ["glu-aa-ftcd","M697 600 V626 L502 698",630,674,"FTCD"],
-    ["glu-aa-glud","M411 756 V819",507,787,"脱アミノ"],
-  ],937,176);
+    ["glu-aa-gls",{
+      main:"M217 708 H320",
+      partners:{compounds:["C00001","C00014"], point:[269,708], tangent:[1,0], normal:[0,1],
+        partnerSpread:34, partnerReach:21, labels:{C00001:"H₂O", C00014:"NH₄⁺"}},
+    },266,688,"グルタミナーゼ"],
+    ["glu-aa-ftcd",{
+      main:"M697 600 V626 L502 698",
+      partners:{compounds:["C00101","C00664"], point:[650,643.4], tangent:[-.938,.346], normal:[.346,.938],
+        partnerReach:41, partnerSpread:36, labels:{C00101:"THF", C00664:"5-ホルムイミノTHF"}},
+    },628,626,"FTCD"],
+    ["glu-aa-glud",{
+      main:"M411 756 V819",
+      partners:{compounds:["C00014"], point:[411,786], tangent:[0,1], normal:[1,0],
+        labels:{C00014:"NH₄⁺"}},
+    },307,786,"酸化的脱アミノ"],
+  ],937,176,path.title,"",{depictions});
+  figure.append(element("figcaption",
+    "青緑はカルボキシ基の隣にあるα-アミノ基、橙は側鎖の窒素を示す。オルニチンは橙の窒素を2-オキソグルタル酸に渡す。グルタミンからは橙の窒素、グルタミン酸からは青緑の窒素が遊離する。色は登録構造内での位置を示す。"));
+  return figure;
 }
 
 function isoleucineValineMap(path) {
@@ -5668,20 +5744,26 @@ function isoleucineValineMap(path) {
 }
 
 function leucineDegradationMap(path) {
-  return structureBranchFigure(path, [
+  const figure = structureBranchFigure(path, [
     ["C00123",134,68,"ロイシン"], ["C00233",420,68,"α-ケトイソカプロン酸"],
     ["C02939",706,68,"イソバレリルCoA"], ["C03069",706,238,"3-メチルクロトニルCoA"],
     ["C03231",420,238,"3-メチルグルタコニルCoA"], ["C00356",134,238,"(S)-HMG-CoA"],
     ["C00164",134,425,"アセト酢酸"], ["C00024",420,425,"アセチルCoA"],
   ], [
-    ["leu-bcat","M226 68 H322",274,50,"BCAT"],
-    ["leu-bckdh","M512 68 H608",560,50,"BCKDH"],
+    ["leu-bcat","M250 68 H304",274,50,"BCAT"],
+    ["leu-bckdh","M536 68 H590",560,50,"BCKDH"],
     ["leu-ivd","M706 114 V184",766,155,"IVD"],
-    ["leu-mcc","M614 238 H518",566,220,"MCC"],
-    ["leu-auh","M328 238 H232",280,220,"AUH"],
-    ["leu-hmgcl","M134 286 V321 L277 339 L134 366 V371",232,315,"HMG-CoAリアーゼ"],
-    ["leu-hmgcl","M277 339 L420 366 V371",376,342,"開裂"],
-  ],490,170);
+    ["leu-mcc","M590 238 H536",566,220,"MCC"],
+    ["leu-auh","M304 238 H250",280,220,"AUH"],
+    ["leu-hmgcl",{
+      inputs:["M134 286 V338"],
+      outputs:["M134 338 V371","M134 338 H420 V371"],
+    },250,315,"HMG-CoAリアーゼ"],
+  ],490,220,path.title,"",{depictions:window.leucineBackboneComparisonVectors});
+  figure.append(element("figcaption",
+    "アシルCoAでは共通する補酵素Aの部分を同じ向きと縮尺で描いた。硫黄原子につながる側を比べると、分解で変化する炭素鎖を追える。下段ではHMG-CoA一分子からアセト酢酸とアセチルCoAが一分子ずつ生じる。"));
+  figure.dataset.courseDiagram = "";
+  return figure;
 }
 
 function lysineDegradationMap(path) {
@@ -6374,13 +6456,19 @@ function nitrogenDisposalMap(path) {
 }
 
 function nitrogenTransportMap(path) {
-  return structureBranchFigure(path, [
+  const depictions = {
+    ...window.glutamateBackboneComparisonVectors,
+    C00022: window.pathwayComparisonVectors?.C00022,
+    C00041: window.pathwayComparisonVectors?.C00041,
+  };
+  const marks = id => depictions[id]?.marks;
+  const figure = structureBranchFigure(path, [
     [null,203,27,"末梢組織"], [null,636,27,"骨格筋"],
-    ["C00025",203,107,"グルタミン酸"], ["C00022",636,107,"ピルビン酸"],
-    ["C00064",203,285,"グルタミン"], ["C00041",636,285,"アラニン"],
-    [null,417,441,"肝臓"], ["C00064",203,475,"グルタミン"],
+    ["C00025",203,107,"グルタミン酸",marks("C00025")], ["C00022",636,107,"ピルビン酸"],
+    ["C00064",203,285,"グルタミン",marks("C00064")], ["C00041",636,285,"アラニン"],
+    [null,417,441,"肝臓"], ["C00064",203,475,"グルタミン",marks("C00064")],
     ["C00041",636,475,"アラニン"], ["C00014",128,669,"アンモニア／アンモニウム"],
-    ["C00025",417,669,"グルタミン酸"], ["C00022",709,669,"ピルビン酸"],
+    ["C00025",417,669,"グルタミン酸",marks("C00025")], ["C00022",709,669,"ピルビン酸"],
     ["C00026",417,854,"2-オキソグルタル酸"], ["C00049",709,854,"アスパラギン酸"],
     ["C00086",417,1042,"尿素"], [null,417,1200,"腎から尿へ"],
   ], [
@@ -6398,7 +6486,11 @@ function nitrogenTransportMap(path) {
     ["nitrogen-urea-inputs","M128 718 V908 L353 1004",204,886,"アンモニアの窒素"],
     ["nitrogen-urea-inputs","M709 903 V938 L479 1004",623,983,"アスパラギン酸の窒素"],
     ["nitrogen-urea-excretion","M417 1091 V1174",495,1133,"血液で腎へ"],
-  ],1228,168);
+  ],1228,168,"アラニンとグルタミンの窒素が肝臓で尿素に入る経路","",{depictions});
+  figure.append(element("figcaption",
+    "青緑はグルタミン酸とグルタミンのα-アミノ基、橙はグルタミンの側鎖のアミド窒素を示す。グルタミナーゼ（GLS2）で橙の窒素が遊離し、グルタミン酸脱水素酵素（GLUD）で青緑の窒素が遊離する。"));
+  figure.dataset.courseDiagram = "";
+  return figure;
 }
 
 function glucoseAlanineMap(path) {
