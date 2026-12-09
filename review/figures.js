@@ -149,9 +149,9 @@ const lectureFigures = {
   ],
   "genome-inheritance-patterns": [["asset", "genome-inheritance-patterns-1"], ["asset", "genome-inheritance-patterns-2"], ["asset", "genome-inheritance-patterns-3"], ["asset", "genome-inheritance-patterns-4"], ["compare", "ミトコンドリアDNAの伝達", ["母親が持つ変化", "卵を介して子に伝わりうる"], ["父親が持つ変化", "通常、子に伝わらない"]]],
   "dna-semi-conservative": [["branch", "娘DNAには親鎖が各1本残る", "親DNA：親鎖Aと親鎖B", ["親鎖Aを鋳型に合成", "親鎖A ＋ 新生鎖"], ["親鎖Bを鋳型に合成", "親鎖B ＋ 新生鎖"]]],
-  "dna-polymerase-extension": [["asset", "dna-fork-course-1", "複製フォークで連続合成と不連続合成を比べる", "青い矢印は新生DNAが5′から3′へ伸びる向き。フォークと同じ向きの鎖は連続して伸び、逆向きの鎖は岡崎フラグメントを繰り返し作る。図のPol εとPol δは、出芽酵母の実験で調べられた主な分担を示す。", [["出芽酵母のリーディング鎖でPol εの働きを調べた実験", "https://pubmed.ncbi.nlm.nih.gov/17615360/"], ["出芽酵母のラギング鎖でPol δの働きを調べた実験", "https://pubmed.ncbi.nlm.nih.gov/18439893/"]]]],
+  "dna-polymerase-extension": [["asset", "dna-fork-course-1", "複製フォークで連続合成と不連続合成を比べる", "黒い矢印は複製フォークの進行方向を示す。青い矢印は新生DNAが5′末端から3′末端に向かって伸びる方向を示す。フォークの進行と同じ方向に伸びるリーディング鎖は連続して合成され、逆向きに伸びるラギング鎖は岡崎フラグメントとして断続的に合成される。図のPol εとPol δは、出芽酵母の実験で調べられた主な分担を示す。", [["出芽酵母のリーディング鎖でPol εの働きを調べた実験", "https://pubmed.ncbi.nlm.nih.gov/17615360/"], ["出芽酵母のラギング鎖でPol δの働きを調べた実験", "https://pubmed.ncbi.nlm.nih.gov/18439893/"]]]],
   "dna-replication-licensing": [["branch", "複製の準備と開始が異なる時期に起こる", "細胞周期", ["G₁期", "複製開始点にMCMを装着"], ["S期", "MCMを含むヘリカーゼを活性化", "複製フォークが進行"]]],
-  "dna-okazaki-joining": [["compare", "岡崎フラグメント間の切れ目が閉じるまで", ["合成直後", "RNAプライマー｜新生DNA"], ["プライマー除去・置換後", "DNA｜切れ目｜DNA"], ["連結後", "切れ目が閉じた鎖"]]],
+  "dna-okazaki-joining": [["compare", "岡崎フラグメント間の切れ目が閉じるまで（左が3′側）", ["合成直後", "3′側の新生DNA｜5′側のRNAプライマー"], ["プライマー除去・置換後", "3′側のDNA｜切れ目｜5′側のDNA"], ["連結後", "3′側から5′側まで骨格の切れ目が閉じる"]]],
   "dna-end-replication": [["asset", "telomere-end-replication-1", "末端側のRNAプライマーを除くと新生ラギング鎖の5′側が短く残る", "右が染色体末端。赤いプライマーの外側にも、合成されていない区間がある。プライマーが外れた後、下の新生鎖の右端は5′。この区間を埋め始めるには、さらに右側に別の断片の3′末端が必要になる。", [["ヒト細胞で末端側のRNAプライマーの位置を調べた実験", "https://pmc.ncbi.nlm.nih.gov/articles/PMC3371406/"]]]],
   "dna-telomerase-extension": [["asset", "telomerase-extension-course-1", "テロメラーゼによる3′端の延長から相補鎖の合成まで", "紫はテロメラーゼの中にある鋳型RNA。上のDNA鎖は右の3′端に反復配列が加わる。次に、そのDNAを鋳型に赤いRNAプライマーが作られ、下の相補鎖はプライマーの3′端から図の左へ伸びる。RNAと鎖の位置関係を模式的に示す。", [["ヒトのテロメラーゼとDNAが結合した構造", "https://www.nature.com/articles/s41422-021-00586-7"], ["ヒトのテロメア複製を再構成した実験", "https://www.nature.com/articles/s41586-022-04930-8"]]]],
   "dna-proofreading": [["branch", "誤った塩基の位置で校正と修復を分ける", "塩基の取り違え", ["合成中の新生鎖3′端", "ポリメラーゼの校正", "誤った末端を除去して伸長を再開"], ["複製後の二本鎖の内部", "ミスマッチ修復", "新生鎖の区間を切除して再合成"]],
@@ -239,7 +239,7 @@ const lectureFigures = {
       [[""], ["鎖を渡したtRNA"], ["1残基長くなった鎖を持つ"]],
       "リボソームが1コドン進む",
       [["鎖を渡したtRNAが離れていく"], ["1残基長くなった鎖を持つ"], ["次のtRNAを受け入れる"]],
-    ], "列はtRNAがmRNAのコドンと対合する側の位置を示す。移動の途中では、同じtRNAの両端が異なる部位にかかることもある。表は今回のサイクルで動く2つのtRNAを追った模式図。[tRNAの受け入れと転位で使うGTP](translation-cycle/translation-elongation-gtp)", [
+    ], "mRNAを5′側から3′側へ並べると、リボソームの部位はE、P、Aの順になる。リボソームがmRNAの3′側へ進むと、対合したtRNAはリボソームの中でA部位からP部位へ、P部位からE部位へ移る。列はtRNAがmRNAのコドンと対合する側の位置を示す。移動の途中では、同じtRNAの両端が異なる部位にかかることもある。表は今回のサイクルで動く2つのtRNAを追った模式図。[tRNAの受け入れと転位で使うGTP](translation-cycle/translation-elongation-gtp)", [
       ["大腸菌のリボソームでtRNAの転位を調べた原著", "https://www.nature.com/articles/s41467-021-27415-0"],
     ]], ["chemistry", "ペプチドがA部位のアミノ酸に移る", {
     route: "translation-cycle/translation-peptidyl-transfer", enzyme: "リボソーム",
@@ -251,7 +251,7 @@ const lectureFigures = {
     },
     note: "tRNAの3′末端をアデノシンで、P部位のペプチド鎖をグリシン1残基で表した正味反応のモデル。色は反応位置を示す。",
     references: [["リボソームのペプチド転移中心の構造", "https://pubmed.ncbi.nlm.nih.gov/10937990/"]],
-  }], ["asset", "translation-peptidyl-transfer-1"], ["asset", "translation-peptidyl-transfer-2"],
+  }], ["asset", "translation-peptidyl-transfer-1"], ["asset", "translation-peptidyl-transfer-2", "P部位のtRNAとの結合が切れ、ペプチド鎖はA部位のtRNAに結合した状態になる"],
     ["comparison-table", "伸長と終結でP部位の鎖がどうなるか",
       ["段階", "A部位で起きること", "P部位の鎖の行き先"],
       [
