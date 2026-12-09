@@ -1,1 +1,80 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 380" role="img"><title>四面体付加体からサリチル酸側が脱離する</title><rect width="940" height="380" fill="white"/><g transform="translate(0 18)"><text x="27" y="44" text-anchor="start" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="24" fill="#20232a">四面体付加体からサリチル酸側が脱離する</text><text x="205" y="89" text-anchor="middle" font-family="Times New Roman,serif" font-size="24" fill="#20232a">O⁻</text><line x1="205" y1="96" x2="205" y2="142" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><text x="205" y="170" text-anchor="middle" font-family="Times New Roman,serif" font-size="25" fill="#20232a">C</text><text x="108" y="170" text-anchor="middle" font-family="Times New Roman,serif" font-size="25" fill="#20232a">CH₃</text><text x="315" y="170" text-anchor="middle" font-family="Times New Roman,serif" font-size="25" fill="#20232a">O–Ar</text><line x1="135" y1="160" x2="192" y2="160" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="218" y1="160" x2="283" y2="160" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="205" y1="180" x2="205" y2="209" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><text x="205" y="235" text-anchor="middle" font-family="Times New Roman,serif" font-size="24" fill="#20232a">O–Ser</text><circle cx="178" cy="83" r="1.8" fill="#20232a"/><circle cx="184" cy="83" r="1.8" fill="#20232a"/><path d="M 179 88 C 161 105, 171 124, 198 125" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round"/><polyline points="189.65,120.79 198.00,125.00 189.36,128.58" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M 251 158 C 252 123, 279 120, 292 145" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round"/><polyline points="291.54,135.66 292.00,145.00 284.62,139.26" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><line x1="410" y1="144" x2="520" y2="144" stroke="#111" stroke-width="1.4" stroke-linecap="round"/><polygon points="511.50,141.30 520.00,144.00 511.50,146.70" fill="#111"/><text x="642" y="170" text-anchor="middle" font-family="Times New Roman,serif" font-size="25" fill="#20232a">C</text><text x="554" y="170" text-anchor="middle" font-family="Times New Roman,serif" font-size="25" fill="#20232a">CH₃</text><text x="728" y="170" text-anchor="middle" font-family="Times New Roman,serif" font-size="25" fill="#20232a">O–Ser</text><line x1="580" y1="160" x2="629" y2="160" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="655" y1="160" x2="692" y2="160" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><text x="642" y="102" text-anchor="middle" font-family="Times New Roman,serif" font-size="24" fill="#20232a">O</text><line x1="637" y1="110" x2="637" y2="142" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="647" y1="110" x2="647" y2="142" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><text x="789" y="170" text-anchor="middle" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="24" fill="#20232a">＋</text><text x="863" y="170" text-anchor="middle" font-family="Times New Roman,serif" font-size="24" fill="#20232a">⁻O–Ar</text><text x="202" y="268" text-anchor="middle" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="18" fill="#465566">提案された四面体付加体</text><text x="721" y="268" text-anchor="middle" font-family="Times New Roman,serif" font-size="18" fill="#465566">O-<tspan font-family="MS PGothic,MS-PGothic,sans-serif">アセチル化セリンと脱離基</tspan></text></g><text x="27" y="360" text-anchor="start" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="17" fill="#465566">部分機構｜アセチル基転移の形式図</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 380" role="img"><title>四面体付加体からサリチル酸側が脱離する</title><rect width="940" height="380" fill="white"/><g transform="translate(0 18)"><text x="27" y="44" text-anchor="start" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="24" fill="#20232a">四面体付加体からサリチル酸側が脱離する</text><line x1="193.0" y1="139.0" x2="193.0" y2="93.0" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="182.0" y1="150.0" x2="127.0" y2="150.0" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="204.0" y1="150.0" x2="272.0" y2="150.0" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="193.0" y1="161.0" x2="193.0" y2="213.0" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><text x="186.0" y="156.0" text-anchor="end" font-family="Times New Roman,serif" font-size="22" fill="#20232a"></text><text x="193.0" y="156.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="22" fill="#20232a">C</text><text x="200.0" y="156.0" text-anchor="start" font-family="Times New Roman,serif" font-size="22" fill="#20232a"></text><text x="186.0" y="88.0" text-anchor="end" font-family="Times New Roman,serif" font-size="22" fill="#20232a"></text><text x="193.0" y="88.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="22" fill="#20232a">O</text><text x="200.0" y="88.0" text-anchor="start" font-family="Times New Roman,serif" font-size="22" fill="#20232a">⁻</text><text x="111.0" y="156.0" text-anchor="end" font-family="Times New Roman,serif" font-size="22" fill="#20232a">H₃</text><text x="118.0" y="156.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="22" fill="#20232a">C</text><text x="125.0" y="156.0" text-anchor="start" font-family="Times New Roman,serif" font-size="22" fill="#20232a"></text><text x="275.0" y="156.0" text-anchor="end" font-family="Times New Roman,serif" font-size="22" fill="#20232a"></text><text x="282.0" y="156.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="22" fill="#20232a">O</text><text x="289.0" y="156.0" text-anchor="start" font-family="Times New Roman,serif" font-size="22" fill="#20232a">–Ar</text><text x="186.0" y="229.0" text-anchor="end" font-family="Times New Roman,serif" font-size="22" fill="#20232a"></text><text x="193.0" y="229.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="22" fill="#20232a">O</text><text x="200.0" y="229.0" text-anchor="start" font-family="Times New Roman,serif" font-size="22" fill="#20232a">–Ser</text><circle cx="175" cy="94" r="1.8" fill="#20232a"/><circle cx="181" cy="94" r="1.8" fill="#20232a"/><path d="M 174 96 C 154 106, 157 126, 188 123" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round"/><polyline points="179.16,119.94 188.00,123.00 179.92,127.70" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M 235 150 C 238 177, 267 174, 276 160" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round"/><polyline points="268.12,165.04 276.00,160.00 274.68,169.26" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><line x1="408" y1="150" x2="522" y2="150" stroke="#111" stroke-width="1.4" stroke-linecap="round"/><polygon points="513.50,147.30 522.00,150.00 513.50,152.70" fill="#111"/><line x1="710.0" y1="135.0" x2="710.0" y2="87.0" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="716.0" y1="135.0" x2="716.0" y2="87.0" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="703.46" y1="151.47" x2="659.81" y2="176.52" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="722.54" y1="151.47" x2="765.33" y2="176.02" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><text x="706.0" y="152.0" text-anchor="end" font-family="Times New Roman,serif" font-size="22" fill="#20232a"></text><text x="713.0" y="152.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="22" fill="#20232a">C</text><text x="720.0" y="152.0" text-anchor="start" font-family="Times New Roman,serif" font-size="22" fill="#20232a"></text><text x="706.0" y="82.0" text-anchor="end" font-family="Times New Roman,serif" font-size="22" fill="#20232a"></text><text x="713.0" y="82.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="22" fill="#20232a">O</text><text x="720.0" y="82.0" text-anchor="start" font-family="Times New Roman,serif" font-size="22" fill="#20232a"></text><text x="645.0" y="187.0" text-anchor="end" font-family="Times New Roman,serif" font-size="22" fill="#20232a">H₃</text><text x="652.0" y="187.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="22" fill="#20232a">C</text><text x="659.0" y="187.0" text-anchor="start" font-family="Times New Roman,serif" font-size="22" fill="#20232a"></text><text x="767.0" y="187.0" text-anchor="end" font-family="Times New Roman,serif" font-size="22" fill="#20232a"></text><text x="774.0" y="187.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="22" fill="#20232a">O</text><text x="781.0" y="187.0" text-anchor="start" font-family="Times New Roman,serif" font-size="22" fill="#20232a">–Ser</text><text x="615" y="235" text-anchor="middle" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="19" fill="#20232a">＋</text><g transform="translate(627 210) scale(1)"><path class='bond-0 atom-0 atom-1' d='M 150.0,25.4 L 55.8,25.4' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='atom-0' d='M 161.3 17.6
+Q 164.3 17.6, 166.5 19.9
+Q 168.6 22.1, 168.6 25.5
+Q 168.6 29.0, 166.4 31.3
+Q 164.3 33.6, 161.1 33.6
+Q 158.0 33.6, 155.9 31.3
+Q 153.7 29.1, 153.7 25.5
+Q 153.7 21.9, 156.2 19.6
+Q 158.3 17.6, 161.3 17.6
+M 161.1 18.5
+Q 159.1 18.5, 157.8 20.0
+Q 156.3 21.9, 156.3 25.5
+Q 156.3 29.2, 157.9 31.2
+Q 159.1 32.8, 161.1 32.8
+Q 163.3 32.8, 164.7 31.1
+Q 166.1 29.4, 166.1 25.8
+Q 166.1 21.9, 164.5 20.0
+Q 163.3 18.5, 161.1 18.5
+' fill='#000000'/><path class='atom-0' d='M 170.6 21.3
+L 174.4 21.3
+L 174.4 22.4
+L 170.6 22.4
+L 170.6 21.3
+' fill='#000000'/><path class='atom-1' d='M 37.1 28.1
+L 31.3 28.1
+L 30.2 30.5
+Q 29.8 31.4, 29.8 31.8
+Q 29.8 32.2, 30.2 32.5
+Q 30.5 32.7, 31.6 32.8
+L 31.6 33.2
+L 26.8 33.2
+L 26.8 32.8
+Q 27.8 32.6, 28.0 32.4
+Q 28.6 31.8, 29.3 30.2
+L 34.7 17.6
+L 35.1 17.6
+L 40.4 30.3
+Q 41.0 31.8, 41.5 32.3
+Q 42.0 32.7, 43.0 32.8
+L 43.0 33.2
+L 37.0 33.2
+L 37.0 32.8
+Q 37.9 32.8, 38.2 32.5
+Q 38.5 32.2, 38.5 31.9
+Q 38.5 31.4, 38.1 30.3
+L 37.1 28.1
+M 36.8 27.3
+L 34.3 21.1
+L 31.6 27.3
+L 36.8 27.3
+' fill='#000000'/><path class='atom-1' d='M 48.0 22.6
+L 48.0 24.9
+Q 49.3 22.6, 50.7 22.6
+Q 51.3 22.6, 51.7 23.0
+Q 52.1 23.4, 52.1 23.9
+Q 52.1 24.3, 51.8 24.6
+Q 51.5 24.9, 51.1 24.9
+Q 50.7 24.9, 50.2 24.5
+Q 49.7 24.1, 49.5 24.1
+Q 49.3 24.1, 49.1 24.4
+Q 48.5 24.8, 48.0 25.9
+L 48.0 30.8
+Q 48.0 31.7, 48.2 32.1
+Q 48.4 32.4, 48.7 32.6
+Q 49.1 32.8, 49.8 32.8
+L 49.8 33.2
+L 44.5 33.2
+L 44.5 32.8
+Q 45.3 32.8, 45.7 32.6
+Q 46.0 32.4, 46.1 32.0
+Q 46.2 31.8, 46.2 30.9
+L 46.2 26.9
+Q 46.2 25.1, 46.1 24.8
+Q 46.0 24.4, 45.8 24.3
+Q 45.6 24.1, 45.3 24.1
+Q 45.0 24.1, 44.5 24.3
+L 44.4 23.9
+L 47.5 22.6
+L 48.0 22.6
+' fill='#000000'/></g><text x="193" y="269" text-anchor="middle" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="18" fill="#465566">四面体付加状態</text></g><text x="27" y="360" text-anchor="start" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="17" fill="#465566">部分機構｜アセチル基転移の形式図</text></svg>

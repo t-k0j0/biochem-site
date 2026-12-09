@@ -1,1 +1,110 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 380" role="img"><title>カルボキシ基から最も遠い炭素を水酸化する</title><rect width="940" height="380" fill="white"/><g transform="translate(0 18)"><text x="27" y="44" text-anchor="start" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="24" fill="#20232a">カルボキシ基から最も遠い炭素を水酸化する</text><text x="226" y="119" text-anchor="middle" font-family="Times New Roman,serif" font-size="23" fill="#20232a">R–CH₃ <tspan font-family="MS PGothic,MS-PGothic,sans-serif">＋</tspan> Por•⁺–Fe(IV)=O</text><text x="722" y="119" text-anchor="middle" font-family="Times New Roman,serif" font-size="23" fill="#20232a">R–CH₂–OH <tspan font-family="MS PGothic,MS-PGothic,sans-serif">＋</tspan> Por–Fe(III)</text><line x1="408" y1="141" x2="524" y2="141" stroke="#111" stroke-width="1.4" stroke-linecap="round"/><polygon points="515.50,138.30 524.00,141.00 515.50,143.70" fill="#111"/><text x="226" y="245" text-anchor="middle" font-family="Times New Roman,serif" font-size="18" fill="#465566"><tspan font-family="MS PGothic,MS-PGothic,sans-serif">超長鎖脂肪酸の</tspan>ω<tspan font-family="MS PGothic,MS-PGothic,sans-serif">末端</tspan></text><text x="722" y="245" text-anchor="middle" font-family="Times New Roman,serif" font-size="18" fill="#465566">ω-<tspan font-family="MS PGothic,MS-PGothic,sans-serif">ヒドロキシ超長鎖脂肪酸</tspan></text></g><text x="27" y="360" text-anchor="start" font-family="Times New Roman,serif" font-size="17" fill="#465566"><tspan font-family="MS PGothic,MS-PGothic,sans-serif">鉄オキソ種が水素を引き抜き、脂肪酸の末端炭素に</tspan>OH<tspan font-family="MS PGothic,MS-PGothic,sans-serif">が戻ると考えられる。</tspan></text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 380" role="img"><title>カルボキシ基から最も遠い炭素を水酸化する</title><rect width="940" height="380" fill="white"/><g transform="translate(0 18)"><text x="27" y="44" text-anchor="start" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="24" fill="#20232a">カルボキシ基から最も遠い炭素を水酸化する</text><text x="226" y="119" text-anchor="middle" font-family="Times New Roman,serif" font-size="23" fill="#20232a">R–CH₃ <tspan font-family="MS PGothic,MS-PGothic,sans-serif">＋</tspan> Por•⁺–Fe(IV)=O</text><g transform="translate(573.0 79) scale(1)"><path class='bond-0 atom-0 atom-1' d='M 22.6,75.1 L 60.0,53.5' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-1 atom-1 atom-2' d='M 60.0,53.5 L 97.5,75.1' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path d='M 58.1,54.6 L 60.0,53.5 L 61.9,54.6' style='fill:none;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' /><path class='atom-0' d='M 20.9 87.2
+L 17.1 87.2
+L 12.3 80.6
+Q 11.8 80.6, 11.5 80.6
+Q 11.3 80.6, 11.2 80.6
+Q 11.0 80.6, 10.9 80.6
+L 10.9 84.7
+Q 10.9 86.0, 11.2 86.4
+Q 11.6 86.8, 12.3 86.8
+L 12.9 86.8
+L 12.9 87.2
+L 6.8 87.2
+L 6.8 86.8
+L 7.4 86.8
+Q 8.3 86.8, 8.7 86.2
+Q 8.9 85.9, 8.9 84.7
+L 8.9 75.6
+Q 8.9 74.3, 8.6 73.9
+Q 8.2 73.5, 7.4 73.5
+L 6.8 73.5
+L 6.8 73.1
+L 12.0 73.1
+Q 14.2 73.1, 15.3 73.4
+Q 16.4 73.7, 17.1 74.6
+Q 17.9 75.5, 17.9 76.7
+Q 17.9 78.0, 17.0 79.0
+Q 16.2 79.9, 14.4 80.3
+L 17.3 84.4
+Q 18.3 85.8, 19.0 86.2
+Q 19.7 86.7, 20.9 86.8
+L 20.9 87.2
+M 10.9 79.9
+Q 11.1 79.9, 11.2 80.0
+Q 11.4 80.0, 11.4 80.0
+Q 13.5 80.0, 14.5 79.1
+Q 15.5 78.2, 15.5 76.9
+Q 15.5 75.5, 14.7 74.7
+Q 13.9 73.9, 12.5 73.9
+Q 11.9 73.9, 10.9 74.1
+L 10.9 79.9
+' fill='#000000'/><path class='atom-2' d='M 106.3 72.9
+Q 109.0 72.9, 111.0 75.0
+Q 113.0 77.1, 113.0 80.2
+Q 113.0 83.4, 111.0 85.6
+Q 109.0 87.7, 106.1 87.7
+Q 103.2 87.7, 101.2 85.6
+Q 99.2 83.5, 99.2 80.3
+Q 99.2 76.9, 101.5 74.8
+Q 103.5 72.9, 106.3 72.9
+M 106.1 73.7
+Q 104.2 73.7, 103.0 75.1
+Q 101.6 76.8, 101.6 80.2
+Q 101.6 83.7, 103.1 85.5
+Q 104.2 86.9, 106.1 86.9
+Q 108.1 86.9, 109.3 85.4
+Q 110.6 83.8, 110.6 80.5
+Q 110.6 76.9, 109.2 75.1
+Q 108.1 73.7, 106.1 73.7
+' fill='#000000'/><path class='atom-2' d='M 119.3 79.8
+L 125.8 79.8
+L 125.8 75.8
+Q 125.8 74.7, 125.7 74.3
+Q 125.6 74.1, 125.3 73.9
+Q 124.8 73.6, 124.3 73.6
+L 123.8 73.6
+L 123.8 73.3
+L 129.8 73.3
+L 129.8 73.6
+L 129.4 73.6
+Q 128.9 73.6, 128.4 73.9
+Q 128.1 74.0, 127.9 74.4
+Q 127.8 74.7, 127.8 75.8
+L 127.8 84.9
+Q 127.8 85.9, 128.0 86.3
+Q 128.1 86.5, 128.4 86.7
+Q 128.9 87.0, 129.4 87.0
+L 129.8 87.0
+L 129.8 87.4
+L 123.8 87.4
+L 123.8 87.0
+L 124.3 87.0
+Q 125.2 87.0, 125.6 86.5
+Q 125.8 86.1, 125.8 84.9
+L 125.8 80.6
+L 119.3 80.6
+L 119.3 84.9
+Q 119.3 85.9, 119.4 86.3
+Q 119.5 86.5, 119.9 86.7
+Q 120.3 87.0, 120.8 87.0
+L 121.3 87.0
+L 121.3 87.4
+L 115.3 87.4
+L 115.3 87.0
+L 115.8 87.0
+Q 116.6 87.0, 117.0 86.5
+Q 117.3 86.1, 117.3 84.9
+L 117.3 75.8
+Q 117.3 74.7, 117.1 74.3
+Q 117.0 74.1, 116.7 73.9
+Q 116.3 73.6, 115.8 73.6
+L 115.3 73.6
+L 115.3 73.3
+L 121.3 73.3
+L 121.3 73.6
+L 120.8 73.6
+Q 120.3 73.6, 119.9 73.9
+Q 119.5 74.0, 119.4 74.4
+Q 119.3 74.7, 119.3 75.8
+L 119.3 79.8
+' fill='#000000'/></g><text x="722.0" y="156.0" text-anchor="middle" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="17" fill="#20232a">＋</text><text x="802.5" y="156.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="18" fill="#20232a">Por–Fe(III)</text><line x1="408" y1="141" x2="524" y2="141" stroke="#111" stroke-width="1.4" stroke-linecap="round"/><polygon points="515.50,138.30 524.00,141.00 515.50,143.70" fill="#111"/><text x="226" y="245" text-anchor="middle" font-family="Times New Roman,serif" font-size="18" fill="#465566"><tspan font-family="MS PGothic,MS-PGothic,sans-serif">超長鎖脂肪酸の</tspan>ω<tspan font-family="MS PGothic,MS-PGothic,sans-serif">末端</tspan></text><text x="722" y="245" text-anchor="middle" font-family="Times New Roman,serif" font-size="18" fill="#465566">ω-<tspan font-family="MS PGothic,MS-PGothic,sans-serif">ヒドロキシ超長鎖脂肪酸</tspan></text></g><text x="27" y="360" text-anchor="start" font-family="Times New Roman,serif" font-size="17" fill="#465566"><tspan font-family="MS PGothic,MS-PGothic,sans-serif">鉄オキソ種が水素を引き抜き、脂肪酸の末端炭素に</tspan>OH<tspan font-family="MS PGothic,MS-PGothic,sans-serif">が戻ると考えられる。</tspan></text></svg>

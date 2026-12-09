@@ -1,1 +1,81 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 380" role="img"><title>末端環のビニル基をエチル基に変える</title><rect width="940" height="380" fill="white"/><g transform="translate(0 18)"><text x="27" y="44" text-anchor="start" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="24" fill="#20232a">末端環のビニル基をエチル基に変える</text><text x="226" y="119" text-anchor="middle" font-family="Times New Roman,serif" font-size="23" fill="#20232a"><tspan font-family="MS PGothic,MS-PGothic,sans-serif">環</tspan>–CH=CH₂</text><text x="722" y="119" text-anchor="middle" font-family="Times New Roman,serif" font-size="23" fill="#20232a"><tspan font-family="MS PGothic,MS-PGothic,sans-serif">環</tspan>–CH₂–CH₃</text><line x1="408" y1="141" x2="524" y2="141" stroke="#111" stroke-width="1.4" stroke-linecap="round"/><polygon points="515.50,138.30 524.00,141.00 515.50,143.70" fill="#111"/><text x="226" y="245" text-anchor="middle" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="18" fill="#465566">ビニル側鎖</text><text x="722" y="245" text-anchor="middle" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="18" fill="#465566">エチル側鎖</text></g><text x="27" y="360" text-anchor="start" font-family="Times New Roman,serif" font-size="17" fill="#465566"><tspan font-family="MS PGothic,MS-PGothic,sans-serif">両側のビニル基について</tspan>2<tspan font-family="MS PGothic,MS-PGothic,sans-serif">電子ずつの還元が起きる。生成物の比較では</tspan>BilV<tspan font-family="MS PGothic,MS-PGothic,sans-serif">がこの変換を担う。</tspan></text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 380" role="img"><title>末端環のビニル基をエチル基に変える</title><rect width="940" height="380" fill="white"/><g transform="translate(0 18)"><text x="27" y="44" text-anchor="start" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="24" fill="#20232a">末端環のビニル基をエチル基に変える</text><g transform="translate(77.0 79) scale(1)"><path class='bond-0 atom-0 atom-1' d='M 40.5,90.1 L 152.7,25.3' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-1 atom-1 atom-2' d='M 152.7,25.3 L 277.2,97.2' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-1 atom-1 atom-2' d='M 152.7,50.2 L 266.4,115.9' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path d='M 147.1,28.6 L 152.7,25.3 L 158.9,28.9' style='fill:none;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' /><path class='atom-0' d='M 35.7 104.8
+L 31.7 104.8
+L 26.5 97.7
+Q 25.9 97.7, 25.6 97.7
+Q 25.4 97.7, 25.3 97.7
+Q 25.1 97.7, 24.9 97.7
+L 24.9 102.1
+Q 24.9 103.6, 25.2 103.9
+Q 25.7 104.4, 26.5 104.4
+L 27.1 104.4
+L 27.1 104.8
+L 20.6 104.8
+L 20.6 104.4
+L 21.2 104.4
+Q 22.1 104.4, 22.5 103.8
+Q 22.8 103.4, 22.8 102.1
+L 22.8 92.3
+Q 22.8 90.9, 22.5 90.5
+Q 22.0 90.0, 21.2 90.0
+L 20.6 90.0
+L 20.6 89.6
+L 26.1 89.6
+Q 28.6 89.6, 29.7 90.0
+Q 30.9 90.3, 31.7 91.3
+Q 32.5 92.2, 32.5 93.5
+Q 32.5 94.9, 31.5 96.0
+Q 30.6 97.0, 28.7 97.4
+L 31.9 101.8
+Q 32.9 103.3, 33.7 103.8
+Q 34.5 104.3, 35.7 104.4
+L 35.7 104.8
+M 24.9 97.0
+Q 25.1 97.0, 25.3 97.0
+Q 25.4 97.0, 25.5 97.0
+Q 27.7 97.0, 28.8 96.1
+Q 29.9 95.1, 29.9 93.7
+Q 29.9 92.2, 29.0 91.3
+Q 28.2 90.4, 26.7 90.4
+Q 26.0 90.4, 24.9 90.7
+L 24.9 97.0
+' fill='#000000'/></g><g transform="translate(573.0 79) scale(1)"><path class='bond-0 atom-0 atom-1' d='M 40.5,95.6 L 152.7,30.8' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-1 atom-1 atom-2' d='M 152.7,30.8 L 277.2,102.7' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path d='M 147.1,34.1 L 152.7,30.8 L 158.9,34.4' style='fill:none;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' /><path class='atom-0' d='M 35.7 110.4
+L 31.7 110.4
+L 26.5 103.2
+Q 25.9 103.3, 25.6 103.3
+Q 25.4 103.3, 25.3 103.3
+Q 25.1 103.2, 24.9 103.2
+L 24.9 107.7
+Q 24.9 109.1, 25.2 109.4
+Q 25.7 109.9, 26.5 109.9
+L 27.1 109.9
+L 27.1 110.4
+L 20.6 110.4
+L 20.6 109.9
+L 21.2 109.9
+Q 22.1 109.9, 22.5 109.3
+Q 22.8 109.0, 22.8 107.7
+L 22.8 97.8
+Q 22.8 96.4, 22.5 96.0
+Q 22.0 95.5, 21.2 95.5
+L 20.6 95.5
+L 20.6 95.1
+L 26.1 95.1
+Q 28.6 95.1, 29.7 95.5
+Q 30.9 95.8, 31.7 96.8
+Q 32.5 97.7, 32.5 99.0
+Q 32.5 100.5, 31.5 101.5
+Q 30.6 102.5, 28.7 102.9
+L 31.9 107.3
+Q 32.9 108.8, 33.7 109.3
+Q 34.5 109.8, 35.7 109.9
+L 35.7 110.4
+M 24.9 102.5
+Q 25.1 102.5, 25.3 102.5
+Q 25.4 102.5, 25.5 102.5
+Q 27.7 102.5, 28.8 101.6
+Q 29.9 100.7, 29.9 99.2
+Q 29.9 97.8, 29.0 96.9
+Q 28.2 96.0, 26.7 96.0
+Q 26.0 96.0, 24.9 96.2
+L 24.9 102.5
+' fill='#000000'/></g><line x1="408" y1="141" x2="524" y2="141" stroke="#111" stroke-width="1.4" stroke-linecap="round"/><polygon points="515.50,138.30 524.00,141.00 515.50,143.70" fill="#111"/><text x="226" y="245" text-anchor="middle" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="18" fill="#465566">ビニル側鎖</text><text x="722" y="245" text-anchor="middle" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="18" fill="#465566">エチル側鎖</text></g><text x="27" y="360" text-anchor="start" font-family="Times New Roman,serif" font-size="17" fill="#465566"><tspan font-family="MS PGothic,MS-PGothic,sans-serif">両側のビニル基について</tspan>2<tspan font-family="MS PGothic,MS-PGothic,sans-serif">電子ずつの還元が起きる。生成物の比較では</tspan>BilV<tspan font-family="MS PGothic,MS-PGothic,sans-serif">がこの変換を担う。</tspan></text></svg>

@@ -1,1 +1,123 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 380" role="img"><title>末端酸素が2位と3位の間に三員環を作る</title><rect width="940" height="380" fill="white"/><g transform="translate(0 18)"><text x="27" y="44" text-anchor="start" font-family="Times New Roman,serif" font-size="24" fill="#20232a"><tspan font-family="MS PGothic,MS-PGothic,sans-serif">末端酸素が</tspan>2<tspan font-family="MS PGothic,MS-PGothic,sans-serif">位と</tspan>3<tspan font-family="MS PGothic,MS-PGothic,sans-serif">位の間に三員環を作る</tspan></text><text x="79" y="151" text-anchor="middle" font-family="Times New Roman,serif" font-size="24" fill="#20232a">(CH₃)₂C</text><text x="193" y="151" text-anchor="middle" font-family="Times New Roman,serif" font-size="24" fill="#20232a">CH</text><text x="304" y="151" text-anchor="middle" font-family="Times New Roman,serif" font-size="24" fill="#20232a">R</text><line x1="126" y1="141" x2="173" y2="141" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="126" y1="148" x2="173" y2="148" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="213" y1="143" x2="290" y2="143" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><text x="137" y="222" text-anchor="middle" font-family="Times New Roman,serif" font-size="24" fill="#20232a">O</text><text x="214" y="222" text-anchor="middle" font-family="Times New Roman,serif" font-size="24" fill="#20232a">O</text><text x="65" y="222" text-anchor="middle" font-family="Times New Roman,serif" font-size="24" fill="#20232a">H</text><text x="327" y="222" text-anchor="middle" font-family="Times New Roman,serif" font-size="22" fill="#20232a">C4a–FAD</text><line x1="79" y1="213" x2="123" y2="213" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="150" y1="213" x2="201" y2="213" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="228" y1="213" x2="277" y2="213" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><circle cx="147" cy="198" r="1.8" fill="#20232a"/><circle cx="153" cy="198" r="1.8" fill="#20232a"/><path d="M 144 149 C 127 160, 116 182, 130 203" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round"/><polyline points="128.53,193.76 130.00,203.00 122.04,198.09" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M 150 197 C 176 200, 196 179, 188 156" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round"/><polyline points="187.11,165.31 188.00,156.00 194.48,162.75" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M 175 214 C 169 246, 206 249, 213 226" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round"/><polyline points="206.79,233.00 213.00,226.00 214.26,235.27" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text x="103" y="124" text-anchor="middle" font-family="Times New Roman,serif" font-size="15" fill="#164a99">2</text><text x="194" y="122" text-anchor="middle" font-family="Times New Roman,serif" font-size="15" fill="#164a99">3</text><line x1="412" y1="144" x2="513" y2="144" stroke="#111" stroke-width="1.4" stroke-linecap="round"/><polygon points="504.50,141.30 513.00,144.00 504.50,146.70" fill="#111"/><text x="634" y="151" text-anchor="middle" font-family="Times New Roman,serif" font-size="24" fill="#20232a">(CH₃)₂C</text><text x="748" y="151" text-anchor="middle" font-family="Times New Roman,serif" font-size="24" fill="#20232a">CH</text><text x="845" y="151" text-anchor="middle" font-family="Times New Roman,serif" font-size="24" fill="#20232a">R</text><line x1="675" y1="143" x2="728" y2="143" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><polygon points="767,143 829,137 829,150" fill="#20232a"/><text x="696" y="86" text-anchor="middle" font-family="Times New Roman,serif" font-size="23" fill="#20232a">OH⁺</text><line x1="655" y1="130" x2="685" y2="98" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="735" y1="130" x2="706" y2="98" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><text x="736" y="224" text-anchor="middle" font-family="Times New Roman,serif" font-size="23" fill="#20232a"><tspan font-family="MS PGothic,MS-PGothic,sans-serif">＋</tspan> FAD–C4a–O⁻</text><text x="196" y="270" text-anchor="middle" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="16" fill="#465566">スクアレンの末端とヒドロペルオキシフラビン</text><text x="736" y="270" text-anchor="middle" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="18" fill="#465566">エポキシドをプロトン化した形式</text></g><text x="27" y="360" text-anchor="start" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="17" fill="#465566">酸素移動の形式図｜矢印は結合変化を示す。プロトンの移動順序は指定しない。</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 380" role="img"><title>末端酸素が2位と3位の間に三員環を作る</title><rect width="940" height="380" fill="white"/><g transform="translate(0 18)"><text x="27" y="44" text-anchor="start" font-family="Times New Roman,serif" font-size="24" fill="#20232a"><tspan font-family="MS PGothic,MS-PGothic,sans-serif">末端酸素が</tspan>2<tspan font-family="MS PGothic,MS-PGothic,sans-serif">位と</tspan>3<tspan font-family="MS PGothic,MS-PGothic,sans-serif">位の間に三員環を作る</tspan></text><line x1="124.0" y1="140.0" x2="172.0" y2="140.0" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="124.0" y1="146.0" x2="172.0" y2="146.0" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="214.0" y1="143.0" x2="291.0" y2="143.0" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="78.0" y1="213.0" x2="124.0" y2="213.0" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="150.0" y1="213.0" x2="201.0" y2="213.0" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="227.0" y1="213.0" x2="277.0" y2="213.0" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><text x="79.0" y="150.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="23" fill="#20232a">(CH₃)₂C</text><text x="193.0" y="150.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="23" fill="#20232a">CH</text><text x="304.0" y="150.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="23" fill="#20232a">R</text><text x="65.0" y="220.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="23" fill="#20232a">H</text><text x="137.0" y="220.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="23" fill="#20232a">O</text><text x="214.0" y="220.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="23" fill="#20232a">O</text><text x="327.0" y="220.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="23" fill="#20232a">C4a–FAD</text><circle cx="147" cy="198" r="1.8" fill="#20232a"/><circle cx="153" cy="198" r="1.8" fill="#20232a"/><path d="M 144 149 C 127 160, 116 182, 130 203" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round"/><polyline points="128.53,193.76 130.00,203.00 122.04,198.09" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M 150 197 C 176 200, 196 179, 188 156" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round"/><polyline points="187.11,165.31 188.00,156.00 194.48,162.75" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M 175 214 C 169 246, 206 249, 213 226" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round"/><polyline points="206.79,233.00 213.00,226.00 214.26,235.27" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text x="103" y="124" text-anchor="middle" font-family="Times New Roman,serif" font-size="15" fill="#164a99">2</text><text x="194" y="122" text-anchor="middle" font-family="Times New Roman,serif" font-size="15" fill="#164a99">3</text><line x1="412" y1="144" x2="513" y2="144" stroke="#111" stroke-width="1.4" stroke-linecap="round"/><polygon points="504.50,141.30 513.00,144.00 504.50,146.70" fill="#111"/><g transform="translate(504 0) scale(1)"><path class='bond-0 atom-0 atom-1' d='M 80.0,129.0 L 139.0,143.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-1 atom-1 atom-2' d='M 139.0,143.0 L 119.0,196.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-2 atom-1 atom-3' d='M 139.0,143.0 L 172.4,87.9' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-3 atom-3 atom-4' d='M 185.7,87.9 L 220.0,143.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-4 atom-4 atom-5' d='M 223.3,143.2 L 223.2,143.8' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.9px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-4 atom-4 atom-5' d='M 226.7,143.5 L 226.5,144.6' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.9px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-4 atom-4 atom-5' d='M 230.0,143.7 L 229.7,145.4' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.9px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-4 atom-4 atom-5' d='M 233.3,144.0 L 233.0,146.2' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.9px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-4 atom-4 atom-5' d='M 236.6,144.2 L 236.2,147.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.9px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-4 atom-4 atom-5' d='M 240.0,144.5 L 239.4,147.8' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.9px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-4 atom-4 atom-5' d='M 243.3,144.7 L 242.7,148.6' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.9px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-4 atom-4 atom-5' d='M 246.6,145.0 L 245.9,149.4' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.9px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-4 atom-4 atom-5' d='M 249.9,145.2 L 249.1,150.2' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.9px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-4 atom-4 atom-5' d='M 253.3,145.5 L 252.4,151.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.9px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-4 atom-4 atom-5' d='M 256.6,145.7 L 255.6,151.8' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.9px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-4 atom-4 atom-5' d='M 259.9,146.0 L 258.9,152.6' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.9px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-4 atom-4 atom-5' d='M 263.3,146.2 L 262.1,153.5' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.9px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-4 atom-4 atom-5' d='M 266.6,146.5 L 265.3,154.3' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.9px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-4 atom-4 atom-5' d='M 269.9,146.7 L 268.6,155.1' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.9px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-4 atom-4 atom-5' d='M 273.2,146.9 L 271.8,155.9' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.9px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-4 atom-4 atom-5' d='M 276.6,147.2 L 275.1,156.7' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.9px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-4 atom-4 atom-5' d='M 279.9,147.4 L 278.3,157.5' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.9px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-4 atom-4 atom-5' d='M 283.2,147.7 L 281.5,158.3' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.9px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-5 atom-4 atom-1' d='M 220.0,143.0 L 139.0,143.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path d='M 218.3,140.2 L 220.0,143.0 L 215.9,143.0' style='fill:none;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' /><path class='atom-3' d='M 179.2 68.9
+Q 182.2 68.9, 184.5 71.2
+Q 186.8 73.6, 186.8 77.1
+Q 186.8 80.7, 184.5 83.1
+Q 182.2 85.5, 179.0 85.5
+Q 175.7 85.5, 173.4 83.2
+Q 171.2 80.8, 171.2 77.1
+Q 171.2 73.3, 173.8 70.9
+Q 176.0 68.9, 179.2 68.9
+M 178.9 69.7
+Q 176.8 69.7, 175.5 71.3
+Q 173.9 73.3, 173.9 77.1
+Q 173.9 81.0, 175.6 83.1
+Q 176.8 84.7, 178.9 84.7
+Q 181.2 84.7, 182.6 82.9
+Q 184.1 81.2, 184.1 77.4
+Q 184.1 73.3, 182.5 71.3
+Q 181.2 69.7, 178.9 69.7
+' fill='#000000'/><path class='atom-3' d='M 175.3 58.1
+L 182.7 58.1
+L 182.7 53.6
+Q 182.7 52.4, 182.5 52.0
+Q 182.4 51.7, 182.0 51.5
+Q 181.5 51.2, 181.0 51.2
+L 180.4 51.2
+L 180.4 50.8
+L 187.2 50.8
+L 187.2 51.2
+L 186.7 51.2
+Q 186.1 51.2, 185.6 51.5
+Q 185.2 51.7, 185.1 52.1
+Q 184.9 52.4, 184.9 53.6
+L 184.9 63.9
+Q 184.9 65.1, 185.1 65.4
+Q 185.2 65.7, 185.6 66.0
+Q 186.1 66.2, 186.7 66.2
+L 187.2 66.2
+L 187.2 66.7
+L 180.4 66.7
+L 180.4 66.2
+L 181.0 66.2
+Q 182.0 66.2, 182.4 65.7
+Q 182.7 65.3, 182.7 63.9
+L 182.7 59.0
+L 175.3 59.0
+L 175.3 63.9
+Q 175.3 65.1, 175.5 65.4
+Q 175.6 65.7, 176.0 66.0
+Q 176.5 66.2, 177.0 66.2
+L 177.6 66.2
+L 177.6 66.7
+L 170.8 66.7
+L 170.8 66.2
+L 171.3 66.2
+Q 172.3 66.2, 172.8 65.7
+Q 173.1 65.3, 173.1 63.9
+L 173.1 53.6
+Q 173.1 52.4, 172.9 52.0
+Q 172.8 51.7, 172.4 51.5
+Q 171.9 51.2, 171.3 51.2
+L 170.8 51.2
+L 170.8 50.8
+L 177.6 50.8
+L 177.6 51.2
+L 177.0 51.2
+Q 176.5 51.2, 176.0 51.5
+Q 175.6 51.7, 175.4 52.1
+Q 175.3 52.4, 175.3 53.6
+L 175.3 58.1
+' fill='#000000'/><path class='atom-3' d='M 193.0 57.6
+L 193.0 53.8
+L 189.2 53.8
+L 189.2 53.1
+L 193.0 53.1
+L 193.0 49.3
+L 193.6 49.3
+L 193.6 53.1
+L 197.5 53.1
+L 197.5 53.8
+L 193.6 53.8
+L 193.6 57.6
+L 193.0 57.6
+' fill='#000000'/><path class='atom-5' d='M 302.9 162.9
+L 298.7 162.9
+L 293.3 155.5
+Q 292.7 155.5, 292.3 155.5
+Q 292.2 155.5, 292.0 155.5
+Q 291.8 155.5, 291.6 155.5
+L 291.6 160.1
+Q 291.6 161.6, 291.9 162.0
+Q 292.4 162.5, 293.3 162.5
+L 293.9 162.5
+L 293.9 162.9
+L 287.1 162.9
+L 287.1 162.5
+L 287.7 162.5
+Q 288.7 162.5, 289.1 161.9
+Q 289.4 161.5, 289.4 160.1
+L 289.4 149.9
+Q 289.4 148.4, 289.1 148.0
+Q 288.6 147.5, 287.7 147.5
+L 287.1 147.5
+L 287.1 147.1
+L 292.9 147.1
+Q 295.4 147.1, 296.6 147.4
+Q 297.8 147.8, 298.7 148.8
+Q 299.5 149.8, 299.5 151.1
+Q 299.5 152.6, 298.5 153.7
+Q 297.6 154.8, 295.6 155.2
+L 298.9 159.8
+Q 300.0 161.3, 300.8 161.9
+Q 301.6 162.4, 302.9 162.5
+L 302.9 162.9
+M 291.6 154.8
+Q 291.8 154.8, 292.0 154.8
+Q 292.2 154.8, 292.3 154.8
+Q 294.5 154.8, 295.7 153.8
+Q 296.9 152.8, 296.9 151.3
+Q 296.9 149.8, 295.9 148.9
+Q 295.0 147.9, 293.5 147.9
+Q 292.8 147.9, 291.6 148.2
+L 291.6 154.8
+' fill='#000000'/></g><line x1="780.0" y1="227.0" x2="750.0" y2="227.0" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><text x="797.0" y="234.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="23" fill="#20232a">O⁻</text><text x="701.0" y="234.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="23" fill="#20232a">FAD–C4a</text><text x="624" y="234" text-anchor="middle" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="23" fill="#20232a">＋</text><text x="196" y="270" text-anchor="middle" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="16" fill="#465566">スクアレンの末端とヒドロペルオキシフラビン</text><text x="736" y="270" text-anchor="middle" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="18" fill="#465566">エポキシドをプロトン化した形式</text></g><text x="27" y="360" text-anchor="start" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="17" fill="#465566">酸素移動の形式図｜矢印は結合変化を示す。プロトンの移動順序は指定しない。</text></svg>

@@ -1,1 +1,195 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 380" role="img"><title>アセトアルデヒドの炭素へNADHのヒドリドを移す</title><rect width="940" height="380" fill="white"/><g transform="translate(0 18)"><text x="27" y="44" text-anchor="start" font-family="Times New Roman,serif" font-size="24" fill="#20232a"><tspan font-family="MS PGothic,MS-PGothic,sans-serif">アセトアルデヒドの炭素へ</tspan>NADH<tspan font-family="MS PGothic,MS-PGothic,sans-serif">のヒドリドを移す</tspan></text><text x="113" y="164" text-anchor="middle" font-family="Times New Roman,serif" font-size="25" fill="#20232a">N</text><text x="235" y="164" text-anchor="middle" font-family="Times New Roman,serif" font-size="25" fill="#20232a">C</text><text x="282" y="164" text-anchor="middle" font-family="Times New Roman,serif" font-size="25" fill="#20232a">H</text><line x1="82" y1="156" x2="102" y2="156" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><text x="70" y="164" text-anchor="middle" font-family="Times New Roman,serif" font-size="25" fill="#20232a">R</text><line x1="122" y1="145" x2="144" y2="108" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="144" y1="108" x2="200" y2="108" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="144" y1="115" x2="200" y2="115" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="108" x2="223" y2="145" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="248" y1="156" x2="271" y2="156" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="122" y1="170" x2="144" y2="207" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="144" y1="207" x2="200" y2="207" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="144" y1="200" x2="200" y2="200" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="207" x2="223" y2="170" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="108" x2="218" y2="78" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><text x="250" y="72" text-anchor="middle" font-family="Times New Roman,serif" font-size="19" fill="#20232a">C(=O)NH₂</text><line x1="239" y1="169" x2="259" y2="191" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><text x="268" y="207" text-anchor="middle" font-family="Times New Roman,serif" font-size="17" fill="#20232a">H</text><circle cx="115" cy="130" r="1.8" fill="#20232a"/><circle cx="121" cy="130" r="1.8" fill="#20232a"/><path d="M 116 126 C 108 109, 124 102, 133 119" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round"/><polyline points="132.47,109.66 133.00,119.00 125.58,113.31" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M 174 115 C 187 151, 205 137, 211 124" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round"/><polyline points="203.90,130.08 211.00,124.00 210.98,133.35" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text x="366" y="164" text-anchor="middle" font-family="Times New Roman,serif" font-size="25" fill="#20232a">C</text><text x="366" y="98" text-anchor="middle" font-family="Times New Roman,serif" font-size="25" fill="#20232a">O</text><line x1="362" y1="143" x2="362" y2="111" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="371" y1="143" x2="371" y2="111" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="354" y1="160" x2="331" y2="184" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><text x="314" y="205" text-anchor="middle" font-family="Times New Roman,serif" font-size="25" fill="#20232a">CH₃</text><line x1="378" y1="160" x2="404" y2="184" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><text x="419" y="205" text-anchor="middle" font-family="Times New Roman,serif" font-size="25" fill="#20232a">H</text><path d="M 260 156 C 283 108, 329 109, 353 148" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round"/><polyline points="351.87,138.72 353.00,148.00 345.22,142.80" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M 372 126 C 392 120, 395 103, 380 98" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round"/><polyline points="386.83,104.39 380.00,98.00 389.30,96.99" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><line x1="459" y1="157" x2="540" y2="157" stroke="#111" stroke-width="1.4" stroke-linecap="round"/><polygon points="531.50,154.30 540.00,157.00 531.50,159.70" fill="#111"/><text x="709" y="124" text-anchor="middle" font-family="Times New Roman,serif" font-size="26" fill="#20232a">CH₃–CH₂–O⁻</text><text x="709" y="178" text-anchor="middle" font-family="Times New Roman,serif" font-size="24" fill="#20232a"><tspan font-family="MS PGothic,MS-PGothic,sans-serif">＋</tspan> NAD⁺</text><text x="237" y="257" text-anchor="middle" font-family="Times New Roman,serif" font-size="19" fill="#465566">NADH<tspan font-family="MS PGothic,MS-PGothic,sans-serif">のニコチンアミド環とアセトアルデヒド</tspan></text><text x="709" y="257" text-anchor="middle" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="19" fill="#465566">酸素がプロトンを受け取るとエタノール</text></g><text x="27" y="360" text-anchor="start" font-family="Times New Roman,serif" font-size="17" fill="#465566"><tspan font-family="MS PGothic,MS-PGothic,sans-serif">形式機構｜ニコチンアミド環が酸化されて</tspan>NAD⁺<tspan font-family="MS PGothic,MS-PGothic,sans-serif">に戻る。</tspan></text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 380" role="img"><title>アセトアルデヒドの炭素へNADHのヒドリドを移す</title><rect width="940" height="380" fill="white"/><g transform="translate(0 18)"><text x="27" y="44" text-anchor="start" font-family="Times New Roman,serif" font-size="24" fill="#20232a"><tspan font-family="MS PGothic,MS-PGothic,sans-serif">アセトアルデヒドの炭素へ</tspan>NADH<tspan font-family="MS PGothic,MS-PGothic,sans-serif">のヒドリドを移す</tspan></text><line x1="85.0" y1="150.0" x2="111.0" y2="150.0" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="127.5" y1="140.47" x2="147.0" y2="106.7" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="147.0" y1="106.7" x2="197.0" y2="106.7" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="155.0" y1="112.2" x2="189.0" y2="112.2" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="197.0" y1="106.7" x2="204.0" y2="81.0" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="201.71" y1="79.06" x2="212.89" y2="65.91" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="206.29" y1="82.94" x2="217.46" y2="69.8" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="204.0" y1="81.0" x2="179.75" y2="75.12" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="197.0" y1="106.7" x2="217.0" y2="141.34" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="230.62" y1="155.07" x2="249.1" y2="165.94" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="230.62" y1="144.93" x2="249.1" y2="134.06" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="217.0" y1="158.66" x2="197.0" y2="193.3" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="197.0" y1="193.3" x2="147.0" y2="193.3" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="189.0" y1="187.8" x2="155.0" y2="187.8" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="147.0" y1="193.3" x2="127.5" y2="159.53" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><text x="122.0" y="156.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="19" fill="#20232a">N</text><text x="222.0" y="156.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="19" fill="#20232a">C</text><text x="75.0" y="156.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="19" fill="#20232a">R</text><text x="256.0" y="176.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="17" fill="#20232a">H</text><text x="256.0" y="136.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="17" fill="#20232a">H</text><text x="221.0" y="66.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="16" fill="#20232a">O</text><text x="171.0" y="78.0" text-anchor="end" font-family="Times New Roman,serif" font-size="16" fill="#20232a">NH₂</text><text x="140.0" y="155.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="15" fill="#164a99">1</text><text x="156.0" y="147.29" text-anchor="middle" font-family="Times New Roman,serif" font-size="15" fill="#164a99">2</text><text x="188.0" y="147.29" text-anchor="middle" font-family="Times New Roman,serif" font-size="15" fill="#164a99">3</text><text x="204.0" y="155.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="15" fill="#164a99">4</text><text x="188.0" y="182.71" text-anchor="middle" font-family="Times New Roman,serif" font-size="15" fill="#164a99">5</text><text x="156.0" y="182.71" text-anchor="middle" font-family="Times New Roman,serif" font-size="15" fill="#164a99">6</text><circle cx="109.0" cy="135.0" r="1.8" fill="#20232a"/><circle cx="115.0" cy="135.0" r="1.8" fill="#20232a"/><path d="M 116.0 133.0 C 122.0 118.0, 131.5 117.35, 131.5 128.35" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round"/><polyline points="135.40,119.85 131.50,128.35 127.60,119.85" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M 172.0 112.2 C 177.0 131.2, 195.5 137.35, 205.5 131.35" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round"/><polyline points="196.20,132.38 205.50,131.35 200.22,139.07" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(242 0) scale(1)"><path class='bond-0 atom-0 atom-1' d='M 112.2,148.9 L 112.2,106.3' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-0 atom-0 atom-1' d='M 103.8,148.8 L 103.8,106.3' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-1 atom-0 atom-2' d='M 108.0,147.0 L 55.0,170.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-2 atom-0 atom-3' d='M 108.0,147.0 L 150.0,166.4' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path d='M 105.3,148.2 L 108.0,147.0 L 110.1,148.0' style='fill:none;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' /><path class='atom-1' d='M 108.2 87.9
+Q 111.2 87.9, 113.5 90.2
+Q 115.8 92.6, 115.8 96.1
+Q 115.8 99.7, 113.5 102.1
+Q 111.2 104.5, 108.0 104.5
+Q 104.7 104.5, 102.4 102.2
+Q 100.2 99.8, 100.2 96.1
+Q 100.2 92.3, 102.8 89.9
+Q 105.0 87.9, 108.2 87.9
+M 107.9 88.7
+Q 105.8 88.7, 104.5 90.3
+Q 102.9 92.3, 102.9 96.1
+Q 102.9 100.0, 104.6 102.1
+Q 105.8 103.7, 107.9 103.7
+Q 110.2 103.7, 111.6 101.9
+Q 113.1 100.2, 113.1 96.4
+Q 113.1 92.3, 111.5 90.3
+Q 110.2 88.7, 107.9 88.7
+' fill='#000000'/><path class='atom-3' d='M 156.3 170.4
+L 163.7 170.4
+L 163.7 165.9
+Q 163.7 164.7, 163.5 164.3
+Q 163.4 164.0, 163.0 163.8
+Q 162.5 163.5, 162.0 163.5
+L 161.4 163.5
+L 161.4 163.1
+L 168.2 163.1
+L 168.2 163.5
+L 167.7 163.5
+Q 167.1 163.5, 166.6 163.8
+Q 166.2 163.9, 166.1 164.3
+Q 165.9 164.7, 165.9 165.9
+L 165.9 176.1
+Q 165.9 177.3, 166.1 177.7
+Q 166.2 178.0, 166.6 178.2
+Q 167.1 178.5, 167.7 178.5
+L 168.2 178.5
+L 168.2 178.9
+L 161.4 178.9
+L 161.4 178.5
+L 162.0 178.5
+Q 163.0 178.5, 163.4 177.9
+Q 163.7 177.6, 163.7 176.1
+L 163.7 171.3
+L 156.3 171.3
+L 156.3 176.1
+Q 156.3 177.3, 156.5 177.7
+Q 156.6 178.0, 157.0 178.2
+Q 157.5 178.5, 158.0 178.5
+L 158.6 178.5
+L 158.6 178.9
+L 151.8 178.9
+L 151.8 178.5
+L 152.3 178.5
+Q 153.3 178.5, 153.8 177.9
+Q 154.1 177.6, 154.1 176.1
+L 154.1 165.9
+Q 154.1 164.7, 153.9 164.3
+Q 153.8 164.0, 153.4 163.8
+Q 152.9 163.5, 152.3 163.5
+L 151.8 163.5
+L 151.8 163.1
+L 158.6 163.1
+L 158.6 163.5
+L 158.0 163.5
+Q 157.5 163.5, 157.0 163.8
+Q 156.6 163.9, 156.4 164.3
+Q 156.3 164.7, 156.3 165.9
+L 156.3 170.4
+' fill='#000000'/></g><path d="M 239.0 140.0 C 268 113, 305 112, 340.0 144.0" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round"/><polyline points="336.36,135.39 340.00,144.00 331.10,141.14" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M 354.0 118 C 376.0 119, 378.0 96.0, 361.0 96.0" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round"/><polyline points="369.50,99.90 361.00,96.00 369.50,92.10" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><line x1="469" y1="223" x2="510" y2="223" stroke="#111" stroke-width="1.4" stroke-linecap="round"/><polygon points="501.50,220.30 510.00,223.00 501.50,225.70" fill="#111"/><g transform="translate(439 0) scale(1)"><path class='bond-0 atom-0 atom-1' d='M 108.0,147.0 L 108.0,106.3' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-1 atom-0 atom-2' d='M 108.0,147.0 L 109.6,189.3' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-2 atom-0 atom-3' d='M 108.0,147.0 L 55.0,170.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-3 atom-0 atom-4' d='M 108.0,147.0 L 150.0,166.4' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='atom-1' d='M 108.2 87.9
+Q 111.2 87.9, 113.5 90.2
+Q 115.8 92.6, 115.8 96.1
+Q 115.8 99.7, 113.5 102.1
+Q 111.2 104.5, 108.0 104.5
+Q 104.7 104.5, 102.4 102.2
+Q 100.2 99.8, 100.2 96.1
+Q 100.2 92.3, 102.8 89.9
+Q 105.0 87.9, 108.2 87.9
+M 107.9 88.7
+Q 105.8 88.7, 104.5 90.3
+Q 102.9 92.3, 102.9 96.1
+Q 102.9 100.0, 104.6 102.1
+Q 105.8 103.7, 107.9 103.7
+Q 110.2 103.7, 111.6 101.9
+Q 113.1 100.2, 113.1 96.4
+Q 113.1 92.3, 111.5 90.3
+Q 110.2 88.7, 107.9 88.7
+' fill='#000000'/><path class='atom-1' d='M 117.8 91.7
+L 121.8 91.7
+L 121.8 92.8
+L 117.8 92.8
+L 117.8 91.7
+' fill='#000000'/><path class='atom-2' d='M 106.3 198.4
+L 113.7 198.4
+L 113.7 193.9
+Q 113.7 192.7, 113.5 192.3
+Q 113.4 192.0, 113.0 191.8
+Q 112.5 191.5, 112.0 191.5
+L 111.4 191.5
+L 111.4 191.1
+L 118.2 191.1
+L 118.2 191.5
+L 117.7 191.5
+Q 117.1 191.5, 116.6 191.8
+Q 116.2 191.9, 116.1 192.3
+Q 115.9 192.7, 115.9 193.9
+L 115.9 204.1
+Q 115.9 205.3, 116.1 205.7
+Q 116.2 206.0, 116.6 206.2
+Q 117.1 206.5, 117.7 206.5
+L 118.2 206.5
+L 118.2 206.9
+L 111.4 206.9
+L 111.4 206.5
+L 112.0 206.5
+Q 113.0 206.5, 113.4 205.9
+Q 113.7 205.6, 113.7 204.1
+L 113.7 199.3
+L 106.3 199.3
+L 106.3 204.1
+Q 106.3 205.3, 106.5 205.7
+Q 106.6 206.0, 107.0 206.2
+Q 107.5 206.5, 108.0 206.5
+L 108.6 206.5
+L 108.6 206.9
+L 101.8 206.9
+L 101.8 206.5
+L 102.3 206.5
+Q 103.3 206.5, 103.8 205.9
+Q 104.1 205.6, 104.1 204.1
+L 104.1 193.9
+Q 104.1 192.7, 103.9 192.3
+Q 103.8 192.0, 103.4 191.8
+Q 102.9 191.5, 102.3 191.5
+L 101.8 191.5
+L 101.8 191.1
+L 108.6 191.1
+L 108.6 191.5
+L 108.0 191.5
+Q 107.5 191.5, 107.0 191.8
+Q 106.6 191.9, 106.4 192.3
+Q 106.3 192.7, 106.3 193.9
+L 106.3 198.4
+' fill='#000000'/><path class='atom-4' d='M 156.3 170.4
+L 163.7 170.4
+L 163.7 165.9
+Q 163.7 164.7, 163.5 164.3
+Q 163.4 164.0, 163.0 163.8
+Q 162.5 163.5, 162.0 163.5
+L 161.4 163.5
+L 161.4 163.1
+L 168.2 163.1
+L 168.2 163.5
+L 167.7 163.5
+Q 167.1 163.5, 166.6 163.8
+Q 166.2 163.9, 166.1 164.3
+Q 165.9 164.7, 165.9 165.9
+L 165.9 176.1
+Q 165.9 177.3, 166.1 177.7
+Q 166.2 178.0, 166.6 178.2
+Q 167.1 178.5, 167.7 178.5
+L 168.2 178.5
+L 168.2 178.9
+L 161.4 178.9
+L 161.4 178.5
+L 162.0 178.5
+Q 163.0 178.5, 163.4 177.9
+Q 163.7 177.6, 163.7 176.1
+L 163.7 171.3
+L 156.3 171.3
+L 156.3 176.1
+Q 156.3 177.3, 156.5 177.7
+Q 156.6 178.0, 157.0 178.2
+Q 157.5 178.5, 158.0 178.5
+L 158.6 178.5
+L 158.6 178.9
+L 151.8 178.9
+L 151.8 178.5
+L 152.3 178.5
+Q 153.3 178.5, 153.8 177.9
+Q 154.1 177.6, 154.1 176.1
+L 154.1 165.9
+Q 154.1 164.7, 153.9 164.3
+Q 153.8 164.0, 153.4 163.8
+Q 152.9 163.5, 152.3 163.5
+L 151.8 163.5
+L 151.8 163.1
+L 158.6 163.1
+L 158.6 163.5
+L 158.0 163.5
+Q 157.5 163.5, 157.0 163.8
+Q 156.6 163.9, 156.4 164.3
+Q 156.3 164.7, 156.3 165.9
+L 156.3 170.4
+' fill='#000000'/></g><line x1="908.0" y1="150.0" x2="882.0" y2="150.0" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="865.5" y1="140.47" x2="846.0" y2="106.7" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="860.74" y1="143.22" x2="845.24" y2="116.38" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="846.0" y1="106.7" x2="796.0" y2="106.7" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="796.0" y1="106.7" x2="789.0" y2="81.0" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="786.71" y1="82.94" x2="775.54" y2="69.8" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="791.29" y1="79.06" x2="780.11" y2="65.91" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="789.0" y1="81.0" x2="813.25" y2="75.12" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="796.0" y1="106.7" x2="776.0" y2="141.34" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="796.76" y1="116.38" x2="780.76" y2="144.09" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="762.38" y1="155.07" x2="743.9" y2="165.94" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="776.0" y1="158.66" x2="796.0" y2="193.3" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="796.0" y1="193.3" x2="846.0" y2="193.3" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="804.0" y1="187.8" x2="838.0" y2="187.8" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="846.0" y1="193.3" x2="865.5" y2="159.53" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><text x="871.0" y="156.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="19" fill="#20232a">N</text><text x="771.0" y="156.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="19" fill="#20232a">C</text><text x="918.0" y="156.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="19" fill="#20232a">R</text><text x="737.0" y="176.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="17" fill="#20232a">H</text><text x="882.0" y="145.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="13" fill="#20232a">+</text><text x="772.0" y="66.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="16" fill="#20232a">O</text><text x="822.0" y="78.0" text-anchor="start" font-family="Times New Roman,serif" font-size="16" fill="#20232a">NH₂</text><text x="853.0" y="155.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="15" fill="#164a99">1</text><text x="837.0" y="147.29" text-anchor="middle" font-family="Times New Roman,serif" font-size="15" fill="#164a99">2</text><text x="805.0" y="147.29" text-anchor="middle" font-family="Times New Roman,serif" font-size="15" fill="#164a99">3</text><text x="789.0" y="155.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="15" fill="#164a99">4</text><text x="805.0" y="182.71" text-anchor="middle" font-family="Times New Roman,serif" font-size="15" fill="#164a99">5</text><text x="837.0" y="182.71" text-anchor="middle" font-family="Times New Roman,serif" font-size="15" fill="#164a99">6</text><text x="822" y="224" text-anchor="middle" font-family="Times New Roman,serif" font-size="17" fill="#465566">NAD⁺</text><text x="218" y="271" text-anchor="middle" font-family="Times New Roman,serif" font-size="18" fill="#465566">NADH<tspan font-family="MS PGothic,MS-PGothic,sans-serif">のニコチンアミド環とアセトアルデヒド</tspan></text><text x="713" y="271" text-anchor="middle" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="18" fill="#465566">酸素がプロトンを受け取るとエタノール</text></g><text x="27" y="360" text-anchor="start" font-family="Times New Roman,serif" font-size="17" fill="#465566"><tspan font-family="MS PGothic,MS-PGothic,sans-serif">形式機構｜ニコチンアミド環が酸化されて</tspan>NAD⁺<tspan font-family="MS PGothic,MS-PGothic,sans-serif">に戻る。</tspan></text></svg>

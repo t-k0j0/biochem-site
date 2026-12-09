@@ -1,1 +1,70 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 380" role="img"><title>エタノールの酸素が触媒亜鉛と相互作用する</title><rect width="940" height="380" fill="white"/><g transform="translate(0 18)"><text x="27" y="44" text-anchor="start" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="24" fill="#20232a">エタノールの酸素が触媒亜鉛と相互作用する</text><text x="226" y="119" text-anchor="middle" font-family="Times New Roman,serif" font-size="23" fill="#20232a">CH₃–CH₂–OH</text><text x="722" y="119" text-anchor="middle" font-family="Times New Roman,serif" font-size="23" fill="#20232a">CH₃–CH₂–O⁻ ⋯ Zn²⁺</text><line x1="408" y1="141" x2="524" y2="141" stroke="#111" stroke-width="1.4" stroke-linecap="round"/><polygon points="515.50,138.30 524.00,141.00 515.50,143.70" fill="#111"/><text x="226" y="245" text-anchor="middle" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="18" fill="#465566">エタノール</text><text x="722" y="245" text-anchor="middle" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="18" fill="#465566">酸素が配位するアルコキシドの形式表記</text></g><text x="27" y="360" text-anchor="start" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="17" fill="#465566">亜鉛は基質の酸素を配置し、その脱プロトン化を助ける。</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 380" role="img"><title>エタノールの酸素が触媒亜鉛と相互作用する</title><rect width="940" height="380" fill="white"/><g transform="translate(0 18)"><text x="27" y="44" text-anchor="start" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="24" fill="#20232a">エタノールの酸素が触媒亜鉛と相互作用する</text><g transform="translate(77.0 79) scale(1)"><path class='bond-0 atom-0 atom-1' d='M 29.5,97.3 L 136.1,35.8' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-1 atom-1 atom-2' d='M 136.1,35.8 L 231.2,90.6' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path d='M 130.8,38.8 L 136.1,35.8 L 140.8,38.5' style='fill:none;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' /><path class='atom-2' d='M 242.8 89.5
+Q 245.8 89.5, 247.9 91.8
+Q 250.1 94.0, 250.1 97.4
+Q 250.1 100.9, 247.9 103.1
+Q 245.7 105.4, 242.6 105.4
+Q 239.5 105.4, 237.3 103.2
+Q 235.2 101.0, 235.2 97.4
+Q 235.2 93.8, 237.7 91.5
+Q 239.8 89.5, 242.8 89.5
+M 242.6 90.3
+Q 240.6 90.3, 239.3 91.8
+Q 237.8 93.7, 237.8 97.4
+Q 237.8 101.1, 239.4 103.1
+Q 240.6 104.6, 242.6 104.6
+Q 244.8 104.6, 246.2 103.0
+Q 247.6 101.3, 247.6 97.7
+Q 247.6 93.8, 246.0 91.9
+Q 244.8 90.3, 242.6 90.3
+' fill='#000000'/><path class='atom-2' d='M 256.9 96.9
+L 264.0 96.9
+L 264.0 92.6
+Q 264.0 91.4, 263.8 91.0
+Q 263.7 90.7, 263.3 90.5
+Q 262.9 90.3, 262.3 90.3
+L 261.8 90.3
+L 261.8 89.9
+L 268.3 89.9
+L 268.3 90.3
+L 267.8 90.3
+Q 267.2 90.3, 266.7 90.5
+Q 266.4 90.7, 266.2 91.1
+Q 266.1 91.4, 266.1 92.6
+L 266.1 102.4
+Q 266.1 103.5, 266.3 103.9
+Q 266.4 104.2, 266.7 104.4
+Q 267.2 104.7, 267.8 104.7
+L 268.3 104.7
+L 268.3 105.1
+L 261.8 105.1
+L 261.8 104.7
+L 262.3 104.7
+Q 263.2 104.7, 263.7 104.1
+Q 264.0 103.8, 264.0 102.4
+L 264.0 97.8
+L 256.9 97.8
+L 256.9 102.4
+Q 256.9 103.5, 257.0 103.9
+Q 257.1 104.2, 257.5 104.4
+Q 258.0 104.7, 258.5 104.7
+L 259.1 104.7
+L 259.1 105.1
+L 252.5 105.1
+L 252.5 104.7
+L 253.1 104.7
+Q 254.0 104.7, 254.5 104.1
+Q 254.7 103.8, 254.7 102.4
+L 254.7 92.6
+Q 254.7 91.4, 254.6 91.0
+Q 254.5 90.7, 254.1 90.5
+Q 253.6 90.3, 253.1 90.3
+L 252.5 90.3
+L 252.5 89.9
+L 259.1 89.9
+L 259.1 90.3
+L 258.5 90.3
+Q 258.0 90.3, 257.5 90.5
+Q 257.2 90.7, 257.0 91.1
+Q 256.9 91.4, 256.9 92.6
+L 256.9 96.9
+' fill='#000000'/></g><text x="722" y="119" text-anchor="middle" font-family="Times New Roman,serif" font-size="23" fill="#20232a">CH₃–CH₂–O⁻ ⋯ Zn²⁺</text><line x1="408" y1="141" x2="524" y2="141" stroke="#111" stroke-width="1.4" stroke-linecap="round"/><polygon points="515.50,138.30 524.00,141.00 515.50,143.70" fill="#111"/><text x="226" y="245" text-anchor="middle" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="18" fill="#465566">エタノール</text><text x="722" y="245" text-anchor="middle" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="18" fill="#465566">酸素が配位するアルコキシドの形式表記</text></g><text x="27" y="360" text-anchor="start" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="17" fill="#465566">亜鉛は基質の酸素を配置し、その脱プロトン化を助ける。</text></svg>

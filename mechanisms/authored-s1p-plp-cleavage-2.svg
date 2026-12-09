@@ -1,1 +1,89 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 380" role="img"><title>C2–C3間が開裂し、C3がアルデヒドになる</title><rect width="940" height="380" fill="white"/><g transform="translate(0 18)"><text x="27" y="44" text-anchor="start" font-family="Times New Roman,serif" font-size="24" fill="#20232a">C2–C3<tspan font-family="MS PGothic,MS-PGothic,sans-serif">間が開裂し、</tspan>C3<tspan font-family="MS PGothic,MS-PGothic,sans-serif">がアルデヒドになる</tspan></text><text x="226" y="119" text-anchor="middle" font-family="Times New Roman,serif" font-size="23" fill="#20232a">C1–C2<tspan font-family="MS PGothic,MS-PGothic,sans-serif">｜</tspan>C3–C4=C5–R′</text><text x="722" y="119" text-anchor="middle" font-family="Times New Roman,serif" font-size="23" fill="#20232a">P–O–CH₂–CH₂–NH₂</text><text x="722" y="171" text-anchor="middle" font-family="Times New Roman,serif" font-size="23" fill="#20232a"><tspan font-family="MS PGothic,MS-PGothic,sans-serif">＋</tspan> O=CH–CH=CH–R′</text><line x1="408" y1="141" x2="524" y2="141" stroke="#111" stroke-width="1.4" stroke-linecap="round"/><polygon points="515.50,138.30 524.00,141.00 515.50,143.70" fill="#111"/><text x="226" y="245" text-anchor="middle" font-family="Times New Roman,serif" font-size="18" fill="#465566">S1P<tspan font-family="MS PGothic,MS-PGothic,sans-serif">の炭素番号と切断位置</tspan></text><text x="722" y="245" text-anchor="middle" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="18" fill="#465566">ホスホエタノールアミンとヘキサデセナール</text></g><text x="27" y="360" text-anchor="start" font-family="Times New Roman,serif" font-size="17" fill="#465566">C1<tspan font-family="MS PGothic,MS-PGothic,sans-serif">と</tspan>C2<tspan font-family="MS PGothic,MS-PGothic,sans-serif">がホスホエタノールアミン側に残る。</tspan>C3<tspan font-family="MS PGothic,MS-PGothic,sans-serif">以降が</tspan>trans-2-<tspan font-family="MS PGothic,MS-PGothic,sans-serif">ヘキサデセナールになる。</tspan></text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 380" role="img"><title>C2–C3間が開裂し、C3がアルデヒドになる</title><rect width="940" height="380" fill="white"/><g transform="translate(0 18)"><text x="27" y="44" text-anchor="start" font-family="Times New Roman,serif" font-size="24" fill="#20232a">C2–C3<tspan font-family="MS PGothic,MS-PGothic,sans-serif">間が開裂し、</tspan>C3<tspan font-family="MS PGothic,MS-PGothic,sans-serif">がアルデヒドになる</tspan></text><text x="226" y="119" text-anchor="middle" font-family="Times New Roman,serif" font-size="23" fill="#20232a">C1–C2<tspan font-family="MS PGothic,MS-PGothic,sans-serif">｜</tspan>C3–C4=C5–R′</text><text x="722" y="120.5" text-anchor="middle" font-family="Times New Roman,serif" font-size="23" fill="#20232a">P–O–CH₂–CH₂–NH₂</text><text x="561.0" y="191.5" text-anchor="middle" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="17" fill="#20232a">＋</text><g transform="translate(573.0 150) scale(1)"><path class='bond-0 atom-0 atom-1' d='M 267.1,42.4 L 224.9,18.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-0 atom-0 atom-1' d='M 262.6,50.1 L 224.9,28.3' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-1 atom-1 atom-2' d='M 224.9,18.0 L 173.2,47.8' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-2 atom-2 atom-3' d='M 173.2,47.8 L 121.5,18.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-2 atom-2 atom-3' d='M 173.2,37.5 L 126.0,10.3' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-3 atom-3 atom-4' d='M 121.5,18.0 L 77.6,43.4' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path d='M 227.0,19.2 L 224.9,18.0 L 222.3,19.5' style='fill:none;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' /><path d='M 175.8,46.3 L 173.2,47.8 L 170.6,46.3' style='fill:none;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' /><path d='M 124.1,19.5 L 121.5,18.0 L 119.3,19.3' style='fill:none;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' /><path class='atom-0' d='M 274.4 43.9
+Q 277.4 43.9, 279.6 46.2
+Q 281.8 48.4, 281.8 51.8
+Q 281.8 55.3, 279.6 57.6
+Q 277.4 59.8, 274.3 59.8
+Q 271.1 59.8, 269.0 57.6
+Q 266.8 55.4, 266.8 51.8
+Q 266.8 48.2, 269.3 45.9
+Q 271.5 43.9, 274.4 43.9
+M 274.2 44.7
+Q 272.2 44.7, 270.9 46.3
+Q 269.4 48.1, 269.4 51.8
+Q 269.4 55.5, 271.0 57.5
+Q 272.2 59.0, 274.2 59.0
+Q 276.4 59.0, 277.8 57.4
+Q 279.2 55.7, 279.2 52.1
+Q 279.2 48.2, 277.6 46.3
+Q 276.4 44.7, 274.2 44.7
+' fill='#000000'/><path class='atom-4' d='M 31.2 55.4
+L 27.1 55.4
+L 22.0 48.3
+Q 21.4 48.4, 21.0 48.4
+Q 20.9 48.4, 20.7 48.4
+Q 20.6 48.3, 20.4 48.3
+L 20.4 52.8
+Q 20.4 54.2, 20.7 54.5
+Q 21.1 55.0, 22.0 55.0
+L 22.6 55.0
+L 22.6 55.4
+L 16.0 55.4
+L 16.0 55.0
+L 16.6 55.0
+Q 17.6 55.0, 18.0 54.4
+Q 18.2 54.1, 18.2 52.8
+L 18.2 42.9
+Q 18.2 41.5, 17.9 41.1
+Q 17.5 40.6, 16.6 40.6
+L 16.0 40.6
+L 16.0 40.2
+L 21.6 40.2
+Q 24.0 40.2, 25.2 40.6
+Q 26.3 40.9, 27.1 41.9
+Q 27.9 42.8, 27.9 44.1
+Q 27.9 45.5, 27.0 46.6
+Q 26.1 47.6, 24.2 48.0
+L 27.3 52.4
+Q 28.4 53.9, 29.2 54.4
+Q 30.0 54.9, 31.2 55.0
+L 31.2 55.4
+M 20.4 47.6
+Q 20.6 47.6, 20.8 47.6
+Q 20.9 47.6, 21.0 47.6
+Q 23.2 47.6, 24.3 46.7
+Q 25.4 45.7, 25.4 44.3
+Q 25.4 42.9, 24.5 42.0
+Q 23.6 41.1, 22.1 41.1
+Q 21.5 41.1, 20.4 41.3
+L 20.4 47.6
+' fill='#000000'/><path class='atom-4' d='M 32.2 55.4
+L 32.2 41.1
+L 43.7 41.1
+L 43.7 55.4
+L 32.2 55.4
+M 32.6 55.1
+L 43.4 55.1
+L 43.4 41.4
+L 32.6 41.4
+L 32.6 55.1
+' fill='#000000'/><path class='atom-4' d='M 48.2 55.4
+L 48.2 41.1
+L 59.7 41.1
+L 59.7 55.4
+L 48.2 55.4
+M 48.5 55.1
+L 59.3 55.1
+L 59.3 41.4
+L 48.5 41.4
+L 48.5 55.1
+' fill='#000000'/><path class='atom-4' d='M 64.1 55.4
+L 64.1 41.1
+L 75.6 41.1
+L 75.6 55.4
+L 64.1 55.4
+M 64.5 55.1
+L 75.3 55.1
+L 75.3 41.4
+L 64.5 41.4
+L 64.5 55.1
+' fill='#000000'/></g><line x1="408" y1="141" x2="524" y2="141" stroke="#111" stroke-width="1.4" stroke-linecap="round"/><polygon points="515.50,138.30 524.00,141.00 515.50,143.70" fill="#111"/><text x="226" y="245" text-anchor="middle" font-family="Times New Roman,serif" font-size="18" fill="#465566">S1P<tspan font-family="MS PGothic,MS-PGothic,sans-serif">の炭素番号と切断位置</tspan></text><text x="722" y="245" text-anchor="middle" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="18" fill="#465566">ホスホエタノールアミンとヘキサデセナール</text></g><text x="27" y="360" text-anchor="start" font-family="Times New Roman,serif" font-size="17" fill="#465566">C1<tspan font-family="MS PGothic,MS-PGothic,sans-serif">と</tspan>C2<tspan font-family="MS PGothic,MS-PGothic,sans-serif">がホスホエタノールアミン側に残る。</tspan>C3<tspan font-family="MS PGothic,MS-PGothic,sans-serif">以降が</tspan>trans-2-<tspan font-family="MS PGothic,MS-PGothic,sans-serif">ヘキサデセナールになる。</tspan></text></svg>

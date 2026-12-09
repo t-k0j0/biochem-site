@@ -1,1 +1,162 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 380" role="img"><title>カルボキシ末端を持つ断片が外れる</title><rect width="940" height="380" fill="white"/><g transform="translate(0 18)"><text x="27" y="44" text-anchor="start" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="24" fill="#20232a">カルボキシ末端を持つ断片が外れる</text><text x="125" y="151" text-anchor="middle" font-family="Times New Roman,serif" font-size="25" fill="#20232a">R</text><text x="199" y="151" text-anchor="middle" font-family="Times New Roman,serif" font-size="25" fill="#20232a">C</text><text x="199" y="84" text-anchor="middle" font-family="Times New Roman,serif" font-size="25" fill="#20232a">O⁻</text><text x="304" y="151" text-anchor="middle" font-family="Times New Roman,serif" font-size="23" fill="#20232a">O(H)⁺–Ser</text><text x="199" y="231" text-anchor="middle" font-family="Times New Roman,serif" font-size="23" fill="#20232a">OH</text><line x1="140" y1="143" x2="185" y2="143" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="199" y1="130" x2="199" y2="101" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="214" y1="143" x2="254" y2="143" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="199" y1="162" x2="199" y2="207" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><circle cx="181" cy="99" r="1.8" fill="#20232a"/><circle cx="187" cy="99" r="1.8" fill="#20232a"/><path d="M 182 101 C 156 105, 165 125, 191 127" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round"/><polyline points="182.82,122.46 191.00,127.00 182.23,130.24" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M 234 141 C 239 122, 255 115, 270 132" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round"/><polyline points="267.30,123.05 270.00,132.00 261.45,128.21" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><line x1="412" y1="145" x2="526" y2="145" stroke="#111" stroke-width="1.4" stroke-linecap="round"/><polygon points="517.50,142.30 526.00,145.00 517.50,147.70" fill="#111"/><text x="719" y="132" text-anchor="middle" font-family="Times New Roman,serif" font-size="25" fill="#20232a">R–C(=O)–OH</text><text x="719" y="177" text-anchor="middle" font-family="Times New Roman,serif" font-size="23" fill="#20232a"><tspan font-family="MS PGothic,MS-PGothic,sans-serif">＋</tspan> HO–Ser</text><text x="207" y="265" text-anchor="middle" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="17" fill="#465566">四面体中間体の崩壊</text></g><text x="27" y="360" text-anchor="start" font-family="Times New Roman,serif" font-size="17" fill="#465566"><tspan font-family="MS PGothic,MS-PGothic,sans-serif">脱離する</tspan>Ser<tspan font-family="MS PGothic,MS-PGothic,sans-serif">へのプロトン移動後の形式機構。</tspan></text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 380" role="img"><title>カルボキシ末端を持つ断片が外れる</title><rect width="940" height="380" fill="white"/><g transform="translate(0 18)"><text x="27" y="44" text-anchor="start" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="24" fill="#20232a">カルボキシ末端を持つ断片が外れる</text><line x1="193.0" y1="139.0" x2="193.0" y2="93.0" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="182.0" y1="150.0" x2="127.0" y2="150.0" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="204.0" y1="150.0" x2="272.0" y2="150.0" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="193.0" y1="161.0" x2="193.0" y2="213.0" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><text x="186.0" y="156.0" text-anchor="end" font-family="Times New Roman,serif" font-size="22" fill="#20232a"></text><text x="193.0" y="156.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="22" fill="#20232a">C</text><text x="200.0" y="156.0" text-anchor="start" font-family="Times New Roman,serif" font-size="22" fill="#20232a"></text><text x="186.0" y="88.0" text-anchor="end" font-family="Times New Roman,serif" font-size="22" fill="#20232a"></text><text x="193.0" y="88.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="22" fill="#20232a">O</text><text x="200.0" y="88.0" text-anchor="start" font-family="Times New Roman,serif" font-size="22" fill="#20232a">⁻</text><text x="111.0" y="156.0" text-anchor="end" font-family="Times New Roman,serif" font-size="22" fill="#20232a"></text><text x="118.0" y="156.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="22" fill="#20232a">R</text><text x="125.0" y="156.0" text-anchor="start" font-family="Times New Roman,serif" font-size="22" fill="#20232a"></text><text x="275.0" y="156.0" text-anchor="end" font-family="Times New Roman,serif" font-size="22" fill="#20232a"></text><text x="282.0" y="156.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="22" fill="#20232a">O</text><text x="289.0" y="156.0" text-anchor="start" font-family="Times New Roman,serif" font-size="22" fill="#20232a">(H)⁺–Ser</text><text x="186.0" y="229.0" text-anchor="end" font-family="Times New Roman,serif" font-size="22" fill="#20232a"></text><text x="193.0" y="229.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="22" fill="#20232a">O</text><text x="200.0" y="229.0" text-anchor="start" font-family="Times New Roman,serif" font-size="22" fill="#20232a">H</text><circle cx="175" cy="94" r="1.8" fill="#20232a"/><circle cx="181" cy="94" r="1.8" fill="#20232a"/><path d="M 174 96 C 154 106, 157 126, 188 123" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round"/><polyline points="179.16,119.94 188.00,123.00 179.92,127.70" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M 235 150 C 238 177, 267 174, 276 160" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round"/><polyline points="268.12,165.04 276.00,160.00 274.68,169.26" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><line x1="408" y1="150" x2="522" y2="150" stroke="#111" stroke-width="1.4" stroke-linecap="round"/><polygon points="513.50,147.30 522.00,150.00 513.50,152.70" fill="#111"/><line x1="710.0" y1="135.0" x2="710.0" y2="87.0" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="716.0" y1="135.0" x2="716.0" y2="87.0" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="703.46" y1="151.47" x2="659.81" y2="176.52" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="722.54" y1="151.47" x2="765.33" y2="176.02" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><text x="706.0" y="152.0" text-anchor="end" font-family="Times New Roman,serif" font-size="22" fill="#20232a"></text><text x="713.0" y="152.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="22" fill="#20232a">C</text><text x="720.0" y="152.0" text-anchor="start" font-family="Times New Roman,serif" font-size="22" fill="#20232a"></text><text x="706.0" y="82.0" text-anchor="end" font-family="Times New Roman,serif" font-size="22" fill="#20232a"></text><text x="713.0" y="82.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="22" fill="#20232a">O</text><text x="720.0" y="82.0" text-anchor="start" font-family="Times New Roman,serif" font-size="22" fill="#20232a"></text><text x="645.0" y="187.0" text-anchor="end" font-family="Times New Roman,serif" font-size="22" fill="#20232a"></text><text x="652.0" y="187.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="22" fill="#20232a">R</text><text x="659.0" y="187.0" text-anchor="start" font-family="Times New Roman,serif" font-size="22" fill="#20232a"></text><text x="767.0" y="187.0" text-anchor="end" font-family="Times New Roman,serif" font-size="22" fill="#20232a"></text><text x="774.0" y="187.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="22" fill="#20232a">O</text><text x="781.0" y="187.0" text-anchor="start" font-family="Times New Roman,serif" font-size="22" fill="#20232a">H</text><text x="615" y="235" text-anchor="middle" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="19" fill="#20232a">＋</text><g transform="translate(627 210) scale(1)"><path class='bond-0 atom-0 atom-1' d='M 137.9,25.4 L 60.4,25.4' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='atom-0' d='M 148.6 17.6
+Q 151.6 17.6, 153.8 19.9
+Q 156.0 22.1, 156.0 25.5
+Q 156.0 29.0, 153.8 31.3
+Q 151.6 33.6, 148.5 33.6
+Q 145.3 33.6, 143.2 31.3
+Q 141.0 29.1, 141.0 25.5
+Q 141.0 21.9, 143.5 19.6
+Q 145.7 17.6, 148.6 17.6
+M 148.4 18.5
+Q 146.4 18.5, 145.1 20.0
+Q 143.6 21.9, 143.6 25.5
+Q 143.6 29.2, 145.2 31.2
+Q 146.4 32.8, 148.4 32.8
+Q 150.6 32.8, 152.0 31.1
+Q 153.4 29.4, 153.4 25.8
+Q 153.4 21.9, 151.8 20.0
+Q 150.6 18.5, 148.4 18.5
+' fill='#000000'/><path class='atom-0' d='M 162.7 25.0
+L 169.8 25.0
+L 169.8 20.7
+Q 169.8 19.5, 169.6 19.2
+Q 169.5 18.9, 169.2 18.7
+Q 168.7 18.4, 168.1 18.4
+L 167.6 18.4
+L 167.6 18.0
+L 174.1 18.0
+L 174.1 18.4
+L 173.6 18.4
+Q 173.0 18.4, 172.6 18.7
+Q 172.2 18.8, 172.1 19.2
+Q 171.9 19.6, 171.9 20.7
+L 171.9 30.5
+Q 171.9 31.7, 172.1 32.0
+Q 172.2 32.3, 172.5 32.5
+Q 173.0 32.8, 173.6 32.8
+L 174.1 32.8
+L 174.1 33.2
+L 167.6 33.2
+L 167.6 32.8
+L 168.1 32.8
+Q 169.1 32.8, 169.5 32.2
+Q 169.8 31.9, 169.8 30.5
+L 169.8 25.9
+L 162.7 25.9
+L 162.7 30.5
+Q 162.7 31.7, 162.9 32.0
+Q 163.0 32.3, 163.3 32.5
+Q 163.8 32.8, 164.3 32.8
+L 164.9 32.8
+L 164.9 33.2
+L 158.4 33.2
+L 158.4 32.8
+L 158.9 32.8
+Q 159.9 32.8, 160.3 32.2
+Q 160.6 31.9, 160.6 30.5
+L 160.6 20.7
+Q 160.6 19.5, 160.4 19.2
+Q 160.3 18.9, 159.9 18.7
+Q 159.5 18.4, 158.9 18.4
+L 158.4 18.4
+L 158.4 18.0
+L 164.9 18.0
+L 164.9 18.4
+L 164.3 18.4
+Q 163.8 18.4, 163.3 18.7
+Q 163.0 18.8, 162.8 19.2
+Q 162.7 19.6, 162.7 20.7
+L 162.7 25.0
+' fill='#000000'/><path class='atom-1' d='M 36.2 17.6
+L 36.2 22.9
+L 35.8 22.9
+Q 35.6 21.4, 35.0 20.5
+Q 34.5 19.6, 33.6 19.1
+Q 32.6 18.5, 31.6 18.5
+Q 30.4 18.5, 29.6 19.3
+Q 28.9 20.0, 28.9 20.9
+Q 28.9 21.6, 29.4 22.1
+Q 30.0 23.0, 32.7 24.4
+Q 34.8 25.5, 35.6 26.2
+Q 36.4 26.8, 36.8 27.6
+Q 37.2 28.4, 37.2 29.3
+Q 37.2 31.1, 35.9 32.3
+Q 34.5 33.6, 32.4 33.6
+Q 31.7 33.6, 31.2 33.5
+Q 30.8 33.4, 29.7 33.1
+Q 28.6 32.7, 28.3 32.7
+Q 28.0 32.7, 27.9 32.9
+Q 27.7 33.0, 27.6 33.6
+L 27.2 33.6
+L 27.2 28.3
+L 27.6 28.3
+Q 27.9 30.0, 28.4 30.8
+Q 28.9 31.6, 29.9 32.1
+Q 31.0 32.7, 32.2 32.7
+Q 33.6 32.7, 34.4 31.9
+Q 35.2 31.2, 35.2 30.2
+Q 35.2 29.6, 34.9 29.1
+Q 34.6 28.5, 33.9 28.0
+Q 33.5 27.7, 31.5 26.6
+Q 29.6 25.5, 28.8 24.8
+Q 27.9 24.2, 27.5 23.4
+Q 27.1 22.6, 27.1 21.6
+Q 27.1 20.0, 28.3 18.8
+Q 29.6 17.6, 31.5 17.6
+Q 32.8 17.6, 34.1 18.2
+Q 34.7 18.5, 35.0 18.5
+Q 35.3 18.5, 35.5 18.3
+Q 35.7 18.2, 35.8 17.6
+L 36.2 17.6
+' fill='#000000'/><path class='atom-1' d='M 40.9 26.8
+Q 40.9 29.1, 42.0 30.4
+Q 43.1 31.7, 44.7 31.7
+Q 45.7 31.7, 46.4 31.1
+Q 47.2 30.6, 47.7 29.2
+L 48.0 29.5
+Q 47.8 31.0, 46.7 32.3
+Q 45.5 33.5, 43.8 33.5
+Q 42.0 33.5, 40.6 32.1
+Q 39.3 30.6, 39.3 28.2
+Q 39.3 25.6, 40.7 24.1
+Q 42.0 22.6, 44.1 22.6
+Q 45.8 22.6, 46.9 23.8
+Q 48.0 24.9, 48.0 26.8
+L 40.9 26.8
+M 40.9 26.2
+L 45.7 26.2
+Q 45.6 25.2, 45.4 24.8
+Q 45.2 24.1, 44.6 23.8
+Q 44.0 23.4, 43.4 23.4
+Q 42.5 23.4, 41.8 24.1
+Q 41.0 24.9, 40.9 26.2
+' fill='#000000'/><path class='atom-1' d='M 53.1 22.6
+L 53.1 24.9
+Q 54.4 22.6, 55.8 22.6
+Q 56.4 22.6, 56.8 23.0
+Q 57.2 23.4, 57.2 23.9
+Q 57.2 24.3, 56.9 24.6
+Q 56.6 24.9, 56.2 24.9
+Q 55.8 24.9, 55.3 24.5
+Q 54.9 24.1, 54.6 24.1
+Q 54.4 24.1, 54.2 24.4
+Q 53.7 24.8, 53.1 25.9
+L 53.1 30.8
+Q 53.1 31.7, 53.4 32.1
+Q 53.5 32.4, 53.9 32.6
+Q 54.2 32.8, 54.9 32.8
+L 54.9 33.2
+L 49.7 33.2
+L 49.7 32.8
+Q 50.5 32.8, 50.8 32.6
+Q 51.1 32.4, 51.2 32.0
+Q 51.3 31.8, 51.3 30.9
+L 51.3 26.9
+Q 51.3 25.1, 51.2 24.8
+Q 51.1 24.4, 50.9 24.3
+Q 50.7 24.1, 50.5 24.1
+Q 50.1 24.1, 49.7 24.3
+L 49.6 23.9
+L 52.7 22.6
+L 53.1 22.6
+' fill='#000000'/></g><text x="193" y="269" text-anchor="middle" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="18" fill="#465566">四面体付加状態</text></g><text x="27" y="360" text-anchor="start" font-family="Times New Roman,serif" font-size="17" fill="#465566"><tspan font-family="MS PGothic,MS-PGothic,sans-serif">脱離する</tspan>Ser<tspan font-family="MS PGothic,MS-PGothic,sans-serif">へのプロトン移動後の形式機構。</tspan></text></svg>

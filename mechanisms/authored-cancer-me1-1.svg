@@ -1,1 +1,257 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 380" role="img"><title>リンゴ酸のC2を酸化してNADPHを作る</title><rect width="940" height="380" fill="white"/><g transform="translate(0 18)"><text x="27" y="44" text-anchor="start" font-family="Times New Roman,serif" font-size="24" fill="#20232a"><tspan font-family="MS PGothic,MS-PGothic,sans-serif">リンゴ酸の</tspan>C2<tspan font-family="MS PGothic,MS-PGothic,sans-serif">を酸化して</tspan>NADPH<tspan font-family="MS PGothic,MS-PGothic,sans-serif">を作る</tspan></text><text x="130" y="159" text-anchor="middle" font-family="Times New Roman,serif" font-size="25" fill="#20232a">C</text><text x="51" y="159" text-anchor="middle" font-family="Times New Roman,serif" font-size="25" fill="#20232a">⁻OOC</text><text x="220" y="159" text-anchor="middle" font-family="Times New Roman,serif" font-size="21" fill="#20232a">CH₂–COO⁻</text><line x1="85" y1="151" x2="119" y2="151" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="141" y1="151" x2="166" y2="151" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><text x="130" y="104" text-anchor="middle" font-family="Times New Roman,serif" font-size="20" fill="#20232a">H</text><polygon points="130,144 126,111 134,111" fill="#20232a"/><line x1="129" y1="171" x2="131" y2="171" stroke="#20232a" stroke-width="1.3" stroke-linecap="round"/><line x1="128" y1="176" x2="132" y2="176" stroke="#20232a" stroke-width="1.3" stroke-linecap="round"/><line x1="127" y1="181" x2="133" y2="181" stroke="#20232a" stroke-width="1.3" stroke-linecap="round"/><line x1="126" y1="186" x2="134" y2="186" stroke="#20232a" stroke-width="1.3" stroke-linecap="round"/><line x1="125" y1="191" x2="135" y2="191" stroke="#20232a" stroke-width="1.3" stroke-linecap="round"/><text x="130" y="207" text-anchor="middle" font-family="Times New Roman,serif" font-size="22" fill="#20232a">O⁻</text><line x1="433.0" y1="149.0" x2="407.0" y2="149.0" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="390.5" y1="139.47" x2="371.0" y2="105.7" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="385.74" y1="142.22" x2="370.24" y2="115.38" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="371.0" y1="105.7" x2="321.0" y2="105.7" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="321.0" y1="105.7" x2="316.37" y2="88.68" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="321.0" y1="105.7" x2="301.0" y2="140.34" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="321.76" y1="115.38" x2="305.76" y2="143.09" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="287.38" y1="154.07" x2="268.9" y2="164.94" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="301.0" y1="157.66" x2="321.0" y2="192.3" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="321.0" y1="192.3" x2="371.0" y2="192.3" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="329.0" y1="186.8" x2="363.0" y2="186.8" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="371.0" y1="192.3" x2="390.5" y2="158.53" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><text x="396.0" y="155.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="19" fill="#20232a">N</text><text x="296.0" y="155.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="19" fill="#20232a">C</text><text x="443.0" y="155.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="19" fill="#20232a">R</text><text x="262.0" y="175.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="17" fill="#20232a">H</text><text x="407.0" y="144.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="13" fill="#20232a">+</text><text x="309.0" y="85.0" text-anchor="start" font-family="Times New Roman,serif" font-size="16" fill="#20232a">C(=O)NH₂</text><text x="378.0" y="154.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="15" fill="#164a99">1</text><text x="362.0" y="146.29" text-anchor="middle" font-family="Times New Roman,serif" font-size="15" fill="#164a99">2</text><text x="330.0" y="146.29" text-anchor="middle" font-family="Times New Roman,serif" font-size="15" fill="#164a99">3</text><text x="314.0" y="154.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="15" fill="#164a99">4</text><text x="330.0" y="181.71" text-anchor="middle" font-family="Times New Roman,serif" font-size="15" fill="#164a99">5</text><text x="362.0" y="181.71" text-anchor="middle" font-family="Times New Roman,serif" font-size="15" fill="#164a99">6</text><circle cx="112" cy="190" r="1.8" fill="#20232a"/><circle cx="118" cy="190" r="1.8" fill="#20232a"/><path d="M 113 188 C 102 174, 108 162, 121 168" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round"/><polyline points="114.92,160.90 121.00,168.00 111.65,167.98" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M 129 125 C 151 74, 239 63, 287 141" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round"/><polyline points="285.87,131.72 287.00,141.00 279.22,135.80" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M 313.26 130.1 C 321.0 132.0, 335.0 130.7, 343.0 108.7" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round"/><polyline points="336.43,115.36 343.00,108.70 343.76,118.02" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M 383.5 127.35 C 403.0 93.0, 424.0 123.0, 401.0 136.0" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round"/><polyline points="410.32,135.21 401.00,136.00 406.48,128.42" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(0,-42)"><text x="577" y="157" text-anchor="middle" font-family="Times New Roman,serif" font-size="22" fill="#20232a">⁻OOC</text><text x="653" y="157" text-anchor="middle" font-family="Times New Roman,serif" font-size="25" fill="#20232a">C</text><text x="736" y="157" text-anchor="middle" font-family="Times New Roman,serif" font-size="19" fill="#20232a">CH₂–COO⁻</text><text x="653" y="205" text-anchor="middle" font-family="Times New Roman,serif" font-size="22" fill="#20232a">O</text><line x1="611" y1="149" x2="641" y2="149" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="664" y1="149" x2="686" y2="149" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="649" y1="164" x2="649" y2="184" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="657" y1="164" x2="657" y2="184" stroke="#20232a" stroke-width="2" stroke-linecap="round"/></g><line x1="867.0" y1="202.0" x2="841.0" y2="202.0" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="824.5" y1="192.47" x2="805.0" y2="158.7" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="805.0" y1="158.7" x2="755.0" y2="158.7" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="797.0" y1="164.2" x2="763.0" y2="164.2" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="755.0" y1="158.7" x2="750.37" y2="141.68" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="755.0" y1="158.7" x2="735.0" y2="193.34" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="721.38" y1="207.07" x2="702.9" y2="217.94" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="721.38" y1="196.93" x2="702.9" y2="186.06" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="735.0" y1="210.66" x2="755.0" y2="245.3" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="755.0" y1="245.3" x2="805.0" y2="245.3" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="763.0" y1="239.8" x2="797.0" y2="239.8" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="805.0" y1="245.3" x2="824.5" y2="211.53" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><text x="830.0" y="208.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="19" fill="#20232a">N</text><text x="730.0" y="208.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="19" fill="#20232a">C</text><text x="877.0" y="208.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="19" fill="#20232a">R</text><text x="696.0" y="228.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="17" fill="#20232a">H</text><text x="696.0" y="188.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="17" fill="#20232a">H</text><text x="743.0" y="138.0" text-anchor="start" font-family="Times New Roman,serif" font-size="16" fill="#20232a">C(=O)NH₂</text><text x="812.0" y="207.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="15" fill="#164a99">1</text><text x="796.0" y="199.29" text-anchor="middle" font-family="Times New Roman,serif" font-size="15" fill="#164a99">2</text><text x="764.0" y="199.29" text-anchor="middle" font-family="Times New Roman,serif" font-size="15" fill="#164a99">3</text><text x="748.0" y="207.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="15" fill="#164a99">4</text><text x="764.0" y="234.71" text-anchor="middle" font-family="Times New Roman,serif" font-size="15" fill="#164a99">5</text><text x="796.0" y="234.71" text-anchor="middle" font-family="Times New Roman,serif" font-size="15" fill="#164a99">6</text><line x1="462" y1="150" x2="519" y2="150" stroke="#111" stroke-width="1.4" stroke-linecap="round"/><polygon points="510.50,147.30 519.00,150.00 510.50,152.70" fill="#111"/><text x="212" y="267" text-anchor="middle" font-family="Times New Roman,serif" font-size="18" fill="#465566"><tspan font-family="MS PGothic,MS-PGothic,sans-serif">リンゴ酸のアルコキシド型と</tspan>NADP⁺</text><text x="715" y="267" text-anchor="middle" font-family="Times New Roman,serif" font-size="18" fill="#465566"><tspan font-family="MS PGothic,MS-PGothic,sans-serif">オキサロ酢酸と</tspan>NADPH</text></g><text x="27" y="360" text-anchor="start" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="17" fill="#465566">推定した電子移動｜金属の配位とヒドロキシ基の脱プロトン化を省略</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 380" role="img"><title>リンゴ酸のC2を酸化してNADPHを作る</title><rect width="940" height="380" fill="white"/><g transform="translate(0 18)"><text x="27" y="44" text-anchor="start" font-family="Times New Roman,serif" font-size="24" fill="#20232a"><tspan font-family="MS PGothic,MS-PGothic,sans-serif">リンゴ酸の</tspan>C2<tspan font-family="MS PGothic,MS-PGothic,sans-serif">を酸化して</tspan>NADPH<tspan font-family="MS PGothic,MS-PGothic,sans-serif">を作る</tspan></text><g transform="translate(0 0) scale(1)"><path class='bond-0 atom-0 atom-1' d='M 41.4,170.9 L 64.0,149.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-1 atom-1 atom-2' d='M 69.2,149.0 L 43.8,125.2' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-1 atom-1 atom-2' d='M 61.4,151.5 L 38.9,130.4' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-2 atom-1 atom-3' d='M 64.0,149.0 L 130.0,149.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-3 atom-3 atom-4' d='M 130.0,149.0 L 126.4,112.1 L 133.6,112.1 Z' style='fill:#000000;fill-rule:evenodd;fill-opacity:1;stroke:#000000;stroke-width:0.5px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' /><path class='bond-4 atom-3 atom-5' d='M 130.0,149.0 L 130.0,195.3' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-5 atom-3 atom-6' d='M 130.0,149.0 L 177.0,149.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-6 atom-6 atom-7' d='M 177.0,149.0 L 218.0,173.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-7 atom-7 atom-8' d='M 214.7,171.1 L 209.9,203.8' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-7 atom-7 atom-8' d='M 222.1,169.5 L 217.0,204.8' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-8 atom-7 atom-9' d='M 218.0,173.0 L 234.6,158.9' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path d='M 62.9,150.1 L 64.0,149.0 L 67.3,149.0' style='fill:none;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' /><path d='M 174.7,149.0 L 177.0,149.0 L 179.1,150.2' style='fill:none;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' /><path d='M 215.9,171.8 L 218.0,173.0 L 218.8,172.3' style='fill:none;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' /><path class='atom-0' d='M 32.2 171.9
+Q 35.2 171.9, 37.5 174.2
+Q 39.8 176.6, 39.8 180.1
+Q 39.8 183.7, 37.5 186.1
+Q 35.2 188.5, 32.0 188.5
+Q 28.7 188.5, 26.4 186.2
+Q 24.2 183.8, 24.2 180.1
+Q 24.2 176.3, 26.8 173.9
+Q 29.0 171.9, 32.2 171.9
+M 31.9 172.7
+Q 29.8 172.7, 28.5 174.3
+Q 26.9 176.3, 26.9 180.1
+Q 26.9 184.0, 28.6 186.1
+Q 29.8 187.7, 31.9 187.7
+Q 34.2 187.7, 35.6 185.9
+Q 37.1 184.2, 37.1 180.4
+Q 37.1 176.3, 35.5 174.3
+Q 34.2 172.7, 31.9 172.7
+' fill='#000000'/><path class='atom-0' d='M 41.8 175.7
+L 45.8 175.7
+L 45.8 176.8
+L 41.8 176.8
+L 41.8 175.7
+' fill='#000000'/><path class='atom-2' d='M 32.2 110.9
+Q 35.2 110.9, 37.5 113.2
+Q 39.8 115.6, 39.8 119.1
+Q 39.8 122.7, 37.5 125.1
+Q 35.2 127.5, 32.0 127.5
+Q 28.7 127.5, 26.4 125.2
+Q 24.2 122.8, 24.2 119.1
+Q 24.2 115.3, 26.8 112.9
+Q 29.0 110.9, 32.2 110.9
+M 31.9 111.7
+Q 29.8 111.7, 28.5 113.3
+Q 26.9 115.3, 26.9 119.1
+Q 26.9 123.0, 28.6 125.1
+Q 29.8 126.7, 31.9 126.7
+Q 34.2 126.7, 35.6 124.9
+Q 37.1 123.2, 37.1 119.4
+Q 37.1 115.3, 35.5 113.3
+Q 34.2 111.7, 31.9 111.7
+' fill='#000000'/><path class='atom-4' d='M 126.3 100.4
+L 133.7 100.4
+L 133.7 95.9
+Q 133.7 94.7, 133.5 94.3
+Q 133.4 94.0, 133.0 93.8
+Q 132.5 93.5, 132.0 93.5
+L 131.4 93.5
+L 131.4 93.1
+L 138.2 93.1
+L 138.2 93.5
+L 137.7 93.5
+Q 137.1 93.5, 136.6 93.8
+Q 136.2 93.9, 136.1 94.3
+Q 135.9 94.7, 135.9 95.9
+L 135.9 106.1
+Q 135.9 107.3, 136.1 107.7
+Q 136.2 108.0, 136.6 108.2
+Q 137.1 108.5, 137.7 108.5
+L 138.2 108.5
+L 138.2 108.9
+L 131.4 108.9
+L 131.4 108.5
+L 132.0 108.5
+Q 133.0 108.5, 133.4 107.9
+Q 133.7 107.6, 133.7 106.1
+L 133.7 101.3
+L 126.3 101.3
+L 126.3 106.1
+Q 126.3 107.3, 126.5 107.7
+Q 126.6 108.0, 127.0 108.2
+Q 127.5 108.5, 128.0 108.5
+L 128.6 108.5
+L 128.6 108.9
+L 121.8 108.9
+L 121.8 108.5
+L 122.3 108.5
+Q 123.3 108.5, 123.8 107.9
+Q 124.1 107.6, 124.1 106.1
+L 124.1 95.9
+Q 124.1 94.7, 123.9 94.3
+Q 123.8 94.0, 123.4 93.8
+Q 122.9 93.5, 122.3 93.5
+L 121.8 93.5
+L 121.8 93.1
+L 128.6 93.1
+L 128.6 93.5
+L 128.0 93.5
+Q 127.5 93.5, 127.0 93.8
+Q 126.6 93.9, 126.4 94.3
+Q 126.3 94.7, 126.3 95.9
+L 126.3 100.4
+' fill='#000000'/><path class='atom-5' d='M 130.2 196.9
+Q 133.2 196.9, 135.5 199.2
+Q 137.8 201.6, 137.8 205.1
+Q 137.8 208.7, 135.5 211.1
+Q 133.2 213.5, 130.0 213.5
+Q 126.7 213.5, 124.4 211.2
+Q 122.2 208.8, 122.2 205.1
+Q 122.2 201.3, 124.8 198.9
+Q 127.0 196.9, 130.2 196.9
+M 129.9 197.7
+Q 127.8 197.7, 126.5 199.3
+Q 124.9 201.3, 124.9 205.1
+Q 124.9 209.0, 126.6 211.1
+Q 127.8 212.7, 129.9 212.7
+Q 132.2 212.7, 133.6 210.9
+Q 135.1 209.2, 135.1 205.4
+Q 135.1 201.3, 133.5 199.3
+Q 132.2 197.7, 129.9 197.7
+' fill='#000000'/><path class='atom-5' d='M 139.8 200.7
+L 143.8 200.7
+L 143.8 201.8
+L 139.8 201.8
+L 139.8 200.7
+' fill='#000000'/><path class='atom-8' d='M 212.2 205.9
+Q 215.2 205.9, 217.5 208.2
+Q 219.8 210.6, 219.8 214.1
+Q 219.8 217.7, 217.5 220.1
+Q 215.2 222.5, 212.0 222.5
+Q 208.7 222.5, 206.4 220.2
+Q 204.2 217.8, 204.2 214.1
+Q 204.2 210.3, 206.8 207.9
+Q 209.0 205.9, 212.2 205.9
+M 211.9 206.7
+Q 209.8 206.7, 208.5 208.3
+Q 206.9 210.3, 206.9 214.1
+Q 206.9 218.0, 208.6 220.1
+Q 209.8 221.7, 211.9 221.7
+Q 214.2 221.7, 215.6 219.9
+Q 217.1 218.2, 217.1 214.4
+Q 217.1 210.3, 215.5 208.3
+Q 214.2 206.7, 211.9 206.7
+' fill='#000000'/><path class='atom-9' d='M 244.2 142.9
+Q 247.2 142.9, 249.5 145.2
+Q 251.8 147.6, 251.8 151.1
+Q 251.8 154.7, 249.5 157.1
+Q 247.2 159.5, 244.0 159.5
+Q 240.7 159.5, 238.4 157.2
+Q 236.2 154.8, 236.2 151.1
+Q 236.2 147.3, 238.8 144.9
+Q 241.0 142.9, 244.2 142.9
+M 243.9 143.7
+Q 241.8 143.7, 240.5 145.3
+Q 238.9 147.3, 238.9 151.1
+Q 238.9 155.0, 240.6 157.1
+Q 241.8 158.7, 243.9 158.7
+Q 246.2 158.7, 247.6 156.9
+Q 249.1 155.2, 249.1 151.4
+Q 249.1 147.3, 247.5 145.3
+Q 246.2 143.7, 243.9 143.7
+' fill='#000000'/><path class='atom-9' d='M 253.8 146.7
+L 257.8 146.7
+L 257.8 147.8
+L 253.8 147.8
+L 253.8 146.7
+' fill='#000000'/></g><line x1="443.0" y1="149.0" x2="417.0" y2="149.0" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="400.5" y1="139.47" x2="381.0" y2="105.7" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="395.74" y1="142.22" x2="380.24" y2="115.38" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="381.0" y1="105.7" x2="331.0" y2="105.7" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="331.0" y1="105.7" x2="324.0" y2="80.0" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="321.71" y1="81.94" x2="310.54" y2="68.8" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="326.29" y1="78.06" x2="315.11" y2="64.91" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="324.0" y1="80.0" x2="348.25" y2="74.12" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="331.0" y1="105.7" x2="311.0" y2="140.34" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="331.76" y1="115.38" x2="315.76" y2="143.09" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="297.38" y1="154.07" x2="278.9" y2="164.94" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="311.0" y1="157.66" x2="331.0" y2="192.3" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="331.0" y1="192.3" x2="381.0" y2="192.3" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="339.0" y1="186.8" x2="373.0" y2="186.8" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="381.0" y1="192.3" x2="400.5" y2="158.53" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><text x="406.0" y="155.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="19" fill="#20232a">N</text><text x="306.0" y="155.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="19" fill="#20232a">C</text><text x="453.0" y="155.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="19" fill="#20232a">R</text><text x="272.0" y="175.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="17" fill="#20232a">H</text><text x="417.0" y="144.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="13" fill="#20232a">+</text><text x="307.0" y="65.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="16" fill="#20232a">O</text><text x="357.0" y="77.0" text-anchor="start" font-family="Times New Roman,serif" font-size="16" fill="#20232a">NH₂</text><text x="388.0" y="154.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="15" fill="#164a99">1</text><text x="372.0" y="146.29" text-anchor="middle" font-family="Times New Roman,serif" font-size="15" fill="#164a99">2</text><text x="340.0" y="146.29" text-anchor="middle" font-family="Times New Roman,serif" font-size="15" fill="#164a99">3</text><text x="324.0" y="154.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="15" fill="#164a99">4</text><text x="340.0" y="181.71" text-anchor="middle" font-family="Times New Roman,serif" font-size="15" fill="#164a99">5</text><text x="372.0" y="181.71" text-anchor="middle" font-family="Times New Roman,serif" font-size="15" fill="#164a99">6</text><circle cx="112" cy="190" r="1.8" fill="#20232a"/><circle cx="118" cy="190" r="1.8" fill="#20232a"/><path d="M 113 188 C 102 174, 108 162, 121 168" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round"/><polyline points="114.92,160.90 121.00,168.00 111.65,167.98" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M 129 125 C 151 74, 239 63, 297 141" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round"/><polyline points="295.06,131.85 297.00,141.00 288.80,136.51" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M 323.26 130.1 C 331.0 132.0, 345.0 130.7, 353.0 108.7" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round"/><polyline points="346.43,115.36 353.00,108.70 353.76,118.02" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M 393.5 127.35 C 413.0 93.0, 434.0 123.0, 411.0 136.0" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round"/><polyline points="420.32,135.21 411.00,136.00 416.48,128.42" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(0,-55)"><g transform="translate(480 0) scale(1)"><path class='bond-0 atom-0 atom-1' d='M 41.4,170.9 L 64.0,149.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-1 atom-1 atom-2' d='M 69.2,149.0 L 43.8,125.2' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-1 atom-1 atom-2' d='M 61.4,151.5 L 38.9,130.4' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-2 atom-1 atom-3' d='M 64.0,149.0 L 130.0,149.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-3 atom-3 atom-4' d='M 126.4,149.0 L 126.4,195.3' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-3 atom-3 atom-4' d='M 133.6,149.0 L 133.6,195.3' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-4 atom-3 atom-5' d='M 130.0,149.0 L 177.0,149.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-5 atom-5 atom-6' d='M 177.0,149.0 L 218.0,173.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-6 atom-6 atom-7' d='M 214.7,171.1 L 209.9,203.8' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-6 atom-6 atom-7' d='M 222.1,169.5 L 216.9,204.8' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-7 atom-6 atom-8' d='M 218.0,173.0 L 234.6,158.9' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path d='M 62.9,150.1 L 64.0,149.0 L 67.3,149.0' style='fill:none;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' /><path d='M 126.7,149.0 L 130.0,149.0 L 132.3,149.0' style='fill:none;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' /><path d='M 174.7,149.0 L 177.0,149.0 L 179.1,150.2' style='fill:none;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' /><path d='M 215.9,171.8 L 218.0,173.0 L 218.8,172.3' style='fill:none;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' /><path class='atom-0' d='M 32.2 171.9
+Q 35.2 171.9, 37.5 174.2
+Q 39.8 176.6, 39.8 180.1
+Q 39.8 183.7, 37.5 186.1
+Q 35.2 188.5, 32.0 188.5
+Q 28.7 188.5, 26.4 186.2
+Q 24.2 183.8, 24.2 180.1
+Q 24.2 176.3, 26.8 173.9
+Q 29.0 171.9, 32.2 171.9
+M 31.9 172.7
+Q 29.8 172.7, 28.5 174.3
+Q 26.9 176.3, 26.9 180.1
+Q 26.9 184.0, 28.6 186.1
+Q 29.8 187.7, 31.9 187.7
+Q 34.2 187.7, 35.6 185.9
+Q 37.1 184.2, 37.1 180.4
+Q 37.1 176.3, 35.5 174.3
+Q 34.2 172.7, 31.9 172.7
+' fill='#000000'/><path class='atom-0' d='M 41.8 175.7
+L 45.8 175.7
+L 45.8 176.8
+L 41.8 176.8
+L 41.8 175.7
+' fill='#000000'/><path class='atom-2' d='M 32.2 110.9
+Q 35.2 110.9, 37.5 113.2
+Q 39.8 115.6, 39.8 119.1
+Q 39.8 122.7, 37.5 125.1
+Q 35.2 127.5, 32.0 127.5
+Q 28.7 127.5, 26.4 125.2
+Q 24.2 122.8, 24.2 119.1
+Q 24.2 115.3, 26.8 112.9
+Q 29.0 110.9, 32.2 110.9
+M 31.9 111.7
+Q 29.8 111.7, 28.5 113.3
+Q 26.9 115.3, 26.9 119.1
+Q 26.9 123.0, 28.6 125.1
+Q 29.8 126.7, 31.9 126.7
+Q 34.2 126.7, 35.6 124.9
+Q 37.1 123.2, 37.1 119.4
+Q 37.1 115.3, 35.5 113.3
+Q 34.2 111.7, 31.9 111.7
+' fill='#000000'/><path class='atom-4' d='M 130.2 196.9
+Q 133.2 196.9, 135.5 199.2
+Q 137.8 201.6, 137.8 205.1
+Q 137.8 208.7, 135.5 211.1
+Q 133.2 213.5, 130.0 213.5
+Q 126.7 213.5, 124.4 211.2
+Q 122.2 208.8, 122.2 205.1
+Q 122.2 201.3, 124.8 198.9
+Q 127.0 196.9, 130.2 196.9
+M 129.9 197.7
+Q 127.8 197.7, 126.5 199.3
+Q 124.9 201.3, 124.9 205.1
+Q 124.9 209.0, 126.6 211.1
+Q 127.8 212.7, 129.9 212.7
+Q 132.2 212.7, 133.6 210.9
+Q 135.1 209.2, 135.1 205.4
+Q 135.1 201.3, 133.5 199.3
+Q 132.2 197.7, 129.9 197.7
+' fill='#000000'/><path class='atom-7' d='M 212.2 205.9
+Q 215.2 205.9, 217.5 208.2
+Q 219.8 210.6, 219.8 214.1
+Q 219.8 217.7, 217.5 220.1
+Q 215.2 222.5, 212.0 222.5
+Q 208.7 222.5, 206.4 220.2
+Q 204.2 217.8, 204.2 214.1
+Q 204.2 210.3, 206.8 207.9
+Q 209.0 205.9, 212.2 205.9
+M 211.9 206.7
+Q 209.8 206.7, 208.5 208.3
+Q 206.9 210.3, 206.9 214.1
+Q 206.9 218.0, 208.6 220.1
+Q 209.8 221.7, 211.9 221.7
+Q 214.2 221.7, 215.6 219.9
+Q 217.1 218.2, 217.1 214.4
+Q 217.1 210.3, 215.5 208.3
+Q 214.2 206.7, 211.9 206.7
+' fill='#000000'/><path class='atom-8' d='M 244.2 142.9
+Q 247.2 142.9, 249.5 145.2
+Q 251.8 147.6, 251.8 151.1
+Q 251.8 154.7, 249.5 157.1
+Q 247.2 159.5, 244.0 159.5
+Q 240.7 159.5, 238.4 157.2
+Q 236.2 154.8, 236.2 151.1
+Q 236.2 147.3, 238.8 144.9
+Q 241.0 142.9, 244.2 142.9
+M 243.9 143.7
+Q 241.8 143.7, 240.5 145.3
+Q 238.9 147.3, 238.9 151.1
+Q 238.9 155.0, 240.6 157.1
+Q 241.8 158.7, 243.9 158.7
+Q 246.2 158.7, 247.6 156.9
+Q 249.1 155.2, 249.1 151.4
+Q 249.1 147.3, 247.5 145.3
+Q 246.2 143.7, 243.9 143.7
+' fill='#000000'/><path class='atom-8' d='M 253.8 146.7
+L 257.8 146.7
+L 257.8 147.8
+L 253.8 147.8
+L 253.8 146.7
+' fill='#000000'/></g></g><line x1="907.0" y1="202.0" x2="881.0" y2="202.0" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="864.5" y1="192.47" x2="845.0" y2="158.7" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="845.0" y1="158.7" x2="795.0" y2="158.7" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="837.0" y1="164.2" x2="803.0" y2="164.2" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="795.0" y1="158.7" x2="788.0" y2="133.0" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="785.71" y1="134.94" x2="774.54" y2="121.8" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="790.29" y1="131.06" x2="779.11" y2="117.91" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="788.0" y1="133.0" x2="812.25" y2="127.12" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="795.0" y1="158.7" x2="775.0" y2="193.34" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="761.38" y1="207.07" x2="742.9" y2="217.94" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="761.38" y1="196.93" x2="742.9" y2="186.06" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="775.0" y1="210.66" x2="795.0" y2="245.3" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="795.0" y1="245.3" x2="845.0" y2="245.3" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="803.0" y1="239.8" x2="837.0" y2="239.8" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="845.0" y1="245.3" x2="864.5" y2="211.53" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><text x="870.0" y="208.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="19" fill="#20232a">N</text><text x="770.0" y="208.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="19" fill="#20232a">C</text><text x="917.0" y="208.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="19" fill="#20232a">R</text><text x="736.0" y="228.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="17" fill="#20232a">H</text><text x="736.0" y="188.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="17" fill="#20232a">H</text><text x="771.0" y="118.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="16" fill="#20232a">O</text><text x="821.0" y="130.0" text-anchor="start" font-family="Times New Roman,serif" font-size="16" fill="#20232a">NH₂</text><text x="852.0" y="207.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="15" fill="#164a99">1</text><text x="836.0" y="199.29" text-anchor="middle" font-family="Times New Roman,serif" font-size="15" fill="#164a99">2</text><text x="804.0" y="199.29" text-anchor="middle" font-family="Times New Roman,serif" font-size="15" fill="#164a99">3</text><text x="788.0" y="207.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="15" fill="#164a99">4</text><text x="804.0" y="234.71" text-anchor="middle" font-family="Times New Roman,serif" font-size="15" fill="#164a99">5</text><text x="836.0" y="234.71" text-anchor="middle" font-family="Times New Roman,serif" font-size="15" fill="#164a99">6</text><line x1="466" y1="177" x2="516" y2="177" stroke="#111" stroke-width="1.4" stroke-linecap="round"/><polygon points="507.50,174.30 516.00,177.00 507.50,179.70" fill="#111"/><text x="212" y="267" text-anchor="middle" font-family="Times New Roman,serif" font-size="18" fill="#465566"><tspan font-family="MS PGothic,MS-PGothic,sans-serif">リンゴ酸のアルコキシド型と</tspan>NADP⁺</text><text x="715" y="267" text-anchor="middle" font-family="Times New Roman,serif" font-size="18" fill="#465566"><tspan font-family="MS PGothic,MS-PGothic,sans-serif">オキサロ酢酸と</tspan>NADPH</text></g><text x="27" y="360" text-anchor="start" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="17" fill="#465566">推定した電子移動｜金属の配位とヒドロキシ基の脱プロトン化を省略</text></svg>

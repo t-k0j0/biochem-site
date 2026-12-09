@@ -1,1 +1,162 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 380" role="img"><title>アセト酢酸がGluと第二の混合酸無水物を作る</title><rect width="940" height="380" fill="white"/><g transform="translate(0 18)"><text x="27" y="44" text-anchor="start" font-family="Times New Roman,serif" font-size="24" fill="#20232a"><tspan font-family="MS PGothic,MS-PGothic,sans-serif">アセト酢酸が</tspan>Glu<tspan font-family="MS PGothic,MS-PGothic,sans-serif">と第二の混合酸無水物を作る</tspan></text><text x="97" y="153" text-anchor="middle" font-family="Times New Roman,serif" font-size="23" fill="#20232a">E</text><text x="184" y="153" text-anchor="middle" font-family="Times New Roman,serif" font-size="23" fill="#20232a">C</text><line x1="123" y1="145" x2="169" y2="145" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="197" y1="145" x2="263" y2="145" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><text x="273" y="153" text-anchor="start" font-family="Times New Roman,serif" font-size="22" fill="#20232a">S–CoA</text><text x="184" y="93" text-anchor="middle" font-family="Times New Roman,serif" font-size="21" fill="#20232a">O</text><line x1="180" y1="103" x2="180" y2="132" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="188" y1="103" x2="188" y2="132" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><text x="156" y="237" text-anchor="start" font-family="Times New Roman,serif" font-size="22" fill="#20232a">⁻O–C(=O)–Rₐ</text><circle cx="154" cy="212" r="1.8" fill="#20232a"/><circle cx="160" cy="212" r="1.8" fill="#20232a"/><path d="M 155 211 C 136 196, 148 163, 174 151" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round"/><polyline points="164.65,151.02 174.00,151.00 167.92,158.10" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M 231 145 C 235 122, 258 123, 272 136" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round"/><polyline points="268.43,127.36 272.00,136.00 263.12,133.07" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><line x1="433" y1="144" x2="520" y2="144" stroke="#111" stroke-width="1.4" stroke-linecap="round"/><polygon points="511.50,141.30 520.00,144.00 511.50,146.70" fill="#111"/><text x="712" y="142" text-anchor="middle" font-family="Times New Roman,serif" font-size="24" fill="#20232a">E–C(=O)–O–C(=O)–Rₐ</text><text x="712" y="196" text-anchor="middle" font-family="Times New Roman,serif" font-size="21" fill="#20232a"><tspan font-family="MS PGothic,MS-PGothic,sans-serif">＋</tspan> <tspan font-family="MS PGothic,MS-PGothic,sans-serif">結合した</tspan> ⁻S–CoA</text><text x="219" y="272" text-anchor="middle" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="18" fill="#465566">カルボニル炭素での置換を示す形式図</text></g><text x="27" y="360" text-anchor="start" font-family="Times New Roman,serif" font-size="17" fill="#465566"><tspan font-family="MS PGothic,MS-PGothic,sans-serif">第二の半反応</tspan> / <tspan font-family="MS PGothic,MS-PGothic,sans-serif">酸無水物は提案中間体</tspan></text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 380" role="img"><title>アセト酢酸がGluと第二の混合酸無水物を作る</title><rect width="940" height="380" fill="white"/><g transform="translate(0 18)"><text x="27" y="44" text-anchor="start" font-family="Times New Roman,serif" font-size="24" fill="#20232a"><tspan font-family="MS PGothic,MS-PGothic,sans-serif">アセト酢酸が</tspan>Glu<tspan font-family="MS PGothic,MS-PGothic,sans-serif">と第二の混合酸無水物を作る</tspan></text><line x1="111.0" y1="145.0" x2="171.0" y2="145.0" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="181.0" y1="132.0" x2="181.0" y2="100.0" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="187.0" y1="132.0" x2="187.0" y2="100.0" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="197.0" y1="145.0" x2="248.0" y2="145.0" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><text x="97.0" y="152.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="23" fill="#20232a">E</text><text x="184.0" y="152.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="23" fill="#20232a">C</text><text x="184.0" y="94.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="23" fill="#20232a">O</text><text x="282.0" y="152.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="23" fill="#20232a">S–CoA</text><line x1="186.0" y1="227.0" x2="226.0" y2="227.0" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="237.42" y1="213.75" x2="239.61" y2="193.6" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="243.39" y1="214.4" x2="245.58" y2="194.25" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="251.99" y1="226.63" x2="293.01" y2="225.48" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><text x="169.0" y="234.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="23" fill="#20232a">O⁻</text><text x="239.0" y="234.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="23" fill="#20232a">C</text><text x="244.0" y="188.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="23" fill="#20232a">O</text><text x="310.0" y="232.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="23" fill="#20232a">Rₐ</text><circle cx="154" cy="212" r="1.8" fill="#20232a"/><circle cx="160" cy="212" r="1.8" fill="#20232a"/><path d="M 155 211 C 136 196, 148 163, 174 151" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round"/><polyline points="164.65,151.02 174.00,151.00 167.92,158.10" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M 231 145 C 235 122, 258 123, 272 136" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round"/><polyline points="268.43,127.36 272.00,136.00 263.12,133.07" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><line x1="433" y1="144" x2="520" y2="144" stroke="#111" stroke-width="1.4" stroke-linecap="round"/><polygon points="511.50,141.30 520.00,144.00 511.50,146.70" fill="#111"/><g transform="translate(551 75) scale(1)"><path class='bond-0 atom-0 atom-1' d='M 75.5,18.6 L 117.8,43.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-1 atom-1 atom-2' d='M 113.4,40.5 L 113.4,91.8' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-1 atom-1 atom-2' d='M 122.2,40.5 L 122.2,91.8' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-2 atom-1 atom-3' d='M 117.8,43.0 L 159.1,19.2' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-3 atom-3 atom-4' d='M 177.8,19.2 L 219.1,43.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-4 atom-4 atom-5' d='M 214.8,40.5 L 214.8,91.8' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-4 atom-4 atom-5' d='M 223.5,40.5 L 223.5,91.8' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-5 atom-4 atom-6' d='M 219.1,43.0 L 260.3,19.2' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path d='M 115.7,41.8 L 117.8,43.0 L 119.8,41.8' style='fill:none;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' /><path d='M 217.1,41.8 L 219.1,43.0 L 221.2,41.8' style='fill:none;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' /><path class='atom-0' d='M 64.9 6.9
+L 64.9 13.0
+L 68.2 13.0
+Q 69.5 13.0, 70.0 12.6
+Q 70.6 12.1, 70.6 10.8
+L 71.0 10.8
+L 71.0 16.1
+L 70.6 16.1
+Q 70.5 14.9, 70.3 14.6
+Q 70.1 14.2, 69.7 14.0
+Q 69.2 13.8, 68.2 13.8
+L 64.9 13.8
+L 64.9 18.8
+Q 64.9 19.8, 65.0 20.0
+Q 65.1 20.3, 65.3 20.4
+Q 65.5 20.5, 66.2 20.5
+L 68.7 20.5
+Q 70.0 20.5, 70.6 20.3
+Q 71.2 20.2, 71.7 19.6
+Q 72.4 18.9, 73.2 17.5
+L 73.6 17.5
+L 72.3 21.3
+L 60.6 21.3
+L 60.6 20.9
+L 61.1 20.9
+Q 61.6 20.9, 62.1 20.7
+Q 62.5 20.5, 62.6 20.1
+Q 62.7 19.8, 62.7 18.7
+L 62.7 8.8
+Q 62.7 7.3, 62.4 7.0
+Q 62.0 6.5, 61.1 6.5
+L 60.6 6.5
+L 60.6 6.1
+L 72.3 6.1
+L 72.5 9.5
+L 72.0 9.5
+Q 71.8 8.3, 71.5 7.8
+Q 71.2 7.4, 70.7 7.1
+Q 70.2 6.9, 69.1 6.9
+L 64.9 6.9
+' fill='#000000'/><path class='atom-2' d='M 117.9 93.7
+Q 120.9 93.7, 123.0 96.0
+Q 125.2 98.2, 125.2 101.6
+Q 125.2 105.1, 123.0 107.4
+Q 120.8 109.7, 117.7 109.7
+Q 114.6 109.7, 112.4 107.4
+Q 110.3 105.2, 110.3 101.6
+Q 110.3 98.0, 112.8 95.7
+Q 114.9 93.7, 117.9 93.7
+M 117.7 94.6
+Q 115.7 94.6, 114.4 96.1
+Q 112.9 98.0, 112.9 101.6
+Q 112.9 105.3, 114.5 107.3
+Q 115.7 108.9, 117.7 108.9
+Q 119.9 108.9, 121.3 107.2
+Q 122.7 105.5, 122.7 101.9
+Q 122.7 98.0, 121.1 96.1
+Q 119.9 94.6, 117.7 94.6
+' fill='#000000'/><path class='atom-3' d='M 168.6 5.9
+Q 171.6 5.9, 173.7 8.2
+Q 175.9 10.4, 175.9 13.8
+Q 175.9 17.3, 173.7 19.6
+Q 171.5 21.9, 168.4 21.9
+Q 165.3 21.9, 163.1 19.6
+Q 161.0 17.4, 161.0 13.8
+Q 161.0 10.2, 163.5 7.9
+Q 165.6 5.9, 168.6 5.9
+M 168.4 6.8
+Q 166.3 6.8, 165.1 8.3
+Q 163.6 10.2, 163.6 13.8
+Q 163.6 17.5, 165.2 19.5
+Q 166.4 21.1, 168.4 21.1
+Q 170.5 21.1, 171.9 19.4
+Q 173.3 17.7, 173.3 14.1
+Q 173.3 10.2, 171.8 8.3
+Q 170.6 6.8, 168.4 6.8
+' fill='#000000'/><path class='atom-5' d='M 219.3 93.7
+Q 222.3 93.7, 224.4 96.0
+Q 226.6 98.2, 226.6 101.6
+Q 226.6 105.1, 224.4 107.4
+Q 222.2 109.7, 219.1 109.7
+Q 216.0 109.7, 213.8 107.4
+Q 211.7 105.2, 211.7 101.6
+Q 211.7 98.0, 214.2 95.7
+Q 216.3 93.7, 219.3 93.7
+M 219.1 94.6
+Q 217.0 94.6, 215.8 96.1
+Q 214.3 98.0, 214.3 101.6
+Q 214.3 105.3, 215.9 107.3
+Q 217.1 108.9, 219.1 108.9
+Q 221.2 108.9, 222.6 107.2
+Q 224.0 105.5, 224.0 101.9
+Q 224.0 98.0, 222.5 96.1
+Q 221.3 94.6, 219.1 94.6
+' fill='#000000'/><path class='atom-6' d='M 277.4 21.3
+L 273.3 21.3
+L 268.2 14.2
+Q 267.6 14.2, 267.3 14.2
+Q 267.1 14.2, 266.9 14.2
+Q 266.8 14.2, 266.6 14.2
+L 266.6 18.6
+Q 266.6 20.1, 266.9 20.4
+Q 267.3 20.9, 268.2 20.9
+L 268.8 20.9
+L 268.8 21.3
+L 262.3 21.3
+L 262.3 20.9
+L 262.8 20.9
+Q 263.8 20.9, 264.2 20.3
+Q 264.4 20.0, 264.4 18.6
+L 264.4 8.8
+Q 264.4 7.4, 264.1 7.0
+Q 263.7 6.5, 262.8 6.5
+L 262.3 6.5
+L 262.3 6.1
+L 267.8 6.1
+Q 270.2 6.1, 271.4 6.5
+Q 272.5 6.8, 273.3 7.8
+Q 274.1 8.7, 274.1 10.0
+Q 274.1 11.4, 273.2 12.5
+Q 272.3 13.5, 270.4 13.9
+L 273.5 18.3
+Q 274.6 19.8, 275.4 20.3
+Q 276.2 20.8, 277.4 20.9
+L 277.4 21.3
+M 266.6 13.5
+Q 266.8 13.5, 267.0 13.5
+Q 267.1 13.5, 267.2 13.5
+Q 269.4 13.5, 270.5 12.6
+Q 271.6 11.6, 271.6 10.2
+Q 271.6 8.8, 270.7 7.9
+Q 269.8 7.0, 268.4 7.0
+Q 267.7 7.0, 266.6 7.2
+L 266.6 13.5
+' fill='#000000'/><path class='atom-6' d='M 285.6 25.6
+L 281.7 25.6
+L 281.0 27.2
+Q 280.8 27.8, 280.8 28.1
+Q 280.8 28.3, 281.0 28.5
+Q 281.2 28.6, 281.9 28.7
+L 281.9 29.0
+L 278.8 29.0
+L 278.8 28.7
+Q 279.4 28.6, 279.6 28.4
+Q 280.0 28.0, 280.4 27.0
+L 284.0 18.7
+L 284.2 18.7
+L 287.7 27.0
+Q 288.1 28.0, 288.5 28.4
+Q 288.8 28.6, 289.4 28.7
+L 289.4 29.0
+L 285.5 29.0
+L 285.5 28.7
+Q 286.1 28.7, 286.3 28.5
+Q 286.5 28.3, 286.5 28.1
+Q 286.5 27.7, 286.2 27.0
+L 285.6 25.6
+M 285.4 25.0
+L 283.7 21.0
+L 281.9 25.0
+L 285.4 25.0
+' fill='#000000'/></g><text x="718" y="227" text-anchor="middle" font-family="Times New Roman,serif" font-size="21" fill="#20232a"><tspan font-family="MS PGothic,MS-PGothic,sans-serif">＋</tspan> <tspan font-family="MS PGothic,MS-PGothic,sans-serif">結合した</tspan> ⁻S–CoA</text><text x="219" y="272" text-anchor="middle" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="18" fill="#465566">カルボニル炭素での置換を示す形式図</text></g><text x="27" y="360" text-anchor="start" font-family="Times New Roman,serif" font-size="17" fill="#465566"><tspan font-family="MS PGothic,MS-PGothic,sans-serif">第二の半反応</tspan> / <tspan font-family="MS PGothic,MS-PGothic,sans-serif">酸無水物は提案中間体</tspan></text></svg>

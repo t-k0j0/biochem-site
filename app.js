@@ -9894,8 +9894,7 @@ const glycolysisPanels = [
   [["フルクトースへのリン酸基転移", .4426110607, .4948322756]],
   [["アルドール開裂", .4948322756, .5247506800]],
   [["トリオースの異性化", .5247506800, .5847688123]],
-  [["システインの付加", .1164097915, .1338168631],
-    ["ヒドリド移動とリン酸分解", .6029011786, .6730734361]],
+  null,
   [["ホスホグリセリン酸キナーゼのリン酸基転移", .6730734361, .7243880326]],
   null,
   [["プロトンの引き抜き", .1999637353, .2208522212],
@@ -9905,7 +9904,7 @@ const glycolysisPanels = [
 
 let reviewFigure;
 function loadGlycolysisFigure() {
-  reviewFigure ??= fetch("glycolysis-review.html").then(async (response) => {
+  reviewFigure ??= fetch("glycolysis-review.html?v=rdkit-mechanisms-20261209").then(async (response) => {
     if (!response.ok) throw new Error("解糖系の図が見つからない。");
     const doc = new DOMParser().parseFromString(await response.text(), "text/html");
     const figure = doc.getElementById("figure");
@@ -9949,7 +9948,8 @@ function mechanismRecords(step, inLecture) {
     return byId.get(pathId).steps.find(source => source.id === stepId)?.mechanisms ?? [];
   });
   const matches = [...(step.mechanisms ?? []), ...shared].filter((record) =>
-    Boolean(record.inLecture) === inLecture && (record.panels?.length || record.image));
+    (Boolean(record.inLecture) === inLecture || (!inLecture && record.alsoInAdvanced)) &&
+    (record.panels?.length || record.image));
   return [...new Map(matches.map((record) => [record.id, record])).values()];
 }
 
@@ -10059,7 +10059,8 @@ function mechanismView(step, records, advanced, preview = null) {
       }
       for (const panel of panels) {
         const image = element("img");
-        image.src = panel.image;
+        image.src = advanced && panel.image.startsWith("mechanisms/authored-")
+          ? `${panel.image}?v=rdkit-mechanisms-20261209` : panel.image;
         image.alt = panel.title || (panel.step ? `${label} / ${panel.step}` : label);
         artwork.append(image);
       }

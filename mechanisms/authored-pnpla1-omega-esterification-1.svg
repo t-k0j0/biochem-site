@@ -1,1 +1,155 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 380" role="img"><title>TAGのリノール酸残基でセラミドのω-OHをエステル化する</title><rect width="940" height="380" fill="white"/><g transform="translate(0 18)"><text x="27" y="44" text-anchor="start" font-family="Times New Roman,serif" font-size="24" fill="#20232a">TAG<tspan font-family="MS PGothic,MS-PGothic,sans-serif">のリノール酸残基でセラミドの</tspan>ω-OH<tspan font-family="MS PGothic,MS-PGothic,sans-serif">をエステル化する</tspan></text><text x="226" y="119" text-anchor="middle" font-family="Times New Roman,serif" font-size="23" fill="#20232a">Lin–C(=O)–O–D <tspan font-family="MS PGothic,MS-PGothic,sans-serif">＋</tspan> HO–C</text><text x="722" y="119" text-anchor="middle" font-family="Times New Roman,serif" font-size="23" fill="#20232a">Lin–C(=O)–O–C <tspan font-family="MS PGothic,MS-PGothic,sans-serif">＋</tspan> HO–D</text><line x1="408" y1="141" x2="524" y2="141" stroke="#111" stroke-width="1.4" stroke-linecap="round"/><polygon points="515.50,138.30 524.00,141.00 515.50,143.70" fill="#111"/><text x="226" y="245" text-anchor="middle" font-family="Times New Roman,serif" font-size="18" fill="#465566"><tspan font-family="MS PGothic,MS-PGothic,sans-serif">リノール酸を含む</tspan>TAG<tspan font-family="MS PGothic,MS-PGothic,sans-serif">と</tspan>ω-<tspan font-family="MS PGothic,MS-PGothic,sans-serif">ヒドロキシセラミド</tspan></text><text x="722" y="245" text-anchor="middle" font-family="Times New Roman,serif" font-size="18" fill="#465566">ω-O-<tspan font-family="MS PGothic,MS-PGothic,sans-serif">アシルセラミドと</tspan>DAG</text></g><text x="27" y="360" text-anchor="start" font-family="Times New Roman,serif" font-size="17" fill="#465566"><tspan font-family="MS PGothic,MS-PGothic,sans-serif">最終産物の架橋酸素はセラミドの末端</tspan>OH<tspan font-family="MS PGothic,MS-PGothic,sans-serif">由来。</tspan>PNPLA1<tspan font-family="MS PGothic,MS-PGothic,sans-serif">中の中間体はこの図では指定しない。</tspan></text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 380" role="img"><title>TAGのリノール酸残基でセラミドのω-OHをエステル化する</title><rect width="940" height="380" fill="white"/><g transform="translate(0 18)"><text x="27" y="44" text-anchor="start" font-family="Times New Roman,serif" font-size="24" fill="#20232a">TAG<tspan font-family="MS PGothic,MS-PGothic,sans-serif">のリノール酸残基でセラミドの</tspan>ω-OH<tspan font-family="MS PGothic,MS-PGothic,sans-serif">をエステル化する</tspan></text><g transform="translate(77.0 79) scale(1)"><path class='bond-0 atom-0 atom-1' d='M 30.9,96.2 L 58.8,80.1' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-1 atom-1 atom-2' d='M 61.7,81.7 L 61.7,48.9' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-1 atom-1 atom-2' d='M 55.9,81.7 L 55.9,48.9' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-2 atom-1 atom-3' d='M 58.8,80.1 L 85.3,95.4' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path class='bond-3 atom-3 atom-4' d='M 98.9,95.4 L 118.5,84.1' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' /><path d='M 57.4,80.9 L 58.8,80.1 L 60.1,80.8' style='fill:none;stroke:#000000;stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' /><path class='atom-0' d='M 15.0 102.1
+L 15.3 102.2
+L 14.3 105.2
+L 5.6 105.2
+L 5.6 104.9
+L 6.1 104.9
+Q 6.8 104.9, 7.1 104.4
+Q 7.2 104.2, 7.2 103.2
+L 7.2 95.9
+Q 7.2 94.9, 7.0 94.6
+Q 6.7 94.3, 6.1 94.3
+L 5.6 94.3
+L 5.6 94.0
+L 10.7 94.0
+L 10.7 94.3
+Q 9.8 94.2, 9.5 94.4
+Q 9.1 94.6, 9.0 94.9
+Q 8.8 95.1, 8.8 96.1
+L 8.8 103.2
+Q 8.8 103.9, 9.0 104.2
+Q 9.1 104.3, 9.3 104.4
+Q 9.5 104.5, 10.6 104.5
+L 11.4 104.5
+Q 12.7 104.5, 13.2 104.3
+Q 13.7 104.1, 14.2 103.6
+Q 14.6 103.1, 15.0 102.1
+' fill='#000000'/><path class='atom-0' d='M 18.4 93.4
+Q 18.7 93.4, 19.0 93.7
+Q 19.2 93.9, 19.2 94.2
+Q 19.2 94.6, 19.0 94.8
+Q 18.7 95.1, 18.4 95.1
+Q 18.0 95.1, 17.8 94.8
+Q 17.5 94.6, 17.5 94.2
+Q 17.5 93.9, 17.8 93.7
+Q 18.0 93.4, 18.4 93.4
+M 19.1 97.4
+L 19.1 103.5
+Q 19.1 104.2, 19.2 104.4
+Q 19.3 104.7, 19.5 104.8
+Q 19.7 104.9, 20.2 104.9
+L 20.2 105.2
+L 16.5 105.2
+L 16.5 104.9
+Q 17.1 104.9, 17.3 104.8
+Q 17.5 104.7, 17.6 104.4
+Q 17.7 104.2, 17.7 103.5
+L 17.7 100.6
+Q 17.7 99.3, 17.6 99.0
+Q 17.5 98.7, 17.4 98.6
+Q 17.3 98.5, 17.1 98.5
+Q 16.9 98.5, 16.5 98.6
+L 16.4 98.3
+L 18.7 97.4
+L 19.1 97.4
+' fill='#000000'/><path class='atom-0' d='M 24.0 99.0
+Q 25.3 97.4, 26.6 97.4
+Q 27.2 97.4, 27.6 97.7
+Q 28.1 98.0, 28.3 98.7
+Q 28.5 99.2, 28.5 100.2
+L 28.5 103.5
+Q 28.5 104.2, 28.6 104.5
+Q 28.7 104.7, 28.9 104.8
+Q 29.1 104.9, 29.7 104.9
+L 29.7 105.2
+L 25.9 105.2
+L 25.9 104.9
+L 26.1 104.9
+Q 26.6 104.9, 26.8 104.8
+Q 27.0 104.6, 27.1 104.3
+Q 27.1 104.1, 27.1 103.5
+L 27.1 100.4
+Q 27.1 99.3, 26.9 98.9
+Q 26.6 98.4, 26.0 98.4
+Q 25.0 98.4, 24.0 99.5
+L 24.0 103.5
+Q 24.0 104.3, 24.1 104.4
+Q 24.2 104.7, 24.4 104.8
+Q 24.6 104.9, 25.2 104.9
+L 25.2 105.2
+L 21.5 105.2
+L 21.5 104.9
+L 21.6 104.9
+Q 22.2 104.9, 22.4 104.6
+Q 22.6 104.3, 22.6 103.5
+L 22.6 100.7
+Q 22.6 99.3, 22.6 99.0
+Q 22.5 98.7, 22.4 98.6
+Q 22.3 98.5, 22.0 98.5
+Q 21.8 98.5, 21.5 98.6
+L 21.4 98.3
+L 23.6 97.4
+L 24.0 97.4
+L 24.0 99.0
+' fill='#000000'/><path class='atom-2' d='M 58.9 35.9
+Q 61.1 35.9, 62.7 37.5
+Q 64.3 39.2, 64.3 41.7
+Q 64.3 44.3, 62.7 46.0
+Q 61.1 47.7, 58.8 47.7
+Q 56.5 47.7, 54.9 46.0
+Q 53.3 44.3, 53.3 41.7
+Q 53.3 39.0, 55.1 37.4
+Q 56.7 35.9, 58.9 35.9
+M 58.8 36.5
+Q 57.3 36.5, 56.3 37.6
+Q 55.2 39.0, 55.2 41.7
+Q 55.2 44.4, 56.4 45.9
+Q 57.3 47.1, 58.8 47.1
+Q 60.4 47.1, 61.4 45.8
+Q 62.4 44.6, 62.4 41.9
+Q 62.4 39.0, 61.3 37.6
+Q 60.4 36.5, 58.8 36.5
+' fill='#000000'/><path class='atom-3' d='M 92.2 93.5
+Q 94.4 93.5, 96.0 95.2
+Q 97.6 96.9, 97.6 99.4
+Q 97.6 101.9, 96.0 103.6
+Q 94.4 105.3, 92.1 105.3
+Q 89.8 105.3, 88.2 103.7
+Q 86.6 102.0, 86.6 99.4
+Q 86.6 96.7, 88.4 95.0
+Q 90.0 93.5, 92.2 93.5
+M 92.1 94.2
+Q 90.5 94.2, 89.6 95.3
+Q 88.5 96.7, 88.5 99.4
+Q 88.5 102.1, 89.7 103.6
+Q 90.6 104.7, 92.1 104.7
+Q 93.6 104.7, 94.7 103.5
+Q 95.7 102.3, 95.7 99.6
+Q 95.7 96.7, 94.6 95.3
+Q 93.7 94.2, 92.1 94.2
+' fill='#000000'/><path class='atom-4' d='M 119.7 85.7
+L 119.7 85.4
+L 120.2 85.4
+Q 120.9 85.4, 121.2 84.9
+Q 121.3 84.7, 121.3 83.7
+L 121.3 76.4
+Q 121.3 75.4, 121.1 75.1
+Q 120.8 74.8, 120.2 74.8
+L 119.7 74.8
+L 119.7 74.5
+L 124.3 74.5
+Q 126.8 74.5, 128.1 75.0
+Q 129.5 75.6, 130.3 76.9
+Q 131.1 78.3, 131.1 80.0
+Q 131.1 82.4, 129.6 84.0
+Q 128.0 85.7, 124.8 85.7
+L 119.7 85.7
+M 122.9 84.9
+Q 124.0 85.1, 124.7 85.1
+Q 126.6 85.1, 127.9 83.8
+Q 129.2 82.4, 129.2 80.1
+Q 129.2 77.8, 127.9 76.4
+Q 126.6 75.1, 124.6 75.1
+Q 123.9 75.1, 122.9 75.3
+L 122.9 84.9
+' fill='#000000'/></g><text x="226.0" y="156.0" text-anchor="middle" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="17" fill="#20232a">＋</text><text x="306.5" y="156.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="18" fill="#20232a">HO–C</text><text x="722" y="119" text-anchor="middle" font-family="Times New Roman,serif" font-size="23" fill="#20232a">Lin–C(=O)–O–C <tspan font-family="MS PGothic,MS-PGothic,sans-serif">＋</tspan> HO–D</text><line x1="408" y1="141" x2="524" y2="141" stroke="#111" stroke-width="1.4" stroke-linecap="round"/><polygon points="515.50,138.30 524.00,141.00 515.50,143.70" fill="#111"/><text x="226" y="245" text-anchor="middle" font-family="Times New Roman,serif" font-size="18" fill="#465566"><tspan font-family="MS PGothic,MS-PGothic,sans-serif">リノール酸を含む</tspan>TAG<tspan font-family="MS PGothic,MS-PGothic,sans-serif">と</tspan>ω-<tspan font-family="MS PGothic,MS-PGothic,sans-serif">ヒドロキシセラミド</tspan></text><text x="722" y="245" text-anchor="middle" font-family="Times New Roman,serif" font-size="18" fill="#465566">ω-O-<tspan font-family="MS PGothic,MS-PGothic,sans-serif">アシルセラミドと</tspan>DAG</text></g><text x="27" y="360" text-anchor="start" font-family="Times New Roman,serif" font-size="17" fill="#465566"><tspan font-family="MS PGothic,MS-PGothic,sans-serif">最終産物の架橋酸素はセラミドの末端</tspan>OH<tspan font-family="MS PGothic,MS-PGothic,sans-serif">由来。</tspan>PNPLA1<tspan font-family="MS PGothic,MS-PGothic,sans-serif">中の中間体はこの図では指定しない。</tspan></text></svg>
