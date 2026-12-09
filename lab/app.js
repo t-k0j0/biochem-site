@@ -849,6 +849,7 @@ const methodResources = {
       ["細胞内の構造の大きさをまとめた論文（表2）", "https://journals.iucr.org/s/issues/2018/05/00/yn5026/index.html"],
       ["ミトコンドリアの膜の寸法をまとめた総説", "https://pmc.ncbi.nlm.nih.gov/articles/PMC11008732/"],
     ],
+    "intracellular-imaging-method-selection": [["生細胞の撮影で露光によるぶれを比較した原著", "https://doi.org/10.1242/jcs.242834"]],
     "epifluorescence": [["GFP用フィルターの中心波長・帯域幅・境界波長（Semrock、GFP-3035D）", "https://www.idex-hs.com/docs/default-source/catalogs/semrock-high-performance-optical-filter-catalog.pdf#page=13"],
       ["細胞の自家蛍光を観察した原著", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10549745/"]],
     "gfp-fusion-imaging": [["酵母でGFPを付ける末端と局在を比較した原著", "https://weizmann.esploro.exlibrisgroup.com/esploro/outputs/journalArticle/Assessment-of-GFP-Tag-Position-on/993267915803596"]],
@@ -1253,7 +1254,7 @@ const labMethodComparisons = new Map([
     "見たい対象に合わせて撮り方を選ぶ",
     ["見たいこと", "候補", "判断の軸"],
     [
-      ["生きた細胞内での移動", "蛍光標識とタイムラプス撮影", "動きを追える間隔で撮り、退色と光による細胞への影響を抑える。"],
+      ["生きた細胞内での移動", "蛍光標識とタイムラプス撮影", "一枚の露光時間で像がぶれないか、撮影間隔で変化の途中を捉えられるかを確認する。"],
       ["厚みのある試料の内部", "共焦点顕微鏡・光シート顕微鏡", "深さごとに像を記録し、立体的な分布を読む。"],
       ["近くに並んだ微細構造", "超解像顕微鏡", "区別したい距離と、観察中に対象が動く速さを考える。"],
     ],
@@ -1338,9 +1339,9 @@ const labPrincipleFigures = new Map([
     caption: "横から見た図の下側に目を置き、らせん軸に沿って奥を見る。端から見た図では、1から3へ奥に進むにつれて時計回りに回るため、右巻きと読める。青と茶の線は糖の位置を結んだ骨格の目印。灰色の線は塩基対の位置を表す。",
   }],
   ["epifluorescence", {
-    asset: "epifluorescence-light-path", size: [480, 330],
-    alt: "光源からの励起光は励起フィルターを通り、ダイクロイックミラーで反射して試料に届く。試料からの蛍光は同じミラーと蛍光フィルターを透過して検出器に届く。",
-    caption: "GFP用の仕様例では、励起フィルターの中心波長は472 nmで帯域幅は30 nm、蛍光フィルターは中心520 nmで帯域幅35 nm。中心波長に帯域幅の半分を足し引きすると、通過帯域の目安が分かる。ダイクロイックミラーは495 nm付近を境に、短波長側の励起光を試料へ反射し、長波長側の蛍光を検出器側へ通す。",
+    asset: "epifluorescence-light-path", size: [480, 432],
+    alt: "光源からの励起光は励起フィルターを通り、ダイクロイックミラーで反射して試料に届く。試料からの蛍光は同じミラーと蛍光フィルターを透過して検出器に届く。下段はGFP用フィルターの通過帯域の目安。",
+    caption: "励起と蛍光の帯域は、中心波長に帯域幅の半分を足し引きして求めた目安である。GFP用の仕様例では励起が中心472 nm・幅30 nm、蛍光が中心520 nm・幅35 nmである。",
   }],
   ["gfp-fusion-imaging", {
     asset: "gfp-fusion-background-control", size: [500, 236],
@@ -1486,11 +1487,15 @@ function renderLabMethod(method, byId, importance, referenceView, lesson) {
     table.classList.add("lab-method-comparison");
     article.append(table);
     if (explanation) article.append(node("p", explanation, "lab-method-summary"));
-    const examples = node("div", "", "lab-study-comparison lab-method-illustrations");
-    for (const step of method.steps) {
-      if (step.image) examples.append(labStudyFigure(step, step.title));
+    if (method.id === "intracellular-imaging-method-selection") {
+      article.append(labProcedure(method.steps, true));
+    } else {
+      const examples = node("div", "", "lab-study-comparison lab-method-illustrations");
+      for (const step of method.steps) {
+        if (step.image) examples.append(labStudyFigure(step, step.title));
+      }
+      if (examples.childElementCount) article.append(examples);
     }
-    if (examples.childElementCount) article.append(examples);
   } else if (labPrincipleFigures.has(method.id)) {
     const { asset, alt, caption, size, compactAsset } = labPrincipleFigures.get(method.id);
     article.append(labStudyFigure({ image: "lab/figures/" + asset + ".svg", alt, compactAsset }, caption, size));
@@ -1511,8 +1516,8 @@ function renderLabMethod(method, byId, importance, referenceView, lesson) {
     if (method.id === "epifluorescence") {
       article.append(labStudyFigure({
         ...method.steps[1],
-        alt: "標識ありの同じ視野の輪郭像と蛍光像、別の標識なしの対照像。蛍光像は同じ条件。中央では破線の核の周囲に強い信号があり、対照でも弱い背景が見える。",
-      }, "中央の破線は、左の輪郭像から重ねた核の位置を示す。右は別に用意した標識なしの対照で、中央と同じ露光・表示条件で比べる。"));
+        alt: "標識ありの同じ視野の輪郭像と蛍光像、別の標識なしの対照像。蛍光像は同じ条件。中央の破線は細胞と核の輪郭で、核の外側に強い点が見える。対照には弱い背景が見える。",
+      }, "中央の破線は左から重ねた細胞と核の輪郭である。中央と右は同じ露光、カメラ感度、明るさの表示範囲で比べる。"));
     }
   } else if (labResultFigures.has(method.id)) {
     if (method.id === "genome-editing") {
@@ -1661,9 +1666,9 @@ const labBasicCourseSources = {
 };
 
 Promise.all([
-  load("lab/methods.json?v=grade-targets-microscopy-same-cell-stacked-steps-glucokinase-curve-ticks"),
+  load("lab/methods.json?v=grade-targets-microscopy-same-cell-stacked-steps-glucokinase-curve-ticks-exposure-and-epi-readout"),
   load("importance.json?v=20261209-foundations-coverage").catch(() => ({})),
-  load("lab/method-lessons.json?v=20261209-foundations-coverage-gfp-background-bdna-compact-microscopy-same-cell-cas9-roles"),
+  load("lab/method-lessons.json?v=20261209-foundations-coverage-gfp-background-bdna-compact-microscopy-same-cell-cas9-roles-exposure-and-epi-readout"),
 ])
   .then(([{ methods }, { items = {}, coreCoverage }, lessons]) => {
     const { labMethodScope, labMethodUrl, labNotes } = window.studySearch;
