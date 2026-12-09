@@ -1,1 +1,366 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 558" role="img"><title>片方のDNA鎖に傷があるとき</title><rect width="940" height="558" fill="white"/><g transform="translate(0 18)"><text x="27" y="44" text-anchor="start" font-family="Times New Roman,serif" font-size="24" fill="#20232a"><tspan font-family="MS PGothic,MS-PGothic,sans-serif">片方の</tspan>DNA<tspan font-family="MS PGothic,MS-PGothic,sans-serif">鎖に傷があるとき</tspan></text><text x="236" y="90" text-anchor="middle" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="29" fill="#20232a">塩基除去修復</text><text x="704" y="90" text-anchor="middle" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="29" fill="#20232a">ヌクレオチド除去修復</text><text x="236" y="126" text-anchor="middle" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="23" fill="#20232a">ウラシルが生じた部位</text><text x="704" y="126" text-anchor="middle" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="23" fill="#20232a">紫外線で隣接塩基が結合</text><line x1="64" y1="183" x2="408" y2="183" stroke="#20232a" stroke-width="3" stroke-linecap="round"/><line x1="64" y1="148" x2="408" y2="148" stroke="#20232a" stroke-width="3" stroke-linecap="round"/><line x1="98" y1="171" x2="98" y2="183" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="98" y1="148" x2="98" y2="161" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="144" y1="171" x2="144" y2="183" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="144" y1="148" x2="144" y2="161" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="190" y1="171" x2="190" y2="183" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="190" y1="148" x2="190" y2="161" stroke="#9b382d" stroke-width="4" stroke-linecap="round"/><line x1="236" y1="171" x2="236" y2="183" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="236" y1="148" x2="236" y2="161" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="282" y1="171" x2="282" y2="183" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="282" y1="148" x2="282" y2="161" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="328" y1="171" x2="328" y2="183" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="328" y1="148" x2="328" y2="161" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="374" y1="171" x2="374" y2="183" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="374" y1="148" x2="374" y2="161" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="532" y1="183" x2="876" y2="183" stroke="#20232a" stroke-width="3" stroke-linecap="round"/><line x1="532" y1="148" x2="876" y2="148" stroke="#20232a" stroke-width="3" stroke-linecap="round"/><line x1="566" y1="171" x2="566" y2="183" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="566" y1="148" x2="566" y2="161" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="612" y1="171" x2="612" y2="183" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="612" y1="148" x2="612" y2="161" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="658" y1="171" x2="658" y2="183" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="658" y1="148" x2="658" y2="161" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="704" y1="171" x2="704" y2="183" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="704" y1="148" x2="704" y2="161" stroke="#9b382d" stroke-width="4" stroke-linecap="round"/><line x1="750" y1="171" x2="750" y2="183" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="750" y1="148" x2="750" y2="161" stroke="#9b382d" stroke-width="4" stroke-linecap="round"/><line x1="796" y1="171" x2="796" y2="183" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="796" y1="148" x2="796" y2="161" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="842" y1="171" x2="842" y2="183" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="842" y1="148" x2="842" y2="161" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="704" y1="159" x2="750" y2="159" stroke="#9b382d" stroke-width="3" stroke-linecap="round"/><line x1="236" y1="199" x2="236" y2="221" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><polygon points="238.70,212.50 236.00,221.00 233.30,212.50" fill="#111"/><line x1="236" y1="321" x2="236" y2="343" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><polygon points="238.70,334.50 236.00,343.00 233.30,334.50" fill="#111"/><line x1="704" y1="199" x2="704" y2="221" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><polygon points="706.70,212.50 704.00,221.00 701.30,212.50" fill="#111"/><line x1="704" y1="321" x2="704" y2="343" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><polygon points="706.70,334.50 704.00,343.00 701.30,334.50" fill="#111"/><text x="236" y="249" text-anchor="middle" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="23" fill="#20232a">先に塩基だけを外す</text><text x="704" y="249" text-anchor="middle" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="23" fill="#20232a">傷を含む鎖の区間を除く</text><line x1="64" y1="305" x2="408" y2="305" stroke="#20232a" stroke-width="3" stroke-linecap="round"/><line x1="64" y1="270" x2="408" y2="270" stroke="#20232a" stroke-width="3" stroke-linecap="round"/><line x1="98" y1="293" x2="98" y2="305" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="98" y1="270" x2="98" y2="283" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="144" y1="293" x2="144" y2="305" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="144" y1="270" x2="144" y2="283" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="190" y1="293" x2="190" y2="305" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="236" y1="293" x2="236" y2="305" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="236" y1="270" x2="236" y2="283" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="282" y1="293" x2="282" y2="305" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="282" y1="270" x2="282" y2="283" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="328" y1="293" x2="328" y2="305" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="328" y1="270" x2="328" y2="283" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="374" y1="293" x2="374" y2="305" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="374" y1="270" x2="374" y2="283" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="532" y1="305" x2="876" y2="305" stroke="#20232a" stroke-width="3" stroke-linecap="round"/><line x1="532" y1="270" x2="635" y2="270" stroke="#20232a" stroke-width="3" stroke-linecap="round"/><line x1="819" y1="270" x2="876" y2="270" stroke="#20232a" stroke-width="3" stroke-linecap="round"/><line x1="566" y1="293" x2="566" y2="305" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="566" y1="270" x2="566" y2="283" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="612" y1="293" x2="612" y2="305" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="612" y1="270" x2="612" y2="283" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="658" y1="293" x2="658" y2="305" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="704" y1="293" x2="704" y2="305" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="750" y1="293" x2="750" y2="305" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="796" y1="293" x2="796" y2="305" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="842" y1="293" x2="842" y2="305" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="842" y1="270" x2="842" y2="283" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><text x="236" y="374" text-anchor="middle" font-family="Times New Roman,serif" font-size="23" fill="#20232a">1<tspan font-family="MS PGothic,MS-PGothic,sans-serif">ヌクレオチドを補って連結</tspan></text><text x="704" y="374" text-anchor="middle" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="23" fill="#20232a">すき間を合成して連結</text><line x1="64" y1="430" x2="408" y2="430" stroke="#20232a" stroke-width="3" stroke-linecap="round"/><line x1="64" y1="395" x2="408" y2="395" stroke="#20232a" stroke-width="3" stroke-linecap="round"/><line x1="167" y1="395" x2="213" y2="395" stroke="#164a99" stroke-width="5" stroke-linecap="round"/><line x1="98" y1="418" x2="98" y2="430" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="98" y1="395" x2="98" y2="408" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="144" y1="418" x2="144" y2="430" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="144" y1="395" x2="144" y2="408" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="190" y1="418" x2="190" y2="430" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="190" y1="395" x2="190" y2="408" stroke="#164a99" stroke-width="4" stroke-linecap="round"/><line x1="236" y1="418" x2="236" y2="430" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="236" y1="395" x2="236" y2="408" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="282" y1="418" x2="282" y2="430" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="282" y1="395" x2="282" y2="408" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="328" y1="418" x2="328" y2="430" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="328" y1="395" x2="328" y2="408" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="374" y1="418" x2="374" y2="430" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="374" y1="395" x2="374" y2="408" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="532" y1="430" x2="876" y2="430" stroke="#20232a" stroke-width="3" stroke-linecap="round"/><line x1="532" y1="395" x2="876" y2="395" stroke="#20232a" stroke-width="3" stroke-linecap="round"/><line x1="635" y1="395" x2="819" y2="395" stroke="#164a99" stroke-width="5" stroke-linecap="round"/><line x1="566" y1="418" x2="566" y2="430" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="566" y1="395" x2="566" y2="408" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="612" y1="418" x2="612" y2="430" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="612" y1="395" x2="612" y2="408" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="658" y1="418" x2="658" y2="430" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="658" y1="395" x2="658" y2="408" stroke="#164a99" stroke-width="4" stroke-linecap="round"/><line x1="704" y1="418" x2="704" y2="430" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="704" y1="395" x2="704" y2="408" stroke="#164a99" stroke-width="4" stroke-linecap="round"/><line x1="750" y1="418" x2="750" y2="430" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="750" y1="395" x2="750" y2="408" stroke="#164a99" stroke-width="4" stroke-linecap="round"/><line x1="796" y1="418" x2="796" y2="430" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="796" y1="395" x2="796" y2="408" stroke="#164a99" stroke-width="4" stroke-linecap="round"/><line x1="842" y1="418" x2="842" y2="430" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><line x1="842" y1="395" x2="842" y2="408" stroke="#20232a" stroke-width="2" stroke-linecap="round"/></g><text x="27" y="538" text-anchor="start" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="17" fill="#465566">赤は損傷部位｜青は補った部分</text></svg>
+<svg font-family="Times New Roman,Yu Gothic,YuGothic,游ゴシック体,Yu Gothic Medium,YuGothic Medium,Hiragino Sans,Meiryo,sans-serif" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 834" role="img" aria-labelledby="title desc">
+  <title id="title">塩基除去修復とヌクレオチド除去修復</title>
+  <desc id="desc">二本の骨格の内側に塩基を描く。塩基除去修復ではDNAグリコシラーゼがUを外し、塩基のない糖が骨格につながったまま残る。その糖を含む部位を除き、Cを含むヌクレオチドで置き換える。ヌクレオチド除去修復では紫外線で結合した二つのTを、周囲の鎖ごと外し、切除した区間を合成し直す。</desc>
+  <rect width="520" height="834" fill="#fff"/>
+  <g font-family="Times New Roman,Yu Gothic,YuGothic,游ゴシック体,Yu Gothic Medium,YuGothic Medium,Hiragino Sans,Meiryo,sans-serif">
+    <text x="22" y="30" fill="#000" font-size="21" text-anchor="start">塩基除去修復</text>
+    <text x="22" y="54" fill="#000" font-size="16" text-anchor="start">シトシンの脱アミノ化 / Uの生成</text>
+    <text x="22" y="81" fill="#526477" font-size="15" text-anchor="start">鋳型鎖</text>
+    <text x="22" y="140" fill="#273f68" font-size="15" text-anchor="start">修復する鎖</text>
+    <path d="M152 76H475" fill="none" stroke="#526477" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M152 135H475" fill="none" stroke="#273f68" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M172 77V81" fill="none" stroke="#526477" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M159 81V103H165C168 103 167 109 172 109S176 103 179 103H185V81Z" fill="#dbeafa" stroke="#526477" stroke-width="1" stroke-linejoin="round"/>
+    <text x="172" y="94" fill="#000" font-size="14" text-anchor="middle">A</text>
+    <path d="M172 134V130" fill="none" stroke="#273f68" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M159 130V107H165C168 107 167 113 172 113S176 107 179 107H185V130Z" fill="#dbeafa" stroke="#273f68" stroke-width="1" stroke-linejoin="round"/>
+    <text x="172" y="127" fill="#000" font-size="14" text-anchor="middle">T</text>
+    <path d="M214 77V81" fill="none" stroke="#526477" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M201 81V103H207L214 109 221 103H227V81Z" fill="#fff5d8" stroke="#526477" stroke-width="1" stroke-linejoin="round"/>
+    <text x="214" y="94" fill="#000" font-size="14" text-anchor="middle">G</text>
+    <path d="M214 134V130" fill="none" stroke="#273f68" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M201 130V107H207L214 113 221 107H227V130Z" fill="#fff5d8" stroke="#273f68" stroke-width="1" stroke-linejoin="round"/>
+    <text x="214" y="127" fill="#000" font-size="14" text-anchor="middle">C</text>
+    <path d="M256 77V81" fill="none" stroke="#526477" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M243 81V103H249L256 97 263 103H269V81Z" fill="#fff5d8" stroke="#526477" stroke-width="1" stroke-linejoin="round"/>
+    <text x="256" y="94" fill="#000" font-size="14" text-anchor="middle">C</text>
+    <path d="M256 134V130" fill="none" stroke="#273f68" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M243 130V107H249L256 101 263 107H269V130Z" fill="#fff5d8" stroke="#273f68" stroke-width="1" stroke-linejoin="round"/>
+    <text x="256" y="127" fill="#000" font-size="14" text-anchor="middle">G</text>
+    <path d="M298 77V81" fill="none" stroke="#526477" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M285 81V103H291L298 109 305 103H311V81Z" fill="#fff5d8" stroke="#526477" stroke-width="1" stroke-linejoin="round"/>
+    <text x="298" y="94" fill="#000" font-size="14" text-anchor="middle">G</text>
+    <path d="M298 134V130" fill="none" stroke="#FF2600" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M285 130V110H291C294 110 293 116 298 116S302 110 305 110H311V130Z" fill="#fff" stroke="#FF2600" stroke-width="1.6" stroke-linejoin="round"/>
+    <text x="298" y="127" fill="#000" font-size="14" text-anchor="middle">U</text>
+    <path d="M340 77V81" fill="none" stroke="#526477" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M327 81V103H333L340 109 347 103H353V81Z" fill="#fff5d8" stroke="#526477" stroke-width="1" stroke-linejoin="round"/>
+    <text x="340" y="94" fill="#000" font-size="14" text-anchor="middle">G</text>
+    <path d="M340 134V130" fill="none" stroke="#273f68" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M327 130V107H333L340 113 347 107H353V130Z" fill="#fff5d8" stroke="#273f68" stroke-width="1" stroke-linejoin="round"/>
+    <text x="340" y="127" fill="#000" font-size="14" text-anchor="middle">C</text>
+    <path d="M382 77V81" fill="none" stroke="#526477" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M369 81V103H375L382 97 389 103H395V81Z" fill="#fff5d8" stroke="#526477" stroke-width="1" stroke-linejoin="round"/>
+    <text x="382" y="94" fill="#000" font-size="14" text-anchor="middle">C</text>
+    <path d="M382 134V130" fill="none" stroke="#273f68" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M369 130V107H375L382 101 389 107H395V130Z" fill="#fff5d8" stroke="#273f68" stroke-width="1" stroke-linejoin="round"/>
+    <text x="382" y="127" fill="#000" font-size="14" text-anchor="middle">G</text>
+    <path d="M424 77V81" fill="none" stroke="#526477" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M411 81V103H417C420 103 419 109 424 109S428 103 431 103H437V81Z" fill="#dbeafa" stroke="#526477" stroke-width="1" stroke-linejoin="round"/>
+    <text x="424" y="94" fill="#000" font-size="14" text-anchor="middle">A</text>
+    <path d="M424 134V130" fill="none" stroke="#273f68" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M411 130V107H417C420 107 419 113 424 113S428 107 431 107H437V130Z" fill="#dbeafa" stroke="#273f68" stroke-width="1" stroke-linejoin="round"/>
+    <text x="424" y="127" fill="#000" font-size="14" text-anchor="middle">T</text>
+    <path d="M455 77V81" fill="none" stroke="#526477" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M442 81V103H448C451 103 450 97 455 97S459 103 462 103H468V81Z" fill="#dbeafa" stroke="#526477" stroke-width="1" stroke-linejoin="round"/>
+    <text x="455" y="94" fill="#000" font-size="14" text-anchor="middle">T</text>
+    <path d="M455 134V130" fill="none" stroke="#273f68" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M442 130V107H448C451 107 450 101 455 101S459 107 462 107H468V130Z" fill="#dbeafa" stroke="#273f68" stroke-width="1" stroke-linejoin="round"/>
+    <text x="455" y="127" fill="#000" font-size="14" text-anchor="middle">A</text>
+    <path d="M152 148v18m-4-5 4 5 4-5" fill="none" stroke="#526477" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="170" y="160" fill="#000" font-size="15" text-anchor="start">DNAグリコシラーゼがUを外す</text>
+    <path d="M152 177H475" fill="none" stroke="#526477" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M152 236H475" fill="none" stroke="#273f68" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M172 178V182" fill="none" stroke="#526477" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M159 182V204H165C168 204 167 210 172 210S176 204 179 204H185V182Z" fill="#dbeafa" stroke="#526477" stroke-width="1" stroke-linejoin="round"/>
+    <text x="172" y="195" fill="#000" font-size="14" text-anchor="middle">A</text>
+    <path d="M172 235V231" fill="none" stroke="#273f68" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M159 231V208H165C168 208 167 214 172 214S176 208 179 208H185V231Z" fill="#dbeafa" stroke="#273f68" stroke-width="1" stroke-linejoin="round"/>
+    <text x="172" y="228" fill="#000" font-size="14" text-anchor="middle">T</text>
+    <path d="M214 178V182" fill="none" stroke="#526477" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M201 182V204H207L214 210 221 204H227V182Z" fill="#fff5d8" stroke="#526477" stroke-width="1" stroke-linejoin="round"/>
+    <text x="214" y="195" fill="#000" font-size="14" text-anchor="middle">G</text>
+    <path d="M214 235V231" fill="none" stroke="#273f68" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M201 231V208H207L214 214 221 208H227V231Z" fill="#fff5d8" stroke="#273f68" stroke-width="1" stroke-linejoin="round"/>
+    <text x="214" y="228" fill="#000" font-size="14" text-anchor="middle">C</text>
+    <path d="M256 178V182" fill="none" stroke="#526477" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M243 182V204H249L256 198 263 204H269V182Z" fill="#fff5d8" stroke="#526477" stroke-width="1" stroke-linejoin="round"/>
+    <text x="256" y="195" fill="#000" font-size="14" text-anchor="middle">C</text>
+    <path d="M256 235V231" fill="none" stroke="#273f68" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M243 231V208H249L256 202 263 208H269V231Z" fill="#fff5d8" stroke="#273f68" stroke-width="1" stroke-linejoin="round"/>
+    <text x="256" y="228" fill="#000" font-size="14" text-anchor="middle">G</text>
+    <path d="M298 178V182" fill="none" stroke="#526477" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M285 182V204H291L298 210 305 204H311V182Z" fill="#fff5d8" stroke="#526477" stroke-width="1" stroke-linejoin="round"/>
+    <text x="298" y="195" fill="#000" font-size="14" text-anchor="middle">G</text>
+    <path d="M340 178V182" fill="none" stroke="#526477" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M327 182V204H333L340 210 347 204H353V182Z" fill="#fff5d8" stroke="#526477" stroke-width="1" stroke-linejoin="round"/>
+    <text x="340" y="195" fill="#000" font-size="14" text-anchor="middle">G</text>
+    <path d="M340 235V231" fill="none" stroke="#273f68" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M327 231V208H333L340 214 347 208H353V231Z" fill="#fff5d8" stroke="#273f68" stroke-width="1" stroke-linejoin="round"/>
+    <text x="340" y="228" fill="#000" font-size="14" text-anchor="middle">C</text>
+    <path d="M382 178V182" fill="none" stroke="#526477" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M369 182V204H375L382 198 389 204H395V182Z" fill="#fff5d8" stroke="#526477" stroke-width="1" stroke-linejoin="round"/>
+    <text x="382" y="195" fill="#000" font-size="14" text-anchor="middle">C</text>
+    <path d="M382 235V231" fill="none" stroke="#273f68" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M369 231V208H375L382 202 389 208H395V231Z" fill="#fff5d8" stroke="#273f68" stroke-width="1" stroke-linejoin="round"/>
+    <text x="382" y="228" fill="#000" font-size="14" text-anchor="middle">G</text>
+    <path d="M424 178V182" fill="none" stroke="#526477" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M411 182V204H417C420 204 419 210 424 210S428 204 431 204H437V182Z" fill="#dbeafa" stroke="#526477" stroke-width="1" stroke-linejoin="round"/>
+    <text x="424" y="195" fill="#000" font-size="14" text-anchor="middle">A</text>
+    <path d="M424 235V231" fill="none" stroke="#273f68" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M411 231V208H417C420 208 419 214 424 214S428 208 431 208H437V231Z" fill="#dbeafa" stroke="#273f68" stroke-width="1" stroke-linejoin="round"/>
+    <text x="424" y="228" fill="#000" font-size="14" text-anchor="middle">T</text>
+    <path d="M455 178V182" fill="none" stroke="#526477" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M442 182V204H448C451 204 450 198 455 198S459 204 462 204H468V182Z" fill="#dbeafa" stroke="#526477" stroke-width="1" stroke-linejoin="round"/>
+    <text x="455" y="195" fill="#000" font-size="14" text-anchor="middle">T</text>
+    <path d="M455 235V231" fill="none" stroke="#273f68" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M442 231V208H448C451 208 450 202 455 202S459 208 462 208H468V231Z" fill="#dbeafa" stroke="#273f68" stroke-width="1" stroke-linejoin="round"/>
+    <text x="455" y="228" fill="#000" font-size="14" text-anchor="middle">A</text>
+    <polygon points="298,228 306,234 303,243 293,243 290,234" fill="#fff" stroke="#273f68" stroke-width="1.7"/>
+    <text x="22" y="241" fill="#273f68" font-size="15" text-anchor="start">塩基のない糖</text>
+    <path d="M152 249H298v-4" fill="none" stroke="#526477" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M152 262v18m-4-5 4 5 4-5" fill="none" stroke="#526477" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="170" y="274" fill="#000" font-size="15" text-anchor="start">骨格の切開・塩基のない糖の除去</text>
+    <path d="M152 291H475" fill="none" stroke="#526477" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M152 350H277" fill="none" stroke="#273f68" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M319 350H475" fill="none" stroke="#273f68" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M172 292V296" fill="none" stroke="#526477" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M159 296V318H165C168 318 167 324 172 324S176 318 179 318H185V296Z" fill="#dbeafa" stroke="#526477" stroke-width="1" stroke-linejoin="round"/>
+    <text x="172" y="309" fill="#000" font-size="14" text-anchor="middle">A</text>
+    <path d="M172 349V345" fill="none" stroke="#273f68" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M159 345V322H165C168 322 167 328 172 328S176 322 179 322H185V345Z" fill="#dbeafa" stroke="#273f68" stroke-width="1" stroke-linejoin="round"/>
+    <text x="172" y="342" fill="#000" font-size="14" text-anchor="middle">T</text>
+    <path d="M214 292V296" fill="none" stroke="#526477" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M201 296V318H207L214 324 221 318H227V296Z" fill="#fff5d8" stroke="#526477" stroke-width="1" stroke-linejoin="round"/>
+    <text x="214" y="309" fill="#000" font-size="14" text-anchor="middle">G</text>
+    <path d="M214 349V345" fill="none" stroke="#273f68" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M201 345V322H207L214 328 221 322H227V345Z" fill="#fff5d8" stroke="#273f68" stroke-width="1" stroke-linejoin="round"/>
+    <text x="214" y="342" fill="#000" font-size="14" text-anchor="middle">C</text>
+    <path d="M256 292V296" fill="none" stroke="#526477" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M243 296V318H249L256 312 263 318H269V296Z" fill="#fff5d8" stroke="#526477" stroke-width="1" stroke-linejoin="round"/>
+    <text x="256" y="309" fill="#000" font-size="14" text-anchor="middle">C</text>
+    <path d="M256 349V345" fill="none" stroke="#273f68" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M243 345V322H249L256 316 263 322H269V345Z" fill="#fff5d8" stroke="#273f68" stroke-width="1" stroke-linejoin="round"/>
+    <text x="256" y="342" fill="#000" font-size="14" text-anchor="middle">G</text>
+    <path d="M298 292V296" fill="none" stroke="#526477" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M285 296V318H291L298 324 305 318H311V296Z" fill="#fff5d8" stroke="#526477" stroke-width="1" stroke-linejoin="round"/>
+    <text x="298" y="309" fill="#000" font-size="14" text-anchor="middle">G</text>
+    <path d="M340 292V296" fill="none" stroke="#526477" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M327 296V318H333L340 324 347 318H353V296Z" fill="#fff5d8" stroke="#526477" stroke-width="1" stroke-linejoin="round"/>
+    <text x="340" y="309" fill="#000" font-size="14" text-anchor="middle">G</text>
+    <path d="M340 349V345" fill="none" stroke="#273f68" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M327 345V322H333L340 328 347 322H353V345Z" fill="#fff5d8" stroke="#273f68" stroke-width="1" stroke-linejoin="round"/>
+    <text x="340" y="342" fill="#000" font-size="14" text-anchor="middle">C</text>
+    <path d="M382 292V296" fill="none" stroke="#526477" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M369 296V318H375L382 312 389 318H395V296Z" fill="#fff5d8" stroke="#526477" stroke-width="1" stroke-linejoin="round"/>
+    <text x="382" y="309" fill="#000" font-size="14" text-anchor="middle">C</text>
+    <path d="M382 349V345" fill="none" stroke="#273f68" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M369 345V322H375L382 316 389 322H395V345Z" fill="#fff5d8" stroke="#273f68" stroke-width="1" stroke-linejoin="round"/>
+    <text x="382" y="342" fill="#000" font-size="14" text-anchor="middle">G</text>
+    <path d="M424 292V296" fill="none" stroke="#526477" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M411 296V318H417C420 318 419 324 424 324S428 318 431 318H437V296Z" fill="#dbeafa" stroke="#526477" stroke-width="1" stroke-linejoin="round"/>
+    <text x="424" y="309" fill="#000" font-size="14" text-anchor="middle">A</text>
+    <path d="M424 349V345" fill="none" stroke="#273f68" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M411 345V322H417C420 322 419 328 424 328S428 322 431 322H437V345Z" fill="#dbeafa" stroke="#273f68" stroke-width="1" stroke-linejoin="round"/>
+    <text x="424" y="342" fill="#000" font-size="14" text-anchor="middle">T</text>
+    <path d="M455 292V296" fill="none" stroke="#526477" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M442 296V318H448C451 318 450 312 455 312S459 318 462 318H468V296Z" fill="#dbeafa" stroke="#526477" stroke-width="1" stroke-linejoin="round"/>
+    <text x="455" y="309" fill="#000" font-size="14" text-anchor="middle">T</text>
+    <path d="M455 349V345" fill="none" stroke="#273f68" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M442 345V322H448C451 322 450 316 455 316S459 322 462 322H468V345Z" fill="#dbeafa" stroke="#273f68" stroke-width="1" stroke-linejoin="round"/>
+    <text x="455" y="342" fill="#000" font-size="14" text-anchor="middle">A</text>
+    <path d="M152 363v18m-4-5 4 5 4-5" fill="none" stroke="#526477" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="170" y="375" fill="#000" font-size="15" text-anchor="start">1ヌクレオチドを補って連結</text>
+    <path d="M152 394H475" fill="none" stroke="#526477" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M152 453H475" fill="none" stroke="#273f68" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M277 453H319" fill="none" stroke="#337b67" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M172 395V399" fill="none" stroke="#526477" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M159 399V421H165C168 421 167 427 172 427S176 421 179 421H185V399Z" fill="#dbeafa" stroke="#526477" stroke-width="1" stroke-linejoin="round"/>
+    <text x="172" y="412" fill="#000" font-size="14" text-anchor="middle">A</text>
+    <path d="M172 452V448" fill="none" stroke="#273f68" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M159 448V425H165C168 425 167 431 172 431S176 425 179 425H185V448Z" fill="#dbeafa" stroke="#273f68" stroke-width="1" stroke-linejoin="round"/>
+    <text x="172" y="445" fill="#000" font-size="14" text-anchor="middle">T</text>
+    <path d="M214 395V399" fill="none" stroke="#526477" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M201 399V421H207L214 427 221 421H227V399Z" fill="#fff5d8" stroke="#526477" stroke-width="1" stroke-linejoin="round"/>
+    <text x="214" y="412" fill="#000" font-size="14" text-anchor="middle">G</text>
+    <path d="M214 452V448" fill="none" stroke="#273f68" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M201 448V425H207L214 431 221 425H227V448Z" fill="#fff5d8" stroke="#273f68" stroke-width="1" stroke-linejoin="round"/>
+    <text x="214" y="445" fill="#000" font-size="14" text-anchor="middle">C</text>
+    <path d="M256 395V399" fill="none" stroke="#526477" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M243 399V421H249L256 415 263 421H269V399Z" fill="#fff5d8" stroke="#526477" stroke-width="1" stroke-linejoin="round"/>
+    <text x="256" y="412" fill="#000" font-size="14" text-anchor="middle">C</text>
+    <path d="M256 452V448" fill="none" stroke="#273f68" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M243 448V425H249L256 419 263 425H269V448Z" fill="#fff5d8" stroke="#273f68" stroke-width="1" stroke-linejoin="round"/>
+    <text x="256" y="445" fill="#000" font-size="14" text-anchor="middle">G</text>
+    <path d="M298 395V399" fill="none" stroke="#526477" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M285 399V421H291L298 427 305 421H311V399Z" fill="#fff5d8" stroke="#526477" stroke-width="1" stroke-linejoin="round"/>
+    <text x="298" y="412" fill="#000" font-size="14" text-anchor="middle">G</text>
+    <path d="M298 452V448" fill="none" stroke="#337b67" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M285 448V425H291L298 431 305 425H311V448Z" fill="#fff" stroke="#337b67" stroke-width="1.6" stroke-linejoin="round"/>
+    <text x="298" y="445" fill="#000" font-size="14" text-anchor="middle">C</text>
+    <path d="M340 395V399" fill="none" stroke="#526477" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M327 399V421H333L340 427 347 421H353V399Z" fill="#fff5d8" stroke="#526477" stroke-width="1" stroke-linejoin="round"/>
+    <text x="340" y="412" fill="#000" font-size="14" text-anchor="middle">G</text>
+    <path d="M340 452V448" fill="none" stroke="#273f68" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M327 448V425H333L340 431 347 425H353V448Z" fill="#fff5d8" stroke="#273f68" stroke-width="1" stroke-linejoin="round"/>
+    <text x="340" y="445" fill="#000" font-size="14" text-anchor="middle">C</text>
+    <path d="M382 395V399" fill="none" stroke="#526477" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M369 399V421H375L382 415 389 421H395V399Z" fill="#fff5d8" stroke="#526477" stroke-width="1" stroke-linejoin="round"/>
+    <text x="382" y="412" fill="#000" font-size="14" text-anchor="middle">C</text>
+    <path d="M382 452V448" fill="none" stroke="#273f68" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M369 448V425H375L382 419 389 425H395V448Z" fill="#fff5d8" stroke="#273f68" stroke-width="1" stroke-linejoin="round"/>
+    <text x="382" y="445" fill="#000" font-size="14" text-anchor="middle">G</text>
+    <path d="M424 395V399" fill="none" stroke="#526477" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M411 399V421H417C420 421 419 427 424 427S428 421 431 421H437V399Z" fill="#dbeafa" stroke="#526477" stroke-width="1" stroke-linejoin="round"/>
+    <text x="424" y="412" fill="#000" font-size="14" text-anchor="middle">A</text>
+    <path d="M424 452V448" fill="none" stroke="#273f68" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M411 448V425H417C420 425 419 431 424 431S428 425 431 425H437V448Z" fill="#dbeafa" stroke="#273f68" stroke-width="1" stroke-linejoin="round"/>
+    <text x="424" y="445" fill="#000" font-size="14" text-anchor="middle">T</text>
+    <path d="M455 395V399" fill="none" stroke="#526477" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M442 399V421H448C451 421 450 415 455 415S459 421 462 421H468V399Z" fill="#dbeafa" stroke="#526477" stroke-width="1" stroke-linejoin="round"/>
+    <text x="455" y="412" fill="#000" font-size="14" text-anchor="middle">T</text>
+    <path d="M455 452V448" fill="none" stroke="#273f68" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M442 448V425H448C451 425 450 419 455 419S459 425 462 425H468V448Z" fill="#dbeafa" stroke="#273f68" stroke-width="1" stroke-linejoin="round"/>
+    <text x="455" y="445" fill="#000" font-size="14" text-anchor="middle">A</text>
+    <path d="M22 477H498" fill="none" stroke="#dfe6ed" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="22" y="514" fill="#000" font-size="21" text-anchor="start">ヌクレオチド除去修復</text>
+    <text x="22" y="538" fill="#000" font-size="16" text-anchor="start">紫外線 / チミン二量体</text>
+    <text x="22" y="555" fill="#526477" font-size="15" text-anchor="start">鋳型鎖</text>
+    <text x="22" y="614" fill="#273f68" font-size="15" text-anchor="start">修復する鎖</text>
+    <path d="M152 550H475" fill="none" stroke="#526477" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M152 609H475" fill="none" stroke="#273f68" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M172 551V555" fill="none" stroke="#526477" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M159 555V577H165C168 577 167 583 172 583S176 577 179 577H185V555Z" fill="#dbeafa" stroke="#526477" stroke-width="1" stroke-linejoin="round"/>
+    <text x="172" y="568" fill="#000" font-size="14" text-anchor="middle">A</text>
+    <path d="M172 608V604" fill="none" stroke="#273f68" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M159 604V581H165C168 581 167 587 172 587S176 581 179 581H185V604Z" fill="#dbeafa" stroke="#273f68" stroke-width="1" stroke-linejoin="round"/>
+    <text x="172" y="601" fill="#000" font-size="14" text-anchor="middle">T</text>
+    <path d="M214 551V555" fill="none" stroke="#526477" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M201 555V577H207L214 583 221 577H227V555Z" fill="#fff5d8" stroke="#526477" stroke-width="1" stroke-linejoin="round"/>
+    <text x="214" y="568" fill="#000" font-size="14" text-anchor="middle">G</text>
+    <path d="M214 608V604" fill="none" stroke="#273f68" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M201 604V581H207L214 587 221 581H227V604Z" fill="#fff5d8" stroke="#273f68" stroke-width="1" stroke-linejoin="round"/>
+    <text x="214" y="601" fill="#000" font-size="14" text-anchor="middle">C</text>
+    <path d="M256 551V555" fill="none" stroke="#526477" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M243 555V577H249C252 577 251 583 256 583S260 577 263 577H269V555Z" fill="#dbeafa" stroke="#526477" stroke-width="1" stroke-linejoin="round"/>
+    <text x="256" y="568" fill="#000" font-size="14" text-anchor="middle">A</text>
+    <path d="M256 608V604" fill="none" stroke="#FF2600" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M243 604V581H249C252 581 251 587 256 587S260 581 263 581H269V604Z" fill="#fff" stroke="#FF2600" stroke-width="1.6" stroke-linejoin="round"/>
+    <text x="256" y="601" fill="#000" font-size="14" text-anchor="middle">T</text>
+    <path d="M298 551V555" fill="none" stroke="#526477" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M285 555V577H291C294 577 293 583 298 583S302 577 305 577H311V555Z" fill="#dbeafa" stroke="#526477" stroke-width="1" stroke-linejoin="round"/>
+    <text x="298" y="568" fill="#000" font-size="14" text-anchor="middle">A</text>
+    <path d="M298 608V604" fill="none" stroke="#FF2600" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M285 604V581H291C294 581 293 587 298 587S302 581 305 581H311V604Z" fill="#fff" stroke="#FF2600" stroke-width="1.6" stroke-linejoin="round"/>
+    <text x="298" y="601" fill="#000" font-size="14" text-anchor="middle">T</text>
+    <path d="M340 551V555" fill="none" stroke="#526477" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M327 555V577H333L340 583 347 577H353V555Z" fill="#fff5d8" stroke="#526477" stroke-width="1" stroke-linejoin="round"/>
+    <text x="340" y="568" fill="#000" font-size="14" text-anchor="middle">G</text>
+    <path d="M340 608V604" fill="none" stroke="#273f68" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M327 604V581H333L340 587 347 581H353V604Z" fill="#fff5d8" stroke="#273f68" stroke-width="1" stroke-linejoin="round"/>
+    <text x="340" y="601" fill="#000" font-size="14" text-anchor="middle">C</text>
+    <path d="M382 551V555" fill="none" stroke="#526477" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M369 555V577H375L382 571 389 577H395V555Z" fill="#fff5d8" stroke="#526477" stroke-width="1" stroke-linejoin="round"/>
+    <text x="382" y="568" fill="#000" font-size="14" text-anchor="middle">C</text>
+    <path d="M382 608V604" fill="none" stroke="#273f68" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M369 604V581H375L382 575 389 581H395V604Z" fill="#fff5d8" stroke="#273f68" stroke-width="1" stroke-linejoin="round"/>
+    <text x="382" y="601" fill="#000" font-size="14" text-anchor="middle">G</text>
+    <path d="M424 551V555" fill="none" stroke="#526477" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M411 555V577H417C420 577 419 583 424 583S428 577 431 577H437V555Z" fill="#dbeafa" stroke="#526477" stroke-width="1" stroke-linejoin="round"/>
+    <text x="424" y="568" fill="#000" font-size="14" text-anchor="middle">A</text>
+    <path d="M424 608V604" fill="none" stroke="#273f68" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M411 604V581H417C420 581 419 587 424 587S428 581 431 581H437V604Z" fill="#dbeafa" stroke="#273f68" stroke-width="1" stroke-linejoin="round"/>
+    <text x="424" y="601" fill="#000" font-size="14" text-anchor="middle">T</text>
+    <path d="M455 551V555" fill="none" stroke="#526477" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M442 555V577H448C451 577 450 571 455 571S459 577 462 577H468V555Z" fill="#dbeafa" stroke="#526477" stroke-width="1" stroke-linejoin="round"/>
+    <text x="455" y="568" fill="#000" font-size="14" text-anchor="middle">T</text>
+    <path d="M455 608V604" fill="none" stroke="#273f68" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M442 604V581H448C451 581 450 575 455 575S459 581 462 581H468V604Z" fill="#dbeafa" stroke="#273f68" stroke-width="1" stroke-linejoin="round"/>
+    <text x="455" y="601" fill="#000" font-size="14" text-anchor="middle">A</text>
+    <path d="M269 589H285" fill="none" stroke="#FF2600" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M152 622v18m-4-5 4 5 4-5" fill="none" stroke="#526477" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="170" y="634" fill="#000" font-size="15" text-anchor="start">損傷の両側を切開・区間を除去</text>
+    <path d="M152 651H475" fill="none" stroke="#526477" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M152 710H194" fill="none" stroke="#273f68" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M361 710H475" fill="none" stroke="#273f68" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M172 652V656" fill="none" stroke="#526477" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M159 656V678H165C168 678 167 684 172 684S176 678 179 678H185V656Z" fill="#dbeafa" stroke="#526477" stroke-width="1" stroke-linejoin="round"/>
+    <text x="172" y="669" fill="#000" font-size="14" text-anchor="middle">A</text>
+    <path d="M172 709V705" fill="none" stroke="#273f68" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M159 705V682H165C168 682 167 688 172 688S176 682 179 682H185V705Z" fill="#dbeafa" stroke="#273f68" stroke-width="1" stroke-linejoin="round"/>
+    <text x="172" y="702" fill="#000" font-size="14" text-anchor="middle">T</text>
+    <path d="M214 652V656" fill="none" stroke="#526477" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M201 656V678H207L214 684 221 678H227V656Z" fill="#fff5d8" stroke="#526477" stroke-width="1" stroke-linejoin="round"/>
+    <text x="214" y="669" fill="#000" font-size="14" text-anchor="middle">G</text>
+    <path d="M256 652V656" fill="none" stroke="#526477" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M243 656V678H249C252 678 251 684 256 684S260 678 263 678H269V656Z" fill="#dbeafa" stroke="#526477" stroke-width="1" stroke-linejoin="round"/>
+    <text x="256" y="669" fill="#000" font-size="14" text-anchor="middle">A</text>
+    <path d="M298 652V656" fill="none" stroke="#526477" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M285 656V678H291C294 678 293 684 298 684S302 678 305 678H311V656Z" fill="#dbeafa" stroke="#526477" stroke-width="1" stroke-linejoin="round"/>
+    <text x="298" y="669" fill="#000" font-size="14" text-anchor="middle">A</text>
+    <path d="M340 652V656" fill="none" stroke="#526477" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M327 656V678H333L340 684 347 678H353V656Z" fill="#fff5d8" stroke="#526477" stroke-width="1" stroke-linejoin="round"/>
+    <text x="340" y="669" fill="#000" font-size="14" text-anchor="middle">G</text>
+    <path d="M382 652V656" fill="none" stroke="#526477" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M369 656V678H375L382 672 389 678H395V656Z" fill="#fff5d8" stroke="#526477" stroke-width="1" stroke-linejoin="round"/>
+    <text x="382" y="669" fill="#000" font-size="14" text-anchor="middle">C</text>
+    <path d="M382 709V705" fill="none" stroke="#273f68" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M369 705V682H375L382 676 389 682H395V705Z" fill="#fff5d8" stroke="#273f68" stroke-width="1" stroke-linejoin="round"/>
+    <text x="382" y="702" fill="#000" font-size="14" text-anchor="middle">G</text>
+    <path d="M424 652V656" fill="none" stroke="#526477" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M411 656V678H417C420 678 419 684 424 684S428 678 431 678H437V656Z" fill="#dbeafa" stroke="#526477" stroke-width="1" stroke-linejoin="round"/>
+    <text x="424" y="669" fill="#000" font-size="14" text-anchor="middle">A</text>
+    <path d="M424 709V705" fill="none" stroke="#273f68" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M411 705V682H417C420 682 419 688 424 688S428 682 431 682H437V705Z" fill="#dbeafa" stroke="#273f68" stroke-width="1" stroke-linejoin="round"/>
+    <text x="424" y="702" fill="#000" font-size="14" text-anchor="middle">T</text>
+    <path d="M455 652V656" fill="none" stroke="#526477" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M442 656V678H448C451 678 450 672 455 672S459 678 462 678H468V656Z" fill="#dbeafa" stroke="#526477" stroke-width="1" stroke-linejoin="round"/>
+    <text x="455" y="669" fill="#000" font-size="14" text-anchor="middle">T</text>
+    <path d="M455 709V705" fill="none" stroke="#273f68" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M442 705V682H448C451 682 450 676 455 676S459 682 462 682H468V705Z" fill="#dbeafa" stroke="#273f68" stroke-width="1" stroke-linejoin="round"/>
+    <text x="455" y="702" fill="#000" font-size="14" text-anchor="middle">A</text>
+    <path d="M152 723v18m-4-5 4 5 4-5" fill="none" stroke="#526477" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="170" y="735" fill="#000" font-size="15" text-anchor="start">すき間を合成し直して連結</text>
+    <path d="M152 753H475" fill="none" stroke="#526477" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M152 812H475" fill="none" stroke="#273f68" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M194 812H361" fill="none" stroke="#337b67" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M172 754V758" fill="none" stroke="#526477" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M159 758V780H165C168 780 167 786 172 786S176 780 179 780H185V758Z" fill="#dbeafa" stroke="#526477" stroke-width="1" stroke-linejoin="round"/>
+    <text x="172" y="771" fill="#000" font-size="14" text-anchor="middle">A</text>
+    <path d="M172 811V807" fill="none" stroke="#273f68" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M159 807V784H165C168 784 167 790 172 790S176 784 179 784H185V807Z" fill="#dbeafa" stroke="#273f68" stroke-width="1" stroke-linejoin="round"/>
+    <text x="172" y="804" fill="#000" font-size="14" text-anchor="middle">T</text>
+    <path d="M214 754V758" fill="none" stroke="#526477" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M201 758V780H207L214 786 221 780H227V758Z" fill="#fff5d8" stroke="#526477" stroke-width="1" stroke-linejoin="round"/>
+    <text x="214" y="771" fill="#000" font-size="14" text-anchor="middle">G</text>
+    <path d="M214 811V807" fill="none" stroke="#337b67" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M201 807V784H207L214 790 221 784H227V807Z" fill="#fff" stroke="#337b67" stroke-width="1.6" stroke-linejoin="round"/>
+    <text x="214" y="804" fill="#000" font-size="14" text-anchor="middle">C</text>
+    <path d="M256 754V758" fill="none" stroke="#526477" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M243 758V780H249C252 780 251 786 256 786S260 780 263 780H269V758Z" fill="#dbeafa" stroke="#526477" stroke-width="1" stroke-linejoin="round"/>
+    <text x="256" y="771" fill="#000" font-size="14" text-anchor="middle">A</text>
+    <path d="M256 811V807" fill="none" stroke="#337b67" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M243 807V784H249C252 784 251 790 256 790S260 784 263 784H269V807Z" fill="#fff" stroke="#337b67" stroke-width="1.6" stroke-linejoin="round"/>
+    <text x="256" y="804" fill="#000" font-size="14" text-anchor="middle">T</text>
+    <path d="M298 754V758" fill="none" stroke="#526477" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M285 758V780H291C294 780 293 786 298 786S302 780 305 780H311V758Z" fill="#dbeafa" stroke="#526477" stroke-width="1" stroke-linejoin="round"/>
+    <text x="298" y="771" fill="#000" font-size="14" text-anchor="middle">A</text>
+    <path d="M298 811V807" fill="none" stroke="#337b67" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M285 807V784H291C294 784 293 790 298 790S302 784 305 784H311V807Z" fill="#fff" stroke="#337b67" stroke-width="1.6" stroke-linejoin="round"/>
+    <text x="298" y="804" fill="#000" font-size="14" text-anchor="middle">T</text>
+    <path d="M340 754V758" fill="none" stroke="#526477" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M327 758V780H333L340 786 347 780H353V758Z" fill="#fff5d8" stroke="#526477" stroke-width="1" stroke-linejoin="round"/>
+    <text x="340" y="771" fill="#000" font-size="14" text-anchor="middle">G</text>
+    <path d="M340 811V807" fill="none" stroke="#337b67" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M327 807V784H333L340 790 347 784H353V807Z" fill="#fff" stroke="#337b67" stroke-width="1.6" stroke-linejoin="round"/>
+    <text x="340" y="804" fill="#000" font-size="14" text-anchor="middle">C</text>
+    <path d="M382 754V758" fill="none" stroke="#526477" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M369 758V780H375L382 774 389 780H395V758Z" fill="#fff5d8" stroke="#526477" stroke-width="1" stroke-linejoin="round"/>
+    <text x="382" y="771" fill="#000" font-size="14" text-anchor="middle">C</text>
+    <path d="M382 811V807" fill="none" stroke="#273f68" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M369 807V784H375L382 778 389 784H395V807Z" fill="#fff5d8" stroke="#273f68" stroke-width="1" stroke-linejoin="round"/>
+    <text x="382" y="804" fill="#000" font-size="14" text-anchor="middle">G</text>
+    <path d="M424 754V758" fill="none" stroke="#526477" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M411 758V780H417C420 780 419 786 424 786S428 780 431 780H437V758Z" fill="#dbeafa" stroke="#526477" stroke-width="1" stroke-linejoin="round"/>
+    <text x="424" y="771" fill="#000" font-size="14" text-anchor="middle">A</text>
+    <path d="M424 811V807" fill="none" stroke="#273f68" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M411 807V784H417C420 784 419 790 424 790S428 784 431 784H437V807Z" fill="#dbeafa" stroke="#273f68" stroke-width="1" stroke-linejoin="round"/>
+    <text x="424" y="804" fill="#000" font-size="14" text-anchor="middle">T</text>
+    <path d="M455 754V758" fill="none" stroke="#526477" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M442 758V780H448C451 780 450 774 455 774S459 780 462 780H468V758Z" fill="#dbeafa" stroke="#526477" stroke-width="1" stroke-linejoin="round"/>
+    <text x="455" y="771" fill="#000" font-size="14" text-anchor="middle">T</text>
+    <path d="M455 811V807" fill="none" stroke="#273f68" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M442 807V784H448C451 784 450 778 455 778S459 784 462 784H468V807Z" fill="#dbeafa" stroke="#273f68" stroke-width="1" stroke-linejoin="round"/>
+    <text x="455" y="804" fill="#000" font-size="14" text-anchor="middle">A</text>
+  </g>
+</svg>

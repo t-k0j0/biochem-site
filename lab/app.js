@@ -1195,6 +1195,31 @@ function microscopyResolutionEstimate() {
   return section;
 }
 
+function pcrProductLength() {
+  const table = labComparisonTable("両端がそろった増幅産物ができるまで", ["サイクル", "図から追える鎖の長さ"], [
+    ["1回目", "元の鋳型上で、プライマーの位置が新生鎖の5′側を決める。鋳型が続いているため、伸長は目的区間の外まで進みうる。"],
+    ["2回目", "1回目の新生鎖が鋳型になる。伸長がその鋳型の端に届くと、二つのプライマーの位置で両端が決まった一本鎖ができる。"],
+    ["3回目", "2回目にできた目的の長さの一本鎖も鋳型になり、両鎖が同じ目的の長さにそろった二本鎖ができる。"],
+  ]);
+  table.classList.add("lab-method-comparison");
+  const explanation = node("p", "二つのプライマーは別々の鋳型鎖に結合し、伸びる側の3′末端が目的区間を向く。DNAポリメラーゼはプライマーの3′末端にヌクレオチドを加え、5′側から3′側へ新生鎖を伸ばす。表は目的区間の外まで続く元の二本鎖から始めた模式例である。", "lab-method-summary");
+  const section = node("section");
+  section.append(explanation, table);
+  return section;
+}
+
+function genomeEditReadouts() {
+  const table = labComparisonTable("同じ細胞群で配列と蛍光を比べる", ["観察するもの", "読み取る内容"], [
+    ["GFP領域のDNA配列", "もとの配列とそろえて、変化が残った場所と、塩基が増えたか減ったかを読む。"],
+    ["細胞の緑色の蛍光", "比較用の細胞群と同じ撮影条件で、蛍光を出す細胞や明るさがどう変わったかを読む。"],
+  ]);
+  table.classList.add("lab-method-comparison");
+  const summary = node("p", "DNA配列は遺伝子に残った変化を示し、蛍光は細胞に現れた変化を示す。蛍光が弱くなる原因には撮影条件や細胞の状態も関わるため、同じ条件で比較し、GFP領域の配列とも照合する。", "lab-method-summary");
+  const section = node("section");
+  section.append(table, summary);
+  return section;
+}
+
 const labMethodComparisons = new Map([
   ["elisa", [
     "ウェルに固定するものと、信号の出方",
@@ -1482,7 +1507,7 @@ function renderLabMethod(method, byId, importance, referenceView, lesson) {
         }),
       );
     }
-    if (method.id === "pcr") article.append(labProcedure(method.steps));
+    if (method.id === "pcr") article.append(pcrProductLength(), labProcedure(method.steps));
     if (method.id === "epifluorescence") {
       article.append(labStudyFigure({
         ...method.steps[1],
@@ -1499,6 +1524,7 @@ function renderLabMethod(method, byId, importance, referenceView, lesson) {
     for (const [index, caption] of labResultFigures.get(method.id)) {
       article.append(labStudyFigure(method.steps[index], caption));
     }
+    if (method.id === "genome-editing") article.append(genomeEditReadouts());
   } else {
     if (!lesson) article.append(node("p", method.summary, "lab-method-summary"));
     const additional = lesson?.additionalExample;

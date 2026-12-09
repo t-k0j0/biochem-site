@@ -1,1 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 380" role="img"><title>切断端を連結する経路と鋳型を使う経路</title><rect width="940" height="380" fill="white"/><g transform="translate(0 18)"><text x="27" y="44" text-anchor="start" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="24" fill="#20232a">切断端を連結する経路と鋳型を使う経路</text><text x="241" y="102" text-anchor="middle" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="21" fill="#20232a">末端同士をつなぐ</text><text x="709" y="102" text-anchor="middle" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="21" fill="#20232a">姉妹染色分体を鋳型に使う</text><path d="M115 132 h100 m25 0 h100" fill="none" stroke="#20232a" stroke-width="3"/><path d="M115 151 h100 m25 0 h100" fill="none" stroke="#20232a" stroke-width="3"/><path d="M598 132 h100 m25 0 h100" fill="none" stroke="#20232a" stroke-width="3"/><path d="M598 151 h100 m25 0 h100" fill="none" stroke="#20232a" stroke-width="3"/><path d="M598 165 h225 m0 0 h0" fill="none" stroke="#146561" stroke-width="3"/><path d="M598 184 h225 m0 0 h0" fill="none" stroke="#146561" stroke-width="3"/><text x="839" y="181" text-anchor="start" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="19" fill="#146561">鋳型</text><line x1="229" y1="193" x2="229" y2="221" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><polygon points="231.70,212.50 229.00,221.00 226.30,212.50" fill="#111"/><line x1="713" y1="193" x2="713" y2="221" stroke="#20232a" stroke-width="2" stroke-linecap="round"/><polygon points="715.70,212.50 713.00,221.00 710.30,212.50" fill="#111"/><path d="M115 237 h225 m0 0 h0" fill="none" stroke="#20232a" stroke-width="3"/><path d="M115 256 h225 m0 0 h0" fill="none" stroke="#20232a" stroke-width="3"/><path d="M598 237 h225 m0 0 h0" fill="none" stroke="#20232a" stroke-width="3"/><path d="M598 256 h225 m0 0 h0" fill="none" stroke="#20232a" stroke-width="3"/><path d="M693 237 h32 m0 0 h0" fill="none" stroke="#164a99" stroke-width="3"/><path d="M693 256 h32 m0 0 h0" fill="none" stroke="#164a99" stroke-width="3"/><line x1="227" y1="258" x2="227" y2="269" stroke="#20232a" stroke-width="1" stroke-linecap="round"/><text x="229" y="292" text-anchor="middle" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="19" fill="#20232a">端を連結した位置</text><line x1="710" y1="258" x2="710" y2="269" stroke="#164a99" stroke-width="1" stroke-linecap="round"/><text x="713" y="292" text-anchor="middle" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="19" fill="#164a99">新しく補った区間</text><text x="229" y="322" text-anchor="middle" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="18" fill="#465566">古典的非相同末端結合</text><text x="713" y="322" text-anchor="middle" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="18" fill="#465566">相同組換え</text></g><text x="27" y="360" text-anchor="start" font-family="Times New Roman,serif" font-size="17" fill="#465566"><tspan font-family="MS PGothic,MS-PGothic,sans-serif">講義資料</tspan>1 p.61–64<tspan font-family="MS PGothic,MS-PGothic,sans-serif">｜二本鎖の各線は一本の</tspan>DNA<tspan font-family="MS PGothic,MS-PGothic,sans-serif">鎖を示す</tspan></text></svg>
+<svg font-family="Times New Roman,Yu Gothic,YuGothic,游ゴシック体,Yu Gothic Medium,YuGothic Medium,Hiragino Sans,Meiryo,sans-serif" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 441" role="img" aria-labelledby="title desc">
+  <title id="title">DNAの二本鎖切断を修復する二つの経路</title>
+  <desc id="desc">非相同末端結合では両方の切断端をつなぐ。相同組換えでは灰色の姉妹染色分体を鋳型にして、切断されたDNAの緑の区間を合成し直す。</desc>
+  <rect width="520" height="441" fill="#fff"/>
+  <g font-family="Times New Roman,Yu Gothic,YuGothic,游ゴシック体,Yu Gothic Medium,YuGothic Medium,Hiragino Sans,Meiryo,sans-serif">
+    <text x="22" y="32" font-size="21" fill="#000" text-anchor="start">古典的非相同末端結合</text>
+    <text x="22" y="66" font-size="15" fill="#273f68" text-anchor="start">切断されたDNA</text>
+    <path d="M154 58H277" fill="none" stroke="#273f68" stroke-width="4" stroke-linecap="round"/>
+    <path d="M305 58H446" fill="none" stroke="#273f68" stroke-width="4" stroke-linecap="round"/>
+    <path d="M154 87H277" fill="none" stroke="#273f68" stroke-width="4" stroke-linecap="round"/>
+    <path d="M305 87H446" fill="none" stroke="#273f68" stroke-width="4" stroke-linecap="round"/>
+    <path d="M171 59v27 M195 59v27 M219 59v27 M243 59v27 M267 59v27 M315 59v27 M339 59v27 M363 59v27 M387 59v27 M411 59v27 M435 59v27" fill="none" stroke="#788a9d" stroke-width="1.7"/>
+    <path d="M286 63l9 9-9 10" fill="none" stroke="#FF2600" stroke-width="2.3" stroke-linecap="round"/>
+    <path d="M154 98v17m-4-5 4 5 4-5" fill="none" stroke="#526477" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="172" y="111" font-size="15" fill="#000" text-anchor="start">切断端をつなぐ</text>
+    <path d="M154 127H446" fill="none" stroke="#273f68" stroke-width="4" stroke-linecap="round"/>
+    <path d="M154 156H446" fill="none" stroke="#273f68" stroke-width="4" stroke-linecap="round"/>
+    <path d="M171 128v27 M195 128v27 M219 128v27 M243 128v27 M267 128v27 M291 128v27 M315 128v27 M339 128v27 M363 128v27 M387 128v27 M411 128v27 M435 128v27" fill="none" stroke="#788a9d" stroke-width="1.7"/>
+    <path d="M22 188H498" stroke="#dfe6ed" stroke-width="1"/>
+    <text x="22" y="228" font-size="21" fill="#000" text-anchor="start">相同組換え</text>
+    <text x="22" y="262" font-size="15" fill="#273f68" text-anchor="start">切断されたDNA</text>
+    <path d="M154 254H277" fill="none" stroke="#273f68" stroke-width="4" stroke-linecap="round"/>
+    <path d="M305 254H446" fill="none" stroke="#273f68" stroke-width="4" stroke-linecap="round"/>
+    <path d="M154 283H277" fill="none" stroke="#273f68" stroke-width="4" stroke-linecap="round"/>
+    <path d="M305 283H446" fill="none" stroke="#273f68" stroke-width="4" stroke-linecap="round"/>
+    <path d="M171 255v27 M195 255v27 M219 255v27 M243 255v27 M267 255v27 M315 255v27 M339 255v27 M363 255v27 M387 255v27 M411 255v27 M435 255v27" fill="none" stroke="#788a9d" stroke-width="1.7"/>
+    <path d="M286 259l9 9-9 10" fill="none" stroke="#FF2600" stroke-width="2.3" stroke-linecap="round"/>
+    <text x="22" y="318" font-size="15" fill="#526477" text-anchor="start">姉妹染色分体</text>
+    <path d="M154 304H446" fill="none" stroke="#526477" stroke-width="4" stroke-linecap="round"/>
+    <path d="M154 333H446" fill="none" stroke="#526477" stroke-width="4" stroke-linecap="round"/>
+    <path d="M171 305v27 M195 305v27 M219 305v27 M243 305v27 M267 305v27 M291 305v27 M315 305v27 M339 305v27 M363 305v27 M387 305v27 M411 305v27 M435 305v27" fill="none" stroke="#788a9d" stroke-width="1.7"/>
+    <path d="M154 346v17m-4-5 4 5 4-5" fill="none" stroke="#526477" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="172" y="359" font-size="15" fill="#000" text-anchor="start">姉妹染色分体を鋳型にDNAを合成</text>
+    <path d="M154 376H446" fill="none" stroke="#273f68" stroke-width="4" stroke-linecap="round"/>
+    <path d="M154 405H446" fill="none" stroke="#273f68" stroke-width="4" stroke-linecap="round"/>
+    <path d="M171 377v27 M195 377v27 M219 377v27 M243 377v27 M267 377v27 M291 377v27 M315 377v27 M339 377v27 M363 377v27 M387 377v27 M411 377v27 M435 377v27" fill="none" stroke="#788a9d" stroke-width="1.7"/>
+    <path d="M254 376H328" fill="none" stroke="#337b67" stroke-width="4" stroke-linecap="round"/>
+    <path d="M254 405H328" fill="none" stroke="#337b67" stroke-width="4" stroke-linecap="round"/>
+    <path d="M267 377v27 M291 377v27 M315 377v27" fill="none" stroke="#337b67" stroke-width="1.7"/>
+    <text x="291" y="428" font-size="15" fill="#337b67" text-anchor="middle">合成し直した区間</text>
+  </g>
+</svg>
