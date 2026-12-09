@@ -1509,3 +1509,10 @@ a.atlas-cofactor-link:focus-visible { outline: 2px solid var(--link); outline-of
   color: #405976;
   font-size: 1.12rem;
 }
+
+.lecture-table table { width: 100%; table-layout: fixed; border-spacing: .2rem; }
+.lecture-table th, .lecture-table td { padding: .35rem; overflow-wrap: anywhere; text-align: start; }
+.lecture-table th[scope="col"] { border-block-end: 2px solid #375f86; vertical-align: bottom; }
+.lecture-table th[scope="row"] { background: #e7f0f8; border-radius: .35rem; }
+.lecture-table-group { background: #e7f0f8; border-radius: .35rem; }
+.lecture-table-entry { background: #f2f7fc; border: 1px solid #a3bdd6; border-radius: .35rem; }

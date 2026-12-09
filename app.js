@@ -2434,6 +2434,41 @@ function lectureFigure(asset, label, caption, sources = [], imagePath) {
   return figure;
 }
 
+function lectureTable(caption, [columns, rows, note, sources = []]) {
+  const figure = element("figure", "", "lecture-visual lecture-table");
+  const title = lectureText("figcaption", caption);
+  const table = element("table");
+  table.setAttribute("aria-label", title.textContent);
+  const head = table.createTHead();
+  const heading = head.insertRow();
+  let body = table.createTBody();
+  for (const label of columns) {
+    const cell = lectureText("th", label);
+    cell.scope = "col";
+    heading.append(cell);
+  }
+  for (const row of rows) {
+    if (typeof row === "string") {
+      if (body.rows.length) body = table.createTBody();
+      const groupHeading = lectureText("th", row, "lecture-table-group");
+      groupHeading.scope = "rowgroup";
+      groupHeading.colSpan = columns.length;
+      body.insertRow().append(groupHeading);
+      continue;
+    }
+    const track = body.insertRow();
+    for (const [text, span = 1] of row) {
+      const cell = lectureText("td", text, text ? "lecture-table-entry" : "");
+      if (span > 1) cell.colSpan = span;
+      track.append(cell);
+    }
+  }
+  const explanation = lectureText("p", note, "subtle");
+  for (const [name, url] of sources) explanation.append(" ", externalLink(name, url));
+  figure.append(title, table, explanation);
+  return figure;
+}
+
 function lectureComparison(caption, groups, start) {
   const figure = element("figure", "", "lecture-visual");
   figure.append(lectureText("figcaption", caption));
@@ -2645,6 +2680,7 @@ function lectureVisual([kind, title, ...parts], topic) {
     case "comparison-table": return energyComparison(title, parts[0], parts[1]);
     case "branch": return lectureComparison(title, parts.slice(1), parts[0]);
     case "tree": return lectureTree(title, parts[0]);
+    case "timeline": return lectureTable(title, parts);
     case "compare": return lectureComparison(title, parts);
     case "plot": return lectureCurve(title, parts[0]);
     case "chemistry": return lectureChemicalFigure(title, parts[0]);

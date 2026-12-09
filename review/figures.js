@@ -13,7 +13,18 @@ const reviewNucleosides = {
 // Assets are selected by section. Comparisons share a starting condition or a measurement axis.
 const lectureFigures = {
   "polymerase-start-and-proofreading": [["compare", "開始直前にあるもの", ["DNAを複製", "プライマーの3′-OH", "dNTPを付加"], ["RNAを転写", "鋳型と二つのNTP", "最初の結合を形成"]]],
-  "pol2-rna-processing-timing": [["compare", "転写開始点から3′側まで", ["開始近く", "Ser5のリン酸化", "5′キャップ"], ["伸長途中", "RNA鎖が伸びる", "スプライシング"], ["終端付近", "Ser2のリン酸化が多い", "切断とポリA付加"]]],
+  "pol2-rna-processing-timing": [["timeline", "転写の進行に沿って起きる変化",
+    ["開始付近", "伸長中", "遺伝子の末端付近"],
+    [
+      "ポリメラーゼIIのC末端領域（CTD）",
+      [["Ser5のリン酸化が多い"], ["Ser2のリン酸化が増える", 2]],
+      "新しくできるRNAの加工",
+      [["5′キャップの付加"], [""], ["切断後に[ポリA付加](rna-3prime-polyadenylation/rna-polya-function)"]],
+      [[""], ["スプライシングは伸長中にも進む。時期はイントロンごとに異なる。", 2]],
+    ], "左から右へ転写が進む。Ser2とSer5は、CTDの7残基の繰り返しの2番目と5番目のセリン。表はおおまかな時期を示し、RNA加工どうしは重なりうる。", [
+      ["マウス細胞のデータでリン酸化の位置を比べた研究", "https://pmc.ncbi.nlm.nih.gov/articles/PMC3409258/"],
+      ["新生RNAでスプライシングの時期を調べた実験", "https://pmc.ncbi.nlm.nih.gov/articles/PMC7060811/"],
+    ]]],
   "mismatch-repair-loss": [["compare", "同じ場所の反復配列を調べる", ["正常組織", "その人のDNA断片の長さを基準にする"], ["腫瘍組織", "基準と比べ、長さの異なる断片が現れたかを読む"]]],
   "er-persistent-stress": [["branch", "処理能力と負荷の関係", "小胞体の処理能力を超える", ["負荷が減る", "流入を抑制・折りたたみと分解を増強", "回復へ"], ["負荷が解消しない", "細胞死を促すシグナルが持続", "アポトーシスへ"]]],
   "energy-storage-water-and-mass": [["compare", "燃料を同じ量のエネルギー分だけ貯める", ["水相との関係", "グリコーゲン：水を伴う粒子", "TAG：水相から分かれた液滴"], ["乾燥重量当たり", "糖質：約4 kcal/g", "脂質：約9 kcal/g"], ["体内での利用", "肝グリコーゲン：短期の血糖維持", "脂肪組織：長期の貯蔵と断熱"]]],
@@ -154,7 +165,7 @@ const lectureFigures = {
   "chromatin-boundaries": [["compare", "境界が制限する調節作用の範囲", ["同じ区画", "エンハンサーとプロモーターが接触しやすい"], ["境界を挟む", "区画をまたぐ接触が減る"]]],
   "mirna-target-recognition": [["asset", "mirna-target-recognition-1"]],
   "rna-cap-recognition": [["asset", "rna-cap-course-1"]],
-  "rna-polya-function": [["asset", "rna-polya-course-1"]],
+  "rna-polya-function": [["asset", "rna-polya-course-1", "AAUAAAの下流で切断し、上流側RNAの新しい3′端にポリ(A)尾部が伸びる", "青のAAUAAAは認識配列、赤の縦線は切断位置である。ポリ(A)尾部は上流側断片の末端に伸びる。CPSFは切断・ポリアデニル化特異性因子、CstFは切断促進因子である。", [["哺乳類の前駆体mRNAでAAUAAAに依存する切断を再構成した研究", "https://pmc.ncbi.nlm.nih.gov/articles/PMC8887130/"]]]],
   "splicing-site-recognition": [["asset", "rna-splicing-sites-1", "スプライシングで認識されるイントロンの目印", "典型例では、RNAの5′側からGU、[分岐点](rna-splicing/splicing-lariat)、UやCに富む領域、AGの順に並ぶ。多くの場合、[分岐点](rna-splicing/splicing-lariat)の塩基はA（アデニン）である。", [["ヒトのRNAから分岐点を調べた研究", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4315302/"]]], ["asset", "splicing-snrnp-assembly-1", "前駆体RNAの5′部位の目印をU1からU6が引き継ぎ、U4が離れるまでの四段階", "青と緑はエキソン、茶色はイントロンである。丸は核内低分子リボ核タンパク質を表す。図は[投げ縄を作る反応](rna-splicing/splicing-lariat)に先立つ主な段階を示し、途中の移行をまとめている。", [["最初にU1とU2が認識する位置を確認した研究", "https://pubmed.ncbi.nlm.nih.gov/30975767/"], ["ヒトでU1からU6への交代を確認した構造", "https://www.nature.com/articles/s41422-018-0094-7"], ["ヒトの活性化段階に残る成分を確認した構造", "https://pubmed.ncbi.nlm.nih.gov/29360106/"]]]],
   "splicing-lariat": [["asset", "rna-splicing-lariat-1", "スプライシングの二段階と投げ縄状の中間体", "第1段階では分岐点Aの2′-OHがイントロンの5′端のリン酸と結合し、上流エキソンの3′-OHが遊離する。この時点で下流エキソンはイントロンにつながっている。第2段階では、上流エキソンの3′-OHと下流エキソンの5′端がつながり、投げ縄状のイントロンが外れる。", [["切り出されたイントロンの2′–5′結合を調べた実験", "https://pubmed.ncbi.nlm.nih.gov/6206566/"], ["出芽酵母の第1段階直後のスプライソソーム構造", "https://pmc.ncbi.nlm.nih.gov/articles/PMC5156311/"], ["ヒトのスプライソソームで連結したエキソンを確認した構造", "https://pmc.ncbi.nlm.nih.gov/articles/PMC6461851/"]]]],
   "splicing-alternative": [["asset", "rna-splicing-alternative-1", "同じ前駆体RNAから、残るエキソンやイントロンの組み合わせが異なるmRNAが生じる", "各段を上から読むと、同じ前駆体からできるmRNAが二通りに分かれる。色と番号は、前駆体のどの区間に由来するかを示す。", [["ヒトの組織で異なる転写産物を調べた研究", "https://www.nature.com/articles/s41586-022-05035-y"]]], ["asset", "rna-splicing-alternative-2", "イントロンの5′側と3′側で、使う境界を変えた場合のmRNAを比較する", "赤線で示す二つの位置の間がmRNAに残ると、エキソンが長くなる。淡い色の区間は、伸びたエキソンの一部である。上の段は5′側、下の段は3′側の境界の選び方を示す。", [["ヒトの組織で異なる転写産物を調べた研究", "https://www.nature.com/articles/s41586-022-05035-y"]]]],
