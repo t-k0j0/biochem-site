@@ -2193,9 +2193,10 @@ function pathwayLandingStudy(id) {
     section.append(
       element("h3", "枝の付け根は脱分枝酵素が外す"),
       lectureFigure("glycogen-debranching",
-        "グリコーゲンの枝から3残基を移し、グルコースが結合しているα1→6結合を加水分解する",
-        "枝に近づくとグリコーゲンホスホリラーゼはα1→4結合を切れなくなる。脱分枝酵素は枝の外側の3残基を別の鎖の末端へ移す。それから、枝の付け根に残ったα1→6結合を水で切る。この反応では、リン酸が付いていない遊離グルコースが出る。",
-        [["ヒトの脱分枝酵素の構造と二つの働きを調べた実験", "https://pmc.ncbi.nlm.nih.gov/articles/PMC12219210/"]],
+        "グリコーゲンの脱分枝。橙色は3残基の移動でつなぎ替える結合、青色は次に加水分解する枝の根元の結合。",
+        "ホスホリラーゼで枝を短くすると、枝にはグルコースが4残基残る。脱分枝酵素は、枝の先にある3残基をひとまとまりで別の鎖の端に移す。橙色はこのときにつなぎ替えるα1→4結合を示す。青色は枝の根元に残るα1→6結合で、次に水を使って切る。切れた直後の糖は、リン酸が付いていないβ-D-グルコースとして観測されている。",
+        [["ヒトの脱分枝酵素の構造と二つの働きを調べた実験", "https://pmc.ncbi.nlm.nih.gov/articles/PMC12219210/"],
+          ["放出直後の糖の立体配置を調べたNMR実験", "https://pubmed.ncbi.nlm.nih.gov/1991122/"]],
         "mechanisms/authored-glycogen-debranching.svg"),
       element("h3", "分解でできた糖リン酸を解糖系へつなぐ"),
       lectureText("p", "グリコーゲンホスホリラーゼは、グリコーゲンの鎖の端からグルコース1-リン酸を切り出す。ホスホグルコムターゼは、これをグルコース6-リン酸に変える。肝臓ではグルコース6-リン酸からリン酸基を外して血液に糖を供給でき、骨格筋では主に解糖系に入ってATPの産生に使われる。"),
@@ -7089,7 +7090,8 @@ function reactionCycleFigure(path, nodes, edges, caption = path.title) {
     const [x, y] = point(start + i * delta);
     const parts = [svgElement("rect", {x:x-71,y:y-43,width:142,height:88,rx:8, class:"cycle-molecule-bg"})];
     if (compound) {
-      const depiction = path.id === "urea" ? window.pathwayComparisonVectors?.[compound] : undefined;
+      const depiction = path.id === "urea" ? window.pathwayComparisonVectors?.[compound]
+        : window.metabolicBackboneVectors?.[path.id]?.[compound];
       const drawing = structureSvg(compound, undefined, depiction);
       if (!depiction) fitStructureBox(drawing, compound, 110, 53);
       for (const [key, value] of Object.entries({x:x-55, y:y-39, width:110, height:53})) {
@@ -7716,11 +7718,16 @@ function flowFigure(path, indices = path.steps.keys(), { includeLecture = false 
       const comparisonDrawings = ["mediator", "aa", "glycogen", "urea"].includes(path.id)
         ? window.pathwayComparisonVectors : undefined;
       const folateDepiction = path.id === "aa" ? window.shmtFolateComparisonVectors?.[term.compound] : undefined;
-      const depiction = folateDepiction ?? comparisonDrawings?.[term.compound] ?? (
+      const backboneDepiction = window.metabolicBackboneVectors?.[path.id]?.[term.compound];
+      const depiction = folateDepiction ?? comparisonDrawings?.[term.compound] ?? backboneDepiction ?? (
         path.id === "gly" || path.id === "neo" ? window.phosphoglycerateVectors?.[term.compound] : undefined
       );
       const label = compoundLabels[term.compound];
-      row.append(molecule(label && !term.label ? {...term, label} : term, marks?.[term.compound], {depiction}));
+      const originalMarks = marks?.[term.compound];
+      const carbonMarks = backboneDepiction && originalMarks
+        ? originalMarks.map(([, , kind], index) => [...backboneDepiction.carbonPositions[index], kind])
+        : originalMarks;
+      row.append(molecule(label && !term.label ? {...term, label} : term, carbonMarks, {depiction}));
     });
     figure.append(row);
   }
