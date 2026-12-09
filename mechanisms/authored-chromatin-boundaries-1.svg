@@ -1,1 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 380" role="img"><title>DNA上の距離と核内の近さを区別する</title><rect width="940" height="380" fill="white"/><g transform="translate(0 18)"><text x="27" y="44" text-anchor="start" font-family="Times New Roman,serif" font-size="24" fill="#20232a">DNA<tspan font-family="MS PGothic,MS-PGothic,sans-serif">上の距離と核内の近さを区別する</tspan></text><text x="227" y="117" text-anchor="middle" font-family="Times New Roman,serif" font-size="21" fill="#20232a"><tspan font-family="MS PGothic,MS-PGothic,sans-serif">同じ</tspan>DNA<tspan font-family="MS PGothic,MS-PGothic,sans-serif">に沿う距離</tspan></text><line x1="104" y1="156" x2="369" y2="156" stroke="#20232a" stroke-width="3" stroke-linecap="round"/><circle cx="117" cy="156" r="7" fill="#326583"/><text x="117" y="189" text-anchor="middle" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="17" fill="#20232a">調節領域</text><circle cx="354" cy="156" r="7" fill="#326583"/><text x="354" y="189" text-anchor="middle" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="17" fill="#20232a">プロモーター</text><line x1="425" y1="156" x2="520" y2="156" stroke="#111" stroke-width="1.4" stroke-linecap="round"/><polygon points="511.50,153.30 520.00,156.00 511.50,158.70" fill="#111"/><text x="720" y="99" text-anchor="middle" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="21" fill="#20232a">核内の折りたたみ</text><path d="M588 167 Q643 115 671 175 Q704 242 748 183 Q790 118 839 166" fill="none" stroke="#326583" stroke-width="3"/><circle cx="659" cy="157" r="7" fill="#a65627"/><circle cx="781" cy="150" r="7" fill="#a65627"/><line x1="670" y1="155.0" x2="676" y2="154.7" stroke="#20232a" stroke-width="1.5" stroke-linecap="round"/><line x1="681" y1="154.45544554455446" x2="687" y2="154.15544554455445" stroke="#20232a" stroke-width="1.5" stroke-linecap="round"/><line x1="692" y1="153.9108910891089" x2="698" y2="153.6108910891089" stroke="#20232a" stroke-width="1.5" stroke-linecap="round"/><line x1="703" y1="153.36633663366337" x2="709" y2="153.06633663366335" stroke="#20232a" stroke-width="1.5" stroke-linecap="round"/><line x1="714" y1="152.82178217821783" x2="720" y2="152.52178217821782" stroke="#20232a" stroke-width="1.5" stroke-linecap="round"/><line x1="725" y1="152.27722772277227" x2="731" y2="151.97722772277226" stroke="#20232a" stroke-width="1.5" stroke-linecap="round"/><line x1="736" y1="151.73267326732673" x2="742" y2="151.43267326732672" stroke="#20232a" stroke-width="1.5" stroke-linecap="round"/><line x1="747" y1="151.1881188118812" x2="753" y2="150.88811881188118" stroke="#20232a" stroke-width="1.5" stroke-linecap="round"/><line x1="758" y1="150.64356435643563" x2="764" y2="150.34356435643562" stroke="#20232a" stroke-width="1.5" stroke-linecap="round"/><text x="717" y="255" text-anchor="middle" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="19" fill="#20232a">離れていた領域が接触しうる</text></g><text x="27" y="360" text-anchor="start" font-family="Times New Roman,serif" font-size="17" fill="#465566"><tspan font-family="MS PGothic,MS-PGothic,sans-serif">講義資料</tspan>2 p.37–39<tspan font-family="MS PGothic,MS-PGothic,sans-serif">｜境界は接触頻度に基づく区分</tspan></text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 444" role="img" aria-labelledby="title desc">
+  <title id="title">DNAに沿った距離と核内での近さ</title>
+  <desc id="desc">同じ調節領域とプロモーターを上下に示す。DNAに沿って離れた二点が、DNAが折りたたまれると核内で近づきうる。模式図で、線の長さと二点の距離は縮尺に従わない。</desc>
+  <rect width="620" height="444" fill="#fff"/>
+  <g fill="#f5f8fb" stroke="#bccbda" stroke-width="2">
+    <rect x="16" y="10" width="588" height="156" rx="10"/>
+    <rect x="16" y="188" width="588" height="216" rx="10"/>
+  </g>
+  <g fill="#20232a" font-family="Yu Gothic,Hiragino Sans,sans-serif" font-size="31">
+    <text x="36" y="56">DNAに沿う並び</text>
+    <text x="36" y="233">核内で折りたたまれた例</text>
+  </g>
+  <g stroke="#304353" stroke-width="4" stroke-linecap="round" fill="none">
+    <path d="M87 104 H533"/>
+    <path d="M86 294 H130 C186 294 203 293 268 293 C270 381 350 381 352 293 C417 293 434 294 490 294 H534"/>
+    <path d="M283 293 H337" stroke-dasharray="6 9"/>
+  </g>
+  <g fill="#1e5584">
+    <circle cx="150" cy="104" r="10"/><circle cx="268" cy="293" r="10"/>
+  </g>
+  <g fill="#a54824">
+    <circle cx="470" cy="104" r="10"/><circle cx="352" cy="293" r="10"/>
+  </g>
+  <g stroke-width="2" fill="none">
+    <path d="M220 277 L254 289" stroke="#1e5584"/>
+    <path d="M403 277 L366 289" stroke="#a54824"/>
+  </g>
+  <g font-family="Yu Gothic,Hiragino Sans,sans-serif" font-size="26" text-anchor="middle">
+    <g fill="#1e5584"><text x="150" y="149">調節領域</text><text x="183" y="272">調節領域</text></g>
+    <g fill="#a54824"><text x="470" y="149">プロモーター</text><text x="443" y="272">プロモーター</text></g>
+    <text x="310" y="386" fill="#20232a">離れた領域も接触しうる</text>
+  </g>
+  <text x="34" y="432" fill="#465566" font-family="Yu Gothic,Hiragino Sans,sans-serif" font-size="23">模式図（講義資料2 p.37–39）</text>
+</svg>
