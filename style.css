@@ -671,15 +671,18 @@ a .atlas-urea-nitrogen { fill: var(--link); text-decoration: underline; pointer-
 .lecture-structure-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.25rem), 1fr)); gap: .4rem; }
 .lecture-structure-grid .molecule { display: grid; grid-template-rows: minmax(5rem, 1fr) auto; align-items: center; padding: .3rem; min-width: 0; }
 .lecture-structure-grid .molecule svg, .lecture-structure-grid .molecule img { width: 100%; height: 5rem; object-fit: contain; margin: 0; }
+.lecture-base-family { margin-block: .7rem .25rem; }
+.lecture-base-structures { grid-template-columns: repeat(3, minmax(0, 10rem)); }
+.lecture-purine-structures { grid-template-columns: repeat(2, minmax(0, 10rem)); }
+.lecture-base-structures .molecule img { height: 7.25rem; }
+@media (max-width: 440px) {
+  .lecture-base-structures { grid-template-columns: repeat(2, minmax(0, 10rem)); }
+  .lecture-base-structures .molecule img { height: 6.25rem; }
+}
 .lecture-sugar-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; max-width: 34rem; margin-inline: auto; }
 .lecture-structure { margin: 0; min-width: 0; text-align: center; }
-.lecture-structure svg { display: block; width: 100%; }
+.lecture-structure :is(svg,img) { display: block; width: 100%; height: auto; }
 .lecture-structure figcaption { font-size: .9rem; line-height: 1.4; overflow-wrap: anywhere; }
-.lecture-sugar-bonds, .lecture-sugar-front { fill: none; stroke: currentColor; stroke-linejoin: round; stroke-width: 2; }
-.lecture-sugar-front { stroke-width: 4; }
-.lecture-sugar-mark { fill: none; stroke: #954d15; stroke-width: 1.5; stroke-dasharray: 3 3; }
-.lecture-sugar-label, .lecture-sugar-label-mark { fill: currentColor; font-size: 17px; }
-.lecture-sugar-label-mark { fill: #954d15; font-weight: 700; }
 .lecture-nucleotide-example > .molecule { display: grid; justify-items: center; width: min(100%, 26rem); margin-inline: auto; }
 .lecture-nucleotide-example .structure-drawing { max-width: 100%; }
 .lecture-sugar-link { display: block; color: inherit; }

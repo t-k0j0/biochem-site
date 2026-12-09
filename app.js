@@ -6,8 +6,8 @@ const compoundCatalog = {
   C00125: {id: "C00125", name: "Ferricytochrome c"},
   C00126: {id: "C00126", name: "Ferrocytochrome c"},
   C00182: {id: "C00182", name: "Glycogen"},
-  "pubchem-447347": {id: "pubchem-447347", name: "β-D-リボフラノース", sourceUrl: "https://pubchem.ncbi.nlm.nih.gov/compound/447347"},
-  "pubchem-439576": {id: "pubchem-439576", name: "2-デオキシ-β-D-リボフラノース", sourceUrl: "https://pubchem.ncbi.nlm.nih.gov/compound/439576"},
+  "pubchem-447347": {id: "pubchem-447347", name: "β-D-リボフラノース", image: "mechanisms/authored-review-ribofuranose-1.svg", sourceUrl: "https://pubchem.ncbi.nlm.nih.gov/compound/447347"},
+  "pubchem-439576": {id: "pubchem-439576", name: "2-デオキシ-β-D-リボフラノース", image: "mechanisms/authored-review-deoxyribofuranose-1.svg", sourceUrl: "https://pubchem.ncbi.nlm.nih.gov/compound/439576"},
   "pubchem-12599": {id: "pubchem-12599", name: "デオキシアデノシン5′-一リン酸（dAMP）", image: "mechanisms/authored-review-damp-1.svg", sourceUrl: "https://www.rcsb.org/ligand/DA"},
 };
 const byId = new Map(data.pathways.map((path) => [path.id, path]));
@@ -2500,43 +2500,28 @@ function lectureCurve(caption, kind) {
   return figure;
 }
 
-function riboseProjection(id) {
-  const deoxy = id === "pubchem-439576";
-  const name = termName({compound:id});
-  const drawing = svgElement("svg", {viewBox: "0 0 220 158", role: "img", class: "structure-drawing",
-    "aria-label": name + "のハース投影式。2′位には" + (deoxy ? "水素" : "ヒドロキシ基") + "がある。"});
-  const bonds = svgElement("path", {d: "M110 49L65 75L84 107H137L155 75L126 51 M65 75V47 M155 75V43 M84 107V134 M137 107V134"});
-  bonds.setAttribute("class", "lecture-sugar-bonds");
-  drawing.append(bonds, svgElement("path", {d: "M65 75L84 107H137L155 75", class: "lecture-sugar-front"}));
-  drawing.append(svgElement("circle", {cx: 137, cy: 107, r: 15, class: "lecture-sugar-mark"}));
-  for (const [x, y, label, marked] of [
-    [118,48,"O"], [53,39,"HOCH₂"], [155,35,"OH"], [84,151,"OH"], [138,151,deoxy ? "H" : "OH",true],
-    [172,80,"1′"], [154,116,"2′",true], [64,117,"3′"], [45,80,"4′"], [12,39,"5′"],
-  ]) {
-    const text = svgElement("text", {x, y, "text-anchor":"middle", class: marked ? "lecture-sugar-label-mark" : "lecture-sugar-label"});
-    text.textContent = label;
-    drawing.append(text);
-  }
-  return drawing;
-}
-
 function lectureSugar(id) {
   const figure = element("figure", "", "lecture-structure");
   const link = element("a", "", "lecture-sugar-link");
   link.href = "#" + compoundRoute(id);
   link.setAttribute("aria-label", termName({compound:id}) + "の詳細");
-  link.append(riboseProjection(id));
+  const label = id === "pubchem-439576" ? "2′位をCH₂で示した構造式" : "2′位のOHを示した構造式";
+  const image = element("img", "", "structure-drawing");
+  image.src = compoundCatalog[id].image;
+  image.alt = termName({compound:id}) + "。" + label;
+  image.loading = "lazy";
+  link.append(image);
   const caption = element("figcaption", termName({compound:id}));
   figure.append(link, caption);
   return figure;
 }
 
-function lectureCompoundStructure(id, label) {
+function lectureCompoundStructure(id, label, asset, alt) {
   const link = element("a", "", "molecule");
   link.href = "#" + compoundRoute(id);
   const image = element("img", "", "structure-drawing");
-  image.src = compoundCatalog[id].image;
-  image.alt = label + "の構造";
+  image.src = asset ? "mechanisms/authored-" + asset + ".svg" : compoundCatalog[id].image;
+  image.alt = alt || label + "の構造";
   link.append(image, element("span", label));
   return link;
 }
@@ -2544,13 +2529,26 @@ function lectureCompoundStructure(id, label) {
 function lectureNucleotides() {
   const block = element("div", "", "lecture-nucleotides");
   const bases = element("figure", "", "lecture-visual");
-  const structures = element("div", "", "lecture-structure-grid");
-  for (const [name, id] of [["アデニン（A）","C00147"], ["グアニン（G）","C00242"],
-    ["シトシン（C）","pubchem-597"], ["チミン（T）","C00178"], ["ウラシル（U）","C00106"]]) {
-    structures.append(lectureCompoundStructure(id, name));
+  bases.append(lectureText("figcaption", "核酸塩基の環と糖の結合位置"));
+  const sources = element("ul", "", "refs");
+  for (const [group, nitrogen, members] of [
+    ["プリン塩基", "N9", [["アデニン（A）","C00147","adenine",16708], ["グアニン（G）","C00242","guanine",16235]]],
+    ["ピリミジン塩基", "N1", [["チミン（T）","C00178","thymine",17821], ["ウラシル（U）","C00106","uracil",17568], ["シトシン（C）","pubchem-597","cytosine",16040]]],
+  ]) {
+    const heading = element("h4", group, "lecture-base-family");
+    const structures = element("div", "", "lecture-structure-grid lecture-base-structures");
+    if (nitrogen === "N9") structures.classList.add("lecture-purine-structures");
+    for (const [name, id, asset, chebi] of members) {
+      structures.append(lectureCompoundStructure(id, name, "review-base-" + asset + "-1",
+        name + "の構造。青色は糖の1′位に結合する" + nitrogen + "。"));
+      const item = element("li");
+      item.append(externalLink(name + "の登録構造", "https://www.ebi.ac.uk/chebi/CHEBI:" + chebi));
+      sources.append(item);
+    }
+    bases.append(heading, structures);
   }
-  bases.append(lectureText("figcaption", "核酸の塩基の構造式"), structures,
-    lectureText("p", "AとGは二つの環が縮合したプリン塩基。C・T・Uは一つの環を持つピリミジン塩基。RNAでは通常、Tの代わりにUを用いる。"));
+  bases.append(lectureText("p", "青色で示した窒素に糖の1′位が結合する。プリン塩基ではN9、ピリミジン塩基ではN1である。チミンはウラシルの5位にメチル基が付いた構造である。RNAでは通常、チミンの代わりにウラシルを使う。"),
+    annotationDisclosure(sources));
 
   const sugars = element("figure", "", "lecture-visual");
   const pair = element("div", "", "lecture-sugar-pair");
@@ -7149,7 +7147,12 @@ function compoundOverview(id) {
   const ribose = id === "pubchem-447347" || id === "pubchem-439576";
   const card = ribose ? element("div", "", "molecule")
     : molecule({compound: id, count: id === "G10495" ? "(n)" : "1"}, undefined, {linked: false});
-  if (ribose) card.append(riboseProjection(id));
+  if (ribose) {
+    const image = element("img", "", "structure-drawing");
+    image.src = record.image;
+    image.alt = label + "の構造式";
+    card.append(image);
+  }
   for (const span of card.querySelectorAll(":scope > span")) {
     if (span.textContent === label) span.remove();
   }
