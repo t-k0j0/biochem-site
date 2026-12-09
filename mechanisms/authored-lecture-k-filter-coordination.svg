@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 325" role="img">
+<title>水和したK⁺と選択性フィルター</title>
+<desc>左は溶液の水分子の酸素、右はチャネルの主鎖カルボニル酸素がK⁺を取り囲む。酸素の位置と膜中の形は模式的に示す。</desc>
+<rect width="720" height="325" fill="#fff"/>
+<rect x="13" y="15" width="310" height="292" rx="8" fill="#f2f7fa"/>
+<rect x="397" y="15" width="310" height="292" rx="8" fill="#f2f7fa"/>
+<path d="M355 157h25 M371 148l9 9-9 9" fill="none" stroke="#374f62" stroke-width="3"/>
+<path d="M406 116h292v103H406Z" fill="#eee9dc"/>
+<path d="M451 72C490 92 506 110 506 145v29c0 39-31 52-46 101h44c4-33 36-55 36-101v-28c0-39-23-66-44-74z" fill="#c8e1e9" stroke="#567c97" stroke-width="2"/>
+<path d="M653 72C614 92 598 110 598 145v29c0 39 31 52 46 101h-44c-4-33-36-55-36-101v-28c0-39 23-66 44-74z" fill="#c8e1e9" stroke="#567c97" stroke-width="2"/>
+<path d="M124 116L168 159" stroke="#758496" stroke-width="2" stroke-opacity=".55"/>
+<circle cx="124" cy="116" r="16" fill="#fff" stroke="#4e7894" stroke-width="2"/>
+<path d="M212 116L168 159" stroke="#758496" stroke-width="2" stroke-opacity=".55"/>
+<circle cx="212" cy="116" r="16" fill="#fff" stroke="#4e7894" stroke-width="2"/>
+<path d="M124 203L168 159" stroke="#758496" stroke-width="2" stroke-opacity=".55"/>
+<circle cx="124" cy="203" r="16" fill="#fff" stroke="#4e7894" stroke-width="2"/>
+<path d="M212 203L168 159" stroke="#758496" stroke-width="2" stroke-opacity=".55"/>
+<circle cx="212" cy="203" r="16" fill="#fff" stroke="#4e7894" stroke-width="2"/>
+<path d="M489 123h12 M489 131h12" stroke="#567c97" stroke-width="2"/>
+<path d="M510 127L552 158" stroke="#758496" stroke-width="2" stroke-opacity=".55"/>
+<circle cx="510" cy="127" r="15" fill="#fff" stroke="#4e7894" stroke-width="2"/>
+<path d="M615 123h-12 M615 131h-12" stroke="#567c97" stroke-width="2"/>
+<path d="M594 127L552 158" stroke="#758496" stroke-width="2" stroke-opacity=".55"/>
+<circle cx="594" cy="127" r="15" fill="#fff" stroke="#4e7894" stroke-width="2"/>
+<path d="M489 182h12 M489 190h12" stroke="#567c97" stroke-width="2"/>
+<path d="M510 186L552 158" stroke="#758496" stroke-width="2" stroke-opacity=".55"/>
+<circle cx="510" cy="186" r="15" fill="#fff" stroke="#4e7894" stroke-width="2"/>
+<path d="M615 182h-12 M615 190h-12" stroke="#567c97" stroke-width="2"/>
+<path d="M594 186L552 158" stroke="#758496" stroke-width="2" stroke-opacity=".55"/>
+<circle cx="594" cy="186" r="15" fill="#fff" stroke="#4e7894" stroke-width="2"/>
+<circle cx="168" cy="159" r="23" fill="#fdeacb" stroke="#9c622f" stroke-width="2.5"/>
+<circle cx="552" cy="159" r="23" fill="#fdeacb" stroke="#9c622f" stroke-width="2.5"/>
+<g font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif">
+<text x="168" y="53" font-size="29" fill="#18354a" text-anchor="middle">溶液中のK⁺</text>
+<text x="551" y="53" font-size="28" fill="#18354a" text-anchor="middle">フィルターに結合したK⁺</text>
+<text x="168" y="278" font-size="25" fill="#18354a" text-anchor="middle">水分子の酸素が囲む</text>
+<text x="552" y="296" font-size="24" fill="#18354a" text-anchor="middle">主鎖のカルボニル酸素が囲む</text>
+<text x="661" y="210" font-size="22" fill="#18354a" text-anchor="middle">膜</text>
+<text x="360" y="197" font-size="19" fill="#18354a" text-anchor="middle">置換</text>
+<text x="124" y="123" font-size="20" fill="#215588" text-anchor="middle">O</text>
+<text x="212" y="123" font-size="20" fill="#215588" text-anchor="middle">O</text>
+<text x="124" y="210" font-size="20" fill="#215588" text-anchor="middle">O</text>
+<text x="212" y="210" font-size="20" fill="#215588" text-anchor="middle">O</text>
+<text x="510" y="134" font-size="20" fill="#215588" text-anchor="middle">O</text>
+<text x="594" y="134" font-size="20" fill="#215588" text-anchor="middle">O</text>
+<text x="510" y="193" font-size="20" fill="#215588" text-anchor="middle">O</text>
+<text x="594" y="193" font-size="20" fill="#215588" text-anchor="middle">O</text>
+<text x="168" y="167" font-size="27" fill="#a45c23" text-anchor="middle">K⁺</text>
+<text x="552" y="167" font-size="27" fill="#a45c23" text-anchor="middle">K⁺</text>
+</g>
+</svg>

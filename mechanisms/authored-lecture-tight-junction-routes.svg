@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" role="img">
+<title>上皮の断面と物質が通る二つの経路</title>
+<desc>頂端側の密着結合でクローディン同士が向き合う。細胞内のZO-1などを介しアクチン骨格につながる。二つの矢印は細胞内・細胞間の輸送経路の例。</desc>
+<rect width="720" height="330" fill="#fff"/>
+<path d="M28 94H282C310 94 327 102 331 134L338 159 330 175V261H28Z" fill="#ecf4fa" stroke="#537c99" stroke-width="3"/>
+<path d="M692 94H438C410 94 393 102 389 134L382 159 390 175V261H692Z" fill="#ecf4fa" stroke="#537c99" stroke-width="3"/>
+<path d="M28 94H282M438 94H692" stroke="#207297" stroke-width="6"/>
+<path d="M338 151h17v12h-17z M365 151h17v12h-17z" fill="#dc9c58" stroke="#935729" stroke-width="2"/>
+<path d="M356 157h8" stroke="#ac7137" stroke-width="2" stroke-opacity=".7"/>
+<path d="M360 65v205m-7-8 7 8 7-8" fill="none" stroke="#175987" stroke-width="3.6"/>
+<rect x="117" y="87" width="26" height="15" rx="4" fill="#f3d4a1" stroke="#94683d" stroke-width="2"/>
+<rect x="117" y="253" width="26" height="15" rx="4" fill="#f3d4a1" stroke="#94683d" stroke-width="2"/>
+<path d="M130 67v18m0 18v23m0 63v62m0 18v13m-7-8 7 8 7-8" fill="none" stroke="#676445" stroke-width="3.6"/>
+<rect x="312" y="151" width="13" height="12" rx="3" fill="#5c8978"/>
+<rect x="395" y="151" width="13" height="12" rx="3" fill="#5c8978"/>
+<path d="M264 169q25-19 48-12 M408 157q25-7 48 12" stroke="#548571" stroke-width="3" fill="none"/>
+<path d="M470 59l-45 40-46 52 M533 187l-75 4-55-29" fill="none" stroke="#738998" stroke-width="1.8"/>
+<g font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif">
+<text x="45" y="53" font-size="25" fill="#18354a" text-anchor="start">管腔側</text>
+<text x="646" y="120" font-size="23" fill="#215588" text-anchor="middle">頂端膜</text>
+<text x="476" y="55" font-size="27" fill="#18354a" text-anchor="start">密着結合</text>
+<text x="476" y="79" font-size="22" fill="#a45c23" text-anchor="start">クローディン</text>
+<text x="130" y="156" font-size="22" fill="#18354a" text-anchor="middle">細胞の中を通る</text>
+<text x="284" y="236" font-size="24" fill="#18354a" text-anchor="middle">上皮細胞</text>
+<text x="440" y="236" font-size="24" fill="#18354a" text-anchor="middle">上皮細胞</text>
+<text x="520" y="176" font-size="20" fill="#326961" text-anchor="start">ZO-1と</text>
+<text x="520" y="203" font-size="20" fill="#326961" text-anchor="start">アクチン骨格</text>
+<text x="360" y="309" font-size="26" fill="#215588" text-anchor="middle">細胞の間を通る</text>
+<text x="692" y="301" font-size="25" fill="#18354a" text-anchor="end">組織側</text>
+</g>
+</svg>
