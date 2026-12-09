@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 350" role="img" aria-labelledby="figure-title figure-desc">
+  <title id="figure-title">Cas9とガイドRNAがDNAを認識する仕組み</title>
+  <desc id="figure-desc">青のDNA上に橙色のPAMがあり、Cas9が認識する。緑のガイドRNAはDNAの対応する区間と対を作る。</desc>
+  <rect width="520" height="350" rx="16" fill="#f6f8f8"/>
+  <path d="M99 88 C113 54 164 53 198 60 C237 33 307 40 340 67 C386 58 418 84 420 119 L420 208 C416 244 374 266 328 253 C268 277 209 263 178 252 C139 265 93 241 89 210 L89 125 C88 110 92 97 99 88 Z" fill="#e1ebf1" stroke="#426174" stroke-width="2"/>
+  <path d="M34 135 H486 M34 155 H486" stroke="#395a87" stroke-width="8" stroke-linecap="round"/>
+  <path d="M155 155 H327" stroke="#1d6970" stroke-width="8" stroke-linecap="round"/>
+  <rect x="335" y="125" width="54" height="40" rx="6" fill="#ecaf68" stroke="#814805" stroke-width="2"/>
+  <path d="M158 193 H324" stroke="#19855f" stroke-width="10" stroke-linecap="round"/>
+  <path d="M166 168 V179 M202 168 V179 M238 168 V179 M274 168 V179 M310 168 V179" stroke="#1d6970" stroke-width="3" stroke-linecap="round"/>
+  <path d="M109 113 L129 134 M385 90 L361 123 M125 292 L163 199 M384 291 L407 240" fill="none" stroke="#344e5a" stroke-width="2"/>
+  <g fill="#152d3b" font-family="sans-serif" font-size="29">
+    <text x="27" y="113">DNA</text>
+    <text x="378" y="85">PAM</text>
+    <text x="28" y="322">ガイドRNA</text>
+    <text x="363" y="322">Cas9</text>
+  </g>
+  <text x="242" y="239" text-anchor="middle" fill="#135148" font-family="sans-serif" font-size="25">対応する区間</text>
+  <text x="496" y="29" text-anchor="end" fill="#43565b" font-family="sans-serif" font-size="19">概念図</text>
+</svg>

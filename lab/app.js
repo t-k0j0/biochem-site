@@ -835,6 +835,9 @@ function renderLabDocument(methods, byId, importance, referenceView, lessons) {
 }
 
 const methodResources = {
+    "genome-editing": [
+      ["細菌の防御とCas9の認識を調べた研究", "https://www.nature.com/articles/nature13011"],
+    ],
     "microscopy-comparison": [
       ["同じ細胞の蛍光像と電子顕微鏡像を対応づけた原著", "https://doi.org/10.1038/ncb1630"],
       ["格子付き培養皿で同じ細胞を探す手法の原著", "https://pubmed.ncbi.nlm.nih.gov/20961484/"],
@@ -1451,6 +1454,12 @@ function renderLabMethod(method, byId, importance, referenceView, lesson) {
       }, "中央の破線は、左の輪郭像から重ねた核の位置を示す。右は別に用意した標識なしの対照で、中央と同じ露光・表示条件で比べる。"));
     }
   } else if (labResultFigures.has(method.id)) {
+    if (method.id === "genome-editing") {
+      article.append(labStudyFigure({
+        image: "lab/figures/cas9-recognition-overview.svg",
+        alt: "DNA上のPAMをCas9が認識し、ガイドRNAがDNAの対応する区間と対を作る概念図。",
+      }, "橙色のPAMは、Cas9がDNA上で認識する目印。緑色のガイドRNAは、DNAの対応する区間と対を作る。続く図では、DNAが切れたあとに起こる修復と、蛍光像で見える変化を示す。", [520, 350]));
+    }
     for (const [index, caption] of labResultFigures.get(method.id)) {
       article.append(labStudyFigure(method.steps[index], caption));
     }
@@ -1576,7 +1585,7 @@ const labBasicCourseSources = {
 Promise.all([
   load("lab/methods.json?v=grade-targets-microscopy-same-cell-stacked-steps"),
   load("importance.json?v=20261209-foundations-coverage").catch(() => ({})),
-  load("lab/method-lessons.json?v=20261209-foundations-coverage-gfp-background-bdna-compact-microscopy-same-cell"),
+  load("lab/method-lessons.json?v=20261209-foundations-coverage-gfp-background-bdna-compact-microscopy-same-cell-cas9-roles"),
 ])
   .then(([{ methods }, { items = {}, coreCoverage }, lessons]) => {
     const { labMethodScope, labMethodUrl, labNotes } = window.studySearch;
