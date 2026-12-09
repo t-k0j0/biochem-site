@@ -865,15 +865,15 @@ a.molecule:is(:hover, :focus-visible) { background: #f1f6fd; }
 .figure-preview-controls { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; padding: .65rem; }
 .figure-preview-controls button, .figure-preview-button { min-block-size: 2rem; }
 .figure-preview-controls .figure-preview-status { margin-inline-start: auto; }
-.nad-phosphate-comparison {
+.cofactor-structure-comparison {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: .55rem;
   max-width: 960px;
   margin-top: .45rem;
 }
-.nad-phosphate-comparison .scaled-structure { width: 100%; }
+.cofactor-structure-comparison .scaled-structure { width: 100%; }
 @media (max-width: 600px) {
-  .reaction-content .nad-phosphate-comparison { grid-template-columns: minmax(0, 1fr); }
+  .reaction-content .cofactor-structure-comparison { grid-template-columns: minmax(0, 1fr); }
 }
 .zoomable-panel .figure-artwork > svg, .zoomable-panel .figure-artwork > img { width: 100%; display: block; }
 .advanced-content { background: #eef0f2; padding: .8rem; }

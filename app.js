@@ -8618,29 +8618,32 @@ function stepContent(path, index) {
   } else if (step.comparison) {
     const pair = element("div", "", "molecule-list");
     const compareNadPhosphates = step.id === "enzyme-nad-nadp";
+    const compareFlavins = step.id === "enzyme-fad-redox";
     pair.append(...step.comparison.map(term => molecule(term, undefined, {
       chemicalMarks: compareNadPhosphates ? compoundSiteMarks[term.compound]?.[2] : undefined,
     })));
-    if (compareNadPhosphates) {
-      pair.classList.add("nad-phosphate-comparison");
+    if (compareNadPhosphates || compareFlavins) {
+      pair.classList.add("cofactor-structure-comparison");
       const enlarge = element("button", "図を拡大", "figure-preview-button");
       enlarge.type = "button";
       enlarge.setAttribute("aria-haspopup", "dialog");
-      const legend = element("p", "着色部位　" + compoundSiteMarks.C00006[1], "structure-reaction-legend");
+      const legend = compareNadPhosphates
+        ? element("p", "着色部位　" + compoundSiteMarks.C00006[1], "structure-reaction-legend") : null;
       enlarge.addEventListener("click", () => {
         const artwork = pair.cloneNode(true);
-        artwork.querySelectorAll(".molecule").forEach(card => {
-          if (!card.hasAttribute("href")) return;
+        for (const card of artwork.querySelectorAll("a.molecule")) {
           const figure = element("div", "", "molecule");
           figure.append(...card.childNodes);
           card.replaceWith(figure);
-        });
+        }
         const view = zoomable(artwork, 880, { showControls: true });
-        openDialog("NAD⁺・NADH・NADP⁺・NADPHの構造式", legend.cloneNode(true), view.panel);
+        const title = compareNadPhosphates ? "NAD⁺・NADH・NADP⁺・NADPHの構造式" : "FAD・FADH₂の構造式";
+        openDialog(title, ...(legend ? [legend.cloneNode(true), view.panel] : [view.panel]));
         const zoom = view.attach();
         get("dialog").addEventListener("close", () => zoom.disconnect(), { once: true });
       });
-      items.push(enlarge, pair, legend);
+      items.push(enlarge, pair);
+      if (legend) items.push(legend);
     } else if (path.id === "lipid-fates" || path.id === "oncogenic-drivers" ||
         ["nuc-adenine-phosphate-series", "nuc-ara-nucleosides", "nuc-rna-polymerase-inhibitors",
           "nuc-zidovudine-chain-termination", "folate-sulfanilamide-competition",
@@ -9939,7 +9942,7 @@ const glycolysisPanels = [
 
 let reviewFigure;
 function loadGlycolysisFigure() {
-  reviewFigure ??= fetch("glycolysis-review.html?v=rdkit-mechanisms-20261209").then(async (response) => {
+  reviewFigure ??= fetch("glycolysis-review.html?v=rdkit-mechanisms-20261209-aligned").then(async (response) => {
     if (!response.ok) throw new Error("解糖系の図が見つからない。");
     const doc = new DOMParser().parseFromString(await response.text(), "text/html");
     const figure = doc.getElementById("figure");
@@ -10095,7 +10098,7 @@ function mechanismView(step, records, advanced, preview = null) {
       for (const panel of panels) {
         const image = element("img");
         image.src = advanced && panel.image.startsWith("mechanisms/authored-")
-          ? `${panel.image}?v=rdkit-mechanisms-20261209` : panel.image;
+          ? `${panel.image}?v=rdkit-mechanisms-20261209-aligned` : panel.image;
         image.alt = panel.title || (panel.step ? `${label} / ${panel.step}` : label);
         artwork.append(image);
       }
@@ -10120,7 +10123,7 @@ function mechanismView(step, records, advanced, preview = null) {
     notes.append(recordNotes);
   }
 
-  const view = figure.childElementCount ? zoomable(figure, 780, {continuous: true}) : null;
+  const view = figure.childElementCount ? zoomable(figure, 780, {continuous: true, showControls: true}) : null;
   if (view) {
     content.append(view.panel);
   } else {
@@ -12814,7 +12817,7 @@ let pendingVectorRoute;
 function loadDetailVectors() {
   if (!vectorLoad) {
     const script = document.createElement("script");
-    script.src = "structure-vectors.js?v=aligned-cofactors";
+    script.src = "structure-vectors.js?v=aligned-cofactors-succinate";
     vectorLoad = new Promise((resolve,reject) => {
       script.onload = resolve;
       script.onerror = () => {
