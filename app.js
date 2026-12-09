@@ -2092,7 +2092,41 @@ function pathwayLandingStudy(id) {
   const section = element("section", "", "pathway-landing-study");
   section.dataset.pathwayStudy = id;
   if (id === "aa") {
+    const pyridoxal = window.pyridoxalComparisonVectors;
+    const pyridoxalStructures = pyridoxal && lectureChemicalFigure("アミノ基を受け取る前後の補酵素", {
+      compounds: [
+        {compound: "C00018", label: "ピリドキサール5′-リン酸（PLP）", depiction: pyridoxal.C00018,
+          marks: [pyridoxal.C00018.site], detail: "橙の炭素にアルデヒド基がある。"},
+        {compound: "C00647", label: "ピリドキサミン5′-リン酸（PMP）", depiction: pyridoxal.C00647,
+          marks: [pyridoxal.C00647.site], detail: "同じ炭素にアミノ基が結合する。"},
+      ],
+      note: "遊離型の登録構造を同じ向き・縮尺で示す。ピリジン環とリン酸基の共通部分はそのまま残る。",
+      references: [["PLPの登録構造", "https://www.kegg.jp/entry/C00018"],
+        ["PMPの登録構造", "https://www.kegg.jp/entry/C00647"],
+        ["PMPが結合したアスパラギン酸アミノ基転移酵素の構造", "https://pmc.ncbi.nlm.nih.gov/articles/PMC9430417/"]],
+    });
+    pyridoxalStructures?.classList.add("aa-pyridoxal-structures");
     section.append(
+      element("h3", "炭素骨格と窒素を分けて追う"),
+      lectureText("p", "アミノ基転移では、アミノ酸の窒素が別の炭素骨格へ移る。脱アミノでは、アミノ酸から外れた窒素が遊離する。表で比べる二つの反応は、図の両矢印が示すように可逆である。表には、窒素を渡す向きと窒素を遊離させる向きを示す。"),
+      lectureTable("アミノ基転移と酸化的脱アミノの比較", [
+        ["反応", "炭素骨格の行き先", "窒素の行き先"],
+        [
+          [["アミノ基転移（アラニンアミノトランスフェラーゼ、ALT）"], ["アラニンの3炭素はピルビン酸に、α-ケトグルタル酸の5炭素はグルタミン酸になる。"], ["アラニンのアミノ基がα-ケトグルタル酸へ移り、グルタミン酸に残る。"]],
+          [["酸化的脱アミノ（グルタミン酸デヒドロゲナーゼの例）"], ["グルタミン酸の5炭素はα-ケトグルタル酸に戻る。NAD⁺またはNADP⁺が電子を受け取る。"], ["窒素はアンモニアとして遊離し、生理的なpHでは主にアンモニウムイオン（NH₄⁺）になる。"]],
+        ], "アスパラギン酸の4炭素は、アミノ基転移でオキサロ酢酸になる。ピルビン酸やα-ケトグルタル酸、オキサロ酢酸は糖やクエン酸回路の代謝につながる。肝臓では、遊離したアンモニウムの窒素を尿素合成に使える。",
+        [["アラニンアミノ基転移の登録反応", "https://iubmb.qmul.ac.uk/enzyme/EC2/6/1/2.html"],
+         ["ヒトのグルタミン酸デヒドロゲナーゼの反応", "https://reactome.org/content/detail/R-HSA-70589"]],
+      ], true),
+      element("h3", "PLPはアミノ基を一時的に受け取る"),
+      lectureText("p", "ピリドキサール5′-リン酸（PLP）はビタミンB₆に由来し、アミノ基転移酵素の中で働く。受け取った窒素を次の分子へ渡すため、PLPとピリドキサミン5′-リン酸（PMP）の二つの形を行き来する。"),
+      ...(pyridoxalStructures ? [pyridoxalStructures] : []),
+      lectureFlow([
+        "酵素に結合した補酵素の変化（ALTの例）",
+        "アラニンがピルビン酸になる。PLPはアラニンからアミノ基を受け取り、PMPになる",
+        "PMPがアミノ基をα-ケトグルタル酸へ渡す。グルタミン酸ができ、PLPが再生する",
+      ], "再生したPLPは、酵素の中で次のアミノ基転移に使われる。"),
+      annotationDisclosure(externalLink("アミノ基転移酵素の二つの反応とPLP・PMP", "https://pubmed.ncbi.nlm.nih.gov/35697072/")),
       element("h3", "アミノ酸の代謝が滞ると何が変わるか"),
       lectureText("p", "酵素の活性が下がっても材料が供給され続けると、反応の手前にある物質がたまりやすくなる。一方、その反応から供給される産物は減りうる。ほかの経路でも同じ産物を作れるか、同じ酵素や補酵素を使う反応がいくつあるかを確かめる。"),
       lectureComparison("酵素や補酵素を共有すると影響が広がる", [
@@ -3240,19 +3274,20 @@ function lectureSugar(id) {
 }
 
 function lectureCompoundStructure(id, label, asset, alt, {depiction, marks} = {}) {
-  const link = element("a", "", "molecule");
-  link.href = "#" + compoundRoute(id);
+  const route = compoundRoute(id);
+  const card = element(route ? "a" : "div", "", "molecule");
+  if (route) card.href = "#" + route;
   const description = alt || label + "の構造";
   if (depiction) {
-    link.append(markCarbons(structureSvg(id, description, depiction), marks));
+    card.append(markCarbons(structureSvg(id, description, depiction), marks));
   } else {
     const image = element("img", "", "structure-drawing");
     image.src = asset ? "mechanisms/authored-" + asset + ".svg" : compoundCatalog[id].image;
     image.alt = description;
-    link.append(image);
+    card.append(image);
   }
-  link.append(element("span", label));
-  return link;
+  card.append(element("span", label));
+  return card;
 }
 
 function lectureNucleotides() {
