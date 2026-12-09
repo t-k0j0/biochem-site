@@ -2400,23 +2400,23 @@ function lectureFlow([caption, ...stages]) {
   return figure;
 }
 
-function lectureAsset(asset, label) {
+function lectureAsset(asset, label, imagePath = "mechanisms/authored-" + asset + ".svg") {
   const image = element("img", "", "lecture-diagram");
-  image.src = "mechanisms/authored-" + asset + ".svg";
+  image.src = imagePath;
   image.alt = label;
   image.loading = "lazy";
   return image;
 }
 
-function lectureFigure(asset, label, caption, sources = []) {
+function lectureFigure(asset, label, caption, sources = [], imagePath) {
   const figure = element("figure", "", "lecture-asset-figure");
-  const image = lectureAsset(asset, label);
+  const image = lectureAsset(asset, label, imagePath);
   const details = caption ? lectureText("figcaption", caption, "subtle") : null;
   if (details) {
     for (const [title, url] of sources) details.append(" ", externalLink(title, url));
   }
   if (["dna-mismatch-strand-repair-1", "dna-excision-comparison-1", "dna-break-repair-course-1",
-    "telomere-end-replication-1", "telomerase-extension-course-1"].includes(asset)) {
+    "telomere-end-replication-1", "telomerase-extension-course-1", "glycogen-debranching"].includes(asset)) {
     const hint = element("p", "図は左右にスクロールできます。", "lecture-wide-diagram-hint");
     const frame = element("div", "", "lecture-wide-diagram");
     frame.tabIndex = 0;
@@ -9251,6 +9251,16 @@ function stepContent(path, index) {
     shuttles.href = "#shuttles";
     transport.append(shuttles);
     items.push(transport);
+  }
+  if (path.id === "glycogen" && step.id === "R06050-4") {
+    items.push(element("h3", "枝を外す脱分枝酵素"),
+      element("p", "ホスホリラーゼは分岐に近づくと止まり、枝にグルコース残基が4個残る。脱分枝酵素が先端の3残基をまとまったまま隣の鎖の非還元末端へ移すと、枝の付け根に1残基が残る。酵素は水を使ってその結合を切り、グルコースを遊離させる。枝が外れた鎖は再びホスホリラーゼで分解できる。"),
+      lectureFigure("glycogen-debranching",
+        "グリコーゲンの部分構造。枝の4残基から3残基を鎖端へ移し、残った分岐結合を切ってβ-D-グルコースを遊離する三段階。",
+        "橙は3残基の移動で切れる、またはできるα(1→4)結合。青は加水分解されるα(1→6)結合。着色はグルコースの1位と結合する酸素の間の結合を示す。遊離直後はリン酸基を持たないβ-D-グルコースが得られる。ホスホリラーゼの生成物はグルコース1-リン酸である。構造式は分枝の周囲を取り出したモデルである。",
+        [["酵母の脱分枝酵素の構造と二つの活性", "https://pubmed.ncbi.nlm.nih.gov/27088557/"],
+          ["遊離直後のβ型を確認したNMR実験", "https://pubmed.ncbi.nlm.nih.gov/1991122/"]],
+        "mechanisms/authored-glycogen-debranching.svg"));
   }
   if (path.id === "ox" && step.id === "concept-1") items.push(complexIRelay());
   if (step.id === "ox-chemiosmosis") items.push(...chemiosmosisComparison());
