@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 467" role="img" aria-labelledby="title desc">
+<title id="title">eQTLで遺伝子型ごとに発現量を比べる模式図</title>
+<desc id="desc">横軸は一つの変異の遺伝子型AA、AG、GG。縦軸は一種類の組織で測った一つの遺伝子のRNA発現量を表す架空の相対値。各点は組織提供者一人で、各遺伝子型群に四人ずついる。</desc>
+<rect width="640" height="467" fill="#fff"/>
+<g font-family="Yu Gothic,Hiragino Sans,sans-serif">
+<text x="24" y="42" font-size="29" text-anchor="start" fill="#202b35">RNA発現量（相対値）</text>
+<text x="604" y="42" font-size="26" text-anchor="end" fill="#45596a">模式図</text>
+<path d="M87 325.0 L602 325.0" fill="none" stroke="#d6e0e8" stroke-width="1.8"/>
+<text x="74" y="334.0" font-size="26" text-anchor="end" fill="#202b35">0</text>
+<path d="M87 266.0 L602 266.0" fill="none" stroke="#d6e0e8" stroke-width="1.8"/>
+<text x="74" y="275.0" font-size="26" text-anchor="end" fill="#202b35">2</text>
+<path d="M87 207.0 L602 207.0" fill="none" stroke="#d6e0e8" stroke-width="1.8"/>
+<text x="74" y="216.0" font-size="26" text-anchor="end" fill="#202b35">4</text>
+<path d="M87 148.0 L602 148.0" fill="none" stroke="#d6e0e8" stroke-width="1.8"/>
+<text x="74" y="157.0" font-size="26" text-anchor="end" fill="#202b35">6</text>
+<path d="M87 89.0 L602 89.0" fill="none" stroke="#d6e0e8" stroke-width="1.8"/>
+<text x="74" y="98.0" font-size="26" text-anchor="end" fill="#202b35">8</text>
+<path d="M87 89 L87 325" fill="none" stroke="#334658" stroke-width="3"/>
+<path d="M87 325 L602 325" fill="none" stroke="#334658" stroke-width="3"/>
+<path d="M175 325 L175 333" fill="none" stroke="#334658" stroke-width="3"/>
+<text x="175" y="364" font-size="27" text-anchor="middle" fill="#202b35">AA</text>
+<path d="M345 325 L345 333" fill="none" stroke="#334658" stroke-width="3"/>
+<text x="345" y="364" font-size="27" text-anchor="middle" fill="#202b35">AG</text>
+<path d="M515 325 L515 333" fill="none" stroke="#334658" stroke-width="3"/>
+<text x="515" y="364" font-size="27" text-anchor="middle" fill="#202b35">GG</text>
+<circle cx="157.00" cy="266.00" r="7" fill="#245e92"/>
+<circle cx="189.00" cy="242.40" r="7" fill="#245e92"/>
+<circle cx="169.00" cy="230.60" r="7" fill="#245e92"/>
+<circle cx="193.00" cy="195.20" r="7" fill="#245e92"/>
+<circle cx="327.00" cy="227.65" r="7" fill="#245e92"/>
+<circle cx="359.00" cy="192.25" r="7" fill="#245e92"/>
+<circle cx="339.00" cy="174.55" r="7" fill="#245e92"/>
+<circle cx="363.00" cy="142.10" r="7" fill="#245e92"/>
+<circle cx="497.00" cy="186.35" r="7" fill="#245e92"/>
+<circle cx="529.00" cy="153.90" r="7" fill="#245e92"/>
+<circle cx="509.00" cy="130.30" r="7" fill="#245e92"/>
+<circle cx="533.00" cy="112.60" r="7" fill="#245e92"/>
+<text x="344.5" y="406" font-size="27" text-anchor="middle" fill="#202b35">一つの変異の遺伝子型</text>
+<text x="320.0" y="447" font-size="26" text-anchor="middle" fill="#45596a">1点＝組織提供者1人</text>
+</g>
+</svg>

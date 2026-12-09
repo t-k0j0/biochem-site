@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 467" role="img" aria-labelledby="title desc">
+<title id="title">GWASの地域プロットの模式図</title>
+<desc id="desc">横軸は架空の染色体領域の位置をメガ塩基単位で示す。縦軸は関連検定のP値の常用対数に負号を付けた値である。点は一つの変異を示す。25 Mb付近に高い点が二つある。</desc>
+<rect width="640" height="467" fill="#fff"/>
+<g font-family="Yu Gothic,Hiragino Sans,sans-serif">
+<text x="24" y="42" font-size="29" text-anchor="start" fill="#202b35">関連検定の −log₁₀(P値)</text>
+<text x="604" y="42" font-size="26" text-anchor="end" fill="#45596a">模式図</text>
+<path d="M87 325.0 L602 325.0" fill="none" stroke="#d6e0e8" stroke-width="1.8"/>
+<text x="74" y="334.0" font-size="26" text-anchor="end" fill="#202b35">0</text>
+<path d="M87 277.8 L602 277.8" fill="none" stroke="#d6e0e8" stroke-width="1.8"/>
+<text x="74" y="286.8" font-size="26" text-anchor="end" fill="#202b35">2</text>
+<path d="M87 230.6 L602 230.6" fill="none" stroke="#d6e0e8" stroke-width="1.8"/>
+<text x="74" y="239.6" font-size="26" text-anchor="end" fill="#202b35">4</text>
+<path d="M87 183.4 L602 183.4" fill="none" stroke="#d6e0e8" stroke-width="1.8"/>
+<text x="74" y="192.4" font-size="26" text-anchor="end" fill="#202b35">6</text>
+<path d="M87 136.2 L602 136.2" fill="none" stroke="#d6e0e8" stroke-width="1.8"/>
+<text x="74" y="145.2" font-size="26" text-anchor="end" fill="#202b35">8</text>
+<path d="M87 89.0 L602 89.0" fill="none" stroke="#d6e0e8" stroke-width="1.8"/>
+<text x="74" y="98.0" font-size="26" text-anchor="end" fill="#202b35">10</text>
+<path d="M87 89 L87 325" fill="none" stroke="#334658" stroke-width="3"/>
+<path d="M87 325 L602 325" fill="none" stroke="#334658" stroke-width="3"/>
+<path d="M101.0 325 L101.0 333" fill="none" stroke="#334658" stroke-width="3"/>
+<text x="101.0" y="364" font-size="27" text-anchor="middle" fill="#202b35">20</text>
+<path d="M344.5 325 L344.5 333" fill="none" stroke="#334658" stroke-width="3"/>
+<text x="344.5" y="364" font-size="27" text-anchor="middle" fill="#202b35">25</text>
+<path d="M588.0 325 L588.0 333" fill="none" stroke="#334658" stroke-width="3"/>
+<text x="588.0" y="364" font-size="27" text-anchor="middle" fill="#202b35">30</text>
+<circle cx="120.48" cy="287.24" r="5.5" fill="#5d7891"/>
+<circle cx="144.83" cy="308.48" r="5.5" fill="#5d7891"/>
+<circle cx="169.18" cy="275.44" r="5.5" fill="#5d7891"/>
+<circle cx="188.66" cy="294.32" r="5.5" fill="#5d7891"/>
+<circle cx="208.14" cy="261.28" r="5.5" fill="#5d7891"/>
+<circle cx="227.62" cy="282.52" r="5.5" fill="#5d7891"/>
+<circle cx="247.10" cy="240.04" r="5.5" fill="#5d7891"/>
+<circle cx="261.71" cy="202.28" r="5.5" fill="#5d7891"/>
+<circle cx="286.06" cy="242.40" r="5.5" fill="#5d7891"/>
+<circle cx="300.67" cy="173.96" r="5.5" fill="#5d7891"/>
+<circle cx="322.59" cy="131.48" r="8" fill="#245e92"/>
+<circle cx="346.94" cy="111.42" r="8" fill="#245e92"/>
+<circle cx="366.41" cy="190.48" r="5.5" fill="#5d7891"/>
+<circle cx="388.33" cy="243.58" r="5.5" fill="#5d7891"/>
+<circle cx="415.11" cy="228.24" r="5.5" fill="#5d7891"/>
+<circle cx="441.90" cy="282.52" r="5.5" fill="#5d7891"/>
+<circle cx="466.25" cy="270.72" r="5.5" fill="#5d7891"/>
+<circle cx="500.34" cy="301.40" r="5.5" fill="#5d7891"/>
+<circle cx="534.43" cy="258.92" r="5.5" fill="#5d7891"/>
+<circle cx="563.65" cy="291.96" r="5.5" fill="#5d7891"/>
+<text x="344.5" y="406" font-size="27" text-anchor="middle" fill="#202b35">染色体上の位置（Mb）</text>
+<text x="320.0" y="447" font-size="26" text-anchor="middle" fill="#45596a">1点＝1つの変異</text>
+</g>
+</svg>
