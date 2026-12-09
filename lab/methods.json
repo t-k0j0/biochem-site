@@ -63,6 +63,7 @@
           "state": "緑の信号がミトコンドリアの位置を示す。前後の像で同じ細胞の核と輪郭を見比べ、最後の像の橙色の枠を後の目印にする。",
           "alt": "蛍光顕微鏡で格子B2の同じ細胞を二度撮った模式図。最後の像に橙色の枠で観察部位を示す。",
           "equipment": "蛍光顕微鏡と格子付き培養皿",
+          "compactImage": "lab/figures/microscopy-comparison-same-cell-1-stacked.svg",
           "image": "lab/figures/microscopy-comparison-same-cell-1.svg"
         },
         {
@@ -72,6 +73,7 @@
           "state": "透過電子顕微鏡で格子B2の同じ細胞の薄切片を低倍率で撮る。核と細胞の輪郭を手掛かりに、最後の蛍光像に付けた枠の位置を探す。",
           "alt": "固定後の格子B2の細胞から薄切片を作り、透過電子顕微鏡で低倍率の像を得る模式図。電子像でも核と輪郭を見て同じ部位に枠を付ける。",
           "equipment": "格子付き培養皿、透過電子顕微鏡と試料ホルダー",
+          "compactImage": "lab/figures/microscopy-comparison-same-cell-2-stacked.svg",
           "image": "lab/figures/microscopy-comparison-same-cell-2.svg"
         },
         {

@@ -839,6 +839,9 @@ const methodResources = {
       ["同じ細胞の蛍光像と電子顕微鏡像を対応づけた原著", "https://doi.org/10.1038/ncb1630"],
       ["格子付き培養皿で同じ細胞を探す手法の原著", "https://pubmed.ncbi.nlm.nih.gov/20961484/"],
       ["透過電子顕微鏡でミトコンドリアのクリステを観察した原著", "https://pubmed.ncbi.nlm.nih.gov/32567732/"],
+      ["顕微鏡で見える大きさ（Albertsほか）", "https://www.ncbi.nlm.nih.gov/books/NBK26880/"],
+      ["細胞内の構造の大きさをまとめた論文（表2）", "https://journals.iucr.org/s/issues/2018/05/00/yn5026/index.html"],
+      ["ミトコンドリアの膜の寸法をまとめた総説", "https://pmc.ncbi.nlm.nih.gov/articles/PMC11008732/"],
     ],
     "epifluorescence": [["GFP用フィルターの中心波長・帯域幅・境界波長（Semrock、GFP-3035D）", "https://www.idex-hs.com/docs/default-source/catalogs/semrock-high-performance-optical-filter-catalog.pdf#page=13"],
       ["細胞の自家蛍光を観察した原著", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10549745/"]],
@@ -1157,7 +1160,15 @@ function microscopyComparison() {
     ["電子", "通常の光学顕微鏡より細かい構造を区別できる。透過電子顕微鏡では薄い試料を通った電子で像を作る。一般的な試料の固定や凍結では、生きた状態での時間変化を追えない。"],
   ]);
   table.classList.add("lab-method-comparison", "lab-microscopy-comparison");
-  section.append(table);
+  const scaleGuide = node("p", "見たい細部の幅や間隔を、装置の分解能と比べる。通常の光学顕微鏡で別々に見分けられる間隔は、条件が良いときで約0.2 µm（200 nm）が目安になる。透過電子顕微鏡では、生体試料でも数nm程度の間隔を見分けられる場合がある。実際に読み取れる細部は、試料の調製や像のコントラストにも左右される。", "lab-method-summary");
+  const sizes = labComparisonTable("観察対象の大きさの目安", ["観察対象", "大きさの例"], [
+    ["動物細胞の直径", "約10〜20 µm"],
+    ["微小管の直径", "約25 nm"],
+    ["リボソームの直径", "約20〜25 nm"],
+    ["ミトコンドリアの膜の厚さ", "約6〜8 nm"],
+  ]);
+  sizes.classList.add("lab-method-comparison");
+  section.append(table, scaleGuide, sizes);
   return section;
 }
 
@@ -1563,7 +1574,7 @@ const labBasicCourseSources = {
 };
 
 Promise.all([
-  load("lab/methods.json?v=grade-targets-microscopy-same-cell"),
+  load("lab/methods.json?v=grade-targets-microscopy-same-cell-stacked-steps"),
   load("importance.json?v=20261209-foundations-coverage").catch(() => ({})),
   load("lab/method-lessons.json?v=20261209-foundations-coverage-gfp-background-bdna-compact-microscopy-same-cell"),
 ])
