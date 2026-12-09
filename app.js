@@ -2061,6 +2061,72 @@ function pathwaySummaryFigure(flow, caption) {
   return figure;
 }
 
+function pathwayLandingStudy(id) {
+  const section = element("section", "", "pathway-landing-study");
+  section.dataset.pathwayStudy = id;
+  if (id === "control") {
+    section.append(
+      element("h3", "肝臓と膵β細胞でのグルコキナーゼの働き"),
+      lectureText("p", "ヘキソキナーゼとグルコキナーゼは、どちらもグルコースの6位をリン酸化する。ヘキソキナーゼI〜III型は低い濃度で最大速度に近づき、生成したグルコース6-リン酸で働きが抑えられる。グルコキナーゼ（IV型）は、より高い濃度まで反応速度が増え、生理的な濃度のグルコース6-リン酸では同じような生成物阻害を受けにくい。"),
+      lectureFigure("glucokinase-substrate-response-curve-2",
+        "グルコース濃度に対するI〜III型とグルコキナーゼの初速度。IV型は半最大速度に達する濃度が高い",
+        "縦軸は各酵素の最大速度を100％とした割合である。曲線から、どちらの酵素がどの濃度域でグルコース濃度の変化に応答しやすいかを読み取れる。半最大速度に達する濃度には、I〜III型の典型例ではKₘ、グルコキナーゼではK₀.₅を用いる。",
+        [["骨格筋のヘキソキナーゼに対する生成物阻害の測定", "https://pmc.ncbi.nlm.nih.gov/articles/PMC1265209/"]],
+        "lab/figures/glucokinase-substrate-response-curve-2.svg"),
+      lectureTable("同じリン酸化が臓器で果たす役割", [
+        ["臓器", "リン酸化に続く変化", "働きが弱いときに着目する指標"],
+        [
+          [["膵β細胞"], ["糖の代謝でATP/ADP比が上がり、K⁺チャネルが閉じる。脱分極でCa²⁺が流入し、インスリン放出が増える"], ["グルコース濃度に対するインスリン分泌の応答"]],
+          [["肝臓"], ["グルコース6-リン酸を作り、食後に糖をグリコーゲン合成や解糖へ回す"], ["食後に肝臓が取り込む糖や、グリコーゲンとして貯める量"]],
+        ], "臓器の働きを実験で比べるときは、血糖だけでなく、分泌の応答と肝臓での糖利用を分けて見る。",
+        [["マウスで膵β細胞と肝細胞のグルコキナーゼの働きを分けた実験", "https://pubmed.ncbi.nlm.nih.gov/9867845/"]],
+      ], true),
+      element("h3", "インスリン刺激で筋・脂肪細胞に糖が入る"),
+      lectureText("p", "インスリンが受容体に結合すると、細胞内のIRSを介してPI3Kが働く。PI3Kは膜脂質PIP₂のイノシトール環の3位にリン酸を付け、PIP₃を作る。続いてAktが働き、GLUT4を含む小胞が細胞膜へ移る。細胞膜のGLUT4が増えると、グルコースが細胞内に入りやすくなる。"),
+      lectureFigure("insulin-glut4-translocation-1",
+        "インスリン受容体からIRS、PI3K、Aktを経てGLUT4が細胞膜へ移る",
+        "膜にあるGLUT4の量が増えるまでを示す。PIP₃は細胞内の信号伝達に使われ、GLUT4はグルコースを運ぶ。",
+        [["脂肪細胞の実験でPI3Kの働きとGLUT4の膜移行を確認", "https://pubmed.ncbi.nlm.nih.gov/8663595/"]]),
+    );
+  }
+  if (id === "nuc") {
+    section.append(
+      element("h3", "葉酸の再生を止める薬剤と細胞の応答"),
+      lectureText("p", "dTMPを作る反応でテトラヒドロ葉酸の誘導体を使うと、ジヒドロ葉酸（DHF）が生じる。ジヒドロ葉酸還元酵素（DHFR）はNADPHを使い、DHFをテトラヒドロ葉酸（THF）へ戻す。メトトレキサートは哺乳類の細胞でもDHFRに結合してこの還元を抑える。トリメトプリムは哺乳類のDHFRより細菌のDHFRに強く結合するため、細菌の葉酸回路を選択的に阻害しやすい。"),
+      lectureFigure("nuc-dhfr-inhibition-1",
+        "DHFをTHFに戻すDHFRと、そこを阻害するメトトレキサート・トリメトプリム",
+        "DHFRが阻害されると、一炭素単位を運ぶTHF誘導体の供給が減り、dTMP合成などが進みにくくなる。",
+        [["細菌・脊椎動物のDHFRで葉酸拮抗薬の結合を比べた研究", "https://www.sciencedirect.com/science/article/pii/0167483894900531"]]),
+      lectureTable("同じ薬剤濃度でも阻害の効き方が変わる要因", [
+        ["変わる要因", "細胞で起きる変化", "阻害への影響"],
+        [
+          [["標的酵素の量"], ["DHFRの遺伝子コピーが増え、酵素が多くなる場合がある"], ["阻害を免れた酵素の量が増える"]],
+          [["薬剤と標的の結合"], ["酵素の性質が変わり、メトトレキサートが結合しにくくなる場合がある"], ["薬剤で占められる酵素の割合が下がる"]],
+          [["細胞内に届く薬剤の量"], ["取り込みの低下や排出の増加で薬剤が細胞内にたまりにくくなる場合がある"], ["細胞外の薬剤濃度が同じでも、標的に届く量が減る"]],
+        ], "同じ標的が阻害される系でも、酵素の量、結合、細胞内濃度のどこが変わったかで理由が異なる。",
+        [["ヒトがん細胞で酵素量と輸送の変化を調べた研究", "https://pubmed.ncbi.nlm.nih.gov/6201865/"],
+         ["標的と薬剤輸送を比較した研究", "https://pmc.ncbi.nlm.nih.gov/articles/PMC2953780/"]],
+      ], true),
+    );
+  }
+  if (id === "ox") {
+    section.append(
+      element("h3", "炭素の結合から還元当量を考える"),
+      lectureText("p", "有機物を完全に酸化すると、炭素は二酸化炭素となり、酸化数は＋4になる。炭素と水素の結合が多いほど、炭素の酸化数は低くなりやすい。酸素との結合が多い炭素は、すでに酸化が進んでいる。炭素数をそろえると、より還元された物質ほど、完全酸化で電子を多く渡せる。"),
+      lectureChemicalFigure("同じ2炭素でも酸素との結合の数が違う", {
+        compounds: [
+          {compound: "C00469", label: "エタノール", detail: "炭素の平均酸化数は−2。二酸化炭素まで酸化すると、炭素1個当たり6電子を渡す。"},
+          {compound: "C00033", label: "酢酸", detail: "炭素の平均酸化数は0。二酸化炭素まで酸化すると、炭素1個当たり4電子を渡す。"},
+        ],
+        note: "炭素が放出する電子数は、完全酸化前の炭素の平均酸化数と、二酸化炭素中の＋4との差に等しい。",
+        references: [["炭水化物と脂質の酸化を比較した教科書", "https://www.ncbi.nlm.nih.gov/books/NBK9903/"]],
+      }),
+      lectureText("p", "代謝で受け取った電子は、NADHやFADを経由して呼吸鎖に渡る。同じ炭素数で比べると、炭化水素鎖の長い脂肪酸は糖より還元されており、酸化に伴って呼吸鎖へ供給できる電子が多い。ATP収量を数えるときは、電子が呼吸鎖のどの位置から入るかも考える。"),
+    );
+  }
+  return section.childElementCount ? section : null;
+}
+
 function renderPathwayOverview(id, panel) {
   const [title, flow, explanation, diagrams] = pathwayOverviews[id];
   const header = element("header", "", "path-heading");
@@ -2229,6 +2295,8 @@ function select(id, lecture = false) {
   const width = circularPathIds.has(id) ? Math.max(780, Math.min(1050, window.innerWidth - 45)) : 780;
   const diagram = zoomable(figure, width, {continuous:true});
   scroll.append(diagram.panel);
+  const study = pathwayLandingStudy(id);
+  if (study) scroll.append(study);
   if (abbreviations) {
     abbreviations.classList.add("pathway-abbreviations");
     scroll.append(abbreviations);

@@ -1543,3 +1543,7 @@ a.atlas-cofactor-link:focus-visible { outline: 2px solid var(--link); outline-of
   }
   .lecture-table table:not(.lecture-compact-comparison):has(th[scope="row"]) thead th:first-child:nth-last-child(2) { width: 36%; }
 }
+
+.pathway-landing-study { max-width: 56rem; margin: 1.25rem .75rem; line-height: 1.65; }
+.pathway-landing-study > h3 { margin-block: 1.25rem .35rem; }
+.pathway-landing-study > p { margin-block: .5rem .8rem; }
