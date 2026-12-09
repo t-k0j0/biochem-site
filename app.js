@@ -2091,6 +2091,21 @@ function pathwayCompoundPreview(compound, label) {
 function pathwayLandingStudy(id) {
   const section = element("section", "", "pathway-landing-study");
   section.dataset.pathwayStudy = id;
+  if (id === "hif-oxygen-sensing") {
+    section.append(
+      element("h3", "酸素の不足に応答する細胞と、信号を受け取る血管"),
+      lectureText("p", "酸素が少ないと、HIF-1αを水酸化する酵素の反応が進みにくい。分解されにくくなったHIF-1αはHIF-1βと組になり、DNA上の低酸素応答配列（HRE）に結合する。どの遺伝子の働きが変わるかによって、同じ細胞の代謝が変わる場合と、近くの細胞へ信号が伝わる場合がある。"),
+      lectureComparison("低酸素応答が働く場所", [
+        ["酸素の不足を感知した細胞", "ピルビン酸脱水素酵素キナーゼ1（PDK1）の産生が増える", "PDK1がピルビン酸脱水素酵素をリン酸化して抑える", "ピルビン酸からミトコンドリアのクエン酸回路へ入る炭素が減り、呼吸による酸素の消費が抑えられる"],
+        ["近くの血管内皮細胞", "低酸素を感知した細胞が血管内皮増殖因子A（VEGF-A）を作り、細胞外へ出す", "血管の内側を覆う内皮細胞が、膜の受容体VEGFR2でVEGF-Aを受け取る", "内皮細胞の移動と増殖が促され、新しい血管が伸びる過程につながる"],
+      ], "低酸素を感知した細胞でHIF-1が転写を調節する"),
+      annotationDisclosure(
+        externalLink("HIF-1がPDK1の発現を増やす実験", "https://pubmed.ncbi.nlm.nih.gov/16517405/"),
+        externalLink("VEGF遺伝子へのHIF-1の作用を調べた実験", "https://pmc.ncbi.nlm.nih.gov/articles/PMC231459/"),
+        externalLink("VEGFを受け取った細胞の移動と増殖を調べた実験", "https://pubmed.ncbi.nlm.nih.gov/7929439/"),
+      ),
+    );
+  }
   if (id === "ferroptosis") {
     const structures = element("div", "", "lab-study-comparison");
     structures.append(
