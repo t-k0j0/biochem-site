@@ -2618,9 +2618,6 @@ function select(id, lecture = false) {
   }[id];
   if (detailedDiagram?.course.childElementCount) figure.prepend(detailedDiagram.course);
   else if (cycle) figure.prepend(cycle(path));
-  if (id === "prostanoids" && scopeLimited && !detailMap) {
-    figure.prepend(eicosanoidMap(path), thromboxaneProductsMap(path));
-  }
   const pathNote = {
     prostanoids: "PGH₂から、トロンボキサン合成酵素（TXS）はTXA₂を作る。TXA₂が加水分解されるとTXB₂になる。同じ酵素には、PGH₂を開裂して12(S)-HHTとマロンジアルデヒドを同時に生じる反応もある。",
     tca: "1周でアセチルCoA 1分子、NAD⁺ 3分子、FAD 1分子、GDPまたはADP 1分子と無機リン酸を使い、CO₂ 2分子、NADH 3分子、FADH₂ 1分子、GTPまたはATP 1分子を生じる。",
@@ -3504,7 +3501,8 @@ function scopedPathwayDiagram(path) {
     const routes = [...part.querySelectorAll('a[href^="#"], [data-atlas-route]')]
       .map(link => link.dataset.atlasRoute ?? link.getAttribute("href").slice(1));
     if (part.matches('a[href^="#"]')) routes.push(part.getAttribute("href").slice(1));
-    const destination = routes.some(isSupplementalRoute) ? supplemental : course;
+    const destination = !part.hasAttribute("data-course-diagram") && routes.some(isSupplementalRoute)
+      ? supplemental : course;
     if (heading) destination.append(heading);
     destination.append(part);
     heading = null;
@@ -4397,7 +4395,9 @@ function eicosanoidMap(path) {
     ["ltb4-omega-alcohol-oxidation","M100 729 V802",226,768,"C20アルコールを酸化"],
     ["ltb4-omega-aldehyde-oxidation","M100 896 V972",195,936,"FALDHで酸化"],
   ];
-  return structureBranchFigure(path, nodes, edges, prostanoids ? 386 : 1075, prostanoids ? 155 : 190);
+  const figure = structureBranchFigure(path, nodes, edges, prostanoids ? 386 : 1075, prostanoids ? 155 : 190);
+  if (prostanoids) figure.dataset.courseDiagram = "";
+  return figure;
 }
 
 function thromboxaneProductsMap(path) {
@@ -4412,6 +4412,7 @@ function thromboxaneProductsMap(path) {
     ["tx-hht",{inputs:["M563 115 V171"],outputs:["M563 171 L448 212","M563 171 L698 212"]},
       563,145,"TXS：開裂"],
   ], 319, 165, "TXA₂の加水分解とPGH₂の開裂", "-tx-products");
+  figure.dataset.courseDiagram = "";
   const caption = element("figcaption", "左はTXA₂ができた後の加水分解。右はPGH₂から別の生成物へ分かれる反応で、TXA₂を経由しない。");
   caption.append(" ", externalLink("トロンボキサン合成酵素の生成物を測った研究", "https://pubmed.ncbi.nlm.nih.gov/3579292/"));
   figure.append(caption);
@@ -7599,6 +7600,8 @@ function flowFigure(path, indices = path.steps.keys(), { includeLecture = false 
     "folate-sulfur": ["C00014", "C00212", "C00037"],
   };
   const sideCompounds = new Set(pathwayPartners[path.id] || []);
+  const compoundLabels = path.id === "folate-sulfur"
+    ? { C02291: "L-シスタチオニン", C00109: "2-オキソ酪酸" } : {};
   const cofactorIntermediates = new Set(["C00078","C02700","C00328","C03227","C00632","C04409",
     "C03722","C00253","C01185","C00857","C00153","C00455","C00003","C00006","C00255","C00061","C00016"]);
   const backbone = terms => {
@@ -7623,7 +7626,8 @@ function flowFigure(path, indices = path.steps.keys(), { includeLecture = false 
       const depiction = comparisonDrawings?.[term.compound] ?? (
         path.id === "gly" || path.id === "neo" ? window.phosphoglycerateVectors?.[term.compound] : undefined
       );
-      row.append(molecule(term, marks?.[term.compound], {depiction}));
+      const label = compoundLabels[term.compound];
+      row.append(molecule(label && !term.label ? {...term, label} : term, marks?.[term.compound], {depiction}));
     });
     figure.append(row);
   }
