@@ -599,7 +599,7 @@ function labPriorityBadge(rating) {
   badge.setAttribute("role", "img");
   return badge;
 }
-function labFigure(step) {
+function labFigure(step, preview = false) {
   const figure = node("figure");
   const image = node("img");
   image.alt = step.alt;
@@ -609,6 +609,15 @@ function labFigure(step) {
   figure.append(image);
   if (!/^lab\/figures\/[a-z0-9-]+\.svg$/.test(step.image)) return figure;
   image.src = step.image;
+  if (/^lab\/figures\/[a-z0-9-]+\.svg$/.test(step.compactImage || "")) {
+    const picture = node("picture");
+    const source = node("source");
+    source.media = "(max-width: 540px)";
+    source.srcset = step.compactImage;
+    image.replaceWith(picture);
+    picture.append(source, image);
+  }
+  if (preview) figure.append(FigureZoom.previewButton(image, step.state || step.purpose || ""));
   return figure;
 }
 
@@ -826,6 +835,11 @@ function renderLabDocument(methods, byId, importance, referenceView, lessons) {
 }
 
 const methodResources = {
+    "microscopy-comparison": [
+      ["同じ細胞の蛍光像と電子顕微鏡像を対応づけた原著", "https://doi.org/10.1038/ncb1630"],
+      ["格子付き培養皿で同じ細胞を探す手法の原著", "https://pubmed.ncbi.nlm.nih.gov/20961484/"],
+      ["透過電子顕微鏡でミトコンドリアのクリステを観察した原著", "https://pubmed.ncbi.nlm.nih.gov/32567732/"],
+    ],
     "epifluorescence": [["GFP用フィルターの中心波長・帯域幅・境界波長（Semrock、GFP-3035D）", "https://www.idex-hs.com/docs/default-source/catalogs/semrock-high-performance-optical-filter-catalog.pdf#page=13"],
       ["細胞の自家蛍光を観察した原著", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10549745/"]],
     "gfp-fusion-imaging": [["酵母でGFPを付ける末端と局在を比較した原著", "https://weizmann.esploro.exlibrisgroup.com/esploro/outputs/journalArticle/Assessment-of-GFP-Tag-Position-on/993267915803596"]],
@@ -1091,7 +1105,7 @@ const methodResources = {
     ],
 };
 
-function labProcedure(steps) {
+function labProcedure(steps, preview = false) {
   const list = node("ol", "", "lab-steps");
   for (const step of steps) {
     const entry = node("li", "", "lab-step");
@@ -1101,7 +1115,7 @@ function labProcedure(steps) {
       setup.append(node("dt", "器具"), node("dd", step.equipment));
       entry.append(setup);
     }
-    entry.append(node("p", step.action, "lab-action"), labFigure(step));
+    entry.append(node("p", step.action, "lab-action"), labFigure(step, preview));
     const explanation = node("dl", "", "lab-step-explanation");
     if (step.purpose) explanation.append(node("dt", "目的"), node("dd", step.purpose, "lab-purpose"));
     if (step.state) explanation.append(node("dt", "操作後に見ること"), node("dd", step.state, "lab-observation"));
@@ -1138,10 +1152,11 @@ function labComparisonTable(caption, headings, entries) {
 function microscopyComparison() {
   const section = node("section");
   const table = labComparisonTable("顕微鏡の使い分け", ["手法", "利点と限界"], [
-    ["光学", "生きた細胞の変化を追える。通常の光学顕微鏡では、リボソーム1個の形態を見分けるには分解能が足りない。"],
+    ["光学", "生きた細胞の変化を追いやすい。通常の光学顕微鏡では、像が重なるほど近い構造を別々に見分けにくい。"],
     ["超解像", "通常の光学顕微鏡より近い構造を識別できる。生細胞への適用は手法や撮影条件による。"],
-    ["電子", "分解能が高く、リボソームのような微細構造を観察できる。通常の透過電子顕微鏡では固定・凍結などで試料を準備するため、生きた細胞の分裂を連続観察できない。"],
+    ["電子", "通常の光学顕微鏡より細かい構造を区別できる。透過電子顕微鏡では薄い試料を通った電子で像を作る。一般的な試料の固定や凍結では、生きた状態での時間変化を追えない。"],
   ]);
+  table.classList.add("lab-method-comparison", "lab-microscopy-comparison");
   section.append(table);
   return section;
 }
@@ -1397,8 +1412,7 @@ function renderLabMethod(method, byId, importance, referenceView, lesson) {
   }
   const comparison = labMethodComparisons.get(method.id);
   if (method.id === "microscopy-comparison") {
-    article.append(microscopyComparison(),
-      labStudyFigure(method.steps[2], "光学顕微鏡と透過電子顕微鏡で見分けられる構造を比べる。"));
+    article.append(microscopyComparison(), labProcedure(method.steps, true));
   } else if (method.id === "microscopy-resolution") {
     article.append(node("p", "分解能は、二点を別々に識別できる最小距離を指す。画像の表示倍率だけを上げても、撮影時に区別できなかった二点は分離しない。", "lab-method-summary"),
       labProcedure(method.steps));
@@ -1549,9 +1563,9 @@ const labBasicCourseSources = {
 };
 
 Promise.all([
-  load("lab/methods.json?v=grade-targets"),
+  load("lab/methods.json?v=grade-targets-microscopy-same-cell"),
   load("importance.json?v=20261209-foundations-coverage").catch(() => ({})),
-  load("lab/method-lessons.json?v=20261209-foundations-coverage-gfp-background-bdna-compact"),
+  load("lab/method-lessons.json?v=20261209-foundations-coverage-gfp-background-bdna-compact-microscopy-same-cell"),
 ])
   .then(([{ methods }, { items = {}, coreCoverage }, lessons]) => {
     const { labMethodScope, labMethodUrl, labNotes } = window.studySearch;
