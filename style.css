@@ -654,6 +654,14 @@ a .atlas-urea-nitrogen { fill: var(--link); text-decoration: underline; pointer-
   text-align: center;
 }
 .lecture-structure-comparison p { margin-block: .25rem; }
+.cofactor-redox-structures .lecture-structure-comparison {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+}
+.cofactor-redox-structures .structure-drawing {
+  width: min(100%, 390px);
+  height: auto;
+  margin-inline: auto;
+}
 .lecture-figure-sources { margin-block-start: .6rem; font-size: .88rem; }
 .lecture-figure-sources summary { cursor: pointer; color: var(--link); }
 .lecture-visual-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.4rem), 1fr)); gap: .6rem; margin: 0; padding: 0; list-style: none; }

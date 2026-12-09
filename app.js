@@ -2061,6 +2061,23 @@ function pathwaySummaryFigure(flow, caption) {
   return figure;
 }
 
+function nadhShuttleComparison() {
+  const routes = lectureComparison("細胞質NADHの電子が呼吸鎖に入る二つの経路", [
+    ["リンゴ酸–アスパラギン酸シャトル",
+      "細胞質で、NADHの電子を受け取ったオキサロ酢酸がリンゴ酸になる。",
+      "リンゴ酸が内膜を越え、ミトコンドリア基質でNADHを生じる。",
+      "基質のNADHから複合体Iへ電子を渡す。"],
+    ["グリセロール3-リン酸シャトル",
+      "細胞質で、NADHの電子を受け取ったジヒドロキシアセトンリン酸がグリセロール3-リン酸になる。",
+      "内膜の膜間腔側で、GPD2の酵素結合FADが電子を受け取る。",
+      "GPD2から内膜のユビキノン（Q）へ電子を渡す。"],
+  ], "解糖などで生じた細胞質のNADH");
+  const note = lectureText("p", "どちらの経路でも、細胞質のNADHは同じ区画でNAD⁺に戻り、電子が別の分子へ順に渡る。");
+  note.append(" ", externalLink("二つのシャトルの反応を再構成した実験", "https://pubmed.ncbi.nlm.nih.gov/225221/"));
+  routes.append(note);
+  return routes;
+}
+
 function pathwayLandingStudy(id) {
   const section = element("section", "", "pathway-landing-study");
   section.dataset.pathwayStudy = id;
@@ -2110,10 +2127,23 @@ function pathwayLandingStudy(id) {
     );
   }
   if (id === "ox") {
+    const cofactors = lectureChemicalFigure("NAD⁺とNADHの構造式", {
+      compounds: [
+        {compound: "C00003", label: "NAD⁺（酸化型）", detail: "ニコチンアミド環の窒素に正電荷がある。"},
+        {compound: "C00004", label: "NADH（還元型）", detail: "環の4位の炭素に水素が加わり、環の二重結合の配置が変わる。"},
+      ],
+      note: "両方ともニコチンアミド環を左、アデニンを右にそろえた。NAD⁺はニコチンアミド環の4位で水素化物イオン（H⁻、水素原子核と電子2個）を受け取り、NADHになる。",
+      references: [["NAD⁺の登録構造", "https://www.kegg.jp/entry/C00003"], ["NADHの登録構造", "https://www.kegg.jp/entry/C00004"]],
+    });
+    cofactors.classList.add("cofactor-redox-structures");
+    for (const drawing of cofactors.querySelectorAll(".structure-drawing")) {
+      drawing.closest(".molecule").after(FigureZoom.previewButton(drawing));
+    }
     section.append(
-      element("h3", "NADHから酸素までの電子の流れ"),
+      cofactors,
       lectureFlow(["NADHから渡された電子の経路", "NADH → 複合体I", "ユビキノン（Q） → 複合体III", "シトクロムc → 複合体IV", "酸素を還元して水を作る"]),
       lectureText("p", "コハク酸からの電子は複合体IIを経てユビキノンに入る。電子2個あたり、複合体I・III・IVはそれぞれ4個・4個・2個のH⁺を基質から膜間腔へ移す。複合体IIはH⁺をくみ出さない。膜間腔から基質へH⁺が戻るとき、ATP合成酵素がその流れを使う。"),
+      nadhShuttleComparison(),
       element("h3", "炭素の結合から還元当量を考える"),
       lectureText("p", "有機物を完全に酸化すると、炭素は二酸化炭素となり、酸化数は＋4になる。炭素と水素の結合が多いほど、炭素の酸化数は低くなりやすい。酸素との結合が多い炭素は、すでに酸化が進んでいる。炭素数をそろえると、より還元された物質ほど、完全酸化で電子を多く渡せる。"),
       lectureChemicalFigure("同じ2炭素でも酸素との結合の数が違う", {
