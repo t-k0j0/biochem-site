@@ -1482,7 +1482,8 @@ function renderLabMethod(method, byId, importance, referenceView, lesson) {
   } else {
     if (!lesson) article.append(node("p", method.summary, "lab-method-summary"));
     const additional = lesson?.additionalExample;
-    article.append(labProcedure(additional ? method.steps.slice(0, additional.startIndex) : method.steps));
+    const steps = additional ? method.steps.slice(0, additional.startIndex) : method.steps;
+    article.append(labProcedure(steps, method.id === "stroke-pqtl-mendelian-randomization"));
   }
   if (lesson) {
     article.append(labLessonParagraph("分かること", lesson.result, "lab-lesson-result"));
