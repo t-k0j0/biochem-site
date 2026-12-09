@@ -2225,6 +2225,20 @@ function pathwayLandingStudy(id) {
   }
   if (id === "glycogen") {
     section.append(
+      element("h3", "直鎖を伸ばして枝を作る"),
+      lectureText("p", "グリコーゲンの直鎖では、あるグルコースの1位が次のグルコースの4位につながる。これをα1→4結合と呼ぶ。枝の付け根では、枝側のグルコースの1位が別のグルコースの6位につながり、α1→6結合を作る。鎖を伸ばしたり短くしたりする反応は、芯から離れた側の鎖端（非還元末端）で起こる。枝が増えると、この末端も増える。"),
+      lectureText("p", "合成では、グルコース6-リン酸からグルコース1-リン酸を作る。これがUTP（ウリジン三リン酸）と反応してUDP-グルコースになり、ピロリン酸が離れる。グリコーゲニンが初めの短い鎖を作る。グリコーゲンシンターゼがUDP-グルコースからグルコースを鎖端へ1残基ずつ加えると、UDP（ウリジン二リン酸）が離れる。"),
+      lectureTable("合成と分解で変わる結合", [
+        ["反応", "結合の変化", "使う物質・生成物"],
+        [
+          [["鎖を伸ばす"], ["グリコーゲンシンターゼが鎖端にα1→4結合を作る。"], ["UDP-グルコースを使い、UDPが離れる。"]],
+          [["枝を作る"], ["分枝酵素が鎖端側のかたまりを移し、付け根にα1→6結合を作る。"], ["すでに鎖にあるグルコース残基を移す。"]],
+          [["鎖を短くする"], ["グリコーゲンホスホリラーゼが鎖端のα1→4結合を切る。"], ["無機リン酸を使い、グルコース1-リン酸を放出する。"]],
+          [["枝を外す"], ["脱分枝酵素が先端の3残基を移し、残ったα1→6結合を切る。"], ["付け根の加水分解では水を使い、グルコースを放出する。"]],
+        ], "無機リン酸を使って結合を切る反応を加リン酸分解という。",
+        [["ヒトのグリコーゲン合成", "https://reactome.org/content/detail/R-HSA-3322077"],
+         ["ヒトのグリコーゲン分解", "https://reactome.org/content/detail/R-HSA-70221"]],
+      ], true),
       element("h3", "枝の付け根は脱分枝酵素が外す"),
       lectureFigure("glycogen-debranching",
         "グリコーゲンの脱分枝。橙色は3残基の移動でつなぎ替える結合、青色は次に加水分解する枝の根元の結合。",
@@ -8045,7 +8059,8 @@ function flowFigure(path, indices = path.steps.keys(), { includeLecture = false 
       const folateDepiction = (path.id === "aa" ? window.shmtFolateComparisonVectors
         : path.id === "folate-sulfur" ? window.folateCycleComparisonVectors : undefined)?.[term.compound];
       const backboneDepiction = window.metabolicBackboneVectors?.[path.id]?.[term.compound];
-      const depiction = folateDepiction ?? comparisonDrawings?.[term.compound] ?? backboneDepiction ?? (
+      const glycogenDonor = path.id === "glycogen" ? window.glycogenSugarDonorVectors?.[term.compound] : undefined;
+      const depiction = folateDepiction ?? glycogenDonor ?? comparisonDrawings?.[term.compound] ?? backboneDepiction ?? (
         path.id === "gly" || path.id === "neo" ? window.phosphoglycerateVectors?.[term.compound] : undefined
       );
       const label = compoundLabels[term.compound];
