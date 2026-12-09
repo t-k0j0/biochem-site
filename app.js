@@ -2435,6 +2435,15 @@ function pathwayLandingStudy(id) {
   }
   if (id === "prostanoids") {
     section.append(
+      element("h3", "分娩に向けて変わる子宮の働き"),
+      lectureTable("子宮筋と子宮頸部で働くプロスタグランジン", [
+        ["働く場所", "主な物質", "分娩に向けた変化"],
+        [
+          [["子宮筋"], ["PGF₂α"], ["子宮筋が収縮する方向に働く"]],
+          [["子宮頸部"], ["PGE₂"], ["頸部が軟らかくなり、開きやすくなる（頸管熟化）"]],
+        ], "分岐図のどちらの産物もPGH₂から作られる。上流のCOXの働きが弱まると、PGH₂が減って両方の産生に影響しうる。",
+        [["ヒトの分娩でPGE₂とPGF₂αの働きを比較した総説", "https://www.sciencedirect.com/science/article/pii/S0143400420304653"]],
+      ], true),
       element("h3", "COXを阻害したときに変わる組織の働き"),
       lectureTable("胃粘膜・血小板・血管で作られるプロスタノイド", [
         ["場所", "主な物質と働き", "COX-2選択阻害後"],
