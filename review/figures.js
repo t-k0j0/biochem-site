@@ -159,10 +159,10 @@ const lectureFigures = {
        ["酸素を結合した成人型ヘモグロビンの結晶構造", "https://www.rcsb.org/structure/2DN1"]]],
   ],
   "hb-bohr": [["plot", "ボーア効果では同じ酸素分圧での飽和度が下がる", "bohr"]],
-  "water-dipole-hydration": [["asset", "water-ion-hydration-1"]],
-  "water-hydrophobic-effect": [["asset", "water-amphipathic-assemblies-1"]],
-  "protein-folding-side-chains": [["compare", "構造の階層ごとに観察する対象が変わる", ["一次構造", "アミノ酸の並び"], ["二次構造", "主鎖の局所的な並び"], ["三次構造", "一本の鎖全体の形"], ["四次構造", "複数の鎖の配置"]]],
-  "protein-secondary-helix": [["asset", "protein-secondary-alpha-1"], ["asset", "protein-secondary-beta-1"]],
+  "water-dipole-hydration": [["asset", "water-ion-hydration-1", "陽イオンと陰イオンを取り囲む水分子の向き", "水分子の酸素側は部分的に負、水素側は部分的に正に帯電している。ナトリウムイオンの周囲では酸素側、塩化物イオンの周囲では水素側がイオンを向く。"]],
+  "water-hydrophobic-effect": [["asset", "water-amphipathic-assemblies-1", "ミセルと脂質二重層の断面", "丸は水になじむ頭部、線は水になじみにくい尾部を示す。ミセルでは頭部が外側を向き、二重層では両側の水に面する。尾部はいずれも水と接しにくい内側に集まる。"]],
+  "protein-folding-side-chains": [["compare", "構造の階層ごとに観察する対象が変わる", ["一次構造", "アミノ酸の並び"], ["二次構造", "主鎖の局所的な並び"], ["三次構造", "一本の鎖全体の形"], ["四次構造", "複数の鎖の配置"]], ["asset", "protein-folding-levels-1", "タンパク質の一次構造から四次構造までを比べた模式図", "模式図。青は同じポリペプチド鎖で、黒丸はN末端、白丸はC末端を示す。一次から三次では、アミノ酸の並び、主鎖の一部、鎖全体の順に見る。四次では青の鎖に橙の鎖が加わる。"]],
+  "protein-secondary-helix": [["asset", "protein-secondary-alpha-1", "αヘリックスの形と主鎖内の水素結合", "左は主鎖が描くらせんの形、右は同じ鎖の主鎖で残基iのC=Oと残基i+4のN–Hが作る水素結合を示す。"], ["asset", "protein-secondary-beta-1", "反平行βシートの鎖の向きと水素結合", "左右を向く矢印は、隣り合う鎖部分が互いに逆向きに並ぶ例を示す。点線をたどると、一方の主鎖のC=Oと、隣の主鎖のN–Hが水素結合を作ることが分かる。"]],
   "gag-core-classes": [["branch", "GAGの結合相手とヒアルロン酸の例外", "グリコサミノグリカン（GAG）", ["コンドロイチン硫酸など", "コアタンパク質と共有結合", "プロテオグリカン"], ["ヒアルロン酸", "コアタンパク質と共有結合せず集合体を支える"]], ["asset", "review-hyaluronan-1"], ["asset", "review-chondroitin-4-sulfate-1"]],
   "gag-functions": [["branch", "GAGを含む基質が圧縮に抵抗する", "負電荷を持つGAG", ["対イオンと水を保持", "軟骨の基質が膨潤"], ["コラーゲン網が広がりを制限", "変形に対する抵抗"]]],
   "dna-base-sugar-phosphate": [["nucleotide"]],
@@ -304,7 +304,7 @@ const lectureFigures = {
   "translation-nmd": [["compare", "翻訳が止まる場所によって監視経路が変わる", ["早すぎる終止コドン", "終止後に下流の接合部の目印が残る", "ナンセンス変異依存mRNA分解（NMD）"], ["終止コドンがない", "リボソームがmRNAの末端で停滞", "リボソームを救出"]]],
   "translation-mtor-4ebp1": [["compare", "4E-BP1とeIF4Gは同じeIF4Eを取り合う", ["mTORC1低活性", "4E-BP1がeIF4Eに結合", "翻訳開始複合体を組みにくい"], ["mTORC1活性化", "リン酸化4E-BP1が離れる", "eIF4GがeIF4Eに結合"]]],
   "translation-gcn2-eif2a": [["branch", "アミノ酸不足で開始tRNAの供給が減る", "アミノ酸を持たないtRNAが増える", ["GCN2が活性化", "eIF2αをリン酸化", "開始tRNAを運ぶ複合体が減る"], ["一部のmRNA", "ATF4などは翻訳が増える"]]],
-  "condensate-membrane-comparison": [["asset", "condensate-compartment-comparison-1"]],
+  "condensate-membrane-comparison": [["asset", "condensate-compartment-comparison-1", "脂質二重層で囲まれた膜小器官と濃度の違いがある凝縮体", "左の二重線は小器官を囲む膜である。右の点線は、分子が密に集まる領域とその周囲の境を示す。点線の内側に多い分子も周囲と入れ替わりうる。"]],
   "bilayer-permeability": [["asset", "bilayer-organization-1"], ["asset", "bilayer-permeability-1"]],
   "membrane-lipid-anchors": [
     ["asset", "membrane-lipid-anchors-1", "脂質二重層の断面。GPIにつながったタンパク質は小胞体で内腔側、細胞膜では細胞外側にある。", "縮尺をそろえていない膜断面の概念図。小胞体でGPIが付く側を起点に、膜の同じ面が細胞表面のどちらを向くかを追う。", [

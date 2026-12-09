@@ -2180,10 +2180,45 @@ function pathwayLandingStudy(id) {
           "フェニルアラニンの管理に加え、病型に応じて補酵素の補充や、神経伝達物質の前駆体を補う対応を考える。"],
       ], "フェニルアラニンをチロシンに変える反応が滞る"),
       lectureText("p", "フェニルアラニンの濃度だけでは、PAHとBH₄のどちらに原因があるかを区別できない。BH₄の代謝に関わる物質や酵素活性の測定が、異常の位置を見分ける手掛かりになる。"),
+      element("h3", "チロシンの先でどの物質がたまるか"),
+      lectureText("p", "ホモゲンチジン酸1,2-ジオキシゲナーゼ（HGD）が十分に働かないとホモゲンチジン酸が増える。この物質を多く含む尿は、空気に触れて酸化が進むと黒っぽくなる。フマリルアセト酢酸ヒドラーゼ（FAH）の働きが弱い場合は、別の段階でフマリルアセト酢酸が処理されにくくなり、サクシニルアセトンなども生じる。"),
+      lectureText("p", "FAHが働くとフマル酸とアセト酢酸が同時にできる。フマル酸はクエン酸回路を経て糖新生に使える骨格になり、アセト酢酸はケトン体である。"),
       annotationDisclosure(
         externalLink("フェニルアラニン水酸化酵素欠損症の解説", "https://www.ncbi.nlm.nih.gov/books/NBK1504/"),
         externalLink("BH₄欠乏症の機構と診断・治療の国際指針", "https://doi.org/10.1186/s13023-020-01379-8"),
+        externalLink("ヒトのフェニルアラニン・チロシン分解と障害される反応", "https://www.kegg.jp/network/nt06016%2BN00708"),
       ),
+    );
+  }
+  if (id === "ppp") {
+    section.append(
+      element("h3", "酸化段階と非酸化段階で何を取り出すか"),
+      lectureText("p", "グルコース6-リン酸を酸化するとラクトンができる。ラクトンは水で開環して6-ホスホグルコン酸になり、次の酸化で炭素が一つ二酸化炭素として離れる。残った5炭素はリブロース5-リン酸に入り、二つの酸化反応でNADP⁺を計2分子還元する。"),
+      lectureText("p", "細胞が核酸の材料を必要とするとき、リブロース5-リン酸からリボース5-リン酸を作る。NADPHを多く使う状況では、余った五炭糖リン酸をフルクトース6-リン酸とグリセルアルデヒド3-リン酸に変え、解糖系につなげられる。五炭糖が必要な場合は、図の非酸化段階の反応を逆向きに使うこともできる。"),
+    );
+  }
+  if (id === "pdh") {
+    section.append(
+      element("h3", "三つの酵素で炭素と電子を受け渡す"),
+      lectureText("p", "ピルビン酸デヒドロゲナーゼ複合体（PDH）は、ミトコンドリア基質でピルビン酸を酸化的に脱炭酸する。脱炭酸で元の3炭素のうち1個を放出し、残る2個をアセチル基として補酵素A（CoA）に渡す。"),
+      lectureTable("ピルビン酸デヒドロゲナーゼ複合体の分担", [
+        ["構成酵素", "反応で起こること"],
+        [
+          [["E1（ピルビン酸デヒドロゲナーゼ）"], ["チアミン二リン酸（TPP）を使って二酸化炭素を外す。残る部分を酸化しながら、アセチル基をE2のリポアミドに渡す。"]],
+          [["E2（ジヒドロリポアミドアセチルトランスフェラーゼ）"], ["アセチル基をリポアミドからCoAへ移し、アセチルCoAを作る。"]],
+          [["E3（ジヒドロリポアミドデヒドロゲナーゼ）"], ["還元されたリポアミドから、FADを経てNAD⁺に電子を渡す。NADHが生じ、リポアミドを再び使える。"]],
+        ], "最終的に炭素は二酸化炭素とアセチルCoAに分かれ、電子はNADHに移る。",
+        [["ヒトのピルビン酸デヒドロゲナーゼ複合体の反応", "https://reactome.org/content/detail/R-HSA-9861559"]],
+      ], true),
+      element("h3", "取り込みと酸化を別々に調べる"),
+      lectureText("p", "細胞質でできたピルビン酸は、ミトコンドリア内膜の担体（MPC）を通って基質に入る。内膜を越える量が減っても、基質内のPDHの活性が落ちても、アセチルCoAの供給は減りうる。どの段階で滞るかを知るには、ミトコンドリアへの取り込みと、ピルビン酸を直接酵素に供給したときの活性を別々に調べる。"),
+    );
+  }
+  if (id === "lactate") {
+    section.append(
+      element("h3", "乳酸の炭素とATP収支を追う"),
+      lectureText("p", "筋や赤血球では、乳酸デヒドロゲナーゼ（LDH）がピルビン酸を乳酸に還元し、NADHをNAD⁺に戻す。肝では同じ反応が逆向きに進み、乳酸がピルビン酸になって糖新生に入る。"),
+      lectureText("p", "血中グルコース1分子から乳酸2分子を作ると、筋や赤血球でATPが正味2分子増える。肝が乳酸2分子からグルコース1分子を再生する過程では、ATP4分子とGTP2分子を使う。全体ではATP換算で4分子分を消費する。"),
     );
   }
   if (id === "nitrogen-transport") {
@@ -3001,7 +3036,7 @@ function select(id, lecture = false) {
   const width = circularPathIds.has(id) ? Math.max(780, Math.min(1050, window.innerWidth - 45)) : 780;
   const hasPathwayZoomControls = [
     "ox", "neo", "tca", "mediator", "aa", "glycogen", "urea", "nuc", "prostanoids",
-    "glutamate-amino-acids", "leucine-degradation",
+    "glutamate-amino-acids", "leucine-degradation", "phenylalanine-tyrosine", "ppp", "pdh", "lactate",
     "receptor-second-messengers", "folate-sulfur", "ubiquitin-proteasome", "ferroptosis", "nitrogen-transport",
   ].includes(id);
   const textOnlyControl = id === "control" && !supplemental &&
@@ -3348,6 +3383,7 @@ const lectureCurveModels = {
 
 function lectureCurve(caption, kind) {
   const [xLabel, yLabel, xMax, lines, yGuide, xGuide] = lectureCurveModels[kind];
+  const oxygen = kind === "hemoglobin" || kind === "bohr";
   const percent = xMax === 100;
   const figure = element("figure", "", "lecture-visual lecture-curve");
   figure.append(lectureText("figcaption", caption));
@@ -3376,8 +3412,17 @@ function lectureCurve(caption, kind) {
       const value = concentration ** slope / (midpoint ** slope + concentration ** slope);
       return x(concentration).toFixed(2) + "," + y(value).toFixed(2);
     });
-    draw("polyline", {points: points.join(" "), class: "lecture-curve-line lecture-curve-line-" + index});
-    const item = lectureText("li", name, "lecture-curve-line-" + index);
+    const lineClass = "lecture-curve-line-" + index;
+    if (oxygen) draw("line", {
+      x1: x(midpoint), x2: x(midpoint), y1: y(.5), y2: y(0),
+      class: lineClass, "stroke-opacity": .75, "stroke-width": 1.5, "stroke-dasharray": "3 3",
+    });
+    draw("polyline", {points: points.join(" "), class: "lecture-curve-line " + lineClass});
+    if (oxygen) draw("circle", {
+      cx: x(midpoint), cy: y(.5), r: 4.75, class: lineClass, fill: "white", "stroke-width": 2,
+    });
+    const item = element("li", "", lineClass);
+    item.append(lectureText("span", oxygen ? name + "（P₅₀ " + midpoint + " mmHg）" : name));
     legend.append(item);
   }
   if (xGuide !== undefined) {
@@ -3386,14 +3431,16 @@ function lectureCurve(caption, kind) {
   label(yLabel, 12, 26, "start");
   label(xLabel, 257, 273);
   let note = percent ? "酸素分圧と飽和度の関係を表した模式例。" : "式に基づく模式曲線。";
-  if (kind === "michaelis" || kind === "cooperativity") {
+  if (oxygen || kind === "michaelis" || kind === "cooperativity") {
     const plot = zoomable(graph, 480, {showControls: true});
     plot.panel.querySelector(".figure-viewport").setAttribute("aria-label", alt);
     figure.append(plot.panel);
     requestAnimationFrame(() => {
       if (plot.panel.isConnected) plot.attach();
     });
-    note = kind === "michaelis"
+    if (oxygen) {
+      note = "模式曲線。縦軸の50%から横に進み、各曲線との交点から横軸へ下ろすと、その曲線のP₅₀を読める。";
+    } else note = kind === "michaelis"
       ? "両軸は比で、単位はない。横軸の1と縦軸の0.5の交点は、基質濃度がKmのときに初速度が最大速度の半分になることを示す。"
       : "横軸は各曲線の半最大速度に達する濃度を1、縦軸は各曲線の最大速度を1とした比である。1の前後ではS字型の曲線の傾きが大きい。";
   } else {
@@ -3708,8 +3755,12 @@ function pathwayFigure(path, { includeSteps = true, includeLecture = false } = {
     figure.prepend(element("h3", "セリンからセラミドを作る"), sphingolipidSynthesisMap(path));
   }
   if (id === "ppp") {
-    figure.prepend(element("h3", "酸化段階"), pentoseOxidationMap(path),
-      element("h3", "非酸化段階"), pentoseRearrangementMap(path));
+    const oxidation = pentoseOxidationMap(path);
+    const rearrangement = pentoseRearrangementMap(path);
+    oxidation.dataset.courseDiagram = "";
+    rearrangement.dataset.courseDiagram = "";
+    figure.prepend(element("h3", "酸化段階"), oxidation,
+      element("h3", "非酸化段階"), rearrangement);
   }
   if (id === "endocannabinoid") figure.prepend(endocannabinoidMap(path));
   if (id === "mediator") figure.prepend(arachidonicBranchMap(path));
@@ -3734,6 +3785,7 @@ function pathwayFigure(path, { includeSteps = true, includeLecture = false } = {
   }
   if (id === "cytosolic-pla2") figure.prepend(cytosolicPlaMap(path));
   if (id === "tca" || id === "glyoxylate-cycle") figure.prepend(citrateCycleMap(path));
+  if (id === "pdh") figure.prepend(pyruvateOxidationMap(path));
   if (id === "lactate") figure.prepend(coriCycleMap(path));
 
   if (id === "pc-choline-recycling") figure.prepend(cholineRecyclingCycleMap(path));
@@ -3757,7 +3809,11 @@ function pathwayFigure(path, { includeSteps = true, includeLecture = false } = {
       element("h3", "ヒスチジン分解と葉酸への一炭素供給"), folateHistidineMap(path),
       element("h3", "2-オキソ酪酸からサクシニルCoA"), propionylCarbonMap(path));
   }
-  if (id === "phenylalanine-tyrosine") figure.prepend(aromaticDegradationMap(path));
+  if (id === "phenylalanine-tyrosine") {
+    const aromatic = aromaticDegradationMap(path);
+    aromatic.dataset.courseDiagram = "";
+    figure.prepend(aromatic);
+  }
   if (id === "glutathione-cycle") figure.prepend(glutathioneCycleMap(path));
   if (id === "asparagine-metabolism") figure.prepend(asparagineMap(path));
   if (id === "nitrogen-transport") {
@@ -4663,7 +4719,7 @@ function pentoseOxidationMap(path) {
         "M398 646 C398 672 308 688 222 688"],
       leaderOnMain:true,
     },232,634,"6PGデヒドロゲナーゼ"],
-  ], 805, 216, "酸化段階", "-oxidative");
+  ], 805, 216, "酸化段階", "-oxidative", {depictions:window.studyMetaboliteComparisonVectors});
 }
 
 // Coordinates in the checked-in RDKit drawings, in their own viewBox.
@@ -4677,15 +4733,17 @@ const aldolaseCarbons = {
 };
 
 function pentoseRearrangementMap(path) {
+  const depictions = window.studyMetaboliteComparisonVectors;
+  const donorMarks = depictions?.C00231?.marks ?? xyluloseTransfer;
   const figure = structureBranchFigure(path, [
     ["C00199",420,60,"リブロース5-リン酸（C5）"],
-    ["C00231",186,230,"キシルロース5-リン酸（C5）",xyluloseTransfer],
+    ["C00231",186,230,"キシルロース5-リン酸（C5）",donorMarks],
     ["C00117",654,230,"リボース5-リン酸（C5）"],
     ["C00118",187,421,"GAP（C3）"],
     ["C05382",653,421,"セドヘプツロース7-リン酸（C7）",[[316.2,134.8],[286.9,115.5],[255.5,131.3,"gap"]]],
     ["C00085",187,614,"フルクトース6-リン酸（C6）",[...f6pTransfer,[108.8,132.7,"gap"]]],
     ["C00279",653,614,"エリトロース4-リン酸（C4）"],
-    ["C00231",184,754,"もう1分子のキシルロース5-リン酸（C5）",xyluloseTransfer],
+    ["C00231",184,754,"もう1分子のキシルロース5-リン酸（C5）",donorMarks],
     ["C00118",187,926,"GAP（C3）"],
     ["C00085",653,926,"フルクトース6-リン酸（C6）",f6pTransfer],
   ], [
@@ -4706,7 +4764,7 @@ function pentoseRearrangementMap(path) {
       outputs:["M184 843 V873","M653 843 V873"],
       transfer:"M184 843 H653", notes:[[266,864,"渡す側 C5 → C3"],[574,864,"受け取る側 C4 → C6"]],
     },420,831,"（3）トランスケトラーゼ：炭素2個",true],
-  ], 985, 205, "非酸化段階", "-nonoxidative");
+  ], 985, 205, "非酸化段階", "-nonoxidative", {depictions});
   figure.prepend(element("p", "五炭糖を解糖系へ戻す。橙の2個が①で移り、②では青緑の1個も一緒に移る。③では別の五炭糖から橙の2個が移る。GAPはグリセルアルデヒド3-リン酸。", "figure-intro"));
   const caption = element("figcaption", "五炭糖リン酸3分子から、解糖系に入るフルクトース6-リン酸2分子とGAP1分子ができる。リボース5-リン酸は核酸合成にも使われる。");
   caption.append(" ", externalLink("反応式①", "https://www.kegg.jp/entry/R01641"), " ・ ",
@@ -6532,9 +6590,11 @@ function aromaticDegradationMap(path) {
     ["hppd","M360 420 V473",505,456,"脱炭酸・水酸化・転位"],
     ["hgd","M360 574 V627",448,610,"酸化的開環"],
     ["gstz1","M360 728 V781",464,764,"シス／トランス異性化"],
-    ["fah","M360 882 V901 H210 V952",285,927,"加水分解"],
-    ["fah","M360 882 V901 H555 V952",490,927,"加水分解"],
-  ],1076,182);
+    ["fah",{
+      inputs:["M360 882 V922"],
+      outputs:["M360 922 H210 V952","M360 922 H555 V952"],
+    },488,905,"加水分解"],
+  ],1076,182,path.title,"",{depictions:window.studyMetaboliteComparisonVectors});
 }
 
 function aromaticFindingsTable() {
@@ -7530,7 +7590,8 @@ function reactionCycleFigure(path, nodes, edges, caption = path.title) {
         ? window.folateCycleComparisonVectors?.[compound] ?? window.folateSulfurComparisonVectors?.[compound]
         : undefined;
       const depiction = folateDepiction ?? (path.id === "urea" ? window.pathwayComparisonVectors?.[compound]
-        : window.metabolicBackboneVectors?.[path.id]?.[compound]);
+        : path.id === "lactate" ? window.studyMetaboliteComparisonVectors?.[compound]
+          : window.metabolicBackboneVectors?.[path.id]?.[compound]);
       const drawing = markCarbons(structureSvg(compound, undefined, depiction),
         path.id === "urea" ? ureaNitrogenMarks(compound) : undefined);
       if (!depiction) fitStructureBox(drawing, compound, 110, 53);
@@ -7606,6 +7667,26 @@ function vitaminKCycleMap(path) {
   ], [
     ["ggcx", "GGCX"], ["vkor-epoxide", "VKORC1"], ["vitamin-k-recycling", "キノン還元酵素"],
   ], "ビタミンKサイクル");
+}
+
+function pyruvateOxidationMap(path) {
+  const figure = structureBranchFigure(path, [
+    [null, 420, 25, "ミトコンドリア基質"],
+    ["C00022", 160, 115, "ピルビン酸"],
+    ["C00010", 419, 115, "CoA"],
+    ["C00003", 681, 115, "NAD⁺"],
+    ["C00011", 160, 368, "CO₂"],
+    ["C00024", 419, 368, "アセチルCoA"],
+    ["C00004", 681, 368, "NADH"],
+  ], [
+    ["R00209-1", {
+      inputs:["M160 165 V212 H419 V238", "M419 165 V238", "M681 165 V212 H419 V238"],
+      outputs:["M419 238 V277 H160 V315", "M419 238 V315", "M419 238 V277 H681 V315"],
+    },419,242,"ピルビン酸デヒドロゲナーゼ複合体"],
+  ],426,220,"ピルビン酸の酸化的脱炭酸","-oxidation",{depictions:window.studyMetaboliteComparisonVectors});
+  figure.dataset.courseDiagram = "";
+  figure.append(element("figcaption", "上段は使われる分子、下段はできる分子を示す。ピルビン酸の炭素はCO₂とアセチルCoAに分かれる。NAD⁺が電子を受け取り、NADHとH⁺が生じる。"));
+  return figure;
 }
 
 function coriCycleMap(path) {

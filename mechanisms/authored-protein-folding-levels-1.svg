@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 340" role="img" aria-labelledby="title description">
+  <title id="title">一本の鎖と複数の鎖からタンパク質の構造を読む</title>
+  <desc id="description">青は四つの図を通じて同じ鎖を示す。端の黒丸はN末端、白丸はC末端。左上はアミノ酸の並び、右上は鎖の一部が作るヘリックスを示す。左下の一本の鎖が、右下では橙の鎖と組み合わさる。</desc>
+  <g fill="#f5f9fc" stroke="#bbcad8">
+    <rect x="8" y="8" width="236" height="151" rx="10"/>
+    <rect x="256" y="8" width="236" height="151" rx="10"/>
+    <rect x="8" y="173" width="236" height="159" rx="10"/>
+    <rect x="256" y="173" width="236" height="159" rx="10"/>
+  </g>
+  <g font-family="Yu Gothic, sans-serif" fill="#17384c">
+    <g font-size="22">
+      <text x="25" y="39">一次構造</text>
+      <text x="273" y="39">二次構造</text>
+      <text x="25" y="206">三次構造</text>
+      <text x="273" y="206">四次構造</text>
+    </g>
+    <g font-size="17">
+      <text x="25" y="141">並びの一部を表示</text>
+      <text x="273" y="141">主鎖の一部分の形</text>
+      <text x="25" y="310">一本の鎖全体の形</text>
+      <text x="273" y="310">複数の鎖の組み合わせ</text>
+    </g>
+  </g>
+  <g fill="none" stroke="#225f94" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M37 90H216"/>
+    <path d="M281 92H308c10 0 11-27 21-27s17 53 27 53 15-53 25-53 18 53 28 53 12-26 22-26h36"/>
+    <path d="M51 275c15-25 23-42 34-36s12 28 25 28 12-41 24-41 12 33 28 36 20-16 33-13 10 20 21 26"/>
+    <path d="M279 275c15-25 23-42 34-36s12 28 25 28 12-41 24-41 12 33 28 36 20-16 33-13 10 20 21 26"/>
+  </g>
+  <path d="M367 286c10-18 16-22 23-6s14 6 22-11 13 6 23 8 18-17 23-25 14-8 21-1" fill="none" stroke="#9e572a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g stroke="#225f94" stroke-width="1.5">
+    <circle cx="49" cy="90" r="10" fill="#91bad5"/>
+    <circle cx="86" cy="90" r="10" fill="#cde6f0"/>
+    <circle cx="123" cy="90" r="10" fill="#91bad5"/>
+    <circle cx="160" cy="90" r="10" fill="#e8c28a"/>
+    <circle cx="197" cy="90" r="10" fill="#cde6f0"/>
+  </g>
+  <g fill="#243247" stroke="#243247" stroke-width="2">
+    <circle cx="37" cy="90" r="4"/>
+    <circle cx="281" cy="92" r="4"/>
+    <circle cx="51" cy="275" r="4"/>
+    <circle cx="279" cy="275" r="4"/>
+  </g>
+  <g fill="#fff" stroke="#243247" stroke-width="2">
+    <circle cx="216" cy="90" r="4"/>
+    <circle cx="467" cy="92" r="4"/>
+    <circle cx="216" cy="275" r="4"/>
+    <circle cx="444" cy="275" r="4"/>
+  </g>
+</svg>
