@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 345" role="img" aria-labelledby="title desc">
+  <title id="title">インテグリンα5β1の三つの形</title>
+  <desc id="desc">膜を貫く青のα鎖と橙のβ鎖を、湾曲して頭部が閉じた形、伸展して頭部が閉じた形、伸展して頭部が開いた形で比べる。開いた形ではβ鎖の頭部の一部が外へ開く。形を比較する模式図である。</desc>
+  <rect width="640" height="345" fill="#fff"/>
+  <g fill="#f7f9fb" stroke="#c9d3dd" stroke-width="2">
+    <rect x="16" y="13" width="196" height="278" rx="12"/>
+    <rect x="222" y="13" width="196" height="278" rx="12"/>
+    <rect x="428" y="13" width="196" height="278" rx="12"/>
+  </g>
+  <rect x="25" y="224" width="590" height="22" rx="4" fill="#dae3ed"/>
+  <g font-family="Yu Gothic, Hiragino Sans, sans-serif" font-size="28" fill="#242a32" text-anchor="middle">
+    <text x="114" y="52">湾曲</text><text x="114" y="86" font-size="25">頭部：閉</text>
+    <text x="320" y="52">伸展</text><text x="320" y="86" font-size="25">頭部：閉</text>
+    <text x="526" y="52">伸展</text><text x="526" y="86" font-size="25">頭部：開</text>
+  </g>
+  <g fill="none" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M79 265 V223 Q72 203 79 174 Q85 147 102 147 Q117 148 132 164 M281 265 V226 Q278 180 288 138 M480 265 V226 Q476 176 492 138" stroke="#245e92"/>
+    <path d="M101 273 V226 Q97 209 102 187 Q108 165 126 177 L149 183 M312 273 V224 Q312 192 317 160 L320 139 M519 273 V225 Q527 187 545 157 L528 139" stroke="#ae521f"/>
+  </g>
+  <g fill="#245e92">
+    <ellipse cx="132" cy="164" rx="21" ry="18" transform="rotate(34 132 164)"/>
+    <ellipse cx="286" cy="131" rx="23" ry="20"/>
+    <ellipse cx="492" cy="131" rx="23" ry="20"/>
+  </g>
+  <g fill="#ae521f">
+    <ellipse cx="158" cy="174" rx="19" ry="15" transform="rotate(29 158 174)"/>
+    <ellipse cx="146" cy="188" rx="9" ry="14" transform="rotate(-35 146 188)"/>
+    <ellipse cx="319" cy="128" rx="20" ry="18"/>
+    <ellipse cx="317" cy="151" rx="11" ry="18"/>
+    <ellipse cx="525" cy="128" rx="20" ry="18"/>
+    <ellipse cx="543" cy="151" rx="11" ry="18" transform="rotate(-43 543 151)"/>
+  </g>
+  <g font-family="Yu Gothic, Hiragino Sans, sans-serif" font-size="26">
+    <text x="36" y="328" fill="#245e92">青：α鎖</text>
+    <text x="225" y="328" fill="#9a4317">橙：β鎖</text>
+    <text x="413" y="328" fill="#374657">灰色の帯：細胞膜</text>
+  </g>
+</svg>
