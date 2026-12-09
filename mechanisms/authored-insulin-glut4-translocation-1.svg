@@ -1,1 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 380" role="img"><title>受容体からGLUT4小胞の移行へ信号を渡す</title><rect width="940" height="380" fill="white"/><g transform="translate(0 18)"><text x="27" y="44" text-anchor="start" font-family="Times New Roman,serif" font-size="24" fill="#20232a"><tspan font-family="MS PGothic,MS-PGothic,sans-serif">受容体から</tspan>GLUT4<tspan font-family="MS PGothic,MS-PGothic,sans-serif">小胞の移行へ信号を渡す</tspan></text><text x="226" y="119" text-anchor="middle" font-family="Times New Roman,serif" font-size="23" fill="#20232a"><tspan font-family="MS PGothic,MS-PGothic,sans-serif">インスリン</tspan> → <tspan font-family="MS PGothic,MS-PGothic,sans-serif">受容体</tspan> → IRS</text><text x="226" y="171" text-anchor="middle" font-family="Times New Roman,serif" font-size="23" fill="#20232a">→ PI3K → Akt</text><text x="722" y="119" text-anchor="middle" font-family="Times New Roman,serif" font-size="23" fill="#20232a">TBC1D4<tspan font-family="MS PGothic,MS-PGothic,sans-serif">のリン酸化</tspan></text><text x="722" y="171" text-anchor="middle" font-family="Times New Roman,serif" font-size="23" fill="#20232a">→ GLUT4<tspan font-family="MS PGothic,MS-PGothic,sans-serif">小胞が細胞膜へ</tspan></text><line x1="408" y1="141" x2="524" y2="141" stroke="#111" stroke-width="1.4" stroke-linecap="round"/><polygon points="515.50,138.30 524.00,141.00 515.50,143.70" fill="#111"/><text x="226" y="245" text-anchor="middle" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="18" fill="#465566">インスリン刺激とリン酸化の連鎖</text><text x="722" y="245" text-anchor="middle" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="18" fill="#465566">膜の糖輸送担体が増える</text></g><text x="27" y="360" text-anchor="start" font-family="Times New Roman,serif" font-size="17" fill="#465566"><tspan font-family="MS PGothic,MS-PGothic,sans-serif">実験は脂肪細胞で</tspan>Akt<tspan font-family="MS PGothic,MS-PGothic,sans-serif">下流の</tspan>TBC1D4<tspan font-family="MS PGothic,MS-PGothic,sans-serif">が膜移行に関わることを示す。</tspan></text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 575" role="img" font-family="MS PGothic, Hiragino Sans, sans-serif">
+  <title>インスリン刺激によるGLUT4の膜移行とグルコースの輸送</title>
+  <desc>脂肪細胞の模式図。インスリンの信号が細胞内に伝わると、GLUT4を含む小胞が細胞膜と融合する。細胞膜に増えたGLUT4がグルコースを細胞外から細胞内へ運ぶ。</desc>
+  <rect width="480" height="575" fill="#fff"/>
+  <text x="20" y="30" font-size="22" fill="#182b3b">脂肪細胞の模式図</text>
+  <rect x="14" y="48" width="452" height="191" rx="12" fill="#f2f7fb" stroke="#acc1d3"/>
+  <rect x="15" y="128" width="450" height="110" fill="#e5f2f7"/>
+  <line x1="29" y1="119" x2="451" y2="119" stroke="#5e7d93" stroke-width="4"/>
+  <line x1="29" y1="129" x2="451" y2="129" stroke="#5e7d93" stroke-width="4"/>
+  <g fill="#182b3b" font-size="21">
+    <text x="29" y="81">刺激前</text>
+    <text x="373" y="108">細胞外</text>
+    <text x="373" y="159">細胞内</text>
+    <text x="29" y="152">細胞膜</text>
+    <text x="27" y="207"><tspan font-family="Times New Roman, serif">GLUT4</tspan>小胞</text>
+  </g>
+  <circle cx="298" cy="189" r="33" fill="#f8fcfd" stroke="#5e7d93" stroke-width="3"/>
+  <rect x="317" y="166" width="22" height="36" rx="6" fill="#2f827b" stroke="#184e4a" stroke-width="2" transform="rotate(21 328 184)"/>
+  <path d="M199 191H264" fill="none" stroke="#667984" stroke-width="2"/>
+
+  <g fill="#182b3b">
+    <text x="29" y="276" font-size="21">インスリンが受容体に結合</text>
+    <text x="29" y="305" font-size="21"><tspan font-family="Times New Roman, serif">IRS → PI3K → Akt</tspan></text>
+    <text x="29" y="334" font-size="21"><tspan font-family="Times New Roman, serif">TBC1D4</tspan>のリン酸化に続き小胞が膜へ</text>
+  </g>
+  <path d="M429 265V344" fill="none" stroke="#233745" stroke-width="2.4"/>
+  <path d="M421 334L429 344L437 334" fill="none" stroke="#233745" stroke-width="2.4"/>
+
+  <rect x="14" y="363" width="452" height="193" rx="12" fill="#f2f7fb" stroke="#acc1d3"/>
+  <rect x="15" y="445" width="450" height="110" fill="#e5f2f7"/>
+  <line x1="29" y1="436" x2="451" y2="436" stroke="#5e7d93" stroke-width="4"/>
+  <line x1="29" y1="446" x2="451" y2="446" stroke="#5e7d93" stroke-width="4"/>
+  <g fill="#182b3b" font-size="21">
+    <text x="29" y="396">刺激後</text>
+    <text x="373" y="425">細胞外</text>
+    <text x="373" y="477">細胞内</text>
+    <text x="29" y="419">グルコース</text>
+    <text x="29" y="488">膜の<tspan font-family="Times New Roman, serif">GLUT4</tspan></text>
+    <text x="237" y="522">糖が細胞内へ入る</text>
+  </g>
+  <rect x="276" y="425" width="45" height="32" rx="7" fill="#2f827b" stroke="#184e4a" stroke-width="2"/>
+  <path d="M201 413H298V489" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M201 413H298V489" fill="none" stroke="#233745" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M290 479L298 489L306 479" fill="none" stroke="#233745" stroke-width="2.6"/>
+  <path d="M200 481L276 452" fill="none" stroke="#667984" stroke-width="2"/>
+</svg>

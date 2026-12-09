@@ -2298,10 +2298,11 @@ function pathwayLandingStudy(id) {
       element("h3", "インスリン刺激で筋・脂肪細胞に糖が入る"),
       lectureText("p", "インスリンが受容体に結合すると、細胞内のIRSを介してPI3Kが働く。PI3Kは膜脂質PIP₂のイノシトール環の3位にリン酸を付け、PIP₃を作る。続いてAktが働き、GLUT4を含む小胞が細胞膜へ移る。細胞膜のGLUT4が増えると、グルコースが細胞内に入りやすくなる。"),
       lectureFigure("insulin-glut4-translocation-1",
-        "インスリン受容体からIRS、PI3K、Aktを経てGLUT4が細胞膜へ移る",
-        "図の前半は受容体からの信号伝達、後半はGLUT4を含む小胞の膜への移動を示す。膜に増えたGLUT4を通って、グルコースは細胞外から細胞内へ入る。",
+        "インスリンの信号でGLUT4を含む小胞が細胞膜へ移り、グルコースが細胞外から細胞内に入る",
+        "刺激前はGLUT4の多くが細胞内の小胞にある。刺激後は、受容体の信号に続いてAktがTBC1D4をリン酸化し、小胞の膜移行が進む。細胞膜のGLUT4が増えると、グルコースが細胞外から細胞内に入りやすくなる。",
         [["脂肪細胞の実験でPI3Kの働きとGLUT4の膜移行を確認", "https://pubmed.ncbi.nlm.nih.gov/8663595/"],
-         ["脂肪細胞でTBC1D4のリン酸化とGLUT4の膜移行を調べた原著", "https://pubmed.ncbi.nlm.nih.gov/12637568/"]]),
+         ["脂肪細胞でTBC1D4のリン酸化とGLUT4の膜移行を調べた原著", "https://pubmed.ncbi.nlm.nih.gov/12637568/"]],
+        "mechanisms/authored-insulin-glut4-translocation-1.svg?v=20261210-glut4-membrane"),
     );
   }
   if (id === "nuc") {
