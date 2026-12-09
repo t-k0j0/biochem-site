@@ -1516,3 +1516,30 @@ a.atlas-cofactor-link:focus-visible { outline: 2px solid var(--link); outline-of
 .lecture-table th[scope="row"] { background: #e7f0f8; border-radius: .35rem; }
 .lecture-table-group { background: #e7f0f8; border-radius: .35rem; }
 .lecture-table-entry { background: #f2f7fc; border: 1px solid #a3bdd6; border-radius: .35rem; }
+
+.lecture-compact-column-label { display: none; }
+@media (max-width: 480px) {
+  .lecture-table .lecture-compact-comparison,
+  .lecture-compact-comparison tbody { display: block; }
+  .lecture-compact-comparison thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .lecture-compact-comparison tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .25rem;
+  }
+  .lecture-compact-comparison tbody tr + tr { margin-block-start: .6rem; }
+  .lecture-compact-comparison th[scope="row"] { grid-column: 1 / -1; }
+  .lecture-compact-column-label {
+    display: block;
+    margin-block-end: .25rem;
+    font-weight: 700;
+    color: #374e64;
+  }
+  .lecture-table table:not(.lecture-compact-comparison):has(th[scope="row"]) thead th:first-child:nth-last-child(2) { width: 36%; }
+}

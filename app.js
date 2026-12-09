@@ -2434,7 +2434,7 @@ function lectureFigure(asset, label, caption, sources = [], imagePath) {
   return figure;
 }
 
-function lectureTable(caption, [columns, rows, note, sources = []]) {
+function lectureTable(caption, [columns, rows, note, sources = []], comparison = false) {
   const figure = element("figure", "", "lecture-visual lecture-table");
   const title = lectureText("figcaption", caption);
   const table = element("table");
@@ -2442,9 +2442,19 @@ function lectureTable(caption, [columns, rows, note, sources = []]) {
   const head = table.createTHead();
   const heading = head.insertRow();
   let body = table.createTBody();
+  const compactComparison = comparison && columns.length === 3 &&
+    rows.every(row => row.length === 3 && row.every(([, span = 1]) => span === 1));
+  if (compactComparison) {
+    table.classList.add("lecture-compact-comparison");
+    table.setAttribute("role", "table");
+    head.setAttribute("role", "rowgroup");
+    body.setAttribute("role", "rowgroup");
+    heading.setAttribute("role", "row");
+  }
   for (const label of columns) {
     const cell = lectureText("th", label);
     cell.scope = "col";
+    if (compactComparison) cell.setAttribute("role", "columnheader");
     heading.append(cell);
   }
   for (const row of rows) {
@@ -2457,8 +2467,19 @@ function lectureTable(caption, [columns, rows, note, sources = []]) {
       continue;
     }
     const track = body.insertRow();
-    for (const [text, span = 1] of row) {
-      const cell = lectureText("td", text, text ? "lecture-table-entry" : "");
+    if (compactComparison) track.setAttribute("role", "row");
+    for (const [index, [text, span = 1]] of row.entries()) {
+      const rowHeading = comparison && index === 0;
+      const cell = lectureText(rowHeading ? "th" : "td", text, text && !rowHeading ? "lecture-table-entry" : "");
+      if (rowHeading) cell.scope = "row";
+      if (compactComparison) {
+        cell.setAttribute("role", rowHeading ? "rowheader" : "cell");
+        if (!rowHeading) {
+          const columnLabel = element("span", heading.cells[index].textContent, "lecture-compact-column-label");
+          columnLabel.setAttribute("aria-hidden", "true");
+          cell.prepend(columnLabel);
+        }
+      }
       if (span > 1) cell.colSpan = span;
       track.append(cell);
     }
@@ -2468,6 +2489,7 @@ function lectureTable(caption, [columns, rows, note, sources = []]) {
   figure.append(title, table, explanation);
   return figure;
 }
+
 
 function lectureComparison(caption, groups, start) {
   const figure = element("figure", "", "lecture-visual");
@@ -2620,10 +2642,20 @@ function lectureNucleotides() {
   return block;
 }
 
-function lectureChemicalFigure(caption, {before, after, compounds, cofactors, enzyme, sites, references = [], note}) {
+function lectureChemicalFigure(caption, {route, before, after, compounds, cofactors, enzyme, sites, references = [], note}) {
   const figure = element("figure", "", "lecture-visual lecture-chemical");
   if (sites) figure.classList.add("lecture-bond-changes");
   figure.append(lectureText("figcaption", caption));
+  let reversible = false;
+  if (route) {
+    const [pathId, stepId] = route.split("/");
+    const path = byId.get(pathId);
+    const step = path?.steps.find(({id}) => id === stepId);
+    if (!step?.substrates?.length || !step.products?.length) {
+      throw new Error("Missing lecture reaction: " + route);
+    }
+    ({substrates: before, products: after, reversible} = step);
+  }
   if (before) {
     const notesFor = terms => terms.map(term => {
       const site = sites?.[term.asset ?? term.compound];
@@ -2634,7 +2666,7 @@ function lectureChemicalFigure(caption, {before, after, compounds, cofactors, en
       return site?.mark ? [[compound, site.mark]] : [];
     }));
     figure.append(structuralReactionDiagram(sites ? notesFor(before) : before, sites ? notesFor(after) : after, null, {
-      label: enzyme,
+      label: enzyme, reversible,
       reactantMarks: sites ? marksFor(before) : undefined,
       productMarks: sites ? marksFor(after) : undefined,
     }));
@@ -2677,7 +2709,10 @@ function lectureChemicalFigure(caption, {before, after, compounds, cofactors, en
 function lectureVisual([kind, title, ...parts], topic) {
   switch (kind) {
     case "asset": return lectureFigure(title, parts[0] ?? topic + "の模式図", parts[1], parts[2]);
-    case "comparison-table": return energyComparison(title, parts[0], parts[1]);
+    case "comparison-table":
+      return Array.isArray(parts[1][0]?.[0])
+        ? lectureTable(title, parts, true)
+        : energyComparison(title, parts[0], parts[1]);
     case "branch": return lectureComparison(title, parts.slice(1), parts[0]);
     case "tree": return lectureTree(title, parts[0]);
     case "timeline": return lectureTable(title, parts);
