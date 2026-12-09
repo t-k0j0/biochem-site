@@ -2144,6 +2144,17 @@ function pathwayLandingStudy(id) {
       lectureFlow(["NADHから渡された電子の経路", "NADH → 複合体I", "ユビキノン（Q） → 複合体III", "シトクロムc → 複合体IV", "酸素を還元して水を作る"]),
       lectureText("p", "コハク酸からの電子は複合体IIを経てユビキノンに入る。電子2個あたり、複合体I・III・IVはそれぞれ4個・4個・2個のH⁺を基質から膜間腔へ移す。複合体IIはH⁺をくみ出さない。膜間腔から基質へH⁺が戻るとき、ATP合成酵素がその流れを使う。"),
       nadhShuttleComparison(),
+      element("h3", "グルコースの酸化で得られるATPを見積もる"),
+      lectureTable("グルコース1分子から直接得られるATPと、呼吸鎖へ渡す電子", [
+        ["段階", "直接得られるATP相当", "電子を渡す補酵素"],
+        [
+          [["解糖系"], ["ATPが正味2分子"], ["細胞質でNADHが2分子"]],
+          [["ピルビン酸の酸化"], ["直接には作らない"], ["基質でNADHが2分子"]],
+          [["クエン酸回路を2周"], ["GTPまたはATPが2分子"], ["基質でNADHが6分子。コハク酸からは2回、複合体IIを経て電子がQへ渡る"]],
+        ], "基質で生じたNADHは複合体Iに入り、1分子あたり約2.5 ATPを見込む。複合体IIなどからQへ直接入る電子は、電子2個あたり約1.5 ATPを見込む。",
+        [["電子の入口とATPの換算を比較した総説", "https://pubmed.ncbi.nlm.nih.gov/15620362/"]],
+      ], true),
+      lectureText("p", "この換算では、直接得られる4 ATP相当、基質で生じた8 NADHからの約20 ATP、複合体IIを経る分の約3 ATPを足す。さらに細胞質に生じた2 NADHについて、リンゴ酸–アスパラギン酸シャトルなら約5 ATP、グリセロール3-リン酸シャトルなら約3 ATPを足す。合計はそれぞれ約32 ATP、約30 ATPになる。これらは換算係数を使った見積もりで、実際の収量は条件に依存する。"),
       element("h3", "炭素の結合から還元当量を考える"),
       lectureText("p", "有機物を完全に酸化すると、炭素は二酸化炭素となり、酸化数は＋4になる。炭素と水素の結合が多いほど、炭素の酸化数は低くなりやすい。酸素との結合が多い炭素は、すでに酸化が進んでいる。炭素数をそろえると、より還元された物質ほど、完全酸化で電子を多く渡せる。"),
       lectureChemicalFigure("同じ2炭素でも酸素との結合の数が違う", {
@@ -2213,7 +2224,9 @@ function pathwayLandingStudy(id) {
       lectureText("p", "メチオニンシンターゼは、ビタミンB₁₂を使って5-メチルTHFのメチル基をホモシステインに移す。この反応でメチオニンとテトラヒドロ葉酸（THF）ができる。ビタミンB₁₂が不足して反応が滞ると、葉酸が5-メチルTHFの形に偏り、ほかの反応に使えるTHFが減る。これをメチル葉酸トラップと呼ぶ。"),
       lectureFlow(["ビタミンB₁₂の不足が造血に影響するまで", "メチオニンシンターゼの働きが低下", "5-メチルTHFからTHFを再生しにくくなる", "5,10-メチレンTHFを使うdTMP合成が進みにくくなる", "骨髄の造血細胞でDNA合成と細胞分裂に影響する"]),
       lectureText("p", "葉酸が不足した場合も、dTMP合成に使える葉酸誘導体が減る。どちらの場合も、赤血球の前駆細胞では核の成熟が遅れ、巨赤芽球性貧血につながることがある。"),
+      lectureText("p", "食事に含まれるビタミンB₁₂の主な吸収経路では、胃の壁細胞が分泌する内因子が必要になる。自己免疫性胃炎で内因子が不足し、B₁₂の吸収が低下して貧血を起こす場合を悪性貧血と呼ぶ。"),
       externalLink("ビタミンB₁₂と葉酸を介したdTMP合成を調べた細胞実験", "https://pmc.ncbi.nlm.nih.gov/articles/PMC5441772/"),
+      externalLink("ビタミンB₁₂の吸収と内因子", "https://ods.od.nih.gov/factsheets/VitaminB12-HealthProfessional/"),
     );
   }
   return section.childElementCount ? section : null;
@@ -2385,7 +2398,7 @@ function select(id, lecture = false) {
   }[id];
   if (pathNote) figure.prepend(element("p",pathNote,"path-summary"));
   const width = circularPathIds.has(id) ? Math.max(780, Math.min(1050, window.innerWidth - 45)) : 780;
-  const diagram = zoomable(figure, width, {continuous:true, showControls:id === "ox" || id === "neo"});
+  const diagram = zoomable(figure, width, {continuous:true, showControls:id === "ox" || id === "neo" || id === "tca"});
   scroll.append(diagram.panel);
   const study = pathwayLandingStudy(id);
   if (study) scroll.append(study);
