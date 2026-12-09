@@ -1,0 +1,268 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 552" role="img">
+    <title>基質の酸化と、阻害作用につながる酸化</title>
+    <desc>上段はヒポキサンチンからキサンチン、下段はアロプリノールからオキシプリノール。全構造の環の向きと縮尺をそろえた。青地は五員環の原子種が異なる位置、橙地は酸化後に増えた酸素。破線はウシ酵素の結晶構造で観測されたオキシプリノールの窒素とモリブデンの配位を示す。</desc>
+    <g font-family="'Yu Gothic','Hiragino Sans',sans-serif" fill="#223248">
+
+    <rect x="12" y="10" width="656" height="240" rx="13" fill="#f5f8fa"/>
+    <text x="29" y="47" font-size="30">プリン分解の酸化</text>
+    <g transform="translate(20 50)"><ellipse xmlns="http://www.w3.org/2000/svg" cx="188.2" cy="55.5" rx="6.9" ry="6.9" class="atom-7" style="fill:#B2DDE0;fill-rule:evenodd;stroke:#B2DDE0;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<ellipse xmlns="http://www.w3.org/2000/svg" cx="212.9" cy="82.4" rx="13.0" ry="6.9" class="atom-8" style="fill:#B2DDE0;fill-rule:evenodd;stroke:#B2DDE0;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="bond-0 atom-0 atom-1" d="M 156.6,65.7 L 156.6,98.8" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="bond-0 atom-0 atom-1" d="M 151.6,68.5 L 151.6,96.0" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="bond-1 atom-0 atom-2" d="M 156.6,65.7 L 127.8,49.1" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="bond-2 atom-1 atom-3" d="M 156.6,98.8 L 133.7,112.1" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="bond-3 atom-2 atom-4" d="M 127.8,49.1 L 105.0,62.3" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="bond-4 atom-2 atom-5" d="M 130.3,50.5 L 130.3,22.8" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="bond-4 atom-2 atom-5" d="M 125.4,50.5 L 125.4,22.8" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="bond-5 atom-3 atom-6" d="M 122.0,112.1 L 99.1,98.8" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="bond-5 atom-3 atom-6" d="M 124.5,107.8 L 104.1,96.0" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="bond-6 atom-4 atom-6" d="M 99.1,71.3 L 99.1,98.8" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="bond-7 atom-0 atom-7" d="M 156.6,65.7 L 182.3,57.3" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="bond-8 atom-7 atom-8" d="M 192.3,61.0 L 203.6,76.7" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="bond-8 atom-7 atom-8" d="M 188.2,63.9 L 199.6,79.6" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="bond-9 atom-8 atom-9" d="M 203.5,88.0 L 192.2,103.6" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="bond-10 atom-1 atom-9" d="M 156.6,98.8 L 182.3,107.2" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" d="M 129.3,49.9 L 127.8,49.1 L 126.7,49.7" style="fill:none;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;" />
+
+<path xmlns="http://www.w3.org/2000/svg" d="M 100.2,99.5 L 99.1,98.8 L 99.1,97.5" style="fill:none;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="atom-3" d="M 123.1 111.1 L 125.4 111.1 L 130.8 117.6 L 130.8 112.6 Q 130.8 111.8, 130.6 111.6 Q 130.4 111.3, 129.9 111.3 L 129.6 111.3 L 129.6 111.1 L 132.6 111.1 L 132.6 111.3 L 132.3 111.3 Q 131.8 111.3, 131.5 111.6 Q 131.4 111.8, 131.4 112.6 L 131.4 120.0 L 131.2 120.0 L 125.4 112.9 L 125.4 118.3 Q 125.4 119.1, 125.5 119.3 Q 125.8 119.6, 126.3 119.6 L 126.6 119.6 L 126.6 119.8 L 123.5 119.8 L 123.5 119.6 L 123.9 119.6 Q 124.4 119.6, 124.7 119.3 Q 124.8 119.1, 124.8 118.3 L 124.8 112.2 Q 124.4 111.8, 124.2 111.6 Q 124.0 111.5, 123.6 111.3 Q 123.4 111.3, 123.1 111.3 L 123.1 111.1 " fill="#000000" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="atom-4" d="M 86.5 65.3 L 90.6 65.3 L 90.6 62.8 Q 90.6 62.1, 90.5 61.9 Q 90.5 61.8, 90.2 61.7 Q 90.0 61.5, 89.7 61.5 L 89.3 61.5 L 89.3 61.3 L 93.1 61.3 L 93.1 61.5 L 92.8 61.5 Q 92.5 61.5, 92.2 61.6 Q 92.0 61.7, 91.9 62.0 Q 91.8 62.2, 91.8 62.8 L 91.8 68.5 Q 91.8 69.2, 91.9 69.4 Q 92.0 69.5, 92.2 69.7 Q 92.5 69.8, 92.8 69.8 L 93.1 69.8 L 93.1 70.0 L 89.3 70.0 L 89.3 69.8 L 89.7 69.8 Q 90.2 69.8, 90.4 69.5 Q 90.6 69.3, 90.6 68.5 L 90.6 65.8 L 86.5 65.8 L 86.5 68.5 Q 86.5 69.2, 86.6 69.4 Q 86.7 69.5, 86.9 69.7 Q 87.2 69.8, 87.5 69.8 L 87.8 69.8 L 87.8 70.0 L 84.0 70.0 L 84.0 69.8 L 84.3 69.8 Q 84.9 69.8, 85.1 69.5 Q 85.3 69.3, 85.3 68.5 L 85.3 62.8 Q 85.3 62.1, 85.2 61.9 Q 85.1 61.8, 84.9 61.7 Q 84.6 61.5, 84.3 61.5 L 84.0 61.5 L 84.0 61.3 L 87.8 61.3 L 87.8 61.5 L 87.5 61.5 Q 87.2 61.5, 86.9 61.6 Q 86.7 61.7, 86.6 62.0 Q 86.5 62.2, 86.5 62.8 L 86.5 65.3 " fill="#000000" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="atom-4" d="M 94.3 61.3 L 96.7 61.3 L 102.1 67.8 L 102.1 62.8 Q 102.1 62.0, 101.9 61.8 Q 101.7 61.5, 101.1 61.5 L 100.8 61.5 L 100.8 61.3 L 103.9 61.3 L 103.9 61.5 L 103.6 61.5 Q 103.0 61.5, 102.8 61.8 Q 102.6 62.0, 102.6 62.8 L 102.6 70.2 L 102.4 70.2 L 96.6 63.1 L 96.6 68.5 Q 96.6 69.3, 96.8 69.5 Q 97.0 69.8, 97.5 69.8 L 97.9 69.8 L 97.9 70.0 L 94.8 70.0 L 94.8 69.8 L 95.1 69.8 Q 95.7 69.8, 95.9 69.5 Q 96.0 69.3, 96.0 68.5 L 96.0 62.4 Q 95.7 62.0, 95.5 61.8 Q 95.3 61.7, 94.9 61.6 Q 94.7 61.5, 94.3 61.5 L 94.3 61.3 " fill="#000000" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="atom-5" d="M 127.9 12.5 Q 129.6 12.5, 130.9 13.8 Q 132.2 15.1, 132.2 17.0 Q 132.2 19.0, 130.9 20.3 Q 129.6 21.7, 127.8 21.7 Q 126.0 21.7, 124.8 20.4 Q 123.5 19.1, 123.5 17.0 Q 123.5 14.9, 125.0 13.6 Q 126.2 12.5, 127.9 12.5 M 127.8 12.9 Q 126.6 12.9, 125.9 13.8 Q 125.0 14.9, 125.0 17.0 Q 125.0 19.2, 126.0 20.3 Q 126.7 21.2, 127.8 21.2 Q 129.1 21.2, 129.9 20.2 Q 130.7 19.3, 130.7 17.2 Q 130.7 14.9, 129.8 13.8 Q 129.1 12.9, 127.8 12.9 " fill="#000000" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="atom-7" d="M 183.4 51.0 L 185.8 51.0 L 191.2 57.6 L 191.2 52.5 Q 191.2 51.7, 191.0 51.5 Q 190.7 51.2, 190.2 51.2 L 189.9 51.2 L 189.9 51.0 L 193.0 51.0 L 193.0 51.2 L 192.7 51.2 Q 192.1 51.2, 191.9 51.6 Q 191.7 51.8, 191.7 52.5 L 191.7 59.9 L 191.5 59.9 L 185.7 52.8 L 185.7 58.3 Q 185.7 59.1, 185.9 59.3 Q 186.1 59.5, 186.6 59.5 L 186.9 59.5 L 186.9 59.8 L 183.9 59.8 L 183.9 59.5 L 184.2 59.5 Q 184.7 59.5, 185.0 59.2 Q 185.1 59.0, 185.1 58.3 L 185.1 52.1 Q 184.7 51.7, 184.5 51.6 Q 184.3 51.4, 184.0 51.3 Q 183.8 51.2, 183.4 51.2 L 183.4 51.0 " fill="#000000" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="atom-8" d="M 211.2 77.8 L 211.4 80.7 L 211.2 80.7 Q 210.8 79.4, 210.1 78.8 Q 209.3 78.2, 208.3 78.2 Q 207.4 78.2, 206.7 78.7 Q 206.0 79.1, 205.6 80.1 Q 205.2 81.1, 205.2 82.5 Q 205.2 83.7, 205.6 84.6 Q 206.0 85.4, 206.7 85.9 Q 207.5 86.4, 208.5 86.4 Q 209.3 86.4, 210.0 86.0 Q 210.6 85.6, 211.4 84.6 L 211.6 84.7 Q 211.0 85.9, 210.1 86.4 Q 209.2 86.9, 208.0 86.9 Q 205.8 86.9, 204.6 85.3 Q 203.7 84.1, 203.7 82.5 Q 203.7 81.2, 204.3 80.1 Q 204.9 79.0, 205.9 78.4 Q 207.0 77.8, 208.2 77.8 Q 209.1 77.8, 210.1 78.2 Q 210.3 78.4, 210.5 78.4 Q 210.6 78.4, 210.8 78.2 Q 210.9 78.1, 211.0 77.8 L 211.2 77.8 " fill="#000000" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="atom-8" d="M 215.4 82.0 L 219.5 82.0 L 219.5 79.5 Q 219.5 78.8, 219.4 78.6 Q 219.4 78.5, 219.2 78.4 Q 218.9 78.2, 218.6 78.2 L 218.3 78.2 L 218.3 78.0 L 222.0 78.0 L 222.0 78.2 L 221.7 78.2 Q 221.4 78.2, 221.1 78.3 Q 220.9 78.4, 220.8 78.7 Q 220.8 78.9, 220.8 79.5 L 220.8 85.2 Q 220.8 85.9, 220.9 86.1 Q 220.9 86.2, 221.1 86.4 Q 221.4 86.5, 221.7 86.5 L 222.0 86.5 L 222.0 86.7 L 218.3 86.7 L 218.3 86.5 L 218.6 86.5 Q 219.1 86.5, 219.4 86.2 Q 219.5 86.0, 219.5 85.2 L 219.5 82.5 L 215.4 82.5 L 215.4 85.2 Q 215.4 85.9, 215.5 86.1 Q 215.6 86.2, 215.8 86.4 Q 216.1 86.5, 216.4 86.5 L 216.7 86.5 L 216.7 86.7 L 212.9 86.7 L 212.9 86.5 L 213.3 86.5 Q 213.8 86.5, 214.0 86.2 Q 214.2 86.0, 214.2 85.2 L 214.2 79.5 Q 214.2 78.8, 214.1 78.6 Q 214.1 78.5, 213.9 78.4 Q 213.6 78.2, 213.3 78.2 L 212.9 78.2 L 212.9 78.0 L 216.7 78.0 L 216.7 78.2 L 216.4 78.2 Q 216.1 78.2, 215.8 78.3 Q 215.6 78.4, 215.5 78.7 Q 215.4 78.9, 215.4 79.5 L 215.4 82.0 " fill="#000000" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="atom-9" d="M 183.4 104.7 L 185.8 104.7 L 191.2 111.3 L 191.2 106.2 Q 191.2 105.4, 191.0 105.2 Q 190.7 105.0, 190.2 105.0 L 189.9 105.0 L 189.9 104.7 L 193.0 104.7 L 193.0 105.0 L 192.7 105.0 Q 192.1 105.0, 191.9 105.3 Q 191.7 105.5, 191.7 106.2 L 191.7 113.7 L 191.5 113.7 L 185.7 106.6 L 185.7 112.0 Q 185.7 112.8, 185.9 113.0 Q 186.1 113.3, 186.6 113.3 L 186.9 113.3 L 186.9 113.5 L 183.9 113.5 L 183.9 113.3 L 184.2 113.3 Q 184.7 113.3, 185.0 112.9 Q 185.1 112.7, 185.1 112.0 L 185.1 105.9 Q 184.7 105.4, 184.5 105.3 Q 184.3 105.1, 184.0 105.0 Q 183.8 105.0, 183.4 105.0 L 183.4 104.7 " fill="#000000" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="atom-9" d="M 186.1 118.6 L 190.2 118.6 L 190.2 116.1 Q 190.2 115.4, 190.1 115.2 Q 190.1 115.1, 189.9 114.9 Q 189.6 114.8, 189.3 114.8 L 189.0 114.8 L 189.0 114.5 L 192.7 114.5 L 192.7 114.8 L 192.4 114.8 Q 192.1 114.8, 191.8 114.9 Q 191.6 115.0, 191.5 115.3 Q 191.5 115.5, 191.5 116.1 L 191.5 121.8 Q 191.5 122.5, 191.6 122.7 Q 191.6 122.8, 191.8 122.9 Q 192.1 123.1, 192.4 123.1 L 192.7 123.1 L 192.7 123.3 L 189.0 123.3 L 189.0 123.1 L 189.3 123.1 Q 189.8 123.1, 190.1 122.8 Q 190.2 122.6, 190.2 121.8 L 190.2 119.1 L 186.1 119.1 L 186.1 121.8 Q 186.1 122.5, 186.2 122.7 Q 186.3 122.8, 186.5 122.9 Q 186.8 123.1, 187.1 123.1 L 187.4 123.1 L 187.4 123.3 L 183.6 123.3 L 183.6 123.1 L 183.9 123.1 Q 184.5 123.1, 184.7 122.8 Q 184.9 122.6, 184.9 121.8 L 184.9 116.1 Q 184.9 115.4, 184.8 115.2 Q 184.7 115.1, 184.5 114.9 Q 184.3 114.8, 183.9 114.8 L 183.6 114.8 L 183.6 114.5 L 187.4 114.5 L 187.4 114.8 L 187.1 114.8 Q 186.8 114.8, 186.5 114.9 Q 186.3 115.0, 186.2 115.3 Q 186.1 115.5, 186.1 116.1 L 186.1 118.6 " fill="#000000" />
+</g>
+    <g transform="translate(376 50)"><ellipse xmlns="http://www.w3.org/2000/svg" cx="188.2" cy="50.5" rx="6.9" ry="13.3" class="atom-3" style="fill:#B2DDE0;fill-rule:evenodd;stroke:#B2DDE0;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<ellipse xmlns="http://www.w3.org/2000/svg" cx="212.9" cy="82.4" rx="13.0" ry="6.9" class="atom-8" style="fill:#B2DDE0;fill-rule:evenodd;stroke:#B2DDE0;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<ellipse xmlns="http://www.w3.org/2000/svg" cx="71.3" cy="115.0" rx="6.9" ry="6.9" class="atom-10" style="fill:#FFD1A5;fill-rule:evenodd;stroke:#FFD1A5;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="bond-0 atom-0 atom-1" d="M 156.6,65.7 L 156.6,98.8" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="bond-0 atom-0 atom-1" d="M 151.6,68.5 L 151.6,96.0" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="bond-1 atom-0 atom-2" d="M 156.6,65.7 L 127.8,49.1" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="bond-2 atom-0 atom-3" d="M 156.6,65.7 L 182.3,57.3" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="bond-3 atom-1 atom-4" d="M 156.6,98.8 L 133.7,112.1" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="bond-4 atom-1 atom-5" d="M 156.6,98.8 L 182.3,107.2" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="bond-5 atom-2 atom-6" d="M 127.8,49.1 L 105.0,62.3" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="bond-6 atom-2 atom-7" d="M 130.3,50.5 L 130.3,22.8" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="bond-6 atom-2 atom-7" d="M 125.4,50.5 L 125.4,22.8" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="bond-7 atom-3 atom-8" d="M 192.3,61.0 L 203.6,76.7" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="bond-8 atom-4 atom-9" d="M 122.0,112.1 L 99.1,98.8" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="bond-9 atom-9 atom-10" d="M 99.1,96.0 L 75.5,109.6" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="bond-9 atom-9 atom-10" d="M 101.6,100.3 L 77.9,113.9" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="bond-10 atom-5 atom-8" d="M 192.2,103.6 L 203.5,88.0" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="bond-10 atom-5 atom-8" d="M 188.2,100.7 L 199.5,85.1" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="bond-11 atom-6 atom-9" d="M 99.1,71.3 L 99.1,98.8" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" d="M 129.3,49.9 L 127.8,49.1 L 126.7,49.7" style="fill:none;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;" />
+
+<path xmlns="http://www.w3.org/2000/svg" d="M 100.2,99.5 L 99.1,98.8 L 99.1,97.5" style="fill:none;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="atom-3" d="M 183.4 51.0 L 185.8 51.0 L 191.2 57.6 L 191.2 52.5 Q 191.2 51.7, 191.0 51.5 Q 190.7 51.2, 190.2 51.2 L 189.9 51.2 L 189.9 51.0 L 193.0 51.0 L 193.0 51.2 L 192.7 51.2 Q 192.1 51.2, 191.9 51.6 Q 191.7 51.8, 191.7 52.5 L 191.7 59.9 L 191.5 59.9 L 185.7 52.8 L 185.7 58.3 Q 185.7 59.1, 185.9 59.3 Q 186.1 59.5, 186.6 59.5 L 186.9 59.5 L 186.9 59.8 L 183.9 59.8 L 183.9 59.5 L 184.2 59.5 Q 184.7 59.5, 185.0 59.2 Q 185.1 59.0, 185.1 58.3 L 185.1 52.1 Q 184.7 51.7, 184.5 51.6 Q 184.3 51.4, 184.0 51.3 Q 183.8 51.2, 183.4 51.2 L 183.4 51.0 " fill="#000000" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="atom-3" d="M 186.1 45.2 L 190.2 45.2 L 190.2 42.7 Q 190.2 42.0, 190.1 41.8 Q 190.1 41.7, 189.9 41.6 Q 189.6 41.4, 189.3 41.4 L 189.0 41.4 L 189.0 41.2 L 192.7 41.2 L 192.7 41.4 L 192.4 41.4 Q 192.1 41.4, 191.8 41.5 Q 191.6 41.7, 191.5 41.9 Q 191.5 42.1, 191.5 42.7 L 191.5 48.4 Q 191.5 49.1, 191.6 49.3 Q 191.6 49.4, 191.8 49.6 Q 192.1 49.7, 192.4 49.7 L 192.7 49.7 L 192.7 50.0 L 189.0 50.0 L 189.0 49.7 L 189.3 49.7 Q 189.8 49.7, 190.1 49.4 Q 190.2 49.2, 190.2 48.4 L 190.2 45.7 L 186.1 45.7 L 186.1 48.4 Q 186.1 49.1, 186.2 49.3 Q 186.3 49.4, 186.5 49.6 Q 186.8 49.7, 187.1 49.7 L 187.4 49.7 L 187.4 50.0 L 183.6 50.0 L 183.6 49.7 L 183.9 49.7 Q 184.5 49.7, 184.7 49.4 Q 184.9 49.2, 184.9 48.4 L 184.9 42.7 Q 184.9 42.0, 184.8 41.8 Q 184.7 41.7, 184.5 41.6 Q 184.3 41.4, 183.9 41.4 L 183.6 41.4 L 183.6 41.2 L 187.4 41.2 L 187.4 41.4 L 187.1 41.4 Q 186.8 41.4, 186.5 41.5 Q 186.3 41.7, 186.2 41.9 Q 186.1 42.1, 186.1 42.7 L 186.1 45.2 " fill="#000000" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="atom-4" d="M 123.1 111.1 L 125.4 111.1 L 130.8 117.6 L 130.8 112.6 Q 130.8 111.8, 130.6 111.6 Q 130.4 111.3, 129.9 111.3 L 129.6 111.3 L 129.6 111.1 L 132.6 111.1 L 132.6 111.3 L 132.3 111.3 Q 131.8 111.3, 131.5 111.6 Q 131.4 111.8, 131.4 112.6 L 131.4 120.0 L 131.2 120.0 L 125.4 112.9 L 125.4 118.3 Q 125.4 119.1, 125.5 119.3 Q 125.8 119.6, 126.3 119.6 L 126.6 119.6 L 126.6 119.8 L 123.5 119.8 L 123.5 119.6 L 123.9 119.6 Q 124.4 119.6, 124.7 119.3 Q 124.8 119.1, 124.8 118.3 L 124.8 112.2 Q 124.4 111.8, 124.2 111.6 Q 124.0 111.5, 123.6 111.3 Q 123.4 111.3, 123.1 111.3 L 123.1 111.1 " fill="#000000" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="atom-4" d="M 125.8 125.0 L 129.9 125.0 L 129.9 122.4 Q 129.9 121.8, 129.8 121.6 Q 129.7 121.4, 129.5 121.3 Q 129.3 121.1, 128.9 121.1 L 128.6 121.1 L 128.6 120.9 L 132.4 120.9 L 132.4 121.1 L 132.1 121.1 Q 131.8 121.1, 131.5 121.3 Q 131.3 121.4, 131.2 121.6 Q 131.1 121.8, 131.1 122.4 L 131.1 128.1 Q 131.1 128.8, 131.2 129.0 Q 131.3 129.2, 131.5 129.3 Q 131.8 129.4, 132.1 129.4 L 132.4 129.4 L 132.4 129.7 L 128.6 129.7 L 128.6 129.4 L 128.9 129.4 Q 129.5 129.4, 129.7 129.1 Q 129.9 128.9, 129.9 128.1 L 129.9 125.4 L 125.8 125.4 L 125.8 128.1 Q 125.8 128.8, 125.9 129.0 Q 126.0 129.2, 126.2 129.3 Q 126.4 129.4, 126.8 129.4 L 127.1 129.4 L 127.1 129.7 L 123.3 129.7 L 123.3 129.4 L 123.6 129.4 Q 124.2 129.4, 124.4 129.1 Q 124.6 128.9, 124.6 128.1 L 124.6 122.4 Q 124.6 121.8, 124.5 121.6 Q 124.4 121.4, 124.2 121.3 Q 123.9 121.1, 123.6 121.1 L 123.3 121.1 L 123.3 120.9 L 127.1 120.9 L 127.1 121.1 L 126.8 121.1 Q 126.4 121.1, 126.2 121.3 Q 126.0 121.4, 125.9 121.6 Q 125.8 121.8, 125.8 122.4 L 125.8 125.0 " fill="#000000" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="atom-5" d="M 183.4 104.7 L 185.8 104.7 L 191.2 111.3 L 191.2 106.2 Q 191.2 105.4, 191.0 105.2 Q 190.7 105.0, 190.2 105.0 L 189.9 105.0 L 189.9 104.7 L 193.0 104.7 L 193.0 105.0 L 192.7 105.0 Q 192.1 105.0, 191.9 105.3 Q 191.7 105.5, 191.7 106.2 L 191.7 113.7 L 191.5 113.7 L 185.7 106.6 L 185.7 112.0 Q 185.7 112.8, 185.9 113.0 Q 186.1 113.3, 186.6 113.3 L 186.9 113.3 L 186.9 113.5 L 183.9 113.5 L 183.9 113.3 L 184.2 113.3 Q 184.7 113.3, 185.0 112.9 Q 185.1 112.7, 185.1 112.0 L 185.1 105.9 Q 184.7 105.4, 184.5 105.3 Q 184.3 105.1, 184.0 105.0 Q 183.8 105.0, 183.4 105.0 L 183.4 104.7 " fill="#000000" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="atom-6" d="M 86.5 65.3 L 90.6 65.3 L 90.6 62.8 Q 90.6 62.1, 90.5 61.9 Q 90.5 61.8, 90.2 61.7 Q 90.0 61.5, 89.7 61.5 L 89.3 61.5 L 89.3 61.3 L 93.1 61.3 L 93.1 61.5 L 92.8 61.5 Q 92.5 61.5, 92.2 61.6 Q 92.0 61.7, 91.9 62.0 Q 91.8 62.2, 91.8 62.8 L 91.8 68.5 Q 91.8 69.2, 91.9 69.4 Q 92.0 69.5, 92.2 69.7 Q 92.5 69.8, 92.8 69.8 L 93.1 69.8 L 93.1 70.0 L 89.3 70.0 L 89.3 69.8 L 89.7 69.8 Q 90.2 69.8, 90.4 69.5 Q 90.6 69.3, 90.6 68.5 L 90.6 65.8 L 86.5 65.8 L 86.5 68.5 Q 86.5 69.2, 86.6 69.4 Q 86.7 69.5, 86.9 69.7 Q 87.2 69.8, 87.5 69.8 L 87.8 69.8 L 87.8 70.0 L 84.0 70.0 L 84.0 69.8 L 84.3 69.8 Q 84.9 69.8, 85.1 69.5 Q 85.3 69.3, 85.3 68.5 L 85.3 62.8 Q 85.3 62.1, 85.2 61.9 Q 85.1 61.8, 84.9 61.7 Q 84.6 61.5, 84.3 61.5 L 84.0 61.5 L 84.0 61.3 L 87.8 61.3 L 87.8 61.5 L 87.5 61.5 Q 87.2 61.5, 86.9 61.6 Q 86.7 61.7, 86.6 62.0 Q 86.5 62.2, 86.5 62.8 L 86.5 65.3 " fill="#000000" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="atom-6" d="M 94.3 61.3 L 96.7 61.3 L 102.1 67.8 L 102.1 62.8 Q 102.1 62.0, 101.9 61.8 Q 101.7 61.5, 101.1 61.5 L 100.8 61.5 L 100.8 61.3 L 103.9 61.3 L 103.9 61.5 L 103.6 61.5 Q 103.0 61.5, 102.8 61.8 Q 102.6 62.0, 102.6 62.8 L 102.6 70.2 L 102.4 70.2 L 96.6 63.1 L 96.6 68.5 Q 96.6 69.3, 96.8 69.5 Q 97.0 69.8, 97.5 69.8 L 97.9 69.8 L 97.9 70.0 L 94.8 70.0 L 94.8 69.8 L 95.1 69.8 Q 95.7 69.8, 95.9 69.5 Q 96.0 69.3, 96.0 68.5 L 96.0 62.4 Q 95.7 62.0, 95.5 61.8 Q 95.3 61.7, 94.9 61.6 Q 94.7 61.5, 94.3 61.5 L 94.3 61.3 " fill="#000000" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="atom-7" d="M 127.9 12.5 Q 129.6 12.5, 130.9 13.8 Q 132.2 15.1, 132.2 17.0 Q 132.2 19.0, 130.9 20.3 Q 129.6 21.7, 127.8 21.7 Q 126.0 21.7, 124.8 20.4 Q 123.5 19.1, 123.5 17.0 Q 123.5 14.9, 125.0 13.6 Q 126.2 12.5, 127.9 12.5 M 127.8 12.9 Q 126.6 12.9, 125.9 13.8 Q 125.0 14.9, 125.0 17.0 Q 125.0 19.2, 126.0 20.3 Q 126.7 21.2, 127.8 21.2 Q 129.1 21.2, 129.9 20.2 Q 130.7 19.3, 130.7 17.2 Q 130.7 14.9, 129.8 13.8 Q 129.1 12.9, 127.8 12.9 " fill="#000000" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="atom-8" d="M 211.2 77.8 L 211.4 80.7 L 211.2 80.7 Q 210.8 79.4, 210.1 78.8 Q 209.3 78.2, 208.3 78.2 Q 207.4 78.2, 206.7 78.7 Q 206.0 79.1, 205.6 80.1 Q 205.2 81.1, 205.2 82.5 Q 205.2 83.7, 205.6 84.6 Q 206.0 85.4, 206.7 85.9 Q 207.5 86.4, 208.5 86.4 Q 209.3 86.4, 210.0 86.0 Q 210.6 85.6, 211.4 84.6 L 211.6 84.7 Q 211.0 85.9, 210.1 86.4 Q 209.2 86.9, 208.0 86.9 Q 205.8 86.9, 204.6 85.3 Q 203.7 84.1, 203.7 82.5 Q 203.7 81.2, 204.3 80.1 Q 204.9 79.0, 205.9 78.4 Q 207.0 77.8, 208.2 77.8 Q 209.1 77.8, 210.1 78.2 Q 210.3 78.4, 210.5 78.4 Q 210.6 78.4, 210.8 78.2 Q 210.9 78.1, 211.0 77.8 L 211.2 77.8 " fill="#000000" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="atom-8" d="M 215.4 82.0 L 219.5 82.0 L 219.5 79.5 Q 219.5 78.8, 219.4 78.6 Q 219.4 78.5, 219.2 78.4 Q 218.9 78.2, 218.6 78.2 L 218.3 78.2 L 218.3 78.0 L 222.0 78.0 L 222.0 78.2 L 221.7 78.2 Q 221.4 78.2, 221.1 78.3 Q 220.9 78.4, 220.8 78.7 Q 220.8 78.9, 220.8 79.5 L 220.8 85.2 Q 220.8 85.9, 220.9 86.1 Q 220.9 86.2, 221.1 86.4 Q 221.4 86.5, 221.7 86.5 L 222.0 86.5 L 222.0 86.7 L 218.3 86.7 L 218.3 86.5 L 218.6 86.5 Q 219.1 86.5, 219.4 86.2 Q 219.5 86.0, 219.5 85.2 L 219.5 82.5 L 215.4 82.5 L 215.4 85.2 Q 215.4 85.9, 215.5 86.1 Q 215.6 86.2, 215.8 86.4 Q 216.1 86.5, 216.4 86.5 L 216.7 86.5 L 216.7 86.7 L 212.9 86.7 L 212.9 86.5 L 213.3 86.5 Q 213.8 86.5, 214.0 86.2 Q 214.2 86.0, 214.2 85.2 L 214.2 79.5 Q 214.2 78.8, 214.1 78.6 Q 214.1 78.5, 213.9 78.4 Q 213.6 78.2, 213.3 78.2 L 212.9 78.2 L 212.9 78.0 L 216.7 78.0 L 216.7 78.2 L 216.4 78.2 Q 216.1 78.2, 215.8 78.3 Q 215.6 78.4, 215.5 78.7 Q 215.4 78.9, 215.4 79.5 L 215.4 82.0 " fill="#000000" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="atom-10" d="M 71.4 110.4 Q 73.1 110.4, 74.4 111.7 Q 75.6 113.0, 75.6 114.9 Q 75.6 116.9, 74.4 118.3 Q 73.1 119.6, 71.3 119.6 Q 69.5 119.6, 68.2 118.3 Q 67.0 117.0, 67.0 115.0 Q 67.0 112.9, 68.4 111.5 Q 69.7 110.4, 71.4 110.4 M 71.3 110.9 Q 70.1 110.9, 69.4 111.7 Q 68.5 112.8, 68.5 114.9 Q 68.5 117.1, 69.4 118.2 Q 70.1 119.1, 71.3 119.1 Q 72.5 119.1, 73.3 118.2 Q 74.1 117.2, 74.1 115.1 Q 74.1 112.9, 73.2 111.8 Q 72.5 110.9, 71.3 110.9 " fill="#000000" />
+</g>
+    <path d="M304 133 H374 M363 124 L374 133 L363 142" fill="none" stroke="#253748" stroke-width="2.8"/>
+    <text x="339" y="117" text-anchor="middle" font-size="26">酸化</text>
+    <text x="164" y="236" text-anchor="middle" font-size="28">ヒポキサンチン</text>
+    <text x="518" y="236" text-anchor="middle" font-size="28">キサンチン</text>
+
+
+    <rect x="12" y="260" width="656" height="240" rx="13" fill="#f5f8fa"/>
+    <text x="29" y="297" font-size="30">阻害作用につながる酸化</text>
+    <g transform="translate(20 300)"><ellipse xmlns="http://www.w3.org/2000/svg" cx="188.2" cy="55.5" rx="13.0" ry="6.9" class="atom-0" style="fill:#B2DDE0;fill-rule:evenodd;stroke:#B2DDE0;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<ellipse xmlns="http://www.w3.org/2000/svg" cx="207.7" cy="82.3" rx="6.9" ry="6.9" class="atom-1" style="fill:#B2DDE0;fill-rule:evenodd;stroke:#B2DDE0;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="bond-0 atom-0 atom-1" d="M 192.2,61.0 L 203.7,76.8" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="bond-0 atom-0 atom-1" d="M 188.2,63.9 L 199.7,79.7" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="bond-1 atom-1 atom-2" d="M 203.6,87.9 L 192.2,103.6" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="bond-2 atom-2 atom-3" d="M 182.3,107.2 L 156.6,98.8" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="bond-3 atom-3 atom-4" d="M 156.6,98.8 L 156.6,65.7" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="bond-3 atom-3 atom-4" d="M 161.6,95.2 L 161.6,69.3" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="bond-4 atom-4 atom-5" d="M 156.6,65.7 L 127.8,49.1" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="bond-5 atom-5 atom-6" d="M 130.3,50.5 L 130.3,22.8" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="bond-5 atom-5 atom-6" d="M 125.4,50.5 L 125.4,22.8" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="bond-6 atom-5 atom-7" d="M 127.8,49.1 L 105.0,62.3" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="bond-7 atom-7 atom-8" d="M 99.1,71.3 L 99.1,98.8" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="bond-7 atom-7 atom-8" d="M 104.1,71.3 L 104.1,96.0" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="bond-8 atom-8 atom-9" d="M 99.1,98.8 L 122.0,112.1" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="bond-9 atom-4 atom-0" d="M 156.6,65.7 L 177.9,58.7" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="bond-10 atom-9 atom-3" d="M 133.7,112.1 L 156.6,98.8" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" d="M 129.3,49.9 L 127.8,49.1 L 126.7,49.7" style="fill:none;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;" />
+
+<path xmlns="http://www.w3.org/2000/svg" d="M 99.1,97.5 L 99.1,98.8 L 100.2,99.5" style="fill:none;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="atom-0" d="M 186.5 50.9 L 186.7 53.9 L 186.5 53.9 Q 186.1 52.5, 185.4 51.9 Q 184.6 51.4, 183.6 51.4 Q 182.7 51.4, 182.0 51.8 Q 181.3 52.2, 180.9 53.2 Q 180.5 54.2, 180.5 55.6 Q 180.5 56.8, 180.9 57.7 Q 181.3 58.6, 182.0 59.0 Q 182.8 59.5, 183.8 59.5 Q 184.6 59.5, 185.3 59.1 Q 186.0 58.8, 186.7 57.7 L 186.9 57.8 Q 186.3 59.0, 185.4 59.5 Q 184.5 60.1, 183.3 60.1 Q 181.1 60.1, 179.9 58.5 Q 179.0 57.3, 179.0 55.6 Q 179.0 54.3, 179.6 53.2 Q 180.2 52.1, 181.2 51.5 Q 182.3 50.9, 183.5 50.9 Q 184.4 50.9, 185.4 51.4 Q 185.6 51.5, 185.8 51.5 Q 185.9 51.5, 186.1 51.4 Q 186.2 51.2, 186.3 50.9 L 186.5 50.9 " fill="#000000" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="atom-0" d="M 190.8 55.2 L 194.8 55.2 L 194.8 52.6 Q 194.8 52.0, 194.8 51.8 Q 194.7 51.6, 194.5 51.5 Q 194.2 51.3, 193.9 51.3 L 193.6 51.3 L 193.6 51.1 L 197.3 51.1 L 197.3 51.3 L 197.0 51.3 Q 196.7 51.3, 196.4 51.5 Q 196.2 51.6, 196.2 51.8 Q 196.1 52.0, 196.1 52.6 L 196.1 58.3 Q 196.1 59.0, 196.2 59.2 Q 196.2 59.4, 196.4 59.5 Q 196.7 59.6, 197.0 59.6 L 197.3 59.6 L 197.3 59.9 L 193.6 59.9 L 193.6 59.6 L 193.9 59.6 Q 194.4 59.6, 194.7 59.3 Q 194.8 59.1, 194.8 58.3 L 194.8 55.6 L 190.8 55.6 L 190.8 58.3 Q 190.8 59.0, 190.8 59.2 Q 190.9 59.4, 191.1 59.5 Q 191.4 59.6, 191.7 59.6 L 192.0 59.6 L 192.0 59.9 L 188.2 59.9 L 188.2 59.6 L 188.6 59.6 Q 189.1 59.6, 189.4 59.3 Q 189.5 59.1, 189.5 58.3 L 189.5 52.6 Q 189.5 52.0, 189.4 51.8 Q 189.4 51.6, 189.2 51.5 Q 188.9 51.3, 188.6 51.3 L 188.2 51.3 L 188.2 51.1 L 192.0 51.1 L 192.0 51.3 L 191.7 51.3 Q 191.4 51.3, 191.1 51.5 Q 190.9 51.6, 190.8 51.8 Q 190.8 52.0, 190.8 52.6 L 190.8 55.2 " fill="#000000" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="atom-1" d="M 202.9 77.9 L 205.3 77.9 L 210.6 84.4 L 210.6 79.4 Q 210.6 78.6, 210.5 78.4 Q 210.2 78.1, 209.7 78.1 L 209.4 78.1 L 209.4 77.9 L 212.5 77.9 L 212.5 78.1 L 212.2 78.1 Q 211.6 78.1, 211.4 78.4 Q 211.2 78.6, 211.2 79.4 L 211.2 86.8 L 211.0 86.8 L 205.2 79.7 L 205.2 85.1 Q 205.2 85.9, 205.4 86.1 Q 205.6 86.4, 206.1 86.4 L 206.4 86.4 L 206.4 86.6 L 203.4 86.6 L 203.4 86.4 L 203.7 86.4 Q 204.2 86.4, 204.5 86.1 Q 204.6 85.9, 204.6 85.1 L 204.6 79.0 Q 204.2 78.6, 204.0 78.4 Q 203.8 78.3, 203.5 78.2 Q 203.3 78.1, 202.9 78.1 L 202.9 77.9 " fill="#000000" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="atom-2" d="M 183.4 104.7 L 185.8 104.7 L 191.2 111.3 L 191.2 106.2 Q 191.2 105.4, 191.0 105.2 Q 190.7 105.0, 190.2 105.0 L 189.9 105.0 L 189.9 104.7 L 193.0 104.7 L 193.0 105.0 L 192.7 105.0 Q 192.1 105.0, 191.9 105.3 Q 191.7 105.5, 191.7 106.2 L 191.7 113.7 L 191.5 113.7 L 185.7 106.6 L 185.7 112.0 Q 185.7 112.8, 185.9 113.0 Q 186.1 113.3, 186.6 113.3 L 186.9 113.3 L 186.9 113.5 L 183.9 113.5 L 183.9 113.3 L 184.2 113.3 Q 184.7 113.3, 185.0 112.9 Q 185.1 112.7, 185.1 112.0 L 185.1 105.9 Q 184.7 105.4, 184.5 105.3 Q 184.3 105.1, 184.0 105.0 Q 183.8 105.0, 183.4 105.0 L 183.4 104.7 " fill="#000000" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="atom-2" d="M 186.1 118.6 L 190.2 118.6 L 190.2 116.1 Q 190.2 115.4, 190.1 115.2 Q 190.1 115.1, 189.9 114.9 Q 189.6 114.8, 189.3 114.8 L 189.0 114.8 L 189.0 114.5 L 192.7 114.5 L 192.7 114.8 L 192.4 114.8 Q 192.1 114.8, 191.8 114.9 Q 191.6 115.0, 191.5 115.3 Q 191.5 115.5, 191.5 116.1 L 191.5 121.8 Q 191.5 122.5, 191.6 122.7 Q 191.6 122.8, 191.8 122.9 Q 192.1 123.1, 192.4 123.1 L 192.7 123.1 L 192.7 123.3 L 189.0 123.3 L 189.0 123.1 L 189.3 123.1 Q 189.8 123.1, 190.1 122.8 Q 190.2 122.6, 190.2 121.8 L 190.2 119.1 L 186.1 119.1 L 186.1 121.8 Q 186.1 122.5, 186.2 122.7 Q 186.3 122.8, 186.5 122.9 Q 186.8 123.1, 187.1 123.1 L 187.4 123.1 L 187.4 123.3 L 183.6 123.3 L 183.6 123.1 L 183.9 123.1 Q 184.5 123.1, 184.7 122.8 Q 184.9 122.6, 184.9 121.8 L 184.9 116.1 Q 184.9 115.4, 184.8 115.2 Q 184.7 115.1, 184.5 114.9 Q 184.3 114.8, 183.9 114.8 L 183.6 114.8 L 183.6 114.5 L 187.4 114.5 L 187.4 114.8 L 187.1 114.8 Q 186.8 114.8, 186.5 114.9 Q 186.3 115.0, 186.2 115.3 Q 186.1 115.5, 186.1 116.1 L 186.1 118.6 " fill="#000000" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="atom-6" d="M 127.9 12.5 Q 129.6 12.5, 130.9 13.8 Q 132.2 15.1, 132.2 17.0 Q 132.2 19.0, 130.9 20.3 Q 129.6 21.7, 127.8 21.7 Q 126.0 21.7, 124.8 20.4 Q 123.5 19.1, 123.5 17.0 Q 123.5 14.9, 125.0 13.6 Q 126.2 12.5, 127.9 12.5 M 127.8 12.9 Q 126.6 12.9, 125.9 13.8 Q 125.0 14.9, 125.0 17.0 Q 125.0 19.2, 126.0 20.3 Q 126.7 21.2, 127.8 21.2 Q 129.1 21.2, 129.9 20.2 Q 130.7 19.3, 130.7 17.2 Q 130.7 14.9, 129.8 13.8 Q 129.1 12.9, 127.8 12.9 " fill="#000000" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="atom-7" d="M 94.3 61.3 L 96.7 61.3 L 102.1 67.8 L 102.1 62.8 Q 102.1 62.0, 101.9 61.8 Q 101.7 61.5, 101.1 61.5 L 100.8 61.5 L 100.8 61.3 L 103.9 61.3 L 103.9 61.5 L 103.6 61.5 Q 103.0 61.5, 102.8 61.8 Q 102.6 62.0, 102.6 62.8 L 102.6 70.2 L 102.4 70.2 L 96.6 63.1 L 96.6 68.5 Q 96.6 69.3, 96.8 69.5 Q 97.0 69.8, 97.5 69.8 L 97.9 69.8 L 97.9 70.0 L 94.8 70.0 L 94.8 69.8 L 95.1 69.8 Q 95.7 69.8, 95.9 69.5 Q 96.0 69.3, 96.0 68.5 L 96.0 62.4 Q 95.7 62.0, 95.5 61.8 Q 95.3 61.7, 94.9 61.6 Q 94.7 61.5, 94.3 61.5 L 94.3 61.3 " fill="#000000" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="atom-9" d="M 123.1 111.1 L 125.4 111.1 L 130.8 117.6 L 130.8 112.6 Q 130.8 111.8, 130.6 111.6 Q 130.4 111.3, 129.9 111.3 L 129.6 111.3 L 129.6 111.1 L 132.6 111.1 L 132.6 111.3 L 132.3 111.3 Q 131.8 111.3, 131.5 111.6 Q 131.4 111.8, 131.4 112.6 L 131.4 120.0 L 131.2 120.0 L 125.4 112.9 L 125.4 118.3 Q 125.4 119.1, 125.5 119.3 Q 125.8 119.6, 126.3 119.6 L 126.6 119.6 L 126.6 119.8 L 123.5 119.8 L 123.5 119.6 L 123.9 119.6 Q 124.4 119.6, 124.7 119.3 Q 124.8 119.1, 124.8 118.3 L 124.8 112.2 Q 124.4 111.8, 124.2 111.6 Q 124.0 111.5, 123.6 111.3 Q 123.4 111.3, 123.1 111.3 L 123.1 111.1 " fill="#000000" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="atom-9" d="M 125.8 125.0 L 129.9 125.0 L 129.9 122.4 Q 129.9 121.8, 129.8 121.6 Q 129.7 121.4, 129.5 121.3 Q 129.3 121.1, 128.9 121.1 L 128.6 121.1 L 128.6 120.9 L 132.4 120.9 L 132.4 121.1 L 132.1 121.1 Q 131.8 121.1, 131.5 121.3 Q 131.3 121.4, 131.2 121.6 Q 131.1 121.8, 131.1 122.4 L 131.1 128.1 Q 131.1 128.8, 131.2 129.0 Q 131.3 129.2, 131.5 129.3 Q 131.8 129.4, 132.1 129.4 L 132.4 129.4 L 132.4 129.7 L 128.6 129.7 L 128.6 129.4 L 128.9 129.4 Q 129.5 129.4, 129.7 129.1 Q 129.9 128.9, 129.9 128.1 L 129.9 125.4 L 125.8 125.4 L 125.8 128.1 Q 125.8 128.8, 125.9 129.0 Q 126.0 129.2, 126.2 129.3 Q 126.4 129.4, 126.8 129.4 L 127.1 129.4 L 127.1 129.7 L 123.3 129.7 L 123.3 129.4 L 123.6 129.4 Q 124.2 129.4, 124.4 129.1 Q 124.6 128.9, 124.6 128.1 L 124.6 122.4 Q 124.6 121.8, 124.5 121.6 Q 124.4 121.4, 124.2 121.3 Q 123.9 121.1, 123.6 121.1 L 123.3 121.1 L 123.3 120.9 L 127.1 120.9 L 127.1 121.1 L 126.8 121.1 Q 126.4 121.1, 126.2 121.3 Q 126.0 121.4, 125.9 121.6 Q 125.8 121.8, 125.8 122.4 L 125.8 125.0 " fill="#000000" />
+</g>
+    <g transform="translate(376 300)"><ellipse xmlns="http://www.w3.org/2000/svg" cx="188.2" cy="55.5" rx="13.0" ry="6.9" class="atom-0" style="fill:#B2DDE0;fill-rule:evenodd;stroke:#B2DDE0;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<ellipse xmlns="http://www.w3.org/2000/svg" cx="207.7" cy="82.3" rx="6.9" ry="6.9" class="atom-1" style="fill:#B2DDE0;fill-rule:evenodd;stroke:#B2DDE0;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<ellipse xmlns="http://www.w3.org/2000/svg" cx="71.3" cy="115.0" rx="6.9" ry="6.9" class="atom-9" style="fill:#FFD1A5;fill-rule:evenodd;stroke:#FFD1A5;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="bond-0 atom-0 atom-1" d="M 192.2,61.0 L 203.7,76.8" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="bond-0 atom-0 atom-1" d="M 188.2,63.9 L 199.7,79.7" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="bond-1 atom-1 atom-2" d="M 203.6,87.9 L 192.2,103.6" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="bond-2 atom-2 atom-3" d="M 182.3,107.2 L 156.6,98.8" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="bond-3 atom-3 atom-4" d="M 156.6,98.8 L 156.6,65.7" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="bond-3 atom-3 atom-4" d="M 161.6,95.3 L 161.6,69.2" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="bond-4 atom-4 atom-5" d="M 156.6,65.7 L 127.8,49.1" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="bond-5 atom-5 atom-6" d="M 130.3,50.5 L 130.3,22.8" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="bond-5 atom-5 atom-6" d="M 125.4,50.5 L 125.4,22.8" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="bond-6 atom-5 atom-7" d="M 127.8,49.1 L 105.0,62.3" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="bond-7 atom-7 atom-8" d="M 99.1,71.3 L 99.1,98.8" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="bond-8 atom-8 atom-9" d="M 99.1,96.0 L 75.5,109.6" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="bond-8 atom-8 atom-9" d="M 101.6,100.3 L 77.9,113.9" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="bond-9 atom-8 atom-10" d="M 99.1,98.8 L 122.0,112.1" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="bond-10 atom-4 atom-0" d="M 156.6,65.7 L 177.9,58.7" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="bond-11 atom-10 atom-3" d="M 133.7,112.1 L 156.6,98.8" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+
+<path xmlns="http://www.w3.org/2000/svg" d="M 129.3,49.9 L 127.8,49.1 L 126.7,49.7" style="fill:none;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;" />
+
+<path xmlns="http://www.w3.org/2000/svg" d="M 99.1,97.5 L 99.1,98.8 L 100.2,99.5" style="fill:none;stroke:#000000;stroke-width:2.3px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="atom-0" d="M 186.5 50.9 L 186.7 53.9 L 186.5 53.9 Q 186.1 52.5, 185.4 51.9 Q 184.6 51.4, 183.6 51.4 Q 182.7 51.4, 182.0 51.8 Q 181.3 52.2, 180.9 53.2 Q 180.5 54.2, 180.5 55.6 Q 180.5 56.8, 180.9 57.7 Q 181.3 58.6, 182.0 59.0 Q 182.8 59.5, 183.8 59.5 Q 184.6 59.5, 185.3 59.1 Q 186.0 58.8, 186.7 57.7 L 186.9 57.8 Q 186.3 59.0, 185.4 59.5 Q 184.5 60.1, 183.3 60.1 Q 181.1 60.1, 179.9 58.5 Q 179.0 57.3, 179.0 55.6 Q 179.0 54.3, 179.6 53.2 Q 180.2 52.1, 181.2 51.5 Q 182.3 50.9, 183.5 50.9 Q 184.4 50.9, 185.4 51.4 Q 185.6 51.5, 185.8 51.5 Q 185.9 51.5, 186.1 51.4 Q 186.2 51.2, 186.3 50.9 L 186.5 50.9 " fill="#000000" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="atom-0" d="M 190.8 55.2 L 194.8 55.2 L 194.8 52.6 Q 194.8 52.0, 194.8 51.8 Q 194.7 51.6, 194.5 51.5 Q 194.2 51.3, 193.9 51.3 L 193.6 51.3 L 193.6 51.1 L 197.3 51.1 L 197.3 51.3 L 197.0 51.3 Q 196.7 51.3, 196.4 51.5 Q 196.2 51.6, 196.2 51.8 Q 196.1 52.0, 196.1 52.6 L 196.1 58.3 Q 196.1 59.0, 196.2 59.2 Q 196.2 59.4, 196.4 59.5 Q 196.7 59.6, 197.0 59.6 L 197.3 59.6 L 197.3 59.9 L 193.6 59.9 L 193.6 59.6 L 193.9 59.6 Q 194.4 59.6, 194.7 59.3 Q 194.8 59.1, 194.8 58.3 L 194.8 55.6 L 190.8 55.6 L 190.8 58.3 Q 190.8 59.0, 190.8 59.2 Q 190.9 59.4, 191.1 59.5 Q 191.4 59.6, 191.7 59.6 L 192.0 59.6 L 192.0 59.9 L 188.2 59.9 L 188.2 59.6 L 188.6 59.6 Q 189.1 59.6, 189.4 59.3 Q 189.5 59.1, 189.5 58.3 L 189.5 52.6 Q 189.5 52.0, 189.4 51.8 Q 189.4 51.6, 189.2 51.5 Q 188.9 51.3, 188.6 51.3 L 188.2 51.3 L 188.2 51.1 L 192.0 51.1 L 192.0 51.3 L 191.7 51.3 Q 191.4 51.3, 191.1 51.5 Q 190.9 51.6, 190.8 51.8 Q 190.8 52.0, 190.8 52.6 L 190.8 55.2 " fill="#000000" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="atom-1" d="M 202.9 77.9 L 205.3 77.9 L 210.6 84.4 L 210.6 79.4 Q 210.6 78.6, 210.5 78.4 Q 210.2 78.1, 209.7 78.1 L 209.4 78.1 L 209.4 77.9 L 212.5 77.9 L 212.5 78.1 L 212.2 78.1 Q 211.6 78.1, 211.4 78.4 Q 211.2 78.6, 211.2 79.4 L 211.2 86.8 L 211.0 86.8 L 205.2 79.7 L 205.2 85.1 Q 205.2 85.9, 205.4 86.1 Q 205.6 86.4, 206.1 86.4 L 206.4 86.4 L 206.4 86.6 L 203.4 86.6 L 203.4 86.4 L 203.7 86.4 Q 204.2 86.4, 204.5 86.1 Q 204.6 85.9, 204.6 85.1 L 204.6 79.0 Q 204.2 78.6, 204.0 78.4 Q 203.8 78.3, 203.5 78.2 Q 203.3 78.1, 202.9 78.1 L 202.9 77.9 " fill="#000000" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="atom-2" d="M 183.4 104.7 L 185.8 104.7 L 191.2 111.3 L 191.2 106.2 Q 191.2 105.4, 191.0 105.2 Q 190.7 105.0, 190.2 105.0 L 189.9 105.0 L 189.9 104.7 L 193.0 104.7 L 193.0 105.0 L 192.7 105.0 Q 192.1 105.0, 191.9 105.3 Q 191.7 105.5, 191.7 106.2 L 191.7 113.7 L 191.5 113.7 L 185.7 106.6 L 185.7 112.0 Q 185.7 112.8, 185.9 113.0 Q 186.1 113.3, 186.6 113.3 L 186.9 113.3 L 186.9 113.5 L 183.9 113.5 L 183.9 113.3 L 184.2 113.3 Q 184.7 113.3, 185.0 112.9 Q 185.1 112.7, 185.1 112.0 L 185.1 105.9 Q 184.7 105.4, 184.5 105.3 Q 184.3 105.1, 184.0 105.0 Q 183.8 105.0, 183.4 105.0 L 183.4 104.7 " fill="#000000" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="atom-2" d="M 186.1 118.6 L 190.2 118.6 L 190.2 116.1 Q 190.2 115.4, 190.1 115.2 Q 190.1 115.1, 189.9 114.9 Q 189.6 114.8, 189.3 114.8 L 189.0 114.8 L 189.0 114.5 L 192.7 114.5 L 192.7 114.8 L 192.4 114.8 Q 192.1 114.8, 191.8 114.9 Q 191.6 115.0, 191.5 115.3 Q 191.5 115.5, 191.5 116.1 L 191.5 121.8 Q 191.5 122.5, 191.6 122.7 Q 191.6 122.8, 191.8 122.9 Q 192.1 123.1, 192.4 123.1 L 192.7 123.1 L 192.7 123.3 L 189.0 123.3 L 189.0 123.1 L 189.3 123.1 Q 189.8 123.1, 190.1 122.8 Q 190.2 122.6, 190.2 121.8 L 190.2 119.1 L 186.1 119.1 L 186.1 121.8 Q 186.1 122.5, 186.2 122.7 Q 186.3 122.8, 186.5 122.9 Q 186.8 123.1, 187.1 123.1 L 187.4 123.1 L 187.4 123.3 L 183.6 123.3 L 183.6 123.1 L 183.9 123.1 Q 184.5 123.1, 184.7 122.8 Q 184.9 122.6, 184.9 121.8 L 184.9 116.1 Q 184.9 115.4, 184.8 115.2 Q 184.7 115.1, 184.5 114.9 Q 184.3 114.8, 183.9 114.8 L 183.6 114.8 L 183.6 114.5 L 187.4 114.5 L 187.4 114.8 L 187.1 114.8 Q 186.8 114.8, 186.5 114.9 Q 186.3 115.0, 186.2 115.3 Q 186.1 115.5, 186.1 116.1 L 186.1 118.6 " fill="#000000" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="atom-6" d="M 127.9 12.5 Q 129.6 12.5, 130.9 13.8 Q 132.2 15.1, 132.2 17.0 Q 132.2 19.0, 130.9 20.3 Q 129.6 21.7, 127.8 21.7 Q 126.0 21.7, 124.8 20.4 Q 123.5 19.1, 123.5 17.0 Q 123.5 14.9, 125.0 13.6 Q 126.2 12.5, 127.9 12.5 M 127.8 12.9 Q 126.6 12.9, 125.9 13.8 Q 125.0 14.9, 125.0 17.0 Q 125.0 19.2, 126.0 20.3 Q 126.7 21.2, 127.8 21.2 Q 129.1 21.2, 129.9 20.2 Q 130.7 19.3, 130.7 17.2 Q 130.7 14.9, 129.8 13.8 Q 129.1 12.9, 127.8 12.9 " fill="#000000" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="atom-7" d="M 86.5 65.3 L 90.6 65.3 L 90.6 62.8 Q 90.6 62.1, 90.5 61.9 Q 90.5 61.8, 90.2 61.7 Q 90.0 61.5, 89.7 61.5 L 89.3 61.5 L 89.3 61.3 L 93.1 61.3 L 93.1 61.5 L 92.8 61.5 Q 92.5 61.5, 92.2 61.6 Q 92.0 61.7, 91.9 62.0 Q 91.8 62.2, 91.8 62.8 L 91.8 68.5 Q 91.8 69.2, 91.9 69.4 Q 92.0 69.5, 92.2 69.7 Q 92.5 69.8, 92.8 69.8 L 93.1 69.8 L 93.1 70.0 L 89.3 70.0 L 89.3 69.8 L 89.7 69.8 Q 90.2 69.8, 90.4 69.5 Q 90.6 69.3, 90.6 68.5 L 90.6 65.8 L 86.5 65.8 L 86.5 68.5 Q 86.5 69.2, 86.6 69.4 Q 86.7 69.5, 86.9 69.7 Q 87.2 69.8, 87.5 69.8 L 87.8 69.8 L 87.8 70.0 L 84.0 70.0 L 84.0 69.8 L 84.3 69.8 Q 84.9 69.8, 85.1 69.5 Q 85.3 69.3, 85.3 68.5 L 85.3 62.8 Q 85.3 62.1, 85.2 61.9 Q 85.1 61.8, 84.9 61.7 Q 84.6 61.5, 84.3 61.5 L 84.0 61.5 L 84.0 61.3 L 87.8 61.3 L 87.8 61.5 L 87.5 61.5 Q 87.2 61.5, 86.9 61.6 Q 86.7 61.7, 86.6 62.0 Q 86.5 62.2, 86.5 62.8 L 86.5 65.3 " fill="#000000" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="atom-7" d="M 94.3 61.3 L 96.7 61.3 L 102.1 67.8 L 102.1 62.8 Q 102.1 62.0, 101.9 61.8 Q 101.7 61.5, 101.1 61.5 L 100.8 61.5 L 100.8 61.3 L 103.9 61.3 L 103.9 61.5 L 103.6 61.5 Q 103.0 61.5, 102.8 61.8 Q 102.6 62.0, 102.6 62.8 L 102.6 70.2 L 102.4 70.2 L 96.6 63.1 L 96.6 68.5 Q 96.6 69.3, 96.8 69.5 Q 97.0 69.8, 97.5 69.8 L 97.9 69.8 L 97.9 70.0 L 94.8 70.0 L 94.8 69.8 L 95.1 69.8 Q 95.7 69.8, 95.9 69.5 Q 96.0 69.3, 96.0 68.5 L 96.0 62.4 Q 95.7 62.0, 95.5 61.8 Q 95.3 61.7, 94.9 61.6 Q 94.7 61.5, 94.3 61.5 L 94.3 61.3 " fill="#000000" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="atom-9" d="M 71.4 110.4 Q 73.1 110.4, 74.4 111.7 Q 75.6 113.0, 75.6 114.9 Q 75.6 116.9, 74.4 118.3 Q 73.1 119.6, 71.3 119.6 Q 69.5 119.6, 68.2 118.3 Q 67.0 117.0, 67.0 115.0 Q 67.0 112.9, 68.4 111.5 Q 69.7 110.4, 71.4 110.4 M 71.3 110.9 Q 70.1 110.9, 69.4 111.7 Q 68.5 112.8, 68.5 114.9 Q 68.5 117.1, 69.4 118.2 Q 70.1 119.1, 71.3 119.1 Q 72.5 119.1, 73.3 118.2 Q 74.1 117.2, 74.1 115.1 Q 74.1 112.9, 73.2 111.8 Q 72.5 110.9, 71.3 110.9 " fill="#000000" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="atom-10" d="M 123.1 111.1 L 125.4 111.1 L 130.8 117.6 L 130.8 112.6 Q 130.8 111.8, 130.6 111.6 Q 130.4 111.3, 129.9 111.3 L 129.6 111.3 L 129.6 111.1 L 132.6 111.1 L 132.6 111.3 L 132.3 111.3 Q 131.8 111.3, 131.5 111.6 Q 131.4 111.8, 131.4 112.6 L 131.4 120.0 L 131.2 120.0 L 125.4 112.9 L 125.4 118.3 Q 125.4 119.1, 125.5 119.3 Q 125.8 119.6, 126.3 119.6 L 126.6 119.6 L 126.6 119.8 L 123.5 119.8 L 123.5 119.6 L 123.9 119.6 Q 124.4 119.6, 124.7 119.3 Q 124.8 119.1, 124.8 118.3 L 124.8 112.2 Q 124.4 111.8, 124.2 111.6 Q 124.0 111.5, 123.6 111.3 Q 123.4 111.3, 123.1 111.3 L 123.1 111.1 " fill="#000000" />
+
+<path xmlns="http://www.w3.org/2000/svg" class="atom-10" d="M 125.8 125.0 L 129.9 125.0 L 129.9 122.4 Q 129.9 121.8, 129.8 121.6 Q 129.7 121.4, 129.5 121.3 Q 129.3 121.1, 128.9 121.1 L 128.6 121.1 L 128.6 120.9 L 132.4 120.9 L 132.4 121.1 L 132.1 121.1 Q 131.8 121.1, 131.5 121.3 Q 131.3 121.4, 131.2 121.6 Q 131.1 121.8, 131.1 122.4 L 131.1 128.1 Q 131.1 128.8, 131.2 129.0 Q 131.3 129.2, 131.5 129.3 Q 131.8 129.4, 132.1 129.4 L 132.4 129.4 L 132.4 129.7 L 128.6 129.7 L 128.6 129.4 L 128.9 129.4 Q 129.5 129.4, 129.7 129.1 Q 129.9 128.9, 129.9 128.1 L 129.9 125.4 L 125.8 125.4 L 125.8 128.1 Q 125.8 128.8, 125.9 129.0 Q 126.0 129.2, 126.2 129.3 Q 126.4 129.4, 126.8 129.4 L 127.1 129.4 L 127.1 129.7 L 123.3 129.7 L 123.3 129.4 L 123.6 129.4 Q 124.2 129.4, 124.4 129.1 Q 124.6 128.9, 124.6 128.1 L 124.6 122.4 Q 124.6 121.8, 124.5 121.6 Q 124.4 121.4, 124.2 121.3 Q 123.9 121.1, 123.6 121.1 L 123.3 121.1 L 123.3 120.9 L 127.1 120.9 L 127.1 121.1 L 126.8 121.1 Q 126.4 121.1, 126.2 121.3 Q 126.0 121.4, 125.9 121.6 Q 125.8 121.8, 125.8 122.4 L 125.8 125.0 " fill="#000000" />
+</g>
+    <path d="M304 383 H374 M363 374 L374 383 L363 392" fill="none" stroke="#253748" stroke-width="2.8"/>
+    <text x="339" y="367" text-anchor="middle" font-size="26">酸化</text>
+    <text x="164" y="486" text-anchor="middle" font-size="28">アロプリノール</text>
+    <text x="518" y="486" text-anchor="middle" font-size="28">オキシプリノール</text>
+
+    <path d="M597.7 382.2 H626" fill="none" stroke="#365e72"
+          stroke-width="2.5" stroke-dasharray="4 4"/>
+    <text x="632" y="389.2" font-size="23" fill="#243e54" font-family="Times New Roman,serif">Mo</text>
+    <circle cx="39" cy="529" r="9" fill="#b3dedf"/>
+    <text x="59" y="537" font-size="26">環でCとNが異なる位置</text>
+    <circle cx="395" cy="529" r="9" fill="#ffd1a6"/>
+    <text x="414" y="537" font-size="26">酸化で増えた酸素</text>
+    </g></svg>
