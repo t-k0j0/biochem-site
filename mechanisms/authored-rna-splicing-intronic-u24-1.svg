@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 365" role="img">
+  <title>ヒトL7aの前駆体RNAから残る区間</title>
+  <rect width="440" height="365" fill="white"/>
+  <g fill="#20232a" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="20">
+    <text x="20" y="26">ヒト<tspan font-family="Times New Roman,serif">L7a</tspan>の前駆体<tspan font-family="Times New Roman,serif">RNA</tspan>（一部）</text>
+    <text x="220" y="55" text-anchor="middle">イントロン</text>
+    <text x="220" y="136" text-anchor="middle">スプライシング</text>
+    <text x="108" y="220" text-anchor="middle">成熟<tspan font-family="Times New Roman,serif">mRNA</tspan></text>
+    <text x="321" y="220" text-anchor="middle">外れたイントロン</text>
+    <text x="331" y="249">両端を加工</text>
+    <text x="321" y="320" text-anchor="middle">成熟した<tspan font-family="Times New Roman,serif">U24</tspan></text>
+    <text x="20" y="353" font-size="19" fill="#465566">模式図・縮尺不同</text>
+  </g>
+  <g fill="none" stroke="#425467" stroke-width="1.75">
+    <path d="M150 64v-4h140v4"/>
+    <path d="M150 86h38m64 0h38"/>
+    <path d="M220 104v13m0 27v10h-112v15m112-15h101v15"/>
+    <path d="m104 165 4 5 4-5m205 0 4 5 4-5"/>
+    <path d="M254 184h35m64 0h35"/>
+    <path d="M321 226v36m-4-5 4 5 4-5"/>
+  </g>
+  <g stroke="#425467" stroke-width="1.25">
+    <rect x="42" y="72" width="108" height="28" fill="#c9e2f4"/>
+    <rect x="188" y="72" width="64" height="28" fill="#f9dba9"/>
+    <rect x="290" y="72" width="108" height="28" fill="#c5e6dc"/>
+    <rect x="30" y="171" width="78" height="26" fill="#c9e2f4"/>
+    <rect x="108" y="171" width="78" height="26" fill="#c5e6dc"/>
+    <rect x="289" y="171" width="64" height="26" fill="#f9dba9"/>
+    <rect x="289" y="271" width="64" height="26" fill="#f9dba9"/>
+  </g>
+  <g fill="#20232a" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="19" text-anchor="middle">
+    <text x="96" y="92">エキソン</text>
+    <text x="344" y="92">エキソン</text>
+  </g>
+  <g fill="#20232a" font-family="Times New Roman,serif" font-size="20" text-anchor="middle">
+    <text x="25" y="92">5′</text>
+    <text x="415" y="92">3′</text>
+    <text x="220" y="92">U24</text>
+    <text x="321" y="190">U24</text>
+    <text x="321" y="290">U24</text>
+  </g>
+</svg>
