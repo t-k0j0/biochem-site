@@ -1,1 +1,95 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 380" role="img"><title>どの区間がmRNAに残るか</title><rect width="940" height="380" fill="white"/><g transform="translate(0 18)"><text x="27" y="44" text-anchor="start" font-family="Times New Roman,serif" font-size="24" fill="#20232a"><tspan font-family="MS PGothic,MS-PGothic,sans-serif">どの区間が</tspan>mRNA<tspan font-family="MS PGothic,MS-PGothic,sans-serif">に残るか</tspan></text><text x="482" y="100" text-anchor="middle" font-family="Times New Roman,serif" font-size="20" fill="#20232a"><tspan font-family="MS PGothic,MS-PGothic,sans-serif">一方の</tspan>mRNA</text><text x="741" y="100" text-anchor="middle" font-family="Times New Roman,serif" font-size="20" fill="#20232a"><tspan font-family="MS PGothic,MS-PGothic,sans-serif">もう一方の</tspan>mRNA</text><text x="55" y="141" text-anchor="start" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="20" fill="#20232a">エクソンのスキップ</text><rect x="414" y="118" width="45" height="34" rx="4" fill="#c9e2f4" stroke="#334658" stroke-width="1.5"/><text x="436.5" y="140.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="17" fill="#20232a">1</text><rect x="459" y="118" width="45" height="34" rx="4" fill="#f7d8b7" stroke="#334658" stroke-width="1.5"/><text x="481.5" y="140.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="17" fill="#20232a">2</text><rect x="504" y="118" width="45" height="34" rx="4" fill="#c5e6dc" stroke="#334658" stroke-width="1.5"/><text x="526.5" y="140.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="17" fill="#20232a">3</text><rect x="673" y="118" width="45" height="34" rx="4" fill="#c9e2f4" stroke="#334658" stroke-width="1.5"/><text x="695.5" y="140.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="17" fill="#20232a">1</text><rect x="718" y="118" width="45" height="34" rx="4" fill="#c5e6dc" stroke="#334658" stroke-width="1.5"/><text x="740.5" y="140.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="17" fill="#20232a">3</text><text x="55" y="196" text-anchor="start" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="20" fill="#20232a">イントロンの保持</text><rect x="414" y="173" width="45" height="34" rx="4" fill="#c9e2f4" stroke="#334658" stroke-width="1.5"/><text x="436.5" y="195.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="17" fill="#20232a">1</text><rect x="459" y="173" width="45" height="34" rx="4" fill="#f7d8b7" stroke="#334658" stroke-width="1.5"/><text x="481.5" y="195.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="17" fill="#20232a">2</text><rect x="673" y="173" width="45" height="34" rx="4" fill="#c9e2f4" stroke="#334658" stroke-width="1.5"/><text x="695.5" y="195.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="17" fill="#20232a">1</text><rect x="718" y="173" width="45" height="34" rx="4" fill="#eeeeee" stroke="#334658" stroke-width="1.5"/><text x="740.5" y="195.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="17" fill="#20232a">I</text><rect x="763" y="173" width="45" height="34" rx="4" fill="#f7d8b7" stroke="#334658" stroke-width="1.5"/><text x="785.5" y="195.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="17" fill="#20232a">2</text><text x="55" y="251" text-anchor="start" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="20" fill="#20232a">相互排他的なエクソン選択</text><rect x="414" y="228" width="45" height="34" rx="4" fill="#c9e2f4" stroke="#334658" stroke-width="1.5"/><text x="436.5" y="250.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="17" fill="#20232a">1</text><rect x="459" y="228" width="45" height="34" rx="4" fill="#f7d8b7" stroke="#334658" stroke-width="1.5"/><text x="481.5" y="250.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="17" fill="#20232a">2a</text><rect x="504" y="228" width="45" height="34" rx="4" fill="#c5e6dc" stroke="#334658" stroke-width="1.5"/><text x="526.5" y="250.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="17" fill="#20232a">3</text><rect x="673" y="228" width="45" height="34" rx="4" fill="#c9e2f4" stroke="#334658" stroke-width="1.5"/><text x="695.5" y="250.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="17" fill="#20232a">1</text><rect x="718" y="228" width="45" height="34" rx="4" fill="#ddcee8" stroke="#334658" stroke-width="1.5"/><text x="740.5" y="250.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="17" fill="#20232a">2b</text><rect x="763" y="228" width="45" height="34" rx="4" fill="#c5e6dc" stroke="#334658" stroke-width="1.5"/><text x="785.5" y="250.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="17" fill="#20232a">3</text></g><text x="27" y="360" text-anchor="start" font-family="Times New Roman,serif" font-size="17" fill="#465566"><tspan font-family="MS PGothic,MS-PGothic,sans-serif">講義資料</tspan>2 p.46<tspan font-family="MS PGothic,MS-PGothic,sans-serif">｜数字はエクソン、</tspan>I<tspan font-family="MS PGothic,MS-PGothic,sans-serif">は保持されたイントロン</tspan></text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 650" role="img">
+<title>残す区間が変わる選択的スプライシング</title>
+<rect width="440" height="650" fill="white"/>
+<g transform="translate(0 12)">
+<rect x="8" y="0" width="424" height="185" rx="8" fill="white" stroke="#d6dee6"/>
+<text x="22" y="27" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="22" fill="#20232a">エキソンのスキップ</text>
+<text x="22" y="64" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="19" fill="#20232a">前駆体</text>
+<text x="116" y="65" font-family="Times New Roman,serif" font-size="19" fill="#20232a" text-anchor="middle">5′</text>
+<rect x="128" y="46" width="56" height="26" fill="#c9e2f4" stroke="#425467" stroke-width="1.25"/>
+<text x="156.0" y="66" font-family="Times New Roman,serif" font-size="21" fill="#20232a" text-anchor="middle">1</text>
+<path d="M184 59H209" fill="none" stroke="#425467" stroke-width="2"/>
+<rect x="209" y="46" width="51" height="26" fill="#f9dba9" stroke="#425467" stroke-width="1.25"/>
+<text x="234.5" y="66" font-family="Times New Roman,serif" font-size="21" fill="#20232a" text-anchor="middle">2</text>
+<path d="M260 59H285" fill="none" stroke="#425467" stroke-width="2"/>
+<rect x="285" y="46" width="54" height="26" fill="#c5e6dc" stroke="#425467" stroke-width="1.25"/>
+<text x="312.0" y="66" font-family="Times New Roman,serif" font-size="21" fill="#20232a" text-anchor="middle">3</text>
+<text x="352" y="65" font-family="Times New Roman,serif" font-size="19" fill="#20232a" text-anchor="middle">3′</text>
+<path d="M112 80v19M108 94l4 5 4-5" fill="none" stroke="#425467" stroke-width="1.6"/>
+<text x="22" y="99" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="19" fill="#20232a">加工後</text>
+<text x="22" y="130" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="19" fill="#20232a">2を含む</text>
+<rect x="128" y="111" width="56" height="26" fill="#c9e2f4" stroke="#425467" stroke-width="1.25"/>
+<text x="156.0" y="131" font-family="Times New Roman,serif" font-size="21" fill="#20232a" text-anchor="middle">1</text>
+<rect x="184" y="111" width="51" height="26" fill="#f9dba9" stroke="#425467" stroke-width="1.25"/>
+<text x="209.5" y="131" font-family="Times New Roman,serif" font-size="21" fill="#20232a" text-anchor="middle">2</text>
+<rect x="235" y="111" width="54" height="26" fill="#c5e6dc" stroke="#425467" stroke-width="1.25"/>
+<text x="262.0" y="131" font-family="Times New Roman,serif" font-size="21" fill="#20232a" text-anchor="middle">3</text>
+<text x="22" y="167" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="19" fill="#20232a">2を飛ばす</text>
+<rect x="128" y="148" width="56" height="26" fill="#c9e2f4" stroke="#425467" stroke-width="1.25"/>
+<text x="156.0" y="168" font-family="Times New Roman,serif" font-size="21" fill="#20232a" text-anchor="middle">1</text>
+<rect x="184" y="148" width="54" height="26" fill="#c5e6dc" stroke="#425467" stroke-width="1.25"/>
+<text x="211.0" y="168" font-family="Times New Roman,serif" font-size="21" fill="#20232a" text-anchor="middle">3</text>
+</g>
+<g transform="translate(0 212)">
+<rect x="8" y="0" width="424" height="185" rx="8" fill="white" stroke="#d6dee6"/>
+<text x="22" y="27" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="22" fill="#20232a">イントロンの保持</text>
+<text x="22" y="64" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="19" fill="#20232a">前駆体</text>
+<text x="116" y="65" font-family="Times New Roman,serif" font-size="19" fill="#20232a" text-anchor="middle">5′</text>
+<rect x="128" y="46" width="56" height="26" fill="#c9e2f4" stroke="#425467" stroke-width="1.25"/>
+<text x="156.0" y="66" font-family="Times New Roman,serif" font-size="21" fill="#20232a" text-anchor="middle">1</text>
+<path d="M184 59H231" fill="none" stroke="#425467" stroke-width="2"/>
+<rect x="231" y="46" width="51" height="26" fill="#f9dba9" stroke="#425467" stroke-width="1.25"/>
+<text x="256.5" y="66" font-family="Times New Roman,serif" font-size="21" fill="#20232a" text-anchor="middle">2</text>
+<text x="295" y="65" font-family="Times New Roman,serif" font-size="19" fill="#20232a" text-anchor="middle">3′</text>
+<path d="M112 80v19M108 94l4 5 4-5" fill="none" stroke="#425467" stroke-width="1.6"/>
+<text x="22" y="99" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="19" fill="#20232a">加工後</text>
+<text x="22" y="130" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="19" fill="#20232a">取り除く</text>
+<rect x="128" y="111" width="56" height="26" fill="#c9e2f4" stroke="#425467" stroke-width="1.25"/>
+<text x="156.0" y="131" font-family="Times New Roman,serif" font-size="21" fill="#20232a" text-anchor="middle">1</text>
+<rect x="184" y="111" width="51" height="26" fill="#f9dba9" stroke="#425467" stroke-width="1.25"/>
+<text x="209.5" y="131" font-family="Times New Roman,serif" font-size="21" fill="#20232a" text-anchor="middle">2</text>
+<text x="22" y="167" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="19" fill="#20232a">残す</text>
+<rect x="128" y="148" width="56" height="26" fill="#c9e2f4" stroke="#425467" stroke-width="1.25"/>
+<text x="156.0" y="168" font-family="Times New Roman,serif" font-size="21" fill="#20232a" text-anchor="middle">1</text>
+<rect x="184" y="148" width="47" height="26" fill="#e0e5eb" stroke="#425467" stroke-width="1.25"/>
+<text x="207.5" y="168" font-family="Times New Roman,serif" font-size="21" fill="#20232a" text-anchor="middle">I</text>
+<rect x="231" y="148" width="51" height="26" fill="#f9dba9" stroke="#425467" stroke-width="1.25"/>
+<text x="256.5" y="168" font-family="Times New Roman,serif" font-size="21" fill="#20232a" text-anchor="middle">2</text>
+</g>
+<g transform="translate(0 412)">
+<rect x="8" y="0" width="424" height="185" rx="8" fill="white" stroke="#d6dee6"/>
+<text x="22" y="27" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="22" fill="#20232a">相互排他的なエキソン選択</text>
+<text x="22" y="64" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="19" fill="#20232a">前駆体</text>
+<text x="116" y="65" font-family="Times New Roman,serif" font-size="19" fill="#20232a" text-anchor="middle">5′</text>
+<rect x="128" y="46" width="56" height="26" fill="#c9e2f4" stroke="#425467" stroke-width="1.25"/>
+<text x="156.0" y="66" font-family="Times New Roman,serif" font-size="21" fill="#20232a" text-anchor="middle">1</text>
+<path d="M184 59H209" fill="none" stroke="#425467" stroke-width="2"/>
+<rect x="209" y="46" width="41" height="26" fill="#f9dba9" stroke="#425467" stroke-width="1.25"/>
+<text x="229.5" y="66" font-family="Times New Roman,serif" font-size="21" fill="#20232a" text-anchor="middle">2a</text>
+<path d="M250 59H275" fill="none" stroke="#425467" stroke-width="2"/>
+<rect x="275" y="46" width="41" height="26" fill="#dcd4ed" stroke="#425467" stroke-width="1.25"/>
+<text x="295.5" y="66" font-family="Times New Roman,serif" font-size="21" fill="#20232a" text-anchor="middle">2b</text>
+<path d="M316 59H341" fill="none" stroke="#425467" stroke-width="2"/>
+<rect x="341" y="46" width="54" height="26" fill="#c5e6dc" stroke="#425467" stroke-width="1.25"/>
+<text x="368.0" y="66" font-family="Times New Roman,serif" font-size="21" fill="#20232a" text-anchor="middle">3</text>
+<text x="408" y="65" font-family="Times New Roman,serif" font-size="19" fill="#20232a" text-anchor="middle">3′</text>
+<path d="M112 80v19M108 94l4 5 4-5" fill="none" stroke="#425467" stroke-width="1.6"/>
+<text x="22" y="99" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="19" fill="#20232a">加工後</text>
+<text x="22" y="130" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="19" fill="#20232a">2aを残す</text>
+<rect x="128" y="111" width="56" height="26" fill="#c9e2f4" stroke="#425467" stroke-width="1.25"/>
+<text x="156.0" y="131" font-family="Times New Roman,serif" font-size="21" fill="#20232a" text-anchor="middle">1</text>
+<rect x="184" y="111" width="41" height="26" fill="#f9dba9" stroke="#425467" stroke-width="1.25"/>
+<text x="204.5" y="131" font-family="Times New Roman,serif" font-size="21" fill="#20232a" text-anchor="middle">2a</text>
+<rect x="225" y="111" width="54" height="26" fill="#c5e6dc" stroke="#425467" stroke-width="1.25"/>
+<text x="252.0" y="131" font-family="Times New Roman,serif" font-size="21" fill="#20232a" text-anchor="middle">3</text>
+<text x="22" y="167" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="19" fill="#20232a">2bを残す</text>
+<rect x="128" y="148" width="56" height="26" fill="#c9e2f4" stroke="#425467" stroke-width="1.25"/>
+<text x="156.0" y="168" font-family="Times New Roman,serif" font-size="21" fill="#20232a" text-anchor="middle">1</text>
+<rect x="184" y="148" width="41" height="26" fill="#dcd4ed" stroke="#425467" stroke-width="1.25"/>
+<text x="204.5" y="168" font-family="Times New Roman,serif" font-size="21" fill="#20232a" text-anchor="middle">2b</text>
+<rect x="225" y="148" width="54" height="26" fill="#c5e6dc" stroke="#425467" stroke-width="1.25"/>
+<text x="252.0" y="168" font-family="Times New Roman,serif" font-size="21" fill="#20232a" text-anchor="middle">3</text>
+</g>
+<text x="19" y="620" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="19" fill="#20232a">数字はエキソン。I は残ったイントロン。</text>
+<text x="19" y="640" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="17" fill="#425467">講義資料2 p.46・模式図／縮尺不同</text>
+</svg>

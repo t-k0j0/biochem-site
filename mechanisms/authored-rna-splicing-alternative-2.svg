@@ -1,1 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 380" role="img"><title>どの境界を使うか</title><rect width="940" height="380" fill="white"/><g transform="translate(0 18)"><text x="27" y="44" text-anchor="start" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="24" fill="#20232a">どの境界を使うか</text><text x="482" y="100" text-anchor="middle" font-family="Times New Roman,serif" font-size="20" fill="#20232a"><tspan font-family="MS PGothic,MS-PGothic,sans-serif">一方の</tspan>mRNA</text><text x="741" y="100" text-anchor="middle" font-family="Times New Roman,serif" font-size="20" fill="#20232a"><tspan font-family="MS PGothic,MS-PGothic,sans-serif">もう一方の</tspan>mRNA</text><text x="55" y="141" text-anchor="start" font-family="Times New Roman,serif" font-size="20" fill="#20232a">5′<tspan font-family="MS PGothic,MS-PGothic,sans-serif">側ドナーの選択</tspan></text><rect x="414" y="118" width="60" height="34" rx="4" fill="#c9e2f4" stroke="#334658" stroke-width="1.5"/><text x="444.0" y="140.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="17" fill="#20232a">1<tspan font-family="MS PGothic,MS-PGothic,sans-serif">長</tspan></text><rect x="474" y="118" width="45" height="34" rx="4" fill="#f7d8b7" stroke="#334658" stroke-width="1.5"/><text x="496.5" y="140.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="17" fill="#20232a">2</text><rect x="673" y="118" width="45" height="34" rx="4" fill="#c9e2f4" stroke="#334658" stroke-width="1.5"/><text x="695.5" y="140.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="17" fill="#20232a">1<tspan font-family="MS PGothic,MS-PGothic,sans-serif">短</tspan></text><rect x="718" y="118" width="45" height="34" rx="4" fill="#f7d8b7" stroke="#334658" stroke-width="1.5"/><text x="740.5" y="140.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="17" fill="#20232a">2</text><text x="55" y="196" text-anchor="start" font-family="Times New Roman,serif" font-size="20" fill="#20232a">3′<tspan font-family="MS PGothic,MS-PGothic,sans-serif">側アクセプターの選択</tspan></text><rect x="414" y="173" width="45" height="34" rx="4" fill="#c9e2f4" stroke="#334658" stroke-width="1.5"/><text x="436.5" y="195.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="17" fill="#20232a">1</text><rect x="459" y="173" width="60" height="34" rx="4" fill="#f7d8b7" stroke="#334658" stroke-width="1.5"/><text x="489.0" y="195.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="17" fill="#20232a">2<tspan font-family="MS PGothic,MS-PGothic,sans-serif">長</tspan></text><rect x="673" y="173" width="45" height="34" rx="4" fill="#c9e2f4" stroke="#334658" stroke-width="1.5"/><text x="695.5" y="195.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="17" fill="#20232a">1</text><rect x="718" y="173" width="45" height="34" rx="4" fill="#f7d8b7" stroke="#334658" stroke-width="1.5"/><text x="740.5" y="195.0" text-anchor="middle" font-family="Times New Roman,serif" font-size="17" fill="#20232a">2<tspan font-family="MS PGothic,MS-PGothic,sans-serif">短</tspan></text></g><text x="27" y="360" text-anchor="start" font-family="Times New Roman,serif" font-size="17" fill="#465566"><tspan font-family="MS PGothic,MS-PGothic,sans-serif">講義資料</tspan>2 p.46<tspan font-family="MS PGothic,MS-PGothic,sans-serif">｜長・短は同じエクソンの長さの違い</tspan></text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 450" role="img">
+<title>使う境界が変わる選択的スプライシング</title>
+<rect width="440" height="450" fill="white"/>
+<g transform="translate(0 12)">
+<rect x="8" y="0" width="424" height="185" rx="8" fill="white" stroke="#d6dee6"/>
+<text x="22" y="27" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="22" fill="#20232a">5′側ドナー配列の選択</text>
+<text x="22" y="64" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="19" fill="#20232a">前駆体</text>
+<text x="116" y="65" font-family="Times New Roman,serif" font-size="19" fill="#20232a" text-anchor="middle">5′</text>
+<rect x="128" y="46" width="56" height="26" fill="#c9e2f4" stroke="#425467" stroke-width="1.25"/>
+<text x="156.0" y="66" font-family="Times New Roman,serif" font-size="21" fill="#20232a" text-anchor="middle">1</text>
+<rect x="184" y="46" width="30" height="26" fill="#edf5fb" stroke="#425467" stroke-width="1.25"/>
+<path d="M214 59H262" fill="none" stroke="#425467" stroke-width="2"/>
+<rect x="262" y="46" width="51" height="26" fill="#f9dba9" stroke="#425467" stroke-width="1.25"/>
+<text x="287.5" y="66" font-family="Times New Roman,serif" font-size="21" fill="#20232a" text-anchor="middle">2</text>
+<path d="M184 39v40" fill="none" stroke="#9a3a2d" stroke-width="2.2"/>
+<path d="M214 39v40" fill="none" stroke="#9a3a2d" stroke-width="2.2"/>
+<text x="326" y="65" font-family="Times New Roman,serif" font-size="19" fill="#20232a" text-anchor="middle">3′</text>
+<path d="M112 80v19M108 94l4 5 4-5" fill="none" stroke="#425467" stroke-width="1.6"/>
+<text x="22" y="99" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="19" fill="#20232a">加工後</text>
+<text x="22" y="130" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="19" fill="#20232a">1が短い</text>
+<rect x="128" y="111" width="56" height="26" fill="#c9e2f4" stroke="#425467" stroke-width="1.25"/>
+<text x="156.0" y="131" font-family="Times New Roman,serif" font-size="21" fill="#20232a" text-anchor="middle">1</text>
+<rect x="184" y="111" width="51" height="26" fill="#f9dba9" stroke="#425467" stroke-width="1.25"/>
+<text x="209.5" y="131" font-family="Times New Roman,serif" font-size="21" fill="#20232a" text-anchor="middle">2</text>
+<text x="22" y="167" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="19" fill="#20232a">1が長い</text>
+<rect x="128" y="148" width="56" height="26" fill="#c9e2f4" stroke="#425467" stroke-width="1.25"/>
+<text x="156.0" y="168" font-family="Times New Roman,serif" font-size="21" fill="#20232a" text-anchor="middle">1</text>
+<rect x="184" y="148" width="30" height="26" fill="#edf5fb" stroke="#425467" stroke-width="1.25"/>
+<rect x="214" y="148" width="51" height="26" fill="#f9dba9" stroke="#425467" stroke-width="1.25"/>
+<text x="239.5" y="168" font-family="Times New Roman,serif" font-size="21" fill="#20232a" text-anchor="middle">2</text>
+</g>
+<g transform="translate(0 212)">
+<rect x="8" y="0" width="424" height="185" rx="8" fill="white" stroke="#d6dee6"/>
+<text x="22" y="27" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="22" fill="#20232a">3′側アクセプター配列の選択</text>
+<text x="22" y="64" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="19" fill="#20232a">前駆体</text>
+<text x="116" y="65" font-family="Times New Roman,serif" font-size="19" fill="#20232a" text-anchor="middle">5′</text>
+<rect x="128" y="46" width="56" height="26" fill="#c9e2f4" stroke="#425467" stroke-width="1.25"/>
+<text x="156.0" y="66" font-family="Times New Roman,serif" font-size="21" fill="#20232a" text-anchor="middle">1</text>
+<path d="M184 59H232" fill="none" stroke="#425467" stroke-width="2"/>
+<rect x="232" y="46" width="30" height="26" fill="#e7f7f1" stroke="#425467" stroke-width="1.25"/>
+<rect x="262" y="46" width="51" height="26" fill="#f9dba9" stroke="#425467" stroke-width="1.25"/>
+<text x="287.5" y="66" font-family="Times New Roman,serif" font-size="21" fill="#20232a" text-anchor="middle">2</text>
+<path d="M232 39v40" fill="none" stroke="#9a3a2d" stroke-width="2.2"/>
+<path d="M262 39v40" fill="none" stroke="#9a3a2d" stroke-width="2.2"/>
+<text x="326" y="65" font-family="Times New Roman,serif" font-size="19" fill="#20232a" text-anchor="middle">3′</text>
+<path d="M112 80v19M108 94l4 5 4-5" fill="none" stroke="#425467" stroke-width="1.6"/>
+<text x="22" y="99" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="19" fill="#20232a">加工後</text>
+<text x="22" y="130" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="19" fill="#20232a">2が長い</text>
+<rect x="128" y="111" width="56" height="26" fill="#c9e2f4" stroke="#425467" stroke-width="1.25"/>
+<text x="156.0" y="131" font-family="Times New Roman,serif" font-size="21" fill="#20232a" text-anchor="middle">1</text>
+<rect x="184" y="111" width="30" height="26" fill="#e7f7f1" stroke="#425467" stroke-width="1.25"/>
+<rect x="214" y="111" width="51" height="26" fill="#f9dba9" stroke="#425467" stroke-width="1.25"/>
+<text x="239.5" y="131" font-family="Times New Roman,serif" font-size="21" fill="#20232a" text-anchor="middle">2</text>
+<text x="22" y="167" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="19" fill="#20232a">2が短い</text>
+<rect x="128" y="148" width="56" height="26" fill="#c9e2f4" stroke="#425467" stroke-width="1.25"/>
+<text x="156.0" y="168" font-family="Times New Roman,serif" font-size="21" fill="#20232a" text-anchor="middle">1</text>
+<rect x="184" y="148" width="51" height="26" fill="#f9dba9" stroke="#425467" stroke-width="1.25"/>
+<text x="209.5" y="168" font-family="Times New Roman,serif" font-size="21" fill="#20232a" text-anchor="middle">2</text>
+</g>
+<text x="19" y="420" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="19" fill="#20232a">赤線は、切り出す端の候補。</text>
+<text x="19" y="440" font-family="MS PGothic,MS-PGothic,sans-serif" font-size="17" fill="#425467">講義資料2 p.46・模式図／縮尺不同</text>
+</svg>
