@@ -186,7 +186,14 @@ function updateSectionActions(){
   if(!returnButton)return;
   const targets=returnTargets.get(section)??[];
   const fromPathway=insetOrigin?.inset===section&&targets.includes(insetOrigin?.stage);
-  returnDestination=fromPathway?insetOrigin.stage:targets[0];
+  const previousInset=history.state?.reviewInsetFrom;
+  const canReturn=previousInset&&(previousInset.inset===section||
+    (!returnTargets.has(previousInset.inset)&&previousInset.stage===section));
+  returnDestination=canReturn?previousInset.stage:fromPathway?insetOrigin.stage:targets[0];
+  returnButton.hidden=!returnDestination;
+  const returnLabel=canReturn?'前の表示に戻る':'連続図の対応箇所へ';
+  returnButton.setAttribute('aria-label',returnLabel);
+  returnButton.title=returnLabel;
   if(section===activeSection)return;
   activeSection=section;
   if(nextButton){
@@ -202,7 +209,6 @@ function updateSectionActions(){
   const choices=sectionChoices.get(section)??[];
   const [destination,hasMechanism]=choices[0]??[];
   insetDestination=destination;
-  returnButton.hidden=!returnDestination;
   mechanismButton.hidden=choices.length!==1||!hasMechanism;
   insetButton.hidden=choices.length!==1||hasMechanism;
   insetChoices.hidden=choices.length<2;
@@ -301,6 +307,7 @@ function readPosition(key=positionKey){
 function ready(){
   viewReady=true;
   copyView.disabled=false;
+  if(!history.state?.reviewEntry)history.replaceState({...history.state,reviewEntry:newReviewEntry()},'');
   const navigation=performance.getEntriesByType('navigation')[0];
   const returning=navigation?.type==='reload'||navigation?.type==='back_forward';
   const entryState=returning?savedHistoryView(history.state?.reviewEntry):null;
@@ -523,7 +530,7 @@ function jumpToFragment(){
   if(fragment.startsWith('view='))return openViewLink(fragment);
   return fragment.length>0&&jumpTo(fragment);
 }
-function navigateReview(action){
+function navigateReview(action,insetFromHistory){
   const previous=currentView();
   if(!action()||!previous)return;
   const next=currentView();
@@ -533,13 +540,15 @@ function navigateReview(action){
   const departure=history.state?.reviewEntry??newReviewEntry();
   const arrival=newReviewEntry();
   history.replaceState({...history.state,reviewEntry:departure},'',from);
-  const siteDepth=history.state?.reviewSiteDepth;
   history.pushState({
     reviewEntry:arrival,
-    reviewSiteDepth:Number.isInteger(siteDepth)?siteDepth+1:undefined,
+    reviewBack:true,
+    reviewInsetFrom:insetFromHistory,
   },'',to);
   cacheHistoryView(departure,previous);
   cacheHistoryView(arrival,next);
+  updateSectionActions();
+  updateSiteReturn();
 }
 function newReviewEntry(){
   return performance.timeOrigin+':'+(++historySequence);
@@ -630,6 +639,13 @@ window.addEventListener('scroll',()=>{
 if(returnButton){
   returnButton.addEventListener('click',()=>{
     if(!returnDestination)return;
+    const source=history.state?.reviewInsetFrom;
+    if(source?.stage===returnDestination&&(source.inset===activeSection||!returnTargets.has(source.inset))){
+      closeCompactControls();
+      savePosition();
+      history.back();
+      return;
+    }
     navigateReview(()=>{
       if(!closeCompactControls())jump?.focus({preventScroll:true});
       const position=insetOrigin?.inset===activeSection?insetOrigin.position:undefined;
@@ -668,7 +684,7 @@ if(returnButton){
     navigateReview(()=>{
       if(!closeCompactControls())jump?.focus({preventScroll:true});
       return jumpTo(id,false,{stage:activeSection,position});
-    });
+    },{inset:id,stage:activeSection});
   };
   const openInset=()=>{
     if(insetDestination)openStageInset(insetDestination);
@@ -748,27 +764,34 @@ document.addEventListener('visibilitychange',()=>{
   if(document.visibilityState==='hidden')savePosition();
 });
 const siteReturn=document.getElementById('review-site-return');
-const referrer=document.referrer&&new URL(document.referrer);
-const site=new URL('./',location.href);
-if(referrer&&referrer.origin===site.origin&&
-   [site.pathname,site.pathname+'index.html'].includes(referrer.pathname)&&history.length>1&&
-   performance.getEntriesByType('navigation')[0]?.type==='navigate'){
-  history.replaceState({...history.state,reviewSiteDepth:0},'');
+if(!history.state?.reviewBack&&studyHistory.previousLabel()){
+  history.replaceState({...history.state,reviewBack:true},'');
+}
+studyHistory.track(()=>'解糖系の連続図');
+function hasReviewHistory(){
+  return history.state?.reviewBack===true||Number.isInteger(history.state?.reviewSiteDepth);
 }
 function updateSiteReturn(){
-  const hasSource=Number.isInteger(history.state?.reviewSiteDepth);
-  siteReturn.textContent=hasSource?'← 前のページに戻る':'← 解糖系の経路図へ';
+  siteReturn.textContent=hasReviewHistory()?'← 前の表示に戻る':'← 解糖系の経路図へ';
 }
 siteReturn.addEventListener('click',event=>{
-  const depth=history.state?.reviewSiteDepth;
-  if(!Number.isInteger(depth)||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  if(!hasReviewHistory()||!studyHistory.clickedLink(event))return;
   event.preventDefault();
-  history.go(-depth-1);
+  savePosition();
+  history.back();
 });
 window.addEventListener('popstate',updateSiteReturn);
 updateSiteReturn();
 window.addEventListener('pagehide',()=>{
   closeReviewDialogs();
   savePosition();
+});
+window.addEventListener('pageshow',event=>{
+  if(!event.persisted)return;
+  const entry=history.state?.reviewEntry;
+  setTimeout(()=>{
+    const view=savedHistoryView(entry);
+    if(entry===history.state?.reviewEntry&&view)openViewLink(new URL(viewLink(view)).hash.slice(1));
+  },0);
 });
 requestAnimationFrame(ready);

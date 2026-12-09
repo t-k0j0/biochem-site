@@ -44,9 +44,9 @@ const relatedPathways = new Map([
   ["neurospora-orotate-growth-rescue", ["pyr/pyr-orotate-growth-rescue", "オロト酸からUMPへ進む経路を確認する"]],
   ...["yeast-rna-autophagy-tem", "autophagy-rna-metabolomics"].map(id =>
     [id, ["nuc/nuc-autophagic-rna", "酵母のオートファジーとRNA分解の経路を見る"]]),
-  ["rnase-p-component-assay", ["enzyme-kinetics/enzyme-ribozyme-examples", "二種類の触媒RNAの比較に戻る"]],
+  ["rnase-p-component-assay", ["enzyme-kinetics/enzyme-ribozyme-examples", "二種類の触媒RNAの比較を見る"]],
   ["serum-fatty-acid-kumihama-gc", ["lipid-fates/lipid-epa-aa-populations", "血清EPA/AA比と地域の比較を確認する"]],
-  ["platelet-fatty-acid-haemostasis", ["lipid-fates/lipid-epa-aa-populations", "血小板組成と血清脂肪酸の比較に戻る"]],
+  ["platelet-fatty-acid-haemostasis", ["lipid-fates/lipid-epa-aa-populations", "血小板組成と血清脂肪酸の比較を見る"]],
   ["er-network-live-timelapse", ["er-protein-entry/er-tubule-network-dynamics", "管状の小胞体が再編成される仕組みを見る"]],
   ...["p-granule-polarity-particle-tracking", "p-granule-fusion"].map(id =>
     [id, ["biomolecular-condensate-concepts/condensate-observation-history", "P顆粒の観察から液滴の動きを調べた経緯を読む"]]),
@@ -206,7 +206,7 @@ const relatedPathways = new Map([
   ["leukocyte-selectin-flow-assay", ["matrix-and-cell-adhesion/ecm-selectin-rolling", "ローリングと強い接着の違いを見る"]],
   ["cyclin-a-b-live-degradation", ["proteolysis-regulatory-outcomes/proteolysis-apc-mitosis", "APC/Cとサイクリンの分解時期"]],
   ["mhc-i-peptide-processing-assay", ["proteolysis-regulatory-outcomes/proteolysis-mhc-i", "プロテアソームからMHCクラスIへの流れ"]],
-  ["erythrocyte-leaflet-classic-assay", ["membrane-protein-transport/membrane-phospholipid-leaflets", "膜リン脂質の外葉と内葉の分布に戻る"]],
+  ["erythrocyte-leaflet-classic-assay", ["membrane-protein-transport/membrane-phospholipid-leaflets", "膜リン脂質の外葉と内葉の分布を見る"]],
   ["lipid-immunoassay", ["prostanoids/pge-synthase", "測定するPGE₂の生成反応を見る"]],
   ...["lipid-elisa-lcms-comparison", "lipid-eae-targeted-lcms", "lipid-balf-eicosanoid-lcms",
     "lipid-nephropathy-urine-profile", "lipid-plasma-ion-mobility"].map(id =>
@@ -774,7 +774,7 @@ function closeLabToc() {
 function renderLabDocument(methods, byId, importance, referenceView, lessons) {
   const { labNotes, setStudyGroupHeading } = window.studySearch;
   const title = referenceView ? "講義の研究例・補足" : "実験手法";
-  const label = referenceView ? "実験手法に戻る" : "講義の研究例・補足を見る";
+  const label = referenceView ? "実験手法を見る" : "講義の研究例・補足を見る";
   document.title = title + "｜生化学";
   document.getElementById("lab-toc-title").textContent = title + "の目次";
   const scopeLink = node("a", label);
@@ -1543,26 +1543,12 @@ Promise.all([
     const url = new URL(location.href);
     const referenceView = byId.has(initialMethod) ? isReference(initialMethod)
       : url.searchParams.get("view") === "reference";
-    try {
-      const key = "biochem:study-lab-link";
-      const entry = JSON.parse(sessionStorage.getItem(key));
-      sessionStorage.removeItem(key);
-      if (document.referrer && history.length > 1 &&
-          performance.getEntriesByType("navigation")[0]?.type === "navigate") {
-        const referrer = new URL(document.referrer);
-        const home = new URL("./", url);
-        let label;
-        if (entry?.from === referrer.href && entry.to === url.href) label = entry.label;
-        else if (referrer.origin === home.origin) {
-          if (referrer.pathname === home.pathname || referrer.pathname === home.pathname + "index.html") {
-            label = "前のページ";
-          } else if (referrer.pathname === url.pathname) {
-            label = referrer.searchParams.get("view") === "reference" ? "講義の研究例・補足" : "実験手法";
-          }
-        }
-        if (label) history.replaceState({ ...history.state, labBackLabel: label }, "");
-      }
-    } catch {}
+    const pageLabel = referenceView ? "講義の研究例・補足" : "実験手法";
+    const currentLabLabel = () => byId.get(location.hash.slice(1))?.title || pageLabel;
+    if (!history.state?.labBackLabel) {
+      const label = studyHistory.previousLabel();
+      if (label) history.replaceState({ ...history.state, labBackLabel: label }, "");
+    }
     const pageReturn = node("div", "", "page-return");
     const backButton = node("button");
     backButton.type = "button";
@@ -1602,9 +1588,25 @@ Promise.all([
     });
     let labEntrySequence = 0;
     let displayedEntry;
-    const labScrolls = new Map();
+    const labViews = new Map();
+    const disclosures = () => [...content.querySelectorAll(".lab-method-note, .lab-method details")];
+    const rememberedLabView = entry => labViews.get(entry) ?? studyHistory.savedView(entry) ?? history.state;
     function saveLabView() {
-      history.replaceState({ ...history.state, labScrollY: window.scrollY }, "");
+      if (!displayedEntry) return;
+      const view = {
+        labScrollY: window.scrollY,
+        labDisclosures: disclosures().map(details => details.open),
+      };
+      labViews.set(displayedEntry, view);
+      studyHistory.saveView(displayedEntry, view);
+      if (displayedEntry === history.state?.labEntry) history.replaceState({ ...history.state, ...view }, "");
+    }
+    function restoreLabView(view) {
+      const panels = disclosures();
+      view.labDisclosures?.forEach((open, index) => {
+        if (panels[index]) panels[index].open = open;
+      });
+      if (view.labScrollY !== undefined) window.scrollTo(0, view.labScrollY);
     }
     function syncCurrentMethod() {
       const id = location.hash.slice(1);
@@ -1615,6 +1617,8 @@ Promise.all([
       if (!history.state?.labEntry) history.replaceState({
         ...history.state, labEntry: performance.timeOrigin + ":" + ++labEntrySequence,
       }, "");
+      if (displayedEntry === history.state.labEntry) return;
+      saveLabView();
       displayedEntry = history.state.labEntry;
       for (const link of tocResults.querySelectorAll(".lab-list a")) {
         if (link.hash === location.hash) link.setAttribute("aria-current", "location");
@@ -1632,29 +1636,31 @@ Promise.all([
         if (note) note.open = true;
         target.scrollIntoView();
       }
-      const saved = labScrolls.get(displayedEntry) ?? history.state.labScrollY;
-      if (saved !== undefined) window.scrollTo(0, saved);
+      else window.scrollTo(0, 0);
+      restoreLabView(rememberedLabView(displayedEntry));
     }
     function selectMethod(event) {
-      const link = event.target.closest('a[href^="#"]');
-      if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
-          (link.target && link.target !== "_self") || !byId.has(link.hash.slice(1))) return;
+      const link = studyHistory.clickedLink(event);
+      if (!link) return;
+      if (link.origin !== url.origin || link.pathname !== url.pathname || link.search !== url.search) return;
+      const id = link.hash.slice(1);
+      if (id && (!byId.has(id) || isReference(id) !== referenceView)) return;
       event.preventDefault();
       closeLabToc();
-      if (searchResults.contains(link)) {
+      if (searchResults.contains(event.target)) {
         labSearch.value = "";
         searchResults.hidden = true;
       }
       if (location.hash !== link.hash) {
         saveLabView();
-        const label = document.getElementById("lab-toc-title").textContent.replace(/の目次$/, "");
-        history.pushState({ labBackLabel: label }, "", link.hash);
+        history.pushState({ labBackLabel: currentLabLabel() }, "", link);
       }
       syncCurrentMethod();
-      const target = document.getElementById(link.hash.slice(1));
+      const target = document.getElementById(id);
       target?.querySelector("h5")?.focus({ preventScroll: true });
     }
     document.addEventListener("click", selectMethod);
+    studyHistory.track(currentLabLabel);
     renderLabDocument(visible, byId, items, referenceView, lessons);
     window.studySearch.setupPriorityFilters();
     const guide = content.querySelector("[data-priority-guide-copy]");
@@ -1673,11 +1679,16 @@ Promise.all([
       guide.querySelector("div").replaceChildren(link);
     });
     requestAnimationFrame(syncCurrentMethod);
+    window.addEventListener("popstate", syncCurrentMethod);
     window.addEventListener("hashchange", syncCurrentMethod);
     history.scrollRestoration = "manual";
-    window.addEventListener("scroll", () => {
-      if (displayedEntry && displayedEntry === history.state?.labEntry) labScrolls.set(displayedEntry, window.scrollY);
-    }, { passive: true });
+    window.addEventListener("pageshow", (event) => {
+      if (!event.persisted) return;
+      const entry = history.state?.labEntry;
+      setTimeout(() => {
+        if (entry === history.state?.labEntry) restoreLabView(rememberedLabView(entry));
+      }, 0);
+    });
     window.addEventListener("pagehide", saveLabView);
   })
   .catch(error => {
