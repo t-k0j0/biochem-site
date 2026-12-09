@@ -838,6 +838,9 @@ const methodResources = {
     "genome-editing": [
       ["細菌の防御とCas9の認識を調べた研究", "https://www.nature.com/articles/nature13011"],
     ],
+    "microscopy-resolution": [
+      ["蛍光像の横方向の分解能とレイリーの基準（Nikon）", "https://www.microscope.healthcare.nikon.com/microtools/resolution-calculator/"],
+    ],
     "microscopy-comparison": [
       ["同じ細胞の蛍光像と電子顕微鏡像を対応づけた原著", "https://doi.org/10.1038/ncb1630"],
       ["格子付き培養皿で同じ細胞を探す手法の原著", "https://pubmed.ncbi.nlm.nih.gov/20961484/"],
@@ -1158,9 +1161,9 @@ function labComparisonTable(caption, headings, entries) {
 function microscopyComparison() {
   const section = node("section");
   const table = labComparisonTable("顕微鏡の使い分け", ["手法", "利点と限界"], [
-    ["光学", "生きた細胞の変化を追いやすい。通常の光学顕微鏡では、像が重なるほど近い構造を別々に見分けにくい。"],
-    ["超解像", "通常の光学顕微鏡より近い構造を識別できる。生細胞への適用は手法や撮影条件による。"],
-    ["電子", "通常の光学顕微鏡より細かい構造を区別できる。透過電子顕微鏡では薄い試料を通った電子で像を作る。一般的な試料の固定や凍結では、生きた状態での時間変化を追えない。"],
+    ["通常の光学", "生きた細胞の変化を追いやすい。通常の光学顕微鏡では、像が重なるほど近い構造を別々に見分けにくい。"],
+    ["超解像（光学）", "通常の光学顕微鏡より近い構造を識別できる。生細胞への適用は手法や撮影条件による。"],
+    ["電子", "通常の光学顕微鏡より細かい構造を区別できる。透過電子顕微鏡（TEM）では薄い試料を通った電子で像を作る。一般的な試料の固定や凍結では、生きた状態での時間変化を追えない。"],
   ]);
   table.classList.add("lab-method-comparison", "lab-microscopy-comparison");
   const scaleGuide = node("p", "見たい細部の幅や間隔を、装置の分解能と比べる。通常の光学顕微鏡で別々に見分けられる間隔は、条件が良いときで約0.2 µm（200 nm）が目安になる。透過電子顕微鏡では、生体試料でも数nm程度の間隔を見分けられる場合がある。実際に読み取れる細部は、試料の調製や像のコントラストにも左右される。", "lab-method-summary");
@@ -1171,7 +1174,24 @@ function microscopyComparison() {
     ["ミトコンドリアの膜の厚さ", "約6〜8 nm"],
   ]);
   sizes.classList.add("lab-method-comparison");
-  section.append(table, scaleGuide, sizes);
+  const distinction = node("p", "構造がある場所を検出することと、その幅を測ることでは必要な分解能が異なる。例えば、蛍光標識した微小管の位置は通常の光学顕微鏡でも追える。幅25 nmを測るには、さらに細かい間隔を区別できる条件が必要である。", "lab-method-summary");
+  section.append(table, scaleGuide, sizes, distinction);
+  return section;
+}
+
+
+function microscopyResolutionEstimate() {
+  const section = node("section");
+  section.append(
+    node("h6", "波長と開口数から二点を見分ける目安を求める"),
+    node("p", "同じ明るさの二つの点を通常の蛍光顕微鏡で観察するとき、レイリーの基準では、見分けられる最小間隔の目安は、検出する蛍光の波長を0.61倍し、対物レンズの開口数（NA）で割って求める。開口数は対物レンズが光を取り込む能力を表す。波長が短いほど、また開口数が大きいほど、この間隔は小さくなる。", "lab-method-summary"),
+  );
+  const estimate = labComparisonTable("同じ波長520 nmで対物レンズの開口数を変えた例", ["開口数（NA）", "見分けられる最小間隔の目安"], [
+    ["0.60", "約529 nm（0.53 µm）"],
+    ["1.20", "約264 nm（0.26 µm）"],
+  ]);
+  estimate.classList.add("lab-method-comparison");
+  section.append(estimate, node("p", "下の模式図では、二点の間隔を0.50 µmにそろえている。この間隔はNAが0.60のときの目安より小さく、NAが1.20のときの目安より大きい。どちらの条件なら二点が分かれて見えるかは、このように試料上の間隔と計算値を同じ単位で比べる。計算は理想的な条件での目安であり、実際の像ではピント、明るさの差、ノイズも影響する。", "lab-method-summary"));
   return section;
 }
 
@@ -1429,7 +1449,7 @@ function renderLabMethod(method, byId, importance, referenceView, lesson) {
     article.append(microscopyComparison(), labProcedure(method.steps, true));
   } else if (method.id === "microscopy-resolution") {
     article.append(node("p", "分解能は、二点を別々に識別できる最小距離を指す。画像の表示倍率だけを上げても、撮影時に区別できなかった二点は分離しない。", "lab-method-summary"),
-      labProcedure(method.steps, true));
+      microscopyResolutionEstimate(), labProcedure(method.steps, true));
   } else if (method.id === "glucokinase-substrate-response-curve") {
     if (!lesson) article.append(node("p", method.summary, "lab-method-summary"));
     article.append(labProcedure(method.steps, true));

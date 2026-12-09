@@ -2733,6 +2733,13 @@ function pathwayLandingStudy(id) {
   }
   if (id === "prostanoids") {
     section.append(
+      element("h3", "血管内皮と血小板で分かれる働き"),
+      lectureText("p", "COXが作ったPGH₂を共通の出発物質として、血管内皮ではプロスタサイクリン合成酵素（PGIS）がPGI₂を作り、血小板ではトロンボキサン合成酵素（TXS）がTXA₂を作る。PGI₂は血小板が集まる凝集を抑え、血管を拡張させる。TXA₂は凝集を促し、血管を収縮させる。"),
+      lectureText("p", "分岐図の矢印は、PGH₂がそれぞれの合成酵素の基質になることを示す。どの産物をどの程度作るかは、その細胞で働く下流の酵素や、PGH₂の供給によって決まる。COXは分岐に共通し、合成酵素は分岐ごとに異なる。"),
+      annotationDisclosure(
+        externalLink("血管由来のPGI₂と血小板由来のTXA₂の作用", "https://pubmed.ncbi.nlm.nih.gov/369254/"),
+        externalLink("動脈から得た酵素と血小板凝集を調べた実験", "https://pubmed.ncbi.nlm.nih.gov/802670/"),
+      ),
       element("h3", "分娩に向けて変わる子宮の働き"),
       lectureTable("子宮筋と子宮頸部で働くプロスタグランジン", [
         ["働く場所", "主な物質", "分娩に向けた変化"],
@@ -2934,7 +2941,7 @@ function select(id, lecture = false) {
   else if (cycle) figure.prepend(cycle(path));
   const pathNote = {
     aa: "セリンと葉酸の反応では、葉酸の二つの窒素をつなぐメチレン基が増える。5,10-メチレンTHFの図は、グルタミン酸側の立体配置を指定していないKEGG登録構造を使う。",
-    prostanoids: "PGH₂から、トロンボキサン合成酵素（TXS）はTXA₂を作る。TXA₂が加水分解されるとTXB₂になる。同じ酵素には、PGH₂を開裂して12(S)-HHTとマロンジアルデヒドを同時に生じる反応もある。",
+    prostanoids: "PGH₂から、トロンボキサン合成酵素（TXS）はTXA₂を作る。TXA₂は水と反応して環の一部が開き、炭素20個のTXB₂になる。同じ酵素には、PGH₂の炭素20個の骨格を切り、炭素17個の12(S)-HHTと炭素3個のマロンジアルデヒドを生じる分岐もある。",
     tca: "アセチルCoA 1分子を受け入れるごとに、回路はCO₂を2分子放出し、NAD⁺ 3分子をNADHに変える。コハク酸の酸化で複合体IIに結合したFADが還元される。電子はユビキノン（Q）に渡り、ユビキノール（QH₂）が1分子できる。無機リン酸とGDPまたはADPから、GTPまたはATPが1分子できる。",
     urea: "尿素の窒素はアンモニアとアスパラギン酸に1つずつ由来する。CPS IとOTCはミトコンドリア基質、ASS1・ASL・アルギナーゼは細胞質で働く。",
     "isoleucine-valine-degradation": "イソロイシンは糖原性・ケト原性、バリンは糖原性である。",
@@ -4764,27 +4771,30 @@ function eicosanoidMap(path) {
     ["ltb4-omega-alcohol-oxidation","M100 729 V802",226,768,"C20アルコールを酸化"],
     ["ltb4-omega-aldehyde-oxidation","M100 896 V972",195,936,"FALDHで酸化"],
   ];
-  const figure = structureBranchFigure(path, nodes, edges, prostanoids ? 386 : 1075, prostanoids ? 155 : 190);
+  const figure = structureBranchFigure(path, nodes, edges, prostanoids ? 386 : 1075, prostanoids ? 155 : 190, path.title, "", {depictions:prostanoids ? window.prostanoidComparisonVectors : undefined});
   if (prostanoids) figure.dataset.courseDiagram = "";
   return figure;
 }
 
 function thromboxaneProductsMap(path) {
+  const depictions = window.prostanoidComparisonVectors;
   const figure = structureBranchFigure(path, [
-    ["C02198",136,67,"TXA₂"],
-    ["C05963",136,265,"TXB₂"],
-    ["C00427",563,67,"PGH₂"],
-    ["C20388",448,265,"12-HHT"],
-    ["C19440",698,265,"マロンジアルデヒド"],
+    ["C02198",136,100,"TXA₂（C20）",depictions?.C02198?.marks],
+    ["C05963",136,331,"TXB₂（C20）",depictions?.C05963?.marks],
+    ["C00427",563,100,"PGH₂（C20）"],
+    ["C20388",448,331,"12-HHT（C17）"],
+    ["C19440",698,331,"マロンジアルデヒド（C3）"],
   ], [
-    ["txb2-hydrolysis","M136 115 V212",198,166,"加水分解"],
-    ["tx-hht",{inputs:["M563 115 V171"],outputs:["M563 171 L448 212","M563 171 L698 212"]},
-      563,145,"TXS：開裂"],
-  ], 319, 165, "TXA₂の加水分解とPGH₂の開裂", "-tx-products");
+    ["txb2-hydrolysis","M136 154 V235",236,196,"加水分解（＋H₂O）"],
+    ["tx-hht",{inputs:["M563 154 V195"],outputs:["M563 195 L448 235","M563 195 L698 235"]},
+      563,176,"TXS：開裂"],
+  ], 387, 248, "TXA₂の加水分解とPGH₂の開裂", "-tx-products", {depictions, depictionHeight:124});
   figure.dataset.courseDiagram = "";
-  const caption = element("figcaption", "左はTXA₂ができた後の加水分解。右はPGH₂から別の生成物へ分かれる反応で、TXA₂を経由しない。");
+  const caption = element("figcaption", "TXA₂の加水分解では青緑で示す結合が切れ、橙で示す水由来の酸素が加わる。PGH₂の開裂では炭素骨格が二つに分かれる。");
   caption.append(" ", externalLink("トロンボキサン合成酵素の生成物を測った研究", "https://pubmed.ncbi.nlm.nih.gov/3579292/"));
-  figure.append(caption);
+  const note = annotationDisclosure(externalLink("TXSがなくても12-HHTが生じる条件を調べた研究", "https://pmc.ncbi.nlm.nih.gov/articles/PMC3793602/"));
+  note.append(lectureText("p", "ここではTXSが触媒する開裂を示す。実験では、TXSを欠くマウスの血液が凝固する際にも一部の12-HHTが生じた。"));
+  figure.append(caption, note);
   return figure;
 }
 
