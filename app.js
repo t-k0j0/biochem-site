@@ -2411,6 +2411,8 @@ function pathwayLandingStudy(id) {
   }
   if (id === "folate-sulfur") {
     section.append(
+      element("h3", "ホモシステインからシステインへ"),
+      lectureText("p", "ホモシステインはメチオニンに戻る反応と、システインの合成に使われる反応に分かれる。後者では、シスタチオニンβ-シンターゼ（CBS）がホモシステインとセリンをつなぐ。シスタチオニンγ-リアーゼ（CTH）がそのシスタチオニンを切断すると、システイン、2-オキソ酪酸、アンモニアが生じる。システインの炭素骨格はセリンから、硫黄はホモシステインから来る。"),
       element("h3", "葉酸の再生とDNA合成"),
       lectureText("p", "メチオニンシンターゼは、ビタミンB₁₂を使って5-メチルTHFのメチル基をホモシステインに移す。この反応でメチオニンとテトラヒドロ葉酸（THF）ができる。ビタミンB₁₂が不足して反応が滞ると、葉酸が5-メチルTHFの形に偏り、ほかの反応に使えるTHFが減る。これをメチル葉酸トラップと呼ぶ。"),
       lectureFlow(["ビタミンB₁₂の不足が造血に影響するまで", "メチオニンシンターゼの働きが低下", "5-メチルTHFからTHFを再生しにくくなる", "5,10-メチレンTHFを使うdTMP合成が進みにくくなる", "骨髄の造血細胞でDNA合成と細胞分裂に影響する"]),
@@ -2590,6 +2592,12 @@ function select(id, lecture = false) {
   const detailMap = pathDetailMaps.get(id);
   const used = exam ? examIndices(path) : [...path.steps.keys()].filter(index =>
     !additionalSteps || additionalSteps.has(stepKey(path.steps[index], index)));
+  if (id === "folate-sulfur" && exam) {
+    for (const stepId of ["sulfur-cbs", "sulfur-cth"]) {
+      const index = path.steps.findIndex(step => step.id === stepId);
+      if (index >= 0 && !used.includes(index)) used.push(index);
+    }
+  }
   const supplementalSteps = !supplemental && path.steps.some((step,index) => isAtlasSupplement(path,index));
   if (supplementalSteps) {
     addRelated("この経路の発展", "#advanced/" + path.id);
@@ -2622,7 +2630,10 @@ function select(id, lecture = false) {
   }[id];
   if (pathNote) figure.prepend(element("p",pathNote,"path-summary"));
   const width = circularPathIds.has(id) ? Math.max(780, Math.min(1050, window.innerWidth - 45)) : 780;
-  const hasPathwayZoomControls = ["ox", "neo", "tca", "mediator", "aa", "glycogen", "urea", "nuc", "prostanoids"].includes(id);
+  const hasPathwayZoomControls = [
+    "ox", "neo", "tca", "mediator", "aa", "glycogen", "urea", "nuc", "prostanoids",
+    "receptor-second-messengers", "folate-sulfur", "ubiquitin-proteasome", "ferroptosis",
+  ].includes(id);
   const diagram = zoomable(figure, width, {
     continuous: true,
     showControls: hasPathwayZoomControls,
@@ -3189,7 +3200,12 @@ function renderLectureChapter(path, panel) {
   removeLectureSelfLinks(introductionText, path.id);
   scroll.append(introductionText, intro, outline);
   const detailMap = pathDetailMaps.get(path.id);
-  const diagram = detailMap && zoomable(detailMap(path), 780, {continuous:true});
+  const showDiagramControls = path.id === "receptor-second-messengers";
+  const diagram = detailMap && zoomable(detailMap(path), 780, {
+    continuous: true,
+    showControls: showDiagramControls,
+    restorePageOnFit: showDiagramControls,
+  });
   if (diagram) scroll.append(diagram.panel);
 
   const checklist = [];
@@ -5436,7 +5452,7 @@ function receptorSignalingMap(path) {
     [null,235,635,"グリコーゲン分解を促進"],
   ], [
     ["receptor-gs-gi","M105 45 V99 H187 V123",0,0,"活性化"],
-    ["receptor-gs-gi","M365 45 V99 H283 V123",0,0,"抑制"],
+    ["receptor-gs-gi",{main:"M365 45 V99 H283 V123",inhibition:true},0,0,"抑制"],
     ["receptor-gq-plc","M650 45 V123",0,0,"PLCβを活性化"],
     ["receptor-camp",{
       main:"M235 269 V301",
@@ -7426,6 +7442,7 @@ function structureBranchFigure(path, nodes, edges, height, moleculeWidth, labelT
   {bondSizes = {}, depictions} = {}) {
   const figure = element("figure", "", "cofactor-map");
   const arrowId = path.id + markerSuffix + "-arrow";
+  const inhibitionId = path.id + markerSuffix + "-inhibition";
   const svg = svgElement("svg", {viewBox:"0 0 840 " + height,
     role:"group","aria-label":labelText + "の構造式と反応"});
   const defs = svgElement("defs", {});
@@ -7433,6 +7450,12 @@ function structureBranchFigure(path, nodes, edges, height, moleculeWidth, labelT
     markerWidth:7,markerHeight:6,orient:"auto-start-reverse"});
   arrow.append(svgElement("path", {d:"M0 0 L9 4 L0 8 Z",fill:"#23394a"}));
   defs.append(arrow);
+  if (edges.some(([, route]) => route.inhibition)) {
+    const inhibition = svgElement("marker", {id:inhibitionId, viewBox:"0 0 8 10",
+      refX:6, refY:5, markerWidth:8, markerHeight:10, orient:"auto"});
+    inhibition.append(svgElement("path", {d:"M6 0 V10", fill:"none", stroke:"#23394a", "stroke-width":1.8}));
+    defs.append(inhibition);
+  }
   svg.append(defs);
   function label(x, y, value) {
     const caption = svgElement("text", {x,y,class:"cofactor-label","text-anchor":"middle"});
@@ -7461,7 +7484,8 @@ function structureBranchFigure(path, nodes, edges, height, moleculeWidth, labelT
     const event = Boolean(step && !step.substrates && !association);
     const href = index === null ? target.id : studyRoute(stageRoute(target,index));
     const link = svgElement("a", {href:"#" + href,class:"cofactor-edge",
-      "aria-label":step ? step.title : title + " / " + target.title});
+      "aria-label":id === "receptor-gs-gi" ? title + " / " + step.title
+        : step ? step.title : title + " / " + target.title});
     const width = Math.max(56,title.length * 15);
     const marker = "url(#" + arrowId + ")";
     const wires = [];
@@ -7470,7 +7494,9 @@ function structureBranchFigure(path, nodes, edges, height, moleculeWidth, labelT
       wires.push(visible);
       if (event || association) visible.setAttribute("stroke-dasharray", "5 4");
       if (start && !association) visible.setAttribute("marker-start", marker);
-      if (end && !association) visible.setAttribute("marker-end", marker);
+      if (end && !association) {
+        visible.setAttribute("marker-end", d.inhibition ? "url(#" + inhibitionId + ")" : marker);
+      }
       link.append(visible, svgElement("path", {d:segment,fill:"none",stroke:"transparent",
         "stroke-width":22}));
     }
