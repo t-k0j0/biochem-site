@@ -2078,6 +2078,16 @@ function nadhShuttleComparison() {
   return routes;
 }
 
+function pathwayCompoundPreview(compound, label) {
+  const structure = new Image();
+  structure.src = "structures/" + compound + ".svg";
+  structure.alt = label + "の構造式";
+  const preview = FigureZoom.previewButton(structure);
+  preview.textContent = structure.alt + "を拡大";
+  preview.removeAttribute("aria-label");
+  return preview;
+}
+
 function pathwayLandingStudy(id) {
   const section = element("section", "", "pathway-landing-study");
   section.dataset.pathwayStudy = id;
@@ -2225,6 +2235,7 @@ function pathwayLandingStudy(id) {
   }
   if (id === "gly") {
     section.append(
+      pathwayCompoundPreview("C00022", "ピルビン酸"),
       element("h3", "解糖の流れを調節する段階"),
       lectureText("p", "ホスホフルクトキナーゼ1（PFK-1）は、フルクトース6-リン酸にATPのリン酸基を移して、フルクトース1,6-ビスリン酸を作る。この反応は細胞内では逆向きに進みにくく、糖を解糖に送り込む主な調節点である。経路全体の流れには、ほかの酵素や糖の取り込みも関わる。"),
       lectureTable("PFK-1の活性を変える分子", [
@@ -2513,13 +2524,7 @@ function select(id, lecture = false) {
   panel.replaceChildren(header, scroll);
   panelZoom = diagram.attach();
   if (id === "tca") {
-    const structure = new Image();
-    structure.src = "structures/C00091.svg";
-    structure.alt = "サクシニルCoAの構造式";
-    const preview = FigureZoom.previewButton(structure);
-    preview.textContent = "サクシニルCoAの構造式を拡大";
-    preview.removeAttribute("aria-label");
-    panelZoom.toolbar.append(preview);
+    panelZoom.toolbar.append(pathwayCompoundPreview("C00091", "サクシニルCoA"));
   }
 }
 
