@@ -166,7 +166,8 @@ const FigureZoom = (() => {
           if (afterPinch && event.cancelable) event.preventDefault();
           return;
         }
-        const ratio = (distance - threshold) / distance;
+        // A normal drag catches up to the finger once it is distinct from a tap.
+        const ratio = afterPinch ? (distance - threshold) / distance : 1;
         afterPinch = false;
         pan ??= beginPan();
         panX += dx * ratio;
