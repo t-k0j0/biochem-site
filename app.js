@@ -2091,6 +2091,34 @@ function pathwayCompoundPreview(compound, label) {
 function pathwayLandingStudy(id) {
   const section = element("section", "", "pathway-landing-study");
   section.dataset.pathwayStudy = id;
+  if (id === "ferroptosis") {
+    const structures = element("div", "", "lab-study-comparison");
+    structures.append(
+      lectureFigure("ferro-gpx4-lipid-before",
+        "15(S)-HpETE-PEの全構造。脂肪酸鎖の15位にあるO–O結合を橙色で示す。",
+        "反応前。リン脂質に結合した脂肪酸の15位に、酸素が2個つながるヒドロペルオキシ基（–OOH）がある。"),
+      lectureFigure("ferro-gpx4-lipid-after",
+        "15(S)-HETE-PEの全構造。共通する原子は反応前と同じ位置にあり、ヒドロキシ基を緑色で示す。",
+        "反応後。15位にヒドロキシ基（–OH）が残る。脂肪酸鎖とリン脂質をつなぐエステル結合は保たれる。"),
+    );
+    section.append(
+      element("h3", "脂質が過酸化されたときに変わる結合"),
+      lectureText("p", "膜の脂質から生じたラジカルが酸素と結びつき、隣の脂質から水素原子を受け取ると、元の脂質にはヒドロペルオキシ基ができ、隣の脂質には新しいラジカルが生じる。二価鉄は、脂質のO–O結合を切って別のラジカルを生じさせる反応に関わる。こうした反応で酸化脂質がたまると、鉄に依存する細胞死であるフェロトーシスにつながる。"),
+      structures,
+      lectureTable("膜で酸化脂質が蓄積するのを抑える仕組み", [
+        ["働く分子", "作用する場所と変わるもの"],
+        [
+          [["GPX4"], ["グルタチオンペルオキシダーゼ4。できた脂質ヒドロペルオキシドを還元する。還元型グルタチオン（GSH）2分子を使い、酸化型（GSSG）と水が生じる"]],
+          [["FSP1"], ["補酵素Q（CoQ）を還元してユビキノールを再生する。ユビキノールが脂質のペルオキシラジカルを捕捉し、隣の脂質に連鎖が広がりにくくなる"]],
+          [["iPLA₂β"], ["リン脂質に働くホスホリパーゼ。過酸化された脂肪酸鎖とリン脂質をつなぐエステル結合を加水分解し、鎖を切り離す"]],
+        ],
+        "図の2構造はGPX4による反応の一例。各図の下には、同じ骨格の15位付近を同じ倍率で切り出した。変化した酸素のつながりを比べられる。",
+        [["リン脂質ヒドロペルオキシドを還元するGPX4の測定", "https://pmc.ncbi.nlm.nih.gov/articles/PMC7150527/"],
+         ["FSP1と補酵素Qによるラジカルの捕捉", "https://www.nature.com/articles/s41586-019-1707-0"],
+         ["過酸化されたリン脂質をiPLA₂βが加水分解する実験", "https://pubmed.ncbi.nlm.nih.gov/33542532/"]],
+      ], true),
+    );
+  }
   if (id === "ubiquitin-proteasome") {
     const structures = element("div", "", "lab-study-comparison");
     structures.append(
