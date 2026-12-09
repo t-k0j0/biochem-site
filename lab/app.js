@@ -1600,7 +1600,7 @@ const labBasicCourseSources = {
 };
 
 Promise.all([
-  load("lab/methods.json?v=grade-targets-microscopy-same-cell-stacked-steps"),
+  load("lab/methods.json?v=grade-targets-microscopy-same-cell-stacked-steps-glucokinase-curve-ticks"),
   load("importance.json?v=20261209-foundations-coverage").catch(() => ({})),
   load("lab/method-lessons.json?v=20261209-foundations-coverage-gfp-background-bdna-compact-microscopy-same-cell-cas9-roles"),
 ])

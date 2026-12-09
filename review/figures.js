@@ -85,7 +85,7 @@ const lectureFigures = {
     ["compare", "通常の基質と機構に基づく阻害剤の行き先", ["通常の基質", "反応して生成物が離れる", "酵素は再び働く"], ["阻害剤", "酵素自身が活性を持つ形に変換", "強い結合などで次の反応が進みにくい"]],
     ["asset", "xor-ring-comparison",
       "上段はヒポキサンチンからキサンチン、下段はアロプリノールからオキシプリノールへの酸化。同じ向きと縮尺で五員環の原子と、反応後に増えた酸素を比較する。",
-      "青地は五員環で炭素と窒素の位置が入れ替わる2か所、橙地は酸化で増えた酸素を示す。構造式は代表的な中性の互変異性体で、酸化還元の相手は省いた。破線はウシの還元型酵素の結晶構造で確認された、オキシプリノールの窒素とモリブデン（Mo）の結合を示す。",
+      "青地は上下の系列を比べたとき、五員環の対応する位置の元素が炭素と窒素で異なる2か所を示す。橙地は各系列の酸化で増えた酸素を示す。構造式は代表的な中性の互変異性体で、酸化還元の相手は省いた。破線はウシの還元型酵素の結晶構造で確認された、オキシプリノールの窒素とモリブデン（Mo）の結合を示す。",
       [["ヒポキサンチンが酸化される位置を調べた研究", "https://pmc.ncbi.nlm.nih.gov/articles/PMC2934669/"],
        ["オキシプリノールが結合したウシ酵素の結晶構造", "https://www.rcsb.org/structure/3BDJ"]]],
   ],
@@ -141,7 +141,10 @@ const lectureFigures = {
     references: [["H/ACAガイドの実験（酵母snR5・snR36）", "https://pubmed.ncbi.nlm.nih.gov/9182768/"],
       chebiFigureSource(16704), chebiFigureSource(17802)],
   }]],
-  "enzyme-rate-curve": [["plot", "基質濃度が Km のとき初速度は Vmax の半分", "michaelis"]],
+  "enzyme-rate-curve": [
+    ["plot", "基質濃度が Km のとき初速度は Vmax の半分", "michaelis"],
+    ["kinetics-pair", "同じ初速度を二重逆数プロットで読む"],
+  ],
   "enzyme-pfkl-sigmoid": [["plot", "基質濃度に対する双曲線型とS字型の初速度", "cooperativity"]],
   "hb-heme-coordination": [["compound", "酸素と結合する鉄はヘムの中心に位置する", "C00032"]],
   "hb-saturation": [

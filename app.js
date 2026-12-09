@@ -3010,7 +3010,7 @@ const lectureCurveModels = {
   michaelis: ["基質濃度 [S] / Km", "初速度 v₀ / Vmax", 4,
     [["ミカエリス・メンテン式", 1, 1]], .5, 1],
   cooperativity: ["基質濃度／半最大速度に達する濃度", "初速度／最大速度", 4,
-    [["双曲線型", 1, 1], ["正の協同性の例", 1, 2.8]]],
+    [["双曲線型", 1, 1], ["正の協同性の例", 1, 2.8]], .5, 1],
   hemoglobin: ["酸素分圧（mmHg）", "酸素飽和度（%）", 100,
     [["ミオグロビン", 3, 1], ["ヘモグロビン", 26, 2.8]], .5],
   bohr: ["酸素分圧（mmHg）", "酸素飽和度（%）", 100,
@@ -3050,6 +3050,9 @@ function lectureCurve(caption, kind) {
     draw("polyline", {points: points.join(" "), class: "lecture-curve-line lecture-curve-line-" + index});
     const item = lectureText("li", name, "lecture-curve-line-" + index);
     legend.append(item);
+  }
+  if (xGuide !== undefined) {
+    draw("circle", {cx: x(xGuide), cy: y(yGuide), r: 4.75, class: "kinetics-point"});
   }
   label(yLabel, 12, 26, "start");
   label(xLabel, 257, 273);
@@ -3214,6 +3217,11 @@ function lectureVisual([kind, title, ...parts], topic) {
     case "timeline": return lectureTable(title, parts);
     case "compare": return lectureComparison(title, parts);
     case "plot": return lectureCurve(title, parts[0]);
+    case "kinetics-pair": {
+      const details = element("details");
+      details.append(element("summary", title), kineticsPlots());
+      return details;
+    }
     case "chemistry": return lectureChemicalFigure(title, parts[0]);
     case "compound": {
       const figure = element("figure", "", "lecture-visual lecture-heme");
@@ -4033,7 +4041,10 @@ function kineticsPlots() {
   }
   slider.addEventListener("input", update);
   update();
-  section.append(controller, value, graphs, element("p", "同じ基質濃度の位置を二つの図の橙色の点で示す。二重逆数プロットの破線は負の横軸への外挿である。"));
+  section.append(controller, value, graphs,
+    element("p", "橙色の点は同じ基質濃度での初速度を示す。両図の軸は比で、単位はない。二重逆数プロットでは両軸の比を逆数にしている。横軸の負の領域に引いた破線は、直線を延長したものである。"),
+    element("p", "元の量を使うと二重逆数式は 1/v₀ = (Km/Vmax) × (1/[S]) + 1/Vmax となる。横軸を 1/[S]、縦軸を 1/v₀ とすると、横切片は −1/Km、縦切片は 1/Vmax である。"),
+  );
   return section;
 }
 
