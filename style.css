@@ -858,6 +858,20 @@ a.molecule:is(:hover, :focus-visible) { background: #f1f6fd; }
 .zoomable-panel .figure-viewport { height: min(56dvh, 620px); overscroll-behavior-y: auto; }
 .zoomable-panel .figure-viewport { max-height: var(--figure-fit-height, none); }
 .structure-comparison-zoom .figure-viewport { height: clamp(115px, 24vw, 260px); }
+.figure-preview-button { margin-block-start: .4rem; }
+.figure-preview-controls { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; padding: .65rem; }
+.figure-preview-controls button, .figure-preview-button { min-block-size: 2rem; }
+.figure-preview-controls .figure-preview-status { margin-inline-start: auto; }
+.nad-phosphate-comparison {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .55rem;
+  max-width: 960px;
+  margin-top: .45rem;
+}
+.nad-phosphate-comparison .scaled-structure { width: 100%; }
+@media (max-width: 600px) {
+  .reaction-content .nad-phosphate-comparison { grid-template-columns: minmax(0, 1fr); }
+}
 .zoomable-panel .figure-artwork > svg, .zoomable-panel .figure-artwork > img { width: 100%; display: block; }
 .advanced-content { background: #eef0f2; padding: .8rem; }
 .supplemental-path { background: #eef0f2; }

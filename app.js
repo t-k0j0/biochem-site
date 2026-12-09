@@ -1606,10 +1606,15 @@ function navigate(fragment, state = null) {
   routeFromHash();
 }
 
-function zoomable(content, width = 780, { continuous = false } = {}) {
+function zoomable(content, width = 780, { continuous = false, showControls = false } = {}) {
   const panel = element("section", "", "zoomable-panel");
   panel.classList.toggle("continuous-mechanism", continuous);
   const viewport = element("div", "", "figure-viewport");
+  if (showControls) {
+    viewport.tabIndex = 0;
+    viewport.setAttribute("role", "region");
+    viewport.setAttribute("aria-label", "機構図の表示範囲");
+  }
   const stage = element("div", "", "figure-stage");
   const artwork = element("div", "", "figure-artwork");
   artwork.style.width = width + "px";
@@ -1620,9 +1625,13 @@ function zoomable(content, width = 780, { continuous = false } = {}) {
   return {
     panel,
     replaceArtwork: (drawing) => artwork.replaceChildren(drawing),
-    attach: () => FigureZoom.attach(viewport, stage, artwork, {
-      width, height: () => artwork.offsetHeight, continuous,
-    }),
+    attach: () => {
+      const view = FigureZoom.attach(viewport, stage, artwork, {
+        width, height: () => artwork.offsetHeight, continuous, showControls,
+      });
+      if (view.toolbar) panel.prepend(view.toolbar);
+      return view;
+    },
   };
 }
 
@@ -8605,8 +8614,31 @@ function stepContent(path, index) {
     items.push(tryptophanKetogenicMap());
   } else if (step.comparison) {
     const pair = element("div", "", "molecule-list");
-    pair.append(...step.comparison.map(molecule));
-    if (path.id === "lipid-fates" || path.id === "oncogenic-drivers" ||
+    const compareNadPhosphates = step.id === "enzyme-nad-nadp";
+    pair.append(...step.comparison.map(term => molecule(term, undefined, {
+      chemicalMarks: compareNadPhosphates ? compoundSiteMarks[term.compound]?.[2] : undefined,
+    })));
+    if (compareNadPhosphates) {
+      pair.classList.add("nad-phosphate-comparison");
+      const enlarge = element("button", "図を拡大", "figure-preview-button");
+      enlarge.type = "button";
+      enlarge.setAttribute("aria-haspopup", "dialog");
+      const legend = element("p", "着色部位　" + compoundSiteMarks.C00006[1], "structure-reaction-legend");
+      enlarge.addEventListener("click", () => {
+        const artwork = pair.cloneNode(true);
+        artwork.querySelectorAll(".molecule").forEach(card => {
+          if (!card.hasAttribute("href")) return;
+          const figure = element("div", "", "molecule");
+          figure.append(...card.childNodes);
+          card.replaceWith(figure);
+        });
+        const view = zoomable(artwork, 880, { showControls: true });
+        openDialog("NAD⁺・NADH・NADP⁺・NADPHの構造式", legend.cloneNode(true), view.panel);
+        const zoom = view.attach();
+        get("dialog").addEventListener("close", () => zoom.disconnect(), { once: true });
+      });
+      items.push(enlarge, pair, legend);
+    } else if (path.id === "lipid-fates" || path.id === "oncogenic-drivers" ||
         ["nuc-adenine-phosphate-series", "nuc-ara-nucleosides", "nuc-rna-polymerase-inhibitors",
           "nuc-zidovudine-chain-termination", "folate-sulfanilamide-competition",
           "pyr-leflunomide-dhodh", "pyr-orotate-growth-rescue", "nuc-aprt-deficiency"].includes(step.id)) {
@@ -12779,7 +12811,7 @@ let pendingVectorRoute;
 function loadDetailVectors() {
   if (!vectorLoad) {
     const script = document.createElement("script");
-    script.src = "structure-vectors.js?v=anomer-notation";
+    script.src = "structure-vectors.js?v=aligned-cofactors";
     vectorLoad = new Promise((resolve,reject) => {
       script.onload = resolve;
       script.onerror = () => {

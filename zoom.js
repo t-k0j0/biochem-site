@@ -254,7 +254,7 @@ const FigureZoom = (() => {
     };
   }
 
-  function attach(viewport, stage, artwork, { width, height, continuous = false, isAtlas = false }) {
+  function attach(viewport, stage, artwork, { width, height, continuous = false, isAtlas = false, showControls = false }) {
     let scale = 1;
     let fitted = true;
     let previousWidth = 0;
@@ -266,8 +266,36 @@ const FigureZoom = (() => {
     const pageScroll = continuous ? reactionScroll || viewport.closest(".lecture-chapter-scroll, #detail") : null;
     const outerScroll = pageScroll || reactionScroll;
     const fitScale = () => Math.min(viewport.clientWidth / width, 1);
+    const toolbar = showControls ? document.createElement("div") : null;
+    const scaleLabel = toolbar ? document.createElement("output") : null;
+    if (toolbar) {
+      toolbar.className = "figure-preview-controls";
+      toolbar.setAttribute("role", "group");
+      toolbar.setAttribute("aria-label", "図の倍率");
+      scaleLabel.className = "figure-preview-status";
+      const button = (label, action) => {
+        const control = document.createElement("button");
+        control.type = "button";
+        control.textContent = label;
+        control.addEventListener("click", action);
+        return control;
+      };
+      const scaleBy = (factor) => {
+        const target = clamp(scale * factor, fitScale(), maxScale);
+        if (target === scale) return;
+        const rect = viewport.getBoundingClientRect();
+        const center = { x: rect.left + viewport.clientWidth / 2, y: rect.top + viewport.clientHeight / 2 };
+        change(target, artworkPoint(center), center);
+      };
+      toolbar.append(button("幅に合わせる", fit), button("縮小", () => scaleBy(1 / 1.35)),
+        button("拡大", () => scaleBy(1.35)), scaleLabel);
+    }
+    function reportScale(value) {
+      if (scaleLabel) scaleLabel.textContent = Math.round(value * 100) + "%";
+    }
     function resize(value) {
       scale = value;
+      reportScale(value);
       previousArtworkHeight = height();
       const stageHeight = Math.ceil(previousArtworkHeight * scale) + "px";
       artwork.style.transform = "scale(" + scale + ")";
@@ -376,6 +404,7 @@ const FigureZoom = (() => {
               Math.min(combinedTop, outerRoom));
             scrollTarget = { left: rightLimit - left, innerTop: combinedTop - outerTop, outerTop };
             pinchScale = value;
+            reportScale(value);
             // Keep the layout and scroll offsets stable while the two fingers move.
             artwork.style.transform =
               `translate(${left - origin.left}px, ${top - origin.top}px) scale(${value})`;
@@ -399,8 +428,18 @@ const FigureZoom = (() => {
     });
     fit();
     return {
+      toolbar,
       fit,
       focus,
+      view() {
+        return { fitted, scale, left: viewport.scrollLeft / scale, top: viewport.scrollTop / scale };
+      },
+      restore(view) {
+        if (view.fitted) {
+          fit();
+          viewport.scrollTo(view.left * scale, view.top * scale);
+        } else focus(view);
+      },
       scale: () => pinchScale ?? scale,
       pinching: () => pinchScale !== undefined,
       touchTarget: gesture.touchTarget,
