@@ -2145,6 +2145,47 @@ function pathwayLandingStudy(id) {
       ),
     );
   }
+  if (id === "lipoprotein-transport") {
+    section.append(
+      element("h3", "動脈壁にたまる脂質と、組織からの回収"),
+      lectureText("p", "LDLは血液中でコレステロールを運ぶ粒子。動脈の内皮を越えて内膜に入った粒子の一部が、周囲の細胞外基質に結合してとどまる。粒子の脂質やタンパク質が酸化などで変わると、内膜のマクロファージが取り込む経路にも入る。"),
+      lectureComparison("コレステロールが移る場所と向き", [
+        ["血液から動脈内膜へ",
+          "内膜に残ったLDLが酸化などの変化を受ける",
+          "マクロファージがCD36などのスカベンジャー受容体で修飾された粒子を取り込む",
+          "コレステロールエステルの脂肪滴がたまり、泡沫細胞になる。泡沫細胞や炎症、組織の変化が重なってプラークが形成される"],
+        ["組織から血液と肝臓へ",
+          "末梢組織の細胞がABCA1などを介して、遊離コレステロールをアポA-Iなどに渡す",
+          "HDLが血液中を移動し、運んだコレステロールを肝臓に渡す",
+          "肝臓から胆汁へ出るコレステロールや胆汁酸は、体外への排出につながる"],
+      ], "コレステロールは粒子や輸送体を介して移る"),
+      lectureText("p", "LDL受容体による細胞の通常の取り込みもある。内膜で修飾LDLを取り込んで泡沫細胞になる経路を区別すると、血液中の運搬と、動脈壁で起こる蓄積をつなげて理解できる。HDLに含まれるコレステロール量と、細胞から肝へ実際に運ばれる速さも別の指標である。"),
+      annotationDisclosure(
+        externalLink("内膜でのLDLの滞留を調べたマウスの実験", "https://www.nature.com/articles/nature00804"),
+        externalLink("マクロファージが修飾LDLを取り込む仕組みを調べた実験", "https://pmc.ncbi.nlm.nih.gov/articles/PMC300829/"),
+        externalLink("ヒト細胞でABCA1を介したコレステロールの排出を調べた実験", "https://pubmed.ncbi.nlm.nih.gov/14747463/"),
+        externalLink("マウスで組織からのコレステロールの回収と排出を追った実験", "https://pmc.ncbi.nlm.nih.gov/articles/PMC1236682/"),
+      ),
+    );
+  }
+  if (id === "biogenic-amines") {
+    section.append(
+      element("h3", "チロシンから神経伝達物質と皮膚の色素へ"),
+      lectureText("p", "神経細胞では、チロシン水酸化酵素（TH）がL-チロシンに水酸基を付けてL-DOPAを作る。そこから脱炭酸酵素が二酸化炭素を外し、ドーパミンを作る。皮膚の色素細胞では、チロシナーゼ（TYR）がL-チロシンの水酸化とL-DOPAの酸化を担い、メラニンの合成につながる。"),
+      lectureFigure("tyrosine-branches",
+        "チロシンとL-DOPAの共通骨格をそろえた。神経細胞では脱炭酸でドーパミン、色素細胞では酸化でL-ドーパキノンへ進む。",
+        "図は主な分子の構造変化を示す。アミノ酸は双性イオン、ドーパミンはアミノ基に正電荷がある形で描いた。ドーパキノンから先には複数の反応があり、多様なメラニン色素ができる。",
+        [["ヒトでのドーパミン合成経路", "https://release.reactome.org/content/detail/R-ALL-209849"],
+          ["哺乳類のチロシナーゼが触媒する反応", "https://pubmed.ncbi.nlm.nih.gov/6810464/"],
+          ["ヒトのチロシナーゼと色素", "https://medlineplus.gov/genetics/gene/tyr/"]],
+        "mechanisms/authored-tyrosine-branches.svg",
+        "mechanisms/authored-tyrosine-branches-compact.svg"),
+      lectureText("p", "皮膚の色が薄くなる理由を考えるときは、色素細胞1個が作るメラニンの量と、色素細胞の数を分けて考える。チロシナーゼの活性が低いと色素合成が進みにくい。尋常性白斑では、色の抜けた皮膚で色素細胞が減っていることが観察されている。"),
+      annotationDisclosure(
+        externalLink("白斑の皮膚で色素細胞の数を調べた研究", "https://pmc.ncbi.nlm.nih.gov/articles/PMC8686160/"),
+      ),
+    );
+  }
   if (id === "mediator") {
     section.append(lectureText("p", "PGG₂とPGH₂は同じ向きと縮尺で描いている。両方に残るのは五員環と、環をまたいで二つの炭素をつなぐ過酸化結合。PGG₂からPGH₂になるときに変わるのは側鎖の15位で、ヒドロペルオキシ基（–OOH）がヒドロキシ基（–OH）になる。"));
   }
