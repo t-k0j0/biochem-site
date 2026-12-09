@@ -2221,7 +2221,18 @@ function pathwayLandingStudy(id) {
     );
   }
   if (id === "mediator") {
-    section.append(lectureText("p", "PGG₂とPGH₂は同じ向きと縮尺で描いている。両方に残るのは五員環と、環をまたいで二つの炭素をつなぐ過酸化結合。PGG₂からPGH₂になるときに変わるのは側鎖の15位で、ヒドロペルオキシ基（–OOH）がヒドロキシ基（–OH）になる。"));
+    section.append(
+      element("h3", "膜から遊離したアラキドン酸が二つの経路へ進む"),
+      lectureText("p", "図の膜リン脂質では、アラキドン酸はグリセロール骨格の2番目の位置（sn-2）に結合している。細胞質型ホスホリパーゼA₂α（cPLA₂α）が水を使ってこの結合を切ると、遊離アラキドン酸と、sn-1の脂肪酸が残ったリゾホスファチジルコリン（LPC）ができる。図は、膜のリン脂質の一つであるホスファチジルコリン（PC）の例を示す。"),
+      lectureText("p", "遊離したアラキドン酸では、カルボキシ基の炭素を1位と数える。図では、比較する5分子の1〜4位を同じ向き・縮尺で描いた。シクロオキシゲナーゼ（COX）は酸素分子2個を使い、五員環を作って9位と11位を過酸化結合（–O–O–）でつなぎ、15位にヒドロペルオキシ基（–OOH）を加えてPGG₂を作る。同じ酵素のペルオキシダーゼ活性で15位がヒドロキシ基（–OH）に変わり、末端の酸素は水に移る。9位と11位をつなぐ酸素はPGH₂にも残る。"),
+      lectureText("p", "5-リポキシゲナーゼ（5-LOX）は酸素分子1個を使い、5位に–OOHがついた5(S)-HPETEを作る。続いて水が外れると、5位と6位を一つの酸素がつなぐ三員環（エポキシド）ができる。これがロイコトリエンA₄（LTA₄）で、LTA₄からはロイコトリエンが、PGH₂からはプロスタノイドが作られる。"),
+      annotationDisclosure(
+        externalLink("ヒトのホスホリパーゼA₂による膜リン脂質の加水分解", "https://reactome.org/content/detail/R-HSA-111883"),
+        externalLink("ヒトのCOX-2が行う酸素付加と過酸化物の還元", "https://www.uniprot.org/uniprotkb/P35354/entry"),
+        externalLink("ヒトの5-LOXによる酸素付加", "https://reactome.org/content/detail/R-HSA-265296"),
+        externalLink("ヒトの5-LOXによるLTA₄の形成", "https://reactome.org/content/detail/R-HSA-266051"),
+      ),
+    );
   }
   if (id === "glycogen") {
     section.append(
@@ -2284,7 +2295,8 @@ function pathwayLandingStudy(id) {
     );
     section.append(
       element("h3", "脂質が過酸化されたときに変わる結合"),
-      lectureText("p", "膜の脂質から生じたラジカルが酸素と結びつき、隣の脂質から水素原子を受け取ると、元の脂質にはヒドロペルオキシ基ができ、隣の脂質には新しいラジカルが生じる。二価鉄は、脂質のO–O結合を切って別のラジカルを生じさせる反応に関わる。こうした反応で酸化脂質がたまると、鉄に依存する細胞死であるフェロトーシスにつながる。"),
+      lectureText("p", "図ではアラキドン酸を含むホスファチジルエタノールアミン（PE）を例にする。上の経路図では、3種類のPEの頭部と脂肪酸鎖の共通部分を同じ向き・縮尺で並べた。下の拡大図では、グルタチオンペルオキシダーゼ4（GPX4）の反応前後で、脂肪酸鎖の15位に結合した酸素を比べる。"),
+      lectureText("p", "膜の脂肪酸鎖から水素原子が抜けると、脂質ラジカルが生じる。脂質ラジカルに酸素が加わると脂質ペルオキシラジカルになる。これが別の脂質から水素原子を受け取ると、ヒドロペルオキシ基（–OOH）ができると同時に別の脂質がラジカルになり、反応が連鎖する。二価鉄は、脂質のO–O結合を切って別のラジカルを生じさせる反応に関わる。こうした反応で酸化脂質がたまると、鉄に依存する細胞死であるフェロトーシスにつながる。"),
       structures,
       lectureTable("膜で酸化脂質が蓄積するのを抑える仕組み", [
         ["働く分子", "作用する場所と変わるもの"],
@@ -3643,7 +3655,7 @@ function pathwayFigure(path, { includeSteps = true, includeLecture = false } = {
       element("h3", "非酸化段階"), pentoseRearrangementMap(path));
   }
   if (id === "endocannabinoid") figure.prepend(endocannabinoidMap(path));
-  if (id === "mediator") figure.prepend(coxPathwayMap(path));
+  if (id === "mediator") figure.prepend(arachidonicBranchMap(path));
   if (id === "prostanoid-inactivation") figure.prepend(prostanoidInactivationMap(path));
   if (id === "prostanoid-receptors") figure.prepend(prostanoidReceptorMap(path));
   if (id === "prostanoids") figure.prepend(woundMediatorMap(path));
@@ -4542,15 +4554,31 @@ function endocannabinoidMap(path) {
   return figure;
 }
 
-function coxPathwayMap(path) {
-  return structureBranchFigure(path, [
-    ["C00219", 405, 63, "アラキドン酸"],
-    ["C05956", 405, 225, "PGG₂"],
-    ["C00427", 405, 387, "PGH₂"],
+function arachidonicBranchMap(path) {
+  const depictions = window.arachidonicComparisonVectors;
+  const marks = id => depictions?.[id]?.marks;
+  const pc = "literature-297523201";
+  const lpc = "pubchem-460602";
+  const figure = structureBranchFigure(path, [
+    [pc, 385, 102, "アラキドン酸を含むPC", marks(pc)],
+    [lpc, 667, 302, "1-パルミトイルLPC", marks(lpc)],
+    ["C00219", 385, 302, "アラキドン酸"],
+    ["C05956", 201, 507, "PGG₂", marks("C05956")],
+    ["C05356", 565, 507, "5(S)-HPETE", marks("C05356")],
+    ["C00427", 201, 702, "PGH₂", marks("C00427")],
+    ["C00909", 565, 702, "ロイコトリエンA₄", marks("C00909")],
   ], [
-    ["R01590-2", "M405 114 V171", 538, 148, "COX · 2 O₂"],
-    ["R00073-3", "M405 276 V333", 550, 310, "ペルオキシダーゼ"],
-  ], 448, 240, path.title, "", {depictions:window.pathwayComparisonVectors});
+    ["cpla-alpha-aa", {
+      inputs:["M385 150 V187"], outputs:["M385 187 V206", "M385 187 H667 V206"],
+    }, 538, 168, "cPLA₂α ＋ H₂O", false, false, "cytosolic-pla2"],
+    ["R01590-2", "M375 351 L201 409", 218, 375, "COX ＋ 2 O₂"],
+    ["5lox-oxygenation", "M395 351 L565 409", 568, 375, "5-LOX ＋ O₂", false, false, "leukotrienes"],
+    ["R00073-3", "M201 557 V605", 309, 584, "ペルオキシダーゼ"],
+    ["5lox-epoxidation", "M565 557 V605", 659, 584, "5-LOX（脱水）", false, false, "leukotrienes"],
+  ], 765, 294, "膜から遊離したアラキドン酸の分岐", "-oxygenation", {depictions, depictionHeight:124});
+  figure.append(element("figcaption",
+    "膜リン脂質では、橙で示したsn-2の結合を加水分解する。COX側では、青緑が9位と11位をつなぐ酸素、橙が15位の酸素を示す。5-LOX側では、橙の酸素が5位に付き、LTA₄では5位と6位をつなぐ。"));
+  return figure;
 }
 
 function pentoseOxidationMap(path) {
@@ -7053,7 +7081,8 @@ function ferroptosisMap(path) {
       partners:{compounds:["C00051","C00127","C00001"], point:[553,107], tangent:[1,0], normal:[0,1], partnerSpread:49, partnerReach:52,
         labels:{C00051:"GSH",C00127:"GSSG"}},
     },553,88,"GPX4"],
-  ],211,164,"膜リン脂質の過酸化とGPX4による還元","-core"));
+  ],211,164,"膜リン脂質の過酸化とGPX4による還元","-core",
+    {depictions:window.ferroptosisLipidComparisonVectors}));
   figure.append(structureBranchFigure(path, [
     ["C00219",139,81,"アラキドン酸"], ["C02249",420,81,"アラキドノイルCoA"],
     ["pubchem-5289133",701,81,"アラキドン酸を含むPE"],
@@ -7875,7 +7904,7 @@ function lipidSignalingMap(path) {
 }
 
 function structureBranchFigure(path, nodes, edges, height, moleculeWidth, labelText = path.title, markerSuffix = "",
-  {bondSizes = {}, depictions} = {}) {
+  {bondSizes = {}, depictions, depictionHeight = 85} = {}) {
   const figure = element("figure", "", "cofactor-map");
   const arrowId = path.id + markerSuffix + "-arrow";
   const inhibitionId = path.id + markerSuffix + "-inhibition";
@@ -7905,7 +7934,7 @@ function structureBranchFigure(path, nodes, edges, height, moleculeWidth, labelT
       const depiction = depictions?.[compound];
       const drawing = markCarbons(structureSvg(compound, undefined, depiction), marks);
       if (!depiction) fitStructureBox(drawing, compound, moleculeWidth, 75, bondSizes[compound]);
-      for (const [key,value] of Object.entries({x:x-moleculeWidth/2,y:y-(depiction ? 55 : 47),width:moleculeWidth,height:depiction ? 85 : 75})) {
+      for (const [key,value] of Object.entries({x:x-moleculeWidth/2,y:y-(depiction ? depictionHeight-30 : 47),width:moleculeWidth,height:depiction ? depictionHeight : 75})) {
         drawing.setAttribute(key,value);
       }
       svg.append(linkedCompoundDrawing(compound, name, drawing, text));
