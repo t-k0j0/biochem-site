@@ -2610,7 +2610,7 @@ function lectureAsset(asset, label, imagePath = "mechanisms/authored-" + asset +
   return image;
 }
 
-function lectureFigure(asset, label, caption, sources = [], imagePath) {
+function lectureFigure(asset, label, caption, sources = [], imagePath, compactPath) {
   const figure = element("figure", "", "lecture-asset-figure");
   const image = lectureAsset(asset, label, imagePath);
   const details = caption ? lectureText("figcaption", caption, "subtle") : null;
@@ -2628,6 +2628,13 @@ function lectureFigure(asset, label, caption, sources = [], imagePath) {
     frame.setAttribute("aria-label", image.alt);
     frame.append(image);
     figure.append(hint, frame);
+  } else if (compactPath) {
+    const picture = element("picture");
+    const source = element("source");
+    source.media = "(max-width: 540px)";
+    source.srcset = compactPath;
+    picture.append(source, image);
+    figure.append(picture);
   } else {
     figure.append(image);
   }
@@ -2838,8 +2845,10 @@ function lectureNucleotides() {
 
   const nucleotide = element("figure", "", "lecture-visual lecture-nucleotide-example");
   nucleotide.append(lectureText("figcaption", "ヌクレオチドの例"),
-    lectureCompoundStructure("pubchem-12599", "デオキシアデノシン5′-一リン酸（dAMP）"),
-    lectureText("p", "青のアデニンは糖の1′位に結合する。青と黄の部分がヌクレオシドで、糖の5′位に緑のリン酸が付いた全体がヌクレオチドである。"));
+    lectureCompoundStructure("pubchem-12599", "デオキシアデノシン5′-一リン酸（dAMP）", "review-damp-aligned-1",
+      "dAMPの構造。上の図と同じ向きのデオキシリボースに、1′位でアデニン、5′位でリン酸が結合する。"),
+    lectureText("p", "黄の糖は上のデオキシリボースと同じ向きである。糖の1′位に青のアデニンが結合した部分がヌクレオシドである。糖の5′位に緑のリン酸が加わるとヌクレオチドになる。"),
+    annotationDisclosure(externalLink("dAMPの登録構造（KEGG C00360）", "https://www.kegg.jp/entry/C00360")));
   block.append(bases, sugars, nucleotide);
   return block;
 }
@@ -2910,7 +2919,7 @@ function lectureChemicalFigure(caption, {route, before, after, compounds, cofact
 
 function lectureVisual([kind, title, ...parts], topic) {
   switch (kind) {
-    case "asset": return lectureFigure(title, parts[0] ?? topic + "の模式図", parts[1], parts[2]);
+    case "asset": return lectureFigure(title, parts[0] ?? topic + "の模式図", ...parts.slice(1));
     case "comparison-table":
       return Array.isArray(parts[1][0]?.[0])
         ? lectureTable(title, parts, true)
