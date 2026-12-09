@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 375" role="img">
+<title>立体構造でも離れているCCA末端とアンチコドン</title>
+<rect width="440" height="375" fill="white"/>
+<text x="18" y="31" font-size="22" fill="#20232a" font-family="MS PGothic,MS-PGothic,sans-serif">立体構造で見るtRNAの二つの端</text>
+<text x="18" y="57" font-size="19" fill="#20232a" font-family="MS PGothic,MS-PGothic,sans-serif">出芽酵母のフェニルアラニンtRNA</text>
+<polyline points="130.84,102.40 141.59,101.58 154.29,108.01 165.00,120.19 172.05,135.06 178.47,143.18 186.36,145.57 210.61,156.24 213.05,178.28 196.42,192.87 189.76,192.22 191.95,185.62 201.95,174.01 217.41,166.88 226.09,153.75 231.89,139.56 251.20,123.03 244.69,117.40 260.43,129.61 257.48,155.55 237.54,157.69 233.29,171.40 225.69,185.41 214.80,197.45 205.13,206.72 203.84,210.44 212.15,215.31 226.82,222.71 241.12,230.62 251.69,237.53 252.72,247.68 245.55,260.50 234.97,275.26 230.18,294.00 219.29,281.99 214.81,269.75 210.85,258.87 219.41,250.18 233.50,242.36 246.45,234.21 254.80,225.98 252.79,216.60 245.11,208.59 233.96,200.59 222.34,189.11 219.67,165.70 206.47,147.14 215.22,147.00 189.57,138.74 191.81,125.29 198.23,110.22 206.56,96.80 217.11,89.87 229.83,89.00 245.45,96.51 266.20,101.44 255.04,114.16 233.40,119.33 221.35,137.94 224.81,125.15 222.09,103.07 210.20,91.87 196.91,89.34 184.70,95.08 176.71,108.28 171.24,125.34 166.56,138.25 162.57,147.89 156.31,146.42 148.95,140.87 140.56,129.25 130.50,115.65 120.71,107.24 108.12,109.60 96.34,121.28 73.00,111.24" fill="none" stroke="#778897" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="234.97,275.26 230.18,294.00 219.29,281.99 214.81,269.75 210.85,258.87" fill="none" stroke="#164a99" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="108.12,109.60 96.34,121.28 73.00,111.24" fill="none" stroke="#9a4d23" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="73.00" cy="111.24" r="4" fill="#9a4d23"/>
+<path d="M73.00,111.24L44,151" fill="none" stroke="#9a4d23" stroke-width="1.5"/>
+<path d="M219.29,281.99L311,271" fill="none" stroke="#164a99" stroke-width="1.5"/>
+<text x="19" y="174" font-size="19" fill="#9a4d23" font-family="MS PGothic,MS-PGothic,sans-serif">3′末端のCCA</text>
+<text x="19" y="200" font-size="19" fill="#20232a" font-family="MS PGothic,MS-PGothic,sans-serif">アミノ酸を受け取る端</text>
+<text x="303" y="264" font-size="19" fill="#164a99" font-family="MS PGothic,MS-PGothic,sans-serif">アンチコドン</text>
+<text x="303" y="293" font-size="19" fill="#20232a" font-family="MS PGothic,MS-PGothic,sans-serif">コドンを読む端</text>
+<text x="19" y="351" font-size="18" fill="#465566" font-family="MS PGothic,MS-PGothic,sans-serif">PDB 1EHZ・各糖のC1′の位置を結んだ投影</text>
+</svg>

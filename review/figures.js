@@ -170,7 +170,11 @@ const lectureFigures = {
   "splicing-lariat": [["asset", "rna-splicing-lariat-1", "スプライシングの二段階と投げ縄状の中間体", "第1段階では分岐点Aの2′-OHがイントロンの5′端のリン酸と結合し、上流エキソンの3′-OHが遊離する。この時点で下流エキソンはイントロンにつながっている。第2段階では、上流エキソンの3′-OHと下流エキソンの5′端がつながり、投げ縄状のイントロンが外れる。", [["切り出されたイントロンの2′–5′結合を調べた実験", "https://pubmed.ncbi.nlm.nih.gov/6206566/"], ["出芽酵母の第1段階直後のスプライソソーム構造", "https://pmc.ncbi.nlm.nih.gov/articles/PMC5156311/"], ["ヒトのスプライソソームで連結したエキソンを確認した構造", "https://pmc.ncbi.nlm.nih.gov/articles/PMC6461851/"]]]],
   "splicing-alternative": [["asset", "rna-splicing-alternative-1", "同じ前駆体RNAから、残るエキソンやイントロンの組み合わせが異なるmRNAが生じる", "各段を上から読むと、同じ前駆体からできるmRNAが二通りに分かれる。色と番号は、前駆体のどの区間に由来するかを示す。", [["ヒトの組織で異なる転写産物を調べた研究", "https://www.nature.com/articles/s41586-022-05035-y"]]], ["asset", "rna-splicing-alternative-2", "イントロンの5′側と3′側で、使う境界を変えた場合のmRNAを比較する", "赤線で示す二つの位置の間がmRNAに残ると、エキソンが長くなる。淡い色の区間は、伸びたエキソンの一部である。上の段は5′側、下の段は3′側の境界の選び方を示す。", [["ヒトの組織で異なる転写産物を調べた研究", "https://www.nature.com/articles/s41586-022-05035-y"]]]],
   "translation-reading-frame": [["compare", "切り始めが1塩基ずれるとコドンが変わる", ["配列", "5′–AUGGCUAAAC–3′"], ["最初のAから", "AUG ｜ GCU ｜ AAA", "メチオニン ｜ アラニン ｜ リシン"], ["二つ目のUから", "UGG ｜ CUA ｜ AAC", "トリプトファン ｜ ロイシン ｜ アスパラギン"]]],
-  "translation-trna-shape": [["asset", "review-trna-1"], ["asset", "translation-wobble-1"], ["branch", "tRNAは別々の端で二つの分子を結び付ける", "tRNA", ["3′末端のCCA", "対応するアミノ酸を保持"], ["アンチコドン", "[mRNAのコドン](translation-decoding/translation-reading-frame)と逆向きに対合"]]],
+  "translation-trna-shape": [
+    ["asset", "review-trna-1", "tRNAのクローバー葉構造。上に3′末端のCCA、下にアンチコドンがある", "細い灰色線はtRNAの内部で対を作る部分である。橙のCCAと青のアンチコドンは、下の立体構造と同じ色で示す。"],
+    ["asset", "review-trna-l-shape-1", "出芽酵母のtRNAの立体構造。CCAとアンチコドンはL字の別々の先にある", "出芽酵母のフェニルアラニンtRNAで、各糖のC1′の位置を順に結んだ投影である。橙は3′末端のCCA、青はアンチコドンの周辺を示す。遊離型のtRNAの結晶構造である。", [["出芽酵母のtRNAの結晶構造 1EHZ", "https://www.rcsb.org/structure/1EHZ"]]],
+    ["asset", "translation-wobble-1", "ロイシンのコドン3種類に同じアンチコドンが対合する例", "上のコドンを5′から3′へ、下のアンチコドンを3′から5′へ並べた。青い列はコドンの第3塩基とアンチコドンの34番塩基である。ロイシンを運ぶtRNAの例で、アンチコドンを5′から書けば3例ともIAGになる。Iはイノシンを表す。", [["ヒト細胞でイノシンを含むtRNAと翻訳の関係を調べた実験", "https://pmc.ncbi.nlm.nih.gov/articles/PMC8266599/"]]],
+  ],
   "translation-initiation": [["timeline", "伸長に入る直前のP部位とA部位",
     ["P部位", "A部位"], [
       "対応するmRNAの位置",
