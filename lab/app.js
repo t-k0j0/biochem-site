@@ -826,6 +826,9 @@ function renderLabDocument(methods, byId, importance, referenceView, lessons) {
 }
 
 const methodResources = {
+    "epifluorescence": [["GFP用フィルターの中心波長・帯域幅・境界波長（Semrock、GFP-3035D）", "https://www.idex-hs.com/docs/default-source/catalogs/semrock-high-performance-optical-filter-catalog.pdf#page=13"],
+      ["細胞の自家蛍光を観察した原著", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10549745/"]],
+    "gfp-fusion-imaging": [["酵母でGFPを付ける末端と局在を比較した原著", "https://weizmann.esploro.exlibrisgroup.com/esploro/outputs/journalArticle/Assessment-of-GFP-Tag-Position-on/993267915803596"]],
     "hepatic-erk-beta-cell-comparison": [["肝ERK、迷走神経とβ細胞のFoxM1（原著、図1）", "https://doi.org/10.1038/s41467-017-01869-7"]],
     "visceral-fat-leptin-feeding": [["内臓脂肪からの神経入力とレプチン感受性（原著）", "https://doi.org/10.1016/j.cmet.2006.02.001"]],
     "hepatic-pparg-resting-oxygen": [["安静時酸素消費と肝迷走神経（原著、図1G・表1）", "https://pubmed.ncbi.nlm.nih.gov/16778057/"]],
@@ -1257,12 +1260,12 @@ const labPrincipleFigures = new Map([
   ["epifluorescence", {
     asset: "epifluorescence-light-path", size: [480, 330],
     alt: "光源からの励起光は励起フィルターを通り、ダイクロイックミラーで反射して試料に届く。試料からの蛍光は同じミラーと蛍光フィルターを透過して検出器に届く。",
-    caption: "GFP用の光学系の一例では、励起フィルターが450〜480 nmを通す。ダイクロイックミラーは約500 nmを境に短波長側を反射し、長波長側を透過させる。検出側の蛍光フィルターは500〜550 nmを通す。",
+    caption: "GFP用の仕様例では、励起フィルターの中心波長は472 nmで帯域幅は30 nm、蛍光フィルターは中心520 nmで帯域幅35 nm。中心波長に帯域幅の半分を足し引きすると、通過帯域の目安が分かる。ダイクロイックミラーは495 nm付近を境に、短波長側の励起光を試料へ反射し、長波長側の蛍光を検出器側へ通す。",
   }],
   ["gfp-fusion-imaging", {
-    asset: "gfp-fusion-termini", size: [500, 258],
-    alt: "左のC末端にGFPを付けたタンパク質Aでは網目状の蛍光像が見える。右のN末端にGFPを付けた例では網目が消えている。",
-    caption: "小胞体の管が網目状に広がることを局在の手がかりにする。末端に蛍光タグを加えるときは、タンパク質の目印になる配列をタグが覆わないかを考える。N末端に小胞体への移行シグナルがあるタンパク質では、その手前にタグを置くと認識が妨げられ、網目に沿った局在が失われうる。",
+    asset: "gfp-fusion-background-control", size: [500, 236],
+    alt: "タグなしの対照とGFP融合体を同じ条件で撮影した模式像。両方に弱い背景があり、融合体の像では細胞の縁に沿って蛍光が強い。",
+    caption: "模式像。タグなしの対照で、細胞自身が出す弱い蛍光などの背景を確認する。この例では融合体に由来すると考えられる信号が細胞の縁に集まっている。標識前のタンパク質も同じ場所にあるかは、抗体による局在の測定など、別の方法で照らし合わせる。",
   }],
   ["long-read-sequencing", {
     asset: "long-read-repeat-alignment", size: [500, 248],
@@ -1318,7 +1321,7 @@ function labStudyFigure(drawing, caption, size) {
   const figure = labFigure(drawing);
   figure.classList.add("lab-study-figure");
   if (size) [figure.firstElementChild.width, figure.firstElementChild.height] = size;
-  figure.append(node("figcaption", caption));
+  figure.append(FigureZoom.previewButton(figure.firstElementChild, caption), node("figcaption", caption));
   return figure;
 }
 
@@ -1404,8 +1407,8 @@ function renderLabMethod(method, byId, importance, referenceView, lesson) {
     if (method.id === "epifluorescence") {
       article.append(labStudyFigure({
         ...method.steps[1],
-        alt: "同じ細胞の輪郭の像と蛍光像。蛍光像では核の周りに緑色のGFPの信号が見える。",
-      }, "この模式例では、励起光を除いて記録した蛍光像で、GFPの信号が同じ細胞の核の周りに見える。"));
+        alt: "標識ありの同じ視野の輪郭像と蛍光像、別の標識なしの対照像。蛍光像は同じ条件。中央では破線の核の周囲に強い信号があり、対照でも弱い背景が見える。",
+      }, "中央の破線は、左の輪郭像から重ねた核の位置を示す。右は別に用意した標識なしの対照で、中央と同じ露光・表示条件で比べる。"));
     }
   } else if (labResultFigures.has(method.id)) {
     for (const [index, caption] of labResultFigures.get(method.id)) {
@@ -1533,7 +1536,7 @@ const labBasicCourseSources = {
 Promise.all([
   load("lab/methods.json?v=grade-targets"),
   load("importance.json?v=20261209-foundations-coverage").catch(() => ({})),
-  load("lab/method-lessons.json?v=20261209-foundations-coverage"),
+  load("lab/method-lessons.json?v=20261209-foundations-coverage-gfp-background"),
 ])
   .then(([{ methods }, { items = {}, coreCoverage }, lessons]) => {
     const { labMethodScope, labMethodUrl, labNotes } = window.studySearch;
