@@ -1449,6 +1449,19 @@ function renderLabMethod(method, byId, importance, referenceView, lesson) {
   } else if (labPrincipleFigures.has(method.id)) {
     const { asset, alt, caption, size, compactAsset } = labPrincipleFigures.get(method.id);
     article.append(labStudyFigure({ image: "lab/figures/" + asset + ".svg", alt, compactAsset }, caption, size));
+    if (method.id === "gfp-fusion-imaging") {
+      article.append(
+        node("h6", "細胞の内側で見える網目を読む"),
+        labStudyFigure({
+          image: "lab/figures/er-network-live-timelapse-1.svg",
+          alt: "蛍光で標識した小胞体の管が枝分かれし、連続した網目として見える模式図。",
+        }, "模式図。小胞体の細い管は細胞内で分岐して網目を作り、核膜の外側につながる。細胞の外周に沿う信号とは、位置とつながり方が異なる。", [720, 332]),
+        node("p", "細胞内で網目状の蛍光が見えた場合、小胞体が候補になる。同じ細胞で、小胞体にあることが分かっている目印の信号を比較し、枝や分岐の位置が重なるか確かめる。形だけで区画を確定するのは難しい。", "lab-method-summary"),
+        Object.assign(node("a", "蛍光で小胞体の網目と核膜を観察した研究"), {
+          href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2719565/",
+        }),
+      );
+    }
     if (method.id === "pcr") article.append(labProcedure(method.steps));
     if (method.id === "epifluorescence") {
       article.append(labStudyFigure({
