@@ -2269,6 +2269,7 @@ function pathwayLandingStudy(id) {
       structures,
       lectureText("p", "分解の目印が付いたタンパク質を19Sが認識する。Rpn11がユビキチン鎖を外し、ATPase環がATPのエネルギーを使って基質をほどきながら20Sへ引き込む。20Sの内部ではβリングの酵素が基質のペプチド結合を切り、短いペプチドを作る。図は低温電子顕微鏡で捉えた別々の二状態の構造座標から、タンパク質の主鎖をたどって描いた。"),
       externalLink("基質を取り込むヒト26Sプロテアソームの構造を調べた原著", "https://pmc.ncbi.nlm.nih.gov/articles/PMC6370054/"),
+      lectureVisual(cellularDegradationComparison),
     );
   }
   if (id === "control") {

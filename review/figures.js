@@ -11,6 +11,20 @@ const reviewNucleosides = {
 };
 
 // Assets are selected by section. Comparisons share a starting condition or a measurement axis.
+const cellularDegradationComparison = ["comparison-table", "細胞内成分を分解する二つの経路",
+  ["比べる点", "マクロオートファジー", "ユビキチン・プロテアソーム系"], [
+    [["基質と膜"], ["細胞質の成分や小器官を二重膜で包む"], ["ユビキチン鎖が目印のタンパク質を19Sで受け取り、20Sへ送る。この経路で基質を包む膜はない"]],
+    [["ATPを使う例"], ["ATG7がLC3を活性化する。リソソーム膜のV型ATPaseが内腔を酸性に保つ"], ["E1がユビキチンを活性化する。19SのATPaseが基質をほどいて20Sへ送る"]],
+    [["分解する場所"], ["融合後のリソソーム内腔。内膜と基質を加水分解する"], ["細胞質・核にあるプロテアソームの20S内部。βリングがペプチド結合を加水分解する"]],
+    [["分解産物"], ["アミノ酸などが生じ、細胞質に戻って再利用される"], ["20Sから短いペプチドが出る。多くは別の酵素でさらにアミノ酸になる"]],
+  ], "ユビキチンは、選択的なオートファジーでも基質を選ぶ目印になる場合がある。",
+  [["膜脂質へのLC3の結合を再構成した研究", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4111135/"],
+   ["ATG7によるATPを使った活性化と膜脂質への結合", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10721952/"],
+   ["リソソームを酸性に保つ仕組み", "https://pmc.ncbi.nlm.nih.gov/articles/PMC5147046/"],
+   ["取り込み中のヒト26Sプロテアソームの構造", "https://www.nature.com/articles/s41586-018-0736-4"],
+   ["20Sの分解産物とその行き先", "https://pmc.ncbi.nlm.nih.gov/articles/PMC8834425/"],
+   ["ユビキチンを目印とするオートファジーの実験", "https://pubmed.ncbi.nlm.nih.gov/17580304/"]]];
+
 const lectureFigures = {
   "enzyme-activation-peptide-cleavage": [["flow", "トリプシンが十二指腸で働き始めるまで", "膵臓でトリプシノーゲンを作って分泌", "十二指腸の表面でエンテロペプチダーゼがペプチド結合を切る", "活性化したトリプシンが消化に働く"], ["comparison-table", "共有結合の変化を利用する二つの調節", ["調節", "起こる化学変化", "元の状態への戻り方"], [[["リン酸化"], ["タンパク質の特定の残基にリン酸基がつく"], ["ホスファターゼがリン酸基を外せる"]], [["前駆体の切断"], ["ペプチド結合が加水分解され、断片が離れる"], ["切断で活性化した分子は、元の前駆体へ戻らない"]]], "前駆体を作る場所と、活性化が起きる場所を分けられる。", [["膵臓での消化酵素の分泌と腸での活性化", "https://www.ncbi.nlm.nih.gov/books/NBK54127/"]]]],
   "population-genomic-information-use": [["comparison-table", "遺伝情報を利用するときに確かめること", ["場面", "起こりうる問題", "確認すること"], [[["結果を返す"], ["確率や不確かな結果が、将来の発症を断定するものとして受け取られる"], ["分かることと不確かさ、本人がどこまで知りたいか"]], [["データを保管・共有する"], ["個人や血縁者の特定、利用目的を越えた共有につながる"], ["同意した用途とアクセスできる相手"]], [["結果を判断に使う"], ["実際のリスク以上に一般化され、個人や集団が不利益を受ける"], ["予測の根拠、対象集団への適用可能性、利用の妥当性"]]], "利用目的と本人の同意の範囲に応じて、共有する情報を選ぶ。", [["遺伝情報のプライバシーと集団への影響", "https://www.genome.gov/about-genomics/policy-issues/Privacy"]]]],
@@ -50,7 +64,14 @@ const lectureFigures = {
   "dopaminergic-cell-replacement": [["compare", "失われた入力と補う位置", ["変性前", "黒質の神経 → 線条体へドーパミン入力"], ["変性後", "線条体で入力が低下"], ["細胞を補充", "線条体周辺で生着・入力回復を評価"]]],
   "g1-restriction-point": [["compare", "G₁期に働く抑制と正のフィードバック", ["増殖刺激が弱い", "RbがE2Fを抑える", "S期遺伝子の発現は低い"], ["増殖刺激が続く", "サイクリンD–CDK4/6 → Rbリン酸化", "E2F → サイクリンE–CDK2 → Rbの抑制をさらに緩める"]]],
   "checkpoint-failure-and-growth": [["compare", "DNA損傷時のブレーキと増殖経路", ["一時停止", "損傷 → p53 → p21増加", "CDKが抑えられる"], ["上流で抑制を失う", "p16の機能喪失", "CDK4/6を抑えにくい"], ["下流で抑制を失う", "Rbの機能喪失", "E2Fを抑えにくい"]]],
-  "actin-myosin-force": [["compare", "ATPの状態と頭部の動き", ["ATPが結合", "アクチンから解離"], ["ADPとリン酸を保持", "頭部の配置を変えて再結合"], ["リン酸とADPが離れる", "力が加わる", "逆向きのアクチンが滑る"]]],
+  "actin-myosin-force": [["comparison-table", "ミオシン頭部の動きとATPの反応",
+    ["段階", "ミオシン頭部の状態", "アクチンとの関係"], [
+      [["ATPが結合"], ["頭部がATPを結合する"], ["アクチンから離れる"]],
+      [["ATPを加水分解"], ["頭部がADPと無機リン酸を保持する"], ["アクチンに再結合できる配置になる"]],
+      [["力を発生"], ["頭部の向きが変わり、無機リン酸が外れる段階"], ["フィラメントが滑る"]],
+      [["ADPが外れる"], ["頭部に結合していたADPが外れる"], ["次のATPが結合するまでアクチンに結合している"]],
+    ], "無機リン酸とADPは順に外れる。心筋ミオシンを使った単分子実験では、頭部の主な運動が無機リン酸の放出より先に起きた。",
+    [["心筋ミオシンで力の発生とリン酸放出の順序を調べた研究", "https://pmc.ncbi.nlm.nih.gov/articles/PMC6748826/"]]]],
   "cell-migration-front-and-rear": [["compare", "基質上を右へ進む細胞のサイクル", ["前端", "仮足が突出", "新しい接着斑"], ["細胞体", "接着を支点に張力が伝わる"], ["後端", "アクトミオシン収縮", "古い接着が外れる"]]],
   "phenotype-to-gene-and-back": [["compare", "同じ因果関係を反対側から調べる", ["順遺伝学", "表現型の違いを探す", "原因遺伝子へ"], ["逆遺伝学", "候補遺伝子を選ぶ", "表現型の変化へ"]]],
   "coding-genes-across-species": [["compare", "タンパク質コード遺伝子座を概数で比べる", ["ヒト", "約2万"], ["線虫 C. elegans", "約2万"], ["出芽酵母", "約6千"]]],
@@ -339,7 +360,14 @@ const lectureFigures = {
   "ecm-matrix-materials": [["asset", "ecm-matrix-materials-1"]],
   "ecm-integrin-signaling": [["asset", "ecm-integrin-signaling-1"]],
   "autophagy-initiation": [["asset", "review-autophagy-1"]],
-  "autophagy-cargo-topology": [["compare", "リソソームとの融合後に各膜がたどる経路", ["オートファゴソームの外膜", "リソソームの膜と融合"], ["内膜とその内側の内容物", "リソソーム内腔に入り分解"]]],
+  "autophagy-cargo-topology": [
+    ["asset", "autophagy-topology-1", "外膜が融合し、内膜と基質がリソソームの内腔へ入る模式図",
+      "青い外膜はリソソーム膜と融合して境界の一部になる。紫の内膜は基質を包んだままリソソーム内腔へ入る。下図は融合直後で、内膜と基質はその後に分解される。",
+      [["外膜にある融合因子を同定した研究", "https://pubmed.ncbi.nlm.nih.gov/23217709/"],
+       ["融合後の内膜の分解を調べた研究", "https://pubmed.ncbi.nlm.nih.gov/27885029/"]]],
+    ["compare", "リソソームとの融合後に各膜がたどる経路", ["オートファゴソームの外膜", "リソソームの膜と融合"], ["内膜とその内側の内容物", "リソソーム内腔に入り分解"]],
+    cellularDegradationComparison,
+  ],
   "proteolysis-turnover-roles": [["asset", "proteolysis-turnover-roles-1"]],
   "proteolysis-scf-g1s": [["asset", "proteolysis-scf-g1s-1"]],
   "receptor-rtk-tyrosine": [
