@@ -1,5 +1,15 @@
 "use strict";
 
+const chebiFigureSource = id => ["構造式 ChEBI:" + id, "https://www.ebi.ac.uk/chebi/CHEBI:" + id];
+const reviewNucleosides = {
+  uridine2o: {asset: "review-uridine-2o-1", label: "ウリジン（U）", alt: "2′-OHの結合を強調したウリジン", detail: "糖の2′-OH"},
+  uridineN1: {asset: "review-uridine-n1-1", label: "ウリジン（U）", alt: "C1′–N1結合を強調したウリジン", detail: "糖のC1′–塩基のN1"},
+  methyluridine: {asset: "review-methyluridine-1", label: "2′-O-メチルウリジン（Um）", alt: "C2′–O–CH₃を強調した2′-O-メチルウリジン", detail: "糖の2′-O–CH₃"},
+  pseudouridine: {asset: "review-pseudouridine-1", label: "シュードウリジン（Ψ）", alt: "C1′–C5結合を強調したシュードウリジン", detail: "糖のC1′–塩基のC5"},
+  methylDeoxycytidine: {asset: "review-methyl-deoxycytidine-1", label: "DNAのm5C", alt: "C5–CH₃を強調した5-メチルデオキシシチジン", detail: "シトシンのC5–CH₃"},
+  methyladenosine: {asset: "review-methyladenosine-1", label: "RNAのm6A", alt: "N6–CH₃を強調したN6-methyladenosine", detail: "アデニンのN6–CH₃"},
+};
+
 // Assets are selected by section. Comparisons share a starting condition or a measurement axis.
 const lectureFigures = {
   "polymerase-start-and-proofreading": [["compare", "開始直前にあるもの", ["DNAを複製", "プライマーの3′-OH", "dNTPを付加"], ["RNAを転写", "鋳型と二つのNTP", "最初の結合を形成"]]],
@@ -51,8 +61,26 @@ const lectureFigures = {
   "stem-cell-niche": [["branch", "骨髄で幹細胞を支える細胞と基質", "造血幹細胞", ["間質細胞", "CXCL12のシグナル"], ["血管周囲の細胞外基質", "接着と局所での維持"]]],
   "pluripotent-cell-transplantation": [["branch", "移植前に細胞の分化状態を区別する", "ES細胞・iPS細胞", ["目的の細胞へ分化", "純度・成熟度を確認", "移植と生着の評価"], ["未分化細胞が残存", "奇形腫形成のリスク"]]],
   "snorna-targets": [["branch", "ガイドsnoRNAが修飾位置を決める", "標的配列とガイドが塩基対を形成", ["box C/D型", "[2′-O-メチル化](rrna-snrna-modification/ribose-methylation)"], ["box H/ACA型", "[シュードウリジン化](rrna-snrna-modification/pseudouridylation)"]]],
-  "ribose-methylation": [["compare", "メチル基が付く位置はリボースの2′酸素", ["修飾前", "C2′–O–H"], ["修飾後", "C2′–O–CH₃"]]],
-  "pseudouridylation": [["compare", "リボースのC1′が結合する相手の違い", ["ウリジン（U）", "糖のC1′–塩基のN1"], ["シュードウリジン（Ψ）", "糖のC1′–塩基のC5"]]],
+  "ribose-methylation": [["chemistry", "リボース2′位の酸素にメチル基が付く", {
+    before: [reviewNucleosides.uridine2o],
+    after: [reviewNucleosides.methyluridine],
+    cofactors: {before: [{compound: "C00019", count: "1"}], after: [{compound: "C00021", count: "1"}]},
+    enzyme: "フィブリラリン",
+    sites: {
+      C00019: {mark: [[18], [19]], detail: "硫黄に結合したメチル基を渡すSAM"},
+      C00021: {detail: "メチル基を渡した後のSAH"},
+    },
+    note: "SAMから移るメチル基が、上の図の2′位の酸素に結合する。RNA鎖中の変化を、リン酸骨格を外したヌクレオシドで示す。",
+    references: [["2′-O-メチル化ガイドの実験（酵母U24）", "https://pubmed.ncbi.nlm.nih.gov/8674114/"],
+      chebiFigureSource(16704), chebiFigureSource(19227)],
+  }]],
+  "pseudouridylation": [["chemistry", "糖の1′位と塩基をつなぐ結合が変わる", {
+    before: [reviewNucleosides.uridineN1], after: [reviewNucleosides.pseudouridine],
+    enzyme: "シュードウリジン合成酵素",
+    note: "強調部は糖と塩基の結合。RNA鎖中の変化を、リン酸骨格を外したヌクレオシドで示す。",
+    references: [["H/ACAガイドの実験（酵母snR5・snR36）", "https://pubmed.ncbi.nlm.nih.gov/9182768/"],
+      chebiFigureSource(16704), chebiFigureSource(17802)],
+  }]],
   "enzyme-rate-curve": [["plot", "基質濃度が Km のとき初速度は Vmax の半分", "michaelis"]],
   "enzyme-pfkl-sigmoid": [["plot", "基質濃度に対する双曲線型とS字型の初速度", "cooperativity"]],
   "hb-heme-coordination": [["compound", "酸素と結合する鉄はヘムの中心に位置する", "C00032"]],
@@ -103,8 +131,26 @@ const lectureFigures = {
   ]]]],
   "transcription-cis-control": [["branch", "プロモーターとエンハンサーは同じDNA上で働く", "標的遺伝子の転写開始", ["プロモーター", "基本転写因子がRNAポリメラーゼの配置を助ける"], ["エンハンサー", "転写因子が結合", "離れた開始点にも作用"]]],
   "chromatin-nucleosome": [["compare", "DNAの包み方と転写因子が近づく範囲", ["ヌクレオソーム", "DNAがヒストン八量体に巻く"], ["ヌクレオソーム間", "リンカーDNAが二つをつなぐ"], ["位置や密度の変化", "転写因子が接触できるDNAが変わる"]]],
-  "chromatin-dnmt": [["compare", "複製後に維持型メチル化で印を写す", ["複製直後", "親鎖：メチル化あり", "新生鎖：同じ位置にメチル化なし"], ["DNMT1の作用後", "親鎖：メチル化あり", "新生鎖：対応位置がメチル化"]]],
-  "rna-versus-dna-methylation": [["compare", "DNAとRNAで異なるメチル基の結合位置", ["DNAの5mC", "シトシンのC5–CH₃"], ["RNAのm⁶A", "アデノシン塩基部のN6–CH₃"], ["RNAの2′-O-メチル化", "リボースの2′-O–CH₃"]]],
+  "chromatin-dnmt": [["chemistry", "片鎖だけがメチル化されたCpGに印を写す", {
+    before: [{compound: "literature-2232381801", asset: "review-dnmt-cytidine-1", label: "2′-デオキシシチジン", alt: "メチル基を受け取るシトシンのC5を丸で示す"}],
+    after: [{compound: "literature-2232381802", asset: "review-dnmt-methyl-cytidine-1", label: "5-メチル-2′-デオキシシチジン", alt: "シトシンのC5に付いたメチル基への結合を強調"}],
+    cofactors: {before: [{compound: "C00019", count: "1"}], after: [{compound: "C00021", count: "1"}]},
+    enzyme: "DNMT1",
+    sites: {
+      "review-dnmt-cytidine-1": {detail: "新生鎖でメチル基を受け取るシトシンのC5"},
+      C00019: {mark: [[18], [19]], detail: "メチル基を渡すS-アデノシルメチオニン（SAM）"},
+      "review-dnmt-methyl-cytidine-1": {detail: "C5と移ってきたメチル基をつなぐ新しいC–C結合"},
+      C00021: {detail: "メチル基を渡した後のS-アデノシルホモシステイン（SAH）"},
+    },
+    note: "丸は受け取り位置。SAMの硫黄とメチル基の結合が切れ、上の図のシトシンのC5に新しい結合ができる。DNAの反応部位は遊離ヌクレオシドで表し、親鎖のメチル化部位や酵素は省いた。",
+    references: [["マウスDNMT1と片鎖メチル化CpGの構造・反応速度", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4693633/"],
+      chebiFigureSource(15698), chebiFigureSource(47876)],
+  }]],
+  "rna-versus-dna-methylation": [["chemistry", "DNA・RNAのメチル化部位を構造式で比較", {
+    compounds: [reviewNucleosides.methylDeoxycytidine, reviewNucleosides.methyladenosine, reviewNucleosides.methyluridine],
+    note: "色の位置を比べると、メチル基はDNAの例では塩基の炭素、RNAの例では塩基の窒素や糖の酸素に結合している。",
+    references: [chebiFigureSource(47876), chebiFigureSource(21891), chebiFigureSource(19227)],
+  }]],
   "chromatin-boundaries": [["compare", "境界が制限する調節作用の範囲", ["同じ区画", "エンハンサーとプロモーターが接触しやすい"], ["境界を挟む", "区画をまたぐ接触が減る"]]],
   "mirna-target-recognition": [["asset", "mirna-target-recognition-1"]],
   "rna-cap-recognition": [["asset", "rna-cap-course-1"]],

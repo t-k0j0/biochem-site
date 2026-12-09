@@ -623,6 +623,39 @@ a .atlas-urea-nitrogen { fill: var(--link); text-decoration: underline; pointer-
 .lecture-visual { max-width: 46rem; margin: .8rem 0 .95rem; padding: .85rem; border: 1px solid var(--line); border-radius: .35rem; }
 .lecture-visual > figcaption { margin-bottom: .7rem; font-weight: 700; line-height: 1.45; }
 .lecture-visual > p { margin: .6rem 0 0; line-height: 1.6; }
+.lecture-chemical { max-width: 56rem; }
+.lecture-cofactor-transfer { border-top: 1px solid var(--line); margin-top: .75rem; padding-top: .55rem; }
+.lecture-cofactor-transfer h4 { margin: 0 0 .35rem; }
+.lecture-chemical .structure-reaction-molecules .molecule,
+.lecture-structure-comparison .molecule { border: 0; }
+.lecture-chemical .structure-reaction-molecules .structure-drawing,
+.lecture-structure-comparison .structure-drawing {
+  display: block;
+  width: 100%;
+  height: clamp(7rem, 18vw, 12rem);
+  margin: 0;
+  object-fit: contain;
+}
+.lecture-bond-changes .structure-reaction-molecules .structure-drawing {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 12rem;
+  justify-self: center;
+}
+.lecture-bond-changes .structure-reaction-molecules a[href$="/C00001"] .structure-drawing {
+  max-width: 4.5rem;
+}
+.lecture-chemical .structure-reaction-symbol { color: #111; }
+.lecture-structure-comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: .75rem;
+  text-align: center;
+}
+.lecture-structure-comparison p { margin-block: .25rem; }
+.lecture-figure-sources { margin-block-start: .6rem; font-size: .88rem; }
+.lecture-figure-sources summary { cursor: pointer; color: var(--link); }
 .lecture-visual-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.4rem), 1fr)); gap: .6rem; margin: 0; padding: 0; list-style: none; }
 .lecture-visual-group { min-width: 0; padding: .6rem .65rem; border: 1px solid #adc1d6; background: #f4f8fc; }
 .lecture-visual-group strong { display: block; margin-bottom: .45rem; color: #1e496f; }

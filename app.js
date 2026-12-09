@@ -2584,6 +2584,60 @@ function lectureNucleotides() {
   return block;
 }
 
+function lectureChemicalFigure(caption, {before, after, compounds, cofactors, enzyme, sites, references = [], note}) {
+  const figure = element("figure", "", "lecture-visual lecture-chemical");
+  if (sites) figure.classList.add("lecture-bond-changes");
+  figure.append(lectureText("figcaption", caption));
+  if (before) {
+    const notesFor = terms => terms.map(term => {
+      const site = sites?.[term.asset ?? term.compound];
+      return site ? {...term, detail: site.detail} : term;
+    });
+    const marksFor = terms => new Map(terms.flatMap(({compound}) => {
+      const site = sites?.[compound];
+      return site?.mark ? [[compound, site.mark]] : [];
+    }));
+    figure.append(structuralReactionDiagram(sites ? notesFor(before) : before, sites ? notesFor(after) : after, null, {
+      label: enzyme,
+      reactantMarks: sites ? marksFor(before) : undefined,
+      productMarks: sites ? marksFor(after) : undefined,
+    }));
+    if (cofactors) {
+      const donors = element("div", "", "lecture-cofactor-transfer");
+      donors.append(element("h4", "メチル基を渡す補酵素"),
+        structuralReactionDiagram(notesFor(cofactors.before), notesFor(cofactors.after), null, {
+          reactantMarks: marksFor(cofactors.before), productMarks: marksFor(cofactors.after),
+        }));
+      figure.append(donors);
+    }
+  } else if (compounds) {
+    const structures = element("div", "", "lecture-structure-comparison");
+    for (const term of compounds) {
+      const item = element("div");
+      item.append(term.asset
+        ? lectureAsset(term.asset, term.alt)
+        : lectureCompoundStructure(term.compound, term.label));
+      if (term.asset) item.append(element("strong", term.label));
+      if (term.detail) item.append(lectureText("p", term.detail));
+      structures.append(item);
+    }
+    figure.append(structures);
+  }
+  if (note) figure.append(lectureText("p", note));
+  if (references.length) {
+    const details = element("details", "", "lecture-figure-sources");
+    const list = element("ul");
+    for (const [name, url] of references) {
+      const item = element("li");
+      item.append(externalLink(name, url));
+      list.append(item);
+    }
+    details.append(element("summary", "図の出典"), list);
+    figure.append(details);
+  }
+  return figure;
+}
+
 function lectureVisual([kind, title, ...parts], topic) {
   switch (kind) {
     case "asset": return lectureFigure(title, parts[0] ?? topic + "の模式図", parts[1], parts[2]);
@@ -2592,6 +2646,7 @@ function lectureVisual([kind, title, ...parts], topic) {
     case "tree": return lectureTree(title, parts[0]);
     case "compare": return lectureComparison(title, parts);
     case "plot": return lectureCurve(title, parts[0]);
+    case "chemistry": return lectureChemicalFigure(title, parts[0]);
     case "compound": {
       const figure = element("figure", "", "lecture-visual lecture-heme");
       figure.append(lectureText("figcaption", title), lectureCompoundStructure(parts[0], termName({compound:parts[0]})));
@@ -7262,7 +7317,9 @@ function structureReactionSide(terms, side, active, marks) {
     const change = marks.get(term.compound);
     let card;
     if (term.asset) {
-      card = element("div", "", "molecule");
+      const route = term.compound && term.compound !== active && compoundRoute(term.compound);
+      card = element(route ? "a" : "div", "", "molecule");
+      if (route) card.href = "#" + route;
       const image = lectureAsset(term.asset, term.alt);
       image.classList.add("structure-drawing");
       card.append(image, element("span", term.label));
@@ -12932,7 +12989,10 @@ function routeFromHash() {
   const compound = id === "compound" ? compoundRoute(slug) : "";
   const pathway = id === "pathway" && Object.hasOwn(pathwayOverviews, slug) ? "pathway/" + slug : "";
   const to = path?.id || compound || pathway;
-  if (((path || compound) && (!lecture || pathDetailMaps.has(to)) || id === "advanced" && byId.has(slug) || pathway && Object.hasOwn(overviewCycleFigures, slug)) && !window.structureVectors) {
+  const lectureUsesBondMarks = lecture && lectureChapters.get(id)[3].some(([section]) =>
+    lectureFigures[section]?.some(([kind, , figure]) => kind === "chemistry" && figure.sites));
+  if ((lectureUsesBondMarks || (path || compound) && (!lecture || pathDetailMaps.has(to)) ||
+      id === "advanced" && byId.has(slug) || pathway && Object.hasOwn(overviewCycleFigures, slug)) && !window.structureVectors) {
     const before = location.hash;
     if (pendingVectorRoute !== before) {
       pendingVectorRoute = before;
