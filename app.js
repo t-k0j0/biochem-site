@@ -5294,7 +5294,9 @@ function folateSulfurMap(path) {
     ["sulfur-cbs","M359 1023 V1081",420,1058,"CBS"],
     ["sulfur-cth","M359 1185 V1245",417,1221,"CTH"],
     ["sulfur-cth","M425 1185 L604 1243",530,1197,"CTH"],
-  ], 1370, 154, path.title, "", {depictions:window.folateCycleComparisonVectors});
+  ], 1370, 154, path.title, "", {
+    depictions:{...window.folateCycleComparisonVectors, ...window.folateSulfurComparisonVectors},
+  });
 }
 
 function ubiquitinProteasomeMap(path) {
@@ -7394,7 +7396,9 @@ function reactionCycleFigure(path, nodes, edges, caption = path.title) {
     const [x, y] = point(start + i * delta);
     const parts = [svgElement("rect", {x:x-71,y:y-43,width:142,height:88,rx:8, class:"cycle-molecule-bg"})];
     if (compound) {
-      const folateDepiction = path.id === "folate-sulfur" ? window.folateCycleComparisonVectors?.[compound] : undefined;
+      const folateDepiction = path.id === "folate-sulfur"
+        ? window.folateCycleComparisonVectors?.[compound] ?? window.folateSulfurComparisonVectors?.[compound]
+        : undefined;
       const depiction = folateDepiction ?? (path.id === "urea" ? window.pathwayComparisonVectors?.[compound]
         : window.metabolicBackboneVectors?.[path.id]?.[compound]);
       const drawing = markCarbons(structureSvg(compound, undefined, depiction),
@@ -8060,7 +8064,8 @@ function flowFigure(path, indices = path.steps.keys(), { includeLecture = false 
         : path.id === "folate-sulfur" ? window.folateCycleComparisonVectors : undefined)?.[term.compound];
       const backboneDepiction = window.metabolicBackboneVectors?.[path.id]?.[term.compound];
       const glycogenDonor = path.id === "glycogen" ? window.glycogenSugarDonorVectors?.[term.compound] : undefined;
-      const depiction = folateDepiction ?? glycogenDonor ?? comparisonDrawings?.[term.compound] ?? backboneDepiction ?? (
+      const sulfurDepiction = path.id === "folate-sulfur" ? window.folateSulfurComparisonVectors?.[term.compound] : undefined;
+      const depiction = folateDepiction ?? sulfurDepiction ?? glycogenDonor ?? comparisonDrawings?.[term.compound] ?? backboneDepiction ?? (
         path.id === "gly" || path.id === "neo" ? window.phosphoglycerateVectors?.[term.compound] : undefined
       );
       const label = compoundLabels[term.compound];
