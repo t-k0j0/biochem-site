@@ -1257,6 +1257,12 @@ const labMethodComparisons = new Map([
 ]);
 
 const labPrincipleFigures = new Map([
+  ["genome-bdna-coordinate-reading", {
+    asset: "bdna-1bna-backbones",
+    compactAsset: "bdna-1bna-backbones-stacked",
+    alt: "1BNAを横から、らせん軸の端から見た図。青い鎖の同じ糖を1、2、3で示す。端から見ると、1から3は手前から奥へ進みながら時計回りに並ぶ。",
+    caption: "横から見た図の下側に目を置き、らせん軸に沿って奥を見る。端から見た図では、1から3へ奥に進むにつれて時計回りに回るため、右巻きと読める。青と茶の線は糖の位置を結んだ骨格の目印。灰色の線は塩基対の位置を表す。",
+  }],
   ["epifluorescence", {
     asset: "epifluorescence-light-path", size: [480, 330],
     alt: "光源からの励起光は励起フィルターを通り、ダイクロイックミラーで反射して試料に届く。試料からの蛍光は同じミラーと蛍光フィルターを透過して検出器に届く。",
@@ -1320,8 +1326,17 @@ const labResultFigures = new Map([
 function labStudyFigure(drawing, caption, size) {
   const figure = labFigure(drawing);
   figure.classList.add("lab-study-figure");
-  if (size) [figure.firstElementChild.width, figure.firstElementChild.height] = size;
-  figure.append(FigureZoom.previewButton(figure.firstElementChild, caption), node("figcaption", caption));
+  const image = figure.firstElementChild;
+  if (size) [image.width, image.height] = size;
+  if (drawing.compactAsset) {
+    const picture = node("picture");
+    const source = node("source");
+    source.media = "(max-width: 540px)";
+    source.srcset = "lab/figures/" + drawing.compactAsset + ".svg";
+    image.before(picture);
+    picture.append(source, image);
+  }
+  figure.append(FigureZoom.previewButton(image, caption), node("figcaption", caption));
   return figure;
 }
 
@@ -1401,8 +1416,8 @@ function renderLabMethod(method, byId, importance, referenceView, lesson) {
     }
     if (examples.childElementCount) article.append(examples);
   } else if (labPrincipleFigures.has(method.id)) {
-    const { asset, alt, caption, size } = labPrincipleFigures.get(method.id);
-    article.append(labStudyFigure({ image: "lab/figures/" + asset + ".svg", alt }, caption, size));
+    const { asset, alt, caption, size, compactAsset } = labPrincipleFigures.get(method.id);
+    article.append(labStudyFigure({ image: "lab/figures/" + asset + ".svg", alt, compactAsset }, caption, size));
     if (method.id === "pcr") article.append(labProcedure(method.steps));
     if (method.id === "epifluorescence") {
       article.append(labStudyFigure({
@@ -1536,7 +1551,7 @@ const labBasicCourseSources = {
 Promise.all([
   load("lab/methods.json?v=grade-targets"),
   load("importance.json?v=20261209-foundations-coverage").catch(() => ({})),
-  load("lab/method-lessons.json?v=20261209-foundations-coverage-gfp-background"),
+  load("lab/method-lessons.json?v=20261209-foundations-coverage-gfp-background-bdna-compact"),
 ])
   .then(([{ methods }, { items = {}, coreCoverage }, lessons]) => {
     const { labMethodScope, labMethodUrl, labNotes } = window.studySearch;

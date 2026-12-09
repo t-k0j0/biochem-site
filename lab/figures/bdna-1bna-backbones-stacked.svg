@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 374 670" role="img">
+  <title>1BNAの横からの投影とらせん軸方向の投影</title>
+  <desc>両方の投影で青い鎖の同じ三つの糖を1から3で示す。手前から奥へ順にたどると時計回りに回る。</desc>
+  <rect width="374" height="670" fill="#fff" />
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M190 53v4 M190 62v4 M190 71v4 M190 80v4 M190 89v4 M190 98v4 M190 107v4 M190 116v4 M190 125v4 M190 134v4 M190 143v4 M190 152v4 M190 161v4 M190 170v4 M190 179v4 M190 188v4 M190 197v4 M190 206v4 M190 215v4 M190 224v4 M190 233v4 M190 242v4 M190 251v4 M190 260v4 M190 269v4 M190 278v4 M190 287v4 M190 296v4" stroke="#bdc6d0" />
+    <path d="M31 316H344" stroke="#cbd3dc" />
+    <path d="M194.47 230.48 L164.63 217.12" stroke="#21578c" stroke-width="5.6" opacity="0.58" />
+    <path d="M166.89 78.71 L191.85 100.73" stroke="#ad522a" stroke-width="5.6" opacity="0.58" />
+    <path d="M194.47 230.48 L191.94 223.05" stroke="#a6b0b9" stroke-width="2" opacity="0.58" />
+    <path d="M191.85 100.73 L218.12 119.87" stroke="#ad522a" stroke-width="5.6" opacity="0.58" />
+    <path d="M222.08 245.60 L194.47 230.48" stroke="#21578c" stroke-width="5.6" opacity="0.58" />
+    <path d="M191.50 105.16 L191.85 100.73" stroke="#a6b0b9" stroke-width="2" opacity="0.58" />
+    <path d="M173.72 85.97 L166.89 78.71" stroke="#a6b0b9" stroke-width="2" opacity="0.58" />
+    <path d="M164.63 217.12 L168.54 210.07" stroke="#a6b0b9" stroke-width="2" opacity="0.58" />
+    <path d="M211.31 125.58 L218.12 119.87" stroke="#a6b0b9" stroke-width="2" opacity="0.58" />
+    <path d="M146.72 59.91 L166.89 78.71" stroke="#ad522a" stroke-width="5.6" opacity="0.58" />
+    <path d="M222.08 245.60 L211.70 242.40" stroke="#a6b0b9" stroke-width="2" opacity="0.58" />
+    <path d="M164.63 217.12 L144.85 200.43" stroke="#21578c" stroke-width="5.6" opacity="0.58" />
+    <path d="M186.70 287.38 L177.47 288.86" stroke="#a6b0b9" stroke-width="2" opacity="0.58" />
+    <path d="M154.94 267.62 L177.47 288.86" stroke="#ad522a" stroke-width="5.6" opacity="0.58" />
+    <path d="M218.12 119.87 L230.56 132.02" stroke="#ad522a" stroke-width="5.6" opacity="0.58" />
+    <path d="M240.91 261.53 L222.08 245.60" stroke="#21578c" stroke-width="5.6" opacity="0.58" />
+    <path d="M158.42 65.83 L146.72 59.91" stroke="#a6b0b9" stroke-width="2" opacity="0.58" />
+    <path d="M144.85 200.43 L154.08 191.96" stroke="#a6b0b9" stroke-width="2" opacity="0.58" />
+    <path d="M167.45 269.56 L154.94 267.62" stroke="#a6b0b9" stroke-width="2" opacity="0.58" />
+    <path d="M220.99 67.39 L158.42 65.83" stroke="#6c7887" stroke-width="3" opacity="0.58" />
+    <path d="M218.52 90.54 L173.72 85.97" stroke="#6c7887" stroke-width="3" opacity="0.58" />
+    <path d="M228.45 256.36 L167.45 269.56" stroke="#6c7887" stroke-width="3" opacity="0.58" />
+    <path d="M191.94 223.05 L164.86 223.25" stroke="#6c7887" stroke-width="3" opacity="1" />
+    <path d="M240.91 261.53 L228.45 256.36" stroke="#a6b0b9" stroke-width="2" opacity="1" />
+    <path d="M231.48 74.56 L220.99 67.39" stroke="#a6b0b9" stroke-width="2" opacity="1" />
+    <path d="M211.70 242.40 L162.55 250.36" stroke="#6c7887" stroke-width="3" opacity="1" />
+    <path d="M220.71 140.46 L230.56 132.02" stroke="#a6b0b9" stroke-width="2" opacity="1" />
+    <path d="M144.85 200.43 L146.97 179.43" stroke="#21578c" stroke-width="5.6" opacity="1" />
+    <path d="M149.73 246.71 L154.94 267.62" stroke="#ad522a" stroke-width="5.6" opacity="1" />
+    <path d="M197.71 104.77 L191.50 105.16" stroke="#6c7887" stroke-width="3" opacity="1" />
+    <path d="M231.60 271.22 L186.70 287.38" stroke="#6c7887" stroke-width="3" opacity="1" />
+    <path d="M168.54 210.07 L178.21 199.78" stroke="#6c7887" stroke-width="3" opacity="1" />
+    <path d="M186.37 130.95 L211.31 125.58" stroke="#6c7887" stroke-width="3" opacity="1" />
+    <path d="M227.29 97.54 L231.48 74.56" stroke="#21578c" stroke-width="5.6" opacity="1" />
+    <path d="M230.56 132.02 L222.52 149.21" stroke="#ad522a" stroke-width="5.6" opacity="1" />
+    <path d="M242.89 274.17 L240.91 261.53" stroke="#21578c" stroke-width="5.6" opacity="1" />
+    <path d="M146.97 179.43 L156.94 171.55" stroke="#a6b0b9" stroke-width="2" opacity="1" />
+    <path d="M154.08 191.96 L197.27 177.45" stroke="#6c7887" stroke-width="3" opacity="1" />
+    <path d="M166.54 150.37 L220.71 140.46" stroke="#6c7887" stroke-width="3" opacity="1" />
+    <path d="M162.55 250.36 L149.73 246.71" stroke="#a6b0b9" stroke-width="2" opacity="1" />
+    <path d="M156.94 171.55 L213.92 158.58" stroke="#6c7887" stroke-width="3" opacity="1" />
+    <path d="M227.29 97.54 L218.52 90.54" stroke="#a6b0b9" stroke-width="2" opacity="1" />
+    <path d="M156.60 216.09 L149.73 246.71" stroke="#ad522a" stroke-width="5.6" opacity="1" />
+    <path d="M213.92 158.58 L222.52 149.21" stroke="#a6b0b9" stroke-width="2" opacity="1" />
+    <path d="M146.97 179.43 L159.23 157.88" stroke="#21578c" stroke-width="5.6" opacity="1" />
+    <path d="M164.86 223.25 L156.60 216.09" stroke="#a6b0b9" stroke-width="2" opacity="1" />
+    <path d="M242.89 274.17 L231.60 271.22" stroke="#a6b0b9" stroke-width="2" opacity="1" />
+    <path d="M159.23 157.88 L166.54 150.37" stroke="#a6b0b9" stroke-width="2" opacity="1" />
+    <path d="M207.17 111.15 L227.29 97.54" stroke="#21578c" stroke-width="5.6" opacity="1" />
+    <path d="M222.52 149.21 L201.88 169.82" stroke="#ad522a" stroke-width="5.6" opacity="1" />
+    <path d="M207.17 111.15 L197.71 104.77" stroke="#a6b0b9" stroke-width="2" opacity="1" />
+    <path d="M176.29 191.68 L156.60 216.09" stroke="#ad522a" stroke-width="5.6" opacity="1" />
+    <path d="M197.27 177.45 L201.88 169.82" stroke="#a6b0b9" stroke-width="2" opacity="1" />
+    <path d="M178.21 199.78 L176.29 191.68" stroke="#a6b0b9" stroke-width="2" opacity="1" />
+    <path d="M184.64 138.83 L186.37 130.95" stroke="#a6b0b9" stroke-width="2" opacity="1" />
+    <path d="M159.23 157.88 L184.64 138.83" stroke="#21578c" stroke-width="5.6" opacity="1" />
+    <path d="M184.64 138.83 L207.17 111.15" stroke="#21578c" stroke-width="5.6" opacity="1" />
+    <path d="M201.88 169.82 L176.29 191.68" stroke="#ad522a" stroke-width="5.6" opacity="1" />
+  </g>
+  <g font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif">
+    <text x="44" y="33" font-size="25" fill="#182737">横から見た1BNA</text>
+    <circle cx="222.08" cy="245.60" r="6" fill="#fff" stroke="#21578c" stroke-width="2.5" />
+    <text x="237.08272205402014" y="250.59790558220874" font-size="21" fill="#21578c">1</text>
+    <circle cx="144.85" cy="200.43" r="6" fill="#fff" stroke="#21578c" stroke-width="2.5" />
+    <text x="121.85080976274173" y="207.43229228502398" font-size="21" fill="#21578c">2</text>
+    <circle cx="184.64" cy="138.83" r="6" fill="#fff" stroke="#21578c" stroke-width="2.5" />
+    <text x="196.63551307126744" y="126.82966282862711" font-size="21" fill="#21578c">3</text>
+    <g transform="translate(-357 315)">
+      <text x="397" y="33" font-size="25" fill="#182737">らせん軸の端から見る</text>
+      <circle cx="550" cy="151" r="3" fill="#516171" />
+      <text x="557" y="158" font-size="17" fill="#516171">軸</text>
+      <polyline points="616.38,214.96 559.25,244.13 497.51,231.26 456.59,180.85 460.98,128.10 486.35,84.24 538.90,64.77" fill="none" stroke="#21578c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="616.38" cy="214.96" r="6" fill="#fff" stroke="#21578c" stroke-width="2.5" />
+      <text x="629.3780456290071" y="216.95768316898102" font-size="21" fill="#21578c">1</text>
+      <circle cx="456.59" cy="180.85" r="6" fill="#fff" stroke="#21578c" stroke-width="2.5" />
+      <text x="434.5878822677415" y="189.8496506516463" font-size="21" fill="#21578c">2</text>
+      <circle cx="538.90" cy="64.77" r="6" fill="#fff" stroke="#21578c" stroke-width="2.5" />
+      <text x="534.9010615267603" y="52.767838603760964" font-size="21" fill="#21578c">3</text>
+      <text x="405" y="271" font-size="21" fill="#182737">手前から奥へ 1 → 2 → 3</text>
+      <text x="405" y="301" font-size="21" fill="#182737">奥に進むと時計回り</text>
+    </g>
+    <text x="32" y="642" font-size="22" fill="#182737">青・茶：骨格の目印</text>
+    <text x="32" y="665" font-size="22" fill="#182737">灰色：塩基対の位置</text>
+  </g>
+</svg>
