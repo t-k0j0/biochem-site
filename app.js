@@ -2081,6 +2081,26 @@ function nadhShuttleComparison() {
 function pathwayLandingStudy(id) {
   const section = element("section", "", "pathway-landing-study");
   section.dataset.pathwayStudy = id;
+  if (id === "ubiquitin-proteasome") {
+    const structures = element("div", "", "lab-study-comparison");
+    structures.append(
+      lectureFigure("proteasome-6msb",
+        "6MSBで19Sの外側に結合したユビキチンを赤紫で示す。下に青い20Sコアがある。",
+        "ユビキチンを認識した状態（6MSB）。19Sの周辺で、分解の目印になるユビキチンが見える。",
+        [["6MSBの構造座標", "https://www.rcsb.org/structure/6MSB"]]),
+      lectureFigure("proteasome-6msk",
+        "6MSKで19Sの緑のATPase環を貫く基質鎖を赤紫で示す。環の下に青い20Sコアがつながる。",
+        "基質を送り込んでいる状態（6MSK）。伸びた基質鎖が、緑のATPase環の中央から青い20Sの入口に達している。",
+        [["6MSKの構造座標", "https://www.rcsb.org/structure/6MSK"]]),
+    );
+    section.append(
+      element("h3", "プロテアソームの中で基質が通る場所"),
+      lectureText("p", "二つの構造を、青い20Sコアを基準に同じ向きと縮尺で示す。上側が19S調節粒子で、緑はATPを使うATPase環、橙はユビキチン鎖を外すRpn11である。"),
+      structures,
+      lectureText("p", "分解の目印が付いたタンパク質を19Sが認識する。Rpn11がユビキチン鎖を外し、ATPase環がATPのエネルギーを使って基質をほどきながら20Sへ引き込む。20Sの内部ではβリングの酵素が基質のペプチド結合を切り、短いペプチドを作る。図は低温電子顕微鏡で捉えた別々の二状態の構造座標から、タンパク質の主鎖をたどって描いた。"),
+      externalLink("基質を取り込むヒト26Sプロテアソームの構造を調べた原著", "https://pmc.ncbi.nlm.nih.gov/articles/PMC6370054/"),
+    );
+  }
   if (id === "control") {
     section.append(
       element("h3", "肝臓と膵β細胞でのグルコキナーゼの働き"),
