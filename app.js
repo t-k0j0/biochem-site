@@ -2229,6 +2229,17 @@ function pathwayLandingStudy(id) {
       externalLink("ビタミンB₁₂の吸収と内因子", "https://ods.od.nih.gov/factsheets/VitaminB12-HealthProfessional/"),
     );
   }
+  if (id === "genomics-drug-discovery") {
+    section.append(
+      element("h3", "人の遺伝的な違いから薬の標的を考える"),
+      lectureText("p", "プロタンパク質転換酵素サブチリシン／ケキシン9型（PCSK9）は、血中の低密度リポタンパク質（LDL）を取り込む受容体の量を調節する。"),
+      lectureFlow(["PCSK9を例に、関連の発見から薬の効果の評価へ", "人の集団で、PCSK9の働きが弱くなる変化と血中LDLコレステロールの低さが関連する", "細胞で、PCSK9がLDL受容体の分解を促し、膜への再利用を減らすことを確認する", "PCSK9の働きを抑えると、膜に戻るLDL受容体が増えて血中LDLを取り込みやすくなると予測する", "介入した群と対照群で、LDLコレステロールだけでなく心血管イベントや有害事象も比較する"]),
+      lectureText("p", "遺伝的な違いと形質の関連は、どの分子にどちら向きの変化を起こすかを考える手掛かりになる。生まれつきの変化が一生にわたって及ぼす作用と、薬を一定期間使ったときに得られる効果には、作用が続く時間、投与量、測る結果の違いがある。薬で期待する効果と有害事象は、介入後にそれぞれ確かめる。"),
+      externalLink("PCSK9の遺伝的変化とLDL・冠動脈疾患との関連", "https://doi.org/10.1056/NEJMoa054013"),
+      externalLink("PCSK9によるLDL受容体の分解を調べた実験", "https://pubmed.ncbi.nlm.nih.gov/18753623/"),
+      externalLink("PCSK9を阻害する介入の比較試験", "https://pubmed.ncbi.nlm.nih.gov/28304224/"),
+    );
+  }
   return section.childElementCount ? section : null;
 }
 
@@ -2887,6 +2898,7 @@ function lectureVisual([kind, title, ...parts], topic) {
         ? lectureTable(title, parts, true)
         : energyComparison(title, parts[0], parts[1]);
     case "branch": return lectureComparison(title, parts.slice(1), parts[0]);
+    case "flow": return lectureFlow([title, ...parts]);
     case "tree": return lectureTree(title, parts[0]);
     case "timeline": return lectureTable(title, parts);
     case "compare": return lectureComparison(title, parts);
