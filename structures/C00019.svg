@@ -23,7 +23,6 @@ width='390px' height='240px' viewBox='0 0 390 240'>
 <path class='bond-11 atom-7 atom-12' d='M 240.2,171.8 L 213.7,189.5' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.963px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
 <path class='bond-12 atom-7 atom-13' d='M 243.4,172.6 L 243.2,173.3' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.981px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
 <path class='bond-12 atom-7 atom-13' d='M 246.7,173.5 L 246.2,174.8' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.981px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
-<path class='bond-12 atom-7 atom-13' d='M 249.9,174.3 L 249.2,176.2' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.981px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
 <path class='bond-12 atom-7 atom-13' d='M 253.1,175.1 L 252.2,177.7' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.981px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
 <path class='bond-12 atom-7 atom-13' d='M 256.3,176.0 L 255.2,179.2' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.981px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
 <path class='bond-12 atom-7 atom-13' d='M 259.6,176.8 L 258.1,180.6' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.981px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
@@ -33,7 +32,6 @@ width='390px' height='240px' viewBox='0 0 390 240'>
 <path class='bond-15 atom-11 atom-16' d='M 188.7,169.8 L 159.9,180.3 L 155.9,176.4 Z' style='fill:#000000;fill-rule:evenodd;fill-opacity:1;stroke:#000000;stroke-width:0.491px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
 <path class='bond-16 atom-12 atom-17' d='M 213.9,192.9 L 213.2,192.9' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.981px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
 <path class='bond-16 atom-12 atom-17' d='M 214.1,196.2 L 212.7,196.2' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.981px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
-<path class='bond-16 atom-12 atom-17' d='M 214.3,199.6 L 212.3,199.5' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.981px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
 <path class='bond-16 atom-12 atom-17' d='M 214.5,203.0 L 211.8,202.9' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.981px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
 <path class='bond-16 atom-12 atom-17' d='M 214.7,206.3 L 211.3,206.2' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.981px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
 <path class='bond-16 atom-12 atom-17' d='M 214.9,209.7 L 210.9,209.5' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.981px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />

@@ -439,10 +439,10 @@ function centerStructure(drawing, bounds, width, height) {
   drawing.setAttribute("viewBox", [bounds.x - width / 2, bounds.y - height / 2, width, height].join(" "));
 }
 
-function fitStructureBox(drawing, id, width, height) {
+function fitStructureBox(drawing, id, width, height, bondSize = 15) {
   const bounds = measureStructure(id);
   if (!bounds) return;
-  const scale = Math.min(15 / bounds.bond, width / (bounds.width + 28), height / (bounds.height + 28));
+  const scale = Math.min(bondSize / bounds.bond, width / (bounds.width + 28), height / (bounds.height + 28));
   centerStructure(drawing, bounds, width / scale, height / scale);
   drawing.style.setProperty("--structure-stroke-scale", Math.max(1,.5 / scale));
 }
@@ -6678,7 +6678,7 @@ function gluconeogenesisMap(path) {
         625, row + 71, label];
     });
     return structureBranchFigure(path, [...compounds, ...branchNodes], [...edges, ...branchEdges],
-      height, 146, title, "-" + suffix);
+      height, 146, title, "-" + suffix, {bondSizes:{C00022:24}});
   }
   const glycerolBalance = element("a", "グリセロールからグルコースまでの収支");
   glycerolBalance.href = "#neo/neo-glycerol-balance";
@@ -6836,7 +6836,8 @@ function lipidSignalingMap(path) {
   ], 674, 140);
 }
 
-function structureBranchFigure(path, nodes, edges, height, moleculeWidth, labelText = path.title, markerSuffix = "") {
+function structureBranchFigure(path, nodes, edges, height, moleculeWidth, labelText = path.title, markerSuffix = "",
+  {bondSizes = {}} = {}) {
   const figure = element("figure", "", "cofactor-map");
   const arrowId = path.id + markerSuffix + "-arrow";
   const svg = svgElement("svg", {viewBox:"0 0 840 " + height,
@@ -6857,7 +6858,7 @@ function structureBranchFigure(path, nodes, edges, height, moleculeWidth, labelT
     const text = label(x,y+(compound ? 42 : 5),name);
     if (compound) {
       const drawing = markCarbons(structureSvg(compound), marks);
-      fitStructureBox(drawing, compound, moleculeWidth, 75);
+      fitStructureBox(drawing, compound, moleculeWidth, 75, bondSizes[compound]);
       for (const [key,value] of Object.entries({x:x-moleculeWidth/2,y:y-47,width:moleculeWidth,height:75})) {
         drawing.setAttribute(key,value);
       }
@@ -12838,7 +12839,7 @@ let pendingVectorRoute;
 function loadDetailVectors() {
   if (!vectorLoad) {
     const script = document.createElement("script");
-    script.src = "structure-vectors.js?v=aligned-cofactors-succinate";
+    script.src = "structure-vectors.js?v=spaced-hashed-wedges";
     vectorLoad = new Promise((resolve,reject) => {
       script.onload = resolve;
       script.onerror = () => {
