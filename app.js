@@ -2190,6 +2190,29 @@ function pathwayLandingStudy(id) {
       ),
     );
   }
+  if (id === "cancer") {
+    section.append(
+      element("h3", "乳酸ができる経路と増殖に使う炭素を追う"),
+      lectureText("p", "ワールブルグ効果では、酸素がある条件でもグルコースを多く取り込み、解糖でできたピルビン酸の一部を乳酸にする。乳酸デヒドロゲナーゼ（LDH）がNAD⁺を再生し、解糖を続けられる。ミトコンドリアでの呼吸や、増殖に使う分子の合成も並行して起こりうる。"),
+      lectureText("p", "条件によって、グルタミンの炭素からできた2-オキソグルタル酸にCO₂を加え、NADPHを使ってイソクエン酸へ変換する。これが還元的カルボキシル化である。その先でクエン酸を作り、脂質合成の材料を得られる。"),
+      lectureText("p", "一部の変異型イソクエン酸デヒドロゲナーゼ（IDH）は、同じ2-オキソグルタル酸をNADPHで還元して（R）-2-ヒドロキシグルタル酸を作る。この産物は、DNAやヒストンの修飾を変える酵素など、2-オキソグルタル酸を使う酵素の働きに影響する。"),
+      annotationDisclosure(
+        externalLink("変異型IDH1が作る2-ヒドロキシグルタル酸の原著", "https://pubmed.ncbi.nlm.nih.gov/19935646/"),
+        externalLink("還元的カルボキシル化でクエン酸を作る条件を調べた原著", "https://pubmed.ncbi.nlm.nih.gov/22101431/")
+      ),
+    );
+  }
+  if (id === "base-degradation") {
+    section.append(
+      element("h3", "環が残る分解と環を開く分解"),
+      lectureText("p", "プリンヌクレオチドでは、リン酸基と糖が外れた後、ヒポキサンチンやグアニンなどからキサンチンに合流する。キサンチン酸化還元酵素（XOR）はヒポキサンチンからキサンチン、キサンチンから尿酸への二つの酸化を担う。ヒトの経路では二つの環が残り、尿酸が最終産物になる。"),
+      lectureText("p", "ピリミジンでは、ウラシルとチミンの環の二重結合を還元してから、水を使って環を開く。さらに分解すると、ウラシルの枝ではβ-アラニン、チミンの枝ではメチル基が一つ多いβ-アミノイソ酪酸ができる。この二つの枝は、さらに進むとアセチルCoAとプロピオニルCoAに分かれる。"),
+      annotationDisclosure(
+        externalLink("ヒトのプリン代謝経路", "https://www.kegg.jp/pathway/hsa00230"),
+        externalLink("ヒトのピリミジン代謝経路", "https://www.kegg.jp/pathway/hsa00240")
+      ),
+    );
+  }
   if (id === "ppp") {
     section.append(
       element("h3", "酸化段階と非酸化段階で何を取り出すか"),
@@ -2219,6 +2242,48 @@ function pathwayLandingStudy(id) {
       element("h3", "乳酸の炭素とATP収支を追う"),
       lectureText("p", "筋や赤血球では、乳酸デヒドロゲナーゼ（LDH）がピルビン酸を乳酸に還元し、NADHをNAD⁺に戻す。肝では同じ反応が逆向きに進み、乳酸がピルビン酸になって糖新生に入る。"),
       lectureText("p", "血中グルコース1分子から乳酸2分子を作ると、筋や赤血球でATPが正味2分子増える。肝が乳酸2分子からグルコース1分子を再生する過程では、ATP4分子とGTP2分子を使う。全体ではATP換算で4分子分を消費する。"),
+    );
+  }
+  if (id === "membrane") {
+    section.append(
+      element("h3", "貯蔵脂質と膜脂質で骨格を比べる"),
+      lectureText("p", "グリセロール3-リン酸にアシル基を二つ付けるとホスファチジン酸になる。リン酸を外してできたジアシルグリセロール（DAG）にアシル基をもう一つ付けると、中性脂肪になる。ホスホコリンを付けると、極性の頭部を持つホスファチジルコリンになる。"),
+      lectureText("p", "セラミドはセリンとパルミトイルCoAから作られる。スフィンガニンに別のアシル基をアミド結合で付けてから二重結合を入れる。セラミドにホスファチジルコリンのホスホコリンを移すと、スフィンゴミエリンとDAGができる。この二つの膜脂質は同じ頭部を持ち、結合する骨格が異なる。"),
+      annotationDisclosure(
+        externalLink("ヒトのグリセロリン脂質合成", "https://reactome.org/content/detail/R-HSA-1483206"),
+        externalLink("セラミドへのホスホコリン転移", "https://reactome.org/content/detail/R-HSA-429798"),
+      ),
+    );
+  }
+  if (id === "beta" || id === "fa") {
+    section.append(
+      element("h3", "β酸化と脂肪酸合成の1周を比べる"),
+      lectureText("p", "担体はアシル基を反応の間に保持する分子である。β酸化ではCoAを使い、脂肪酸合成では酵素複合体のアシルキャリアタンパク質（ACP）を使う。カルボニル炭素を1番と数えると、隣の炭素が2番、その次がβ位の3番にあたる。"),
+      fattyAcidRedoxComparison(),
+    );
+  }
+  if (id === "beta") {
+    section.append(
+      element("h3", "1周とパルミチン酸1分子の内訳"),
+      lectureText("p", "最初の酸化でFADが電子を受け取る。水和でできた3位の水酸基は次の酸化でケト基に変わり、NADHが生じる。最後にCoAを使って切断し、カルボニル側の2炭素をアセチルCoAとして取り出す。16炭素のパルミチン酸では最後の4炭素が二つのアセチルCoAになるため、7周でアセチルCoAが8分子できる。"),
+      lectureText("p", "脂肪酸を最初に活性化するとATPはAMPとピロリン酸になり、高エネルギーリン酸結合2個分を消費する。長鎖のアシル基を基質まで運ぶときはカルニチンに一時的に移し、内膜を越えた側でCoAに戻す。"),
+      annotationDisclosure(externalLink("ヒトのパルミトイルCoAの最初のβ酸化", "https://reactome.org/content/detail/R-HSA-77305")),
+    );
+  }
+  if (id === "fa") {
+    section.append(
+      element("h3", "マロニルCoAの使い道と伸長に必要な量"),
+      lectureText("p", "細胞質ではクエン酸からアセチルCoAを取り出す。アセチルCoAカルボキシラーゼ（ACC）がビオチンを介して炭素を一つ付け、ATPを使ってマロニルCoAを作る。マロニル基は脂肪酸合成酵素のACPへ移り、縮合のときに付けた炭素がCO₂として外れる。"),
+      lectureText("p", "最初のアセチル基は2炭素である。縮合・還元・脱水・還元を1回行うごとにマロニル基由来の2炭素が増え、NADPHを2分子使う。7回繰り返すと16炭素に達するため、マロニルCoAは7分子、NADPHは14分子必要になる。マロニルCoAは長鎖アシル基の取り込みを担うCPT Iにも作用し、ミトコンドリアでのβ酸化への流入を抑える。"),
+      annotationDisclosure(externalLink("ヒトの脂肪酸合成でパルミチン酸を作る反応", "https://reactome.org/content/detail/R-HSA-75872")),
+    );
+  }
+  if (id === "ketone") {
+    section.append(
+      element("h3", "肝臓で作り、肝外で使う理由"),
+      lectureText("p", "絶食時には脂肪組織から脂肪酸が供給され、肝ではβ酸化でアセチルCoAが増える。糖新生に炭素が使われる状態ではクエン酸回路へ回る量に制約がかかり、アセチルCoAの一部はケトン体の合成に向かう。アセト酢酸をβ-ヒドロキシ酪酸に変えるときは、NADHを使う。アセト酢酸の一部は脱炭酸してアセトンになる。"),
+      lectureText("p", "肝外ではβ-ヒドロキシ酪酸を酸化してアセト酢酸に戻す。SCOTはスクシニルCoAからアセト酢酸にCoAを移す酵素で、生じたアセトアセチルCoAは二つのアセチルCoAに分かれる。肝細胞ではSCOTがほとんど発現せず、自分で作ったケトン体を同じ経路で利用しにくい。"),
+      annotationDisclosure(externalLink("肝臓と肝外組織でのケトン体の合成・利用", "https://pmc.ncbi.nlm.nih.gov/articles/PMC8922216/")),
     );
   }
   if (id === "nitrogen-transport") {
@@ -3038,6 +3103,8 @@ function select(id, lecture = false) {
     "ox", "neo", "tca", "mediator", "aa", "glycogen", "urea", "nuc", "prostanoids",
     "glutamate-amino-acids", "leucine-degradation", "phenylalanine-tyrosine", "ppp", "pdh", "lactate",
     "receptor-second-messengers", "folate-sulfur", "ubiquitin-proteasome", "ferroptosis", "nitrogen-transport",
+    "base-degradation", "cancer", "hif-oxygen-sensing", "biogenic-amines",
+    "membrane", "beta", "fa", "ketone",
   ].includes(id);
   const textOnlyControl = id === "control" && !supplemental &&
     Array.from(figure.children).every(child => child.classList.contains("conceptual-step"));
@@ -3563,11 +3630,13 @@ function lectureChemicalFigure(caption, {route, before, after, compounds, cofact
     const structures = element("div", "", "lecture-structure-comparison");
     for (const term of compounds) {
       const item = element("div");
-      item.append(term.asset
+      const drawing = term.asset
         ? lectureAsset(term.asset, term.alt)
-        : lectureCompoundStructure(term.compound, term.label, undefined, term.alt, term));
+        : lectureCompoundStructure(term.compound, term.label, undefined, term.alt, term);
+      item.append(drawing);
       if (term.asset) item.append(element("strong", term.label));
       if (term.detail) item.append(lectureText("p", term.detail));
+      if (term.preview) item.append(FigureZoom.previewButton(drawing, term.detail));
       structures.append(item);
     }
     figure.append(structures);
@@ -3752,8 +3821,11 @@ function pathwayFigure(path, { includeSteps = true, includeLecture = false } = {
   if (id === "fructose" || id === "galactose") figure.prepend(hexoseEntryMap(path));
   if (id === "cofactors") figure.prepend(cofactorMap(path));
   if (id === "membrane") {
-    figure.prepend(element("h3", "セリンからセラミドを作る"), sphingolipidSynthesisMap(path));
+    figure.prepend(element("h3", "グリセロールから貯蔵脂質と膜脂質を作る"), glycerolipidSynthesisMap(path),
+      element("h3", "セリンからスフィンゴ脂質を作る"), sphingolipidSynthesisMap(path));
   }
+  if (id === "beta") figure.prepend(betaOxidationMap(path));
+  if (id === "fa") figure.prepend(fattyAcidSynthesisMap(path));
   if (id === "ppp") {
     const oxidation = pentoseOxidationMap(path);
     const rearrangement = pentoseRearrangementMap(path);
@@ -3792,9 +3864,14 @@ function pathwayFigure(path, { includeSteps = true, includeLecture = false } = {
   if (id === "carnitine-shuttle" || id === "beta-unsaturated") figure.prepend(fattyOxidationBranchMap(path));
   if (id === "er-fatty-elongation") figure.prepend(erFattyElongationMap(path));
   if (id === "saturated-mono-chain") figure.prepend(saturatedMonoChainMap(path));
-  if (id === "ketone") figure.prepend(
-    element("h3", "肝でのケトン体の合成"), ketoneProductionMap(path),
-    element("h3", "肝外組織での利用"), ketoneUtilizationMap(path));
+  if (id === "ketone") {
+    const production = ketoneProductionMap(path);
+    const utilization = ketoneUtilizationMap(path);
+    production.dataset.courseDiagram = "";
+    utilization.dataset.courseDiagram = "";
+    figure.prepend(element("h3", "肝でのケトン体の合成"), production,
+      element("h3", "肝外組織での利用"), utilization);
+  }
   if (id === "chol") figure.prepend(cholesterolPrenylMap(path));
   if (id === "lipid-fates") figure.prepend(lipidFatesMap(path));
   if (id === "metabolic-overview") figure.prepend(nutrientOverviewMap(path));
@@ -3833,11 +3910,15 @@ function pathwayFigure(path, { includeSteps = true, includeLecture = false } = {
   if (id === "parkin-ubiquitination") figure.prepend(parkinUbiquitinationMap(path));
   if (id === "hif-oxygen-sensing") figure.prepend(hifOxygenSensingMap(path));
   if (id === "yeast-fermentation") figure.prepend(yeastFermentationMap(path));
-  if (id === "cancer") figure.prepend(cancerMetabolismMap(path),
-    element("h3", "細胞質のアセチルCoAとNADPH"), cancerCytosolicCarbonMap(path),
-    element("h3", "解糖中間体からセリン・グリシンへ"), cancerSerineMap(path),
-    element("h3", "脂肪酸の供給と脂質メディエーター"), cancerFattyAcidMap(path),
-    element("h3", "2-ヒドロキシグルタル酸が作用する酵素"), cancerOncometaboliteMap(path));
+  if (id === "cancer") {
+    const overview = cancerMetabolismMap(path);
+    overview.dataset.courseDiagram = "";
+    figure.prepend(overview,
+      element("h3", "細胞質のアセチルCoAとNADPH"), cancerCytosolicCarbonMap(path),
+      element("h3", "解糖中間体からセリン・グリシンへ"), cancerSerineMap(path),
+      element("h3", "脂肪酸の供給と脂質メディエーター"), cancerFattyAcidMap(path),
+      element("h3", "2-ヒドロキシグルタル酸が作用する酵素"), cancerOncometaboliteMap(path));
+  }
   if (id === "heme-biosynthesis") figure.prepend(hemeBiosynthesisMap(path));
   if (id === "cellular-iron") figure.prepend(cellularIronMap(path));
   if (id === "insulin-processing") figure.prepend(insulinProcessingMap(path));
@@ -3850,9 +3931,15 @@ function pathwayFigure(path, { includeSteps = true, includeLecture = false } = {
   if (id === "protein-folding-and-observation") figure.prepend(proteinFoldingMap(path));
   if (id === "gpr30-bicarbonate-signaling") figure.prepend(gpr30SignalingMap(path));
   if (id === "heme-degradation") figure.prepend(hemeDegradationMap(path));
-  if (id === "biogenic-amines") figure.prepend(
-    element("h3", "チロシンからカテコールアミンへ"), catecholamineMap(path),
-    element("h3", "トリプトファン、ヒスチジン、グルタミン酸から"), otherBiogenicAmineMap(path));
+  if (id === "biogenic-amines") {
+    const catecholamines = catecholamineMap(path);
+    const otherAmines = otherBiogenicAmineMap(path);
+    catecholamines.dataset.courseDiagram = "";
+    otherAmines.dataset.courseDiagram = "";
+    figure.prepend(
+      element("h3", "チロシンからカテコールアミンへ"), catecholamines,
+      element("h3", "トリプトファン、ヒスチジン、グルタミン酸から"), otherAmines);
+  }
   if (id === "base-degradation") figure.prepend(nucleotideDegradationMap(path));
   if (id === "nucleotide-cycle") figure.prepend(purineNucleotideCycleMap(path));
   if (id === "purine") figure.prepend(purineNucleotideMaps(path));
@@ -3897,6 +3984,7 @@ function ketoneProductionMap(path) {
     ["C00356",328,363,"HMG-CoA"],
     ["C00164",328,512,"アセト酢酸"],
     ["C01089",687,512,"D-β-ヒドロキシ酪酸"],
+    ["C00207",140,674,"アセトン"],
   ], [
     ["R00238-1",{
       main:"M328 118 V165",
@@ -3914,7 +4002,13 @@ function ketoneProductionMap(path) {
       main:"M420 512 H592",
       partners:{compounds:["C00004","C00080","C00003"], point:[506,512], tangent:[1,0], normal:[0,1], partnerSpread:49},
     },506,495,"BDH1（還元）",true],
-  ],577,186,"肝ミトコンドリアでのケトン体合成","-production");
+    ["R01366-5",{
+      main:"M328 561 V598 H140 V621",
+      partners:{compounds:["C00011"],point:[242,598],tangent:[-1,0],normal:[0,1],
+        labels:{C00011:"CO₂"}},
+    },226,578,"脱炭酸"],
+  ],739,224,"肝ミトコンドリアでのケトン体合成","-production",
+  {depictions:window.studyLipidComparisonVectors?.ketone});
 }
 
 function ketoneUtilizationMap(path) {
@@ -3938,7 +4032,8 @@ function ketoneUtilizationMap(path) {
       partners:{compounds:["C00010"], point:[420,438], tangent:[0,1], normal:[-1,0]},
     },539,439,"チオラーゼ"],
     [null,"M420 558 V575",331,572,"クエン酸回路",false,false,"tca"],
-  ],612,182,"肝外組織でのケトン体の利用","-utilization");
+  ],612,224,"肝外組織でのケトン体の利用","-utilization",
+  {depictions:window.studyLipidComparisonVectors?.ketone});
 }
 
 function scopedPathwayDiagram(path) {
@@ -5623,7 +5718,7 @@ function cancerMetabolismMap(path) {
     ["cancer-aco-dehydration","M437 665 V746",514,707,"脱水"],
     ["cancer-aco-hydration","M437 849 V930",514,891,"水和"],
     ["concept-2","M437 1033 V1119",540,1081,"脂肪酸の材料へ"],
-  ],1180,176);
+  ],1180,176,path.title,"",{depictions:window.studyMetaboliteComparisonVectors});
 }
 
 function cancerCytosolicCarbonMap(path) {
@@ -6644,7 +6739,7 @@ function catecholamineMap(path) {
     ["dopa-decarboxylation","M340 266 V319",435,302,"脱炭酸（PLP）"],
     ["dopamine-hydroxylation","M340 420 V473",423,456,"β-水酸化"],
     ["pnmt","M340 574 V627",476,610,"N-メチル化（SAM）"],
-  ],749,182,"カテコールアミン","-catecholamines");
+  ],749,182,"カテコールアミン","-catecholamines",{depictions:window.studyBiogenicAmineComparisonVectors});
 }
 
 function otherBiogenicAmineMap(path) {
@@ -6661,7 +6756,7 @@ function otherBiogenicAmineMap(path) {
     ["melatonin-branch","M215 420 V473",347,456,"メラトニン合成へ"],
     ["histamine-decarboxylation","M605 266 V319",706,302,"脱炭酸（PLP）"],
     ["gaba-decarboxylation","M605 574 V627",706,610,"脱炭酸（PLP）"],
-  ],749,182,"セロトニン・ヒスタミン・GABA","-other-amines");
+  ],749,182,"セロトニン・ヒスタミン・GABA","-other-amines",{depictions:window.studyBiogenicAmineComparisonVectors});
 }
 
 function folateHistidineMap(path) {
@@ -6778,6 +6873,7 @@ function cytidineNucleotideMap(path) {
 
 function nucleotideDegradationMap(path) {
   const comparison = element("div", "", "nucleotide-degradation");
+  comparison.dataset.courseDiagram = "";
   const purines = structureBranchFigure(path, [
     ["C00020",90,82,"AMP"], ["C00130",300,82,"IMP"], ["C00655",535,82,"XMP"], ["C00144",750,82,"GMP"],
     ["C00212",90,250,"アデノシン"], ["C00294",300,250,"イノシン"],
@@ -6797,7 +6893,7 @@ function nucleotideDegradationMap(path) {
     ["R01769-xor1","M365 422 H467",414,393,"XOR"],
     ["decay-gua-xan","M683 422 H602",642,393,"脱アミノ化"],
     ["R02107-xor2","M535 475 V536",582,513,"XOR"],
-  ], 652, 116, "プリン分解", "-purines");
+  ], 652, 116, "プリン分解", "-purines", {depictions:window.studyMetaboliteComparisonVectors});
   const pyrimidines = structureBranchFigure(path, [
     ["C00055",120,82,"CMP"], ["C00105",390,82,"UMP"], ["C00364",681,82,"dTMP"],
     ["C00475",120,238,"シチジン"], ["C00299",390,238,"ウリジン"], ["C00214",681,238,"チミジン"],
@@ -6824,7 +6920,7 @@ function nucleotideDegradationMap(path) {
     ["decay-baiba-transam","M681 914 V966",756,947,"アミノ基転移"],
     ["decay-msa-accoa","M390 1070 V1122",468,1104,"酸化的脱炭酸"],
     ["decay-mmsa-propcoa","M681 1070 V1122",759,1104,"酸化的脱炭酸"],
-  ], 1236, 128, "ピリミジン分解", "-pyrimidines");
+  ], 1236, 128, "ピリミジン分解", "-pyrimidines", {depictions:window.studyMetaboliteComparisonVectors});
   comparison.append(element("h3", "プリン分解"), purines,
     element("h3", "ピリミジン分解"), pyrimidines);
   return comparison;
@@ -8005,14 +8101,91 @@ function gluconeogenesisMap(path) {
   return figure;
 }
 
+function glycerolipidSynthesisMap(path) {
+  const figure = structureBranchFigure(path, [
+    ["C00093",420,73,"グリセロール3-リン酸"],
+    ["C00681",420,226,"リゾホスファチジン酸"],
+    ["C00416",420,379,"ホスファチジン酸"],
+    ["C00641",420,532,"ジアシルグリセロール（DAG）"],
+    ["C00422",230,716,"中性脂肪（TAG）"],
+    ["C00157",610,716,"ホスファチジルコリン（PC）"],
+  ], [
+    ["R00851-1","M420 124 V171",555,149,"アシル基を付ける"],
+    ["R02241-2","M420 277 V324",555,302,"2本目の鎖を付ける"],
+    ["R02239-3","M420 430 V477",555,455,"リン酸を外す"],
+    ["R02251-4","M420 583 V615 H230 V662",219,640,"3本目の鎖を付ける"],
+    ["R01321-5","M420 583 V615 H610 V662",631,640,"ホスホコリンを付ける"],
+  ],785,286,"中性脂肪とグリセロリン脂質の合成","-glycerolipid",
+  {depictions:window.studyLipidComparisonVectors?.glycerolipid});
+  figure.dataset.courseDiagram = "";
+  figure.append(element("figcaption", "構造式のRは、それぞれの位置につながる脂肪鎖を表す。ホスファチジン酸から別のリン脂質を作る経路もある。ここではDAGを経る二つの行き先を比べる。"));
+  return figure;
+}
+
+function betaOxidationMap(path) {
+  const figure = structureBranchFigure(path, [
+    ["C00154",420,73,"パルミトイルCoA（C16）"],
+    ["C05272",420,240,"trans-2-ヘキサデセノイルCoA"],
+    ["C05258",420,407,"(3S)-3-ヒドロキシパルミトイルCoA"],
+    ["C05259",420,574,"3-オキソパルミトイルCoA"],
+    ["C02593",231,770,"ミリストイルCoA（C14）"],
+    ["C00024",609,770,"アセチルCoA（C2）"],
+  ], [
+    ["R01279-2","M420 125 V185",565,154,"酸化（FAD）"],
+    ["R04738-3","M420 292 V352",565,321,"水和（H₂O）"],
+    ["R04737-4","M420 459 V519",565,488,"酸化（NAD⁺）"],
+    ["R03991-5",{
+      inputs:["M420 626 V686"],
+      outputs:["M420 686 H231 V716","M420 686 H609 V716"],
+    },540,658,"CoAを使う開裂"],
+  ],838,350,"パルミトイルCoAのβ酸化1周","-beta-cycle",
+  {depictions:window.studyLipidComparisonVectors?.beta, depictionHeight:103});
+  figure.dataset.courseDiagram = "";
+  figure.append(element("figcaption", "同じ向きの骨格で、硫黄につながる脂肪鎖の2・3位を追う。左下の短いアシルCoAが次の周回に入る。"));
+  return figure;
+}
+
+function fattyAcidSynthesisMap(path) {
+  const depictions = window.studyLipidComparisonVectors;
+  const figure = structureBranchFigure(path, [
+    ["C00024",230,72,"アセチルCoA"], ["C00083",610,72,"マロニルCoA"],
+    ["C03939",230,232,"装填したアセチル基"], ["C01209",610,232,"マロニルACP"],
+    ["C05744",420,408,"アセトアセチルACP（C4）"],
+    ["C04618",420,564,"(3R)-3-ヒドロキシブタノイルACP"],
+    ["C04246",420,720,"クロトニルACP"],
+    ["C05745",420,876,"ブチリルACP（C4）"],
+    ["C05764",420,1045,"パルミトイルACP（C16）"],
+    ["C00249",420,1200,"パルミチン酸（C16）"],
+  ], [
+    ["R00742-2","M348 72 H493",420,52,"ACC"],
+    ["fasn-acetyl-loading","M230 124 V177",314,151,"装填"],
+    ["R01626-3","M610 124 V177",694,151,"装填"],
+    ["R04355-4",{
+      inputs:["M230 282 V329 H420","M610 282 V329 H420"],
+      outputs:["M420 329 V354"],
+    },420,314,"脱炭酸を伴う縮合"],
+    ["R04533-5","M420 459 V510",580,486,"還元（NADPH）"],
+    ["R04428-6","M420 615 V666",580,642,"脱水"],
+    ["R04430-7","M420 771 V822",580,798,"還元（NADPH）"],
+    [null,"M420 927 V991",580,953,"さらに6回伸長"],
+    ["fasn-palmitate-release","M420 1096 V1146",580,1124,"加水分解"],
+  ],1269,286,"脂肪酸合成での装填と伸長","-fatty-acid-synthesis",
+  {depictions:{...depictions?.ketone,...depictions?.acp}});
+  figure.dataset.courseDiagram = "";
+  figure.append(element("figcaption", "上段は材料の準備、その下は反応の最初の1周を示す。S–ACPはアシル基がタンパク質の腕の末端の硫黄につながることを示す。縮合直前のアセチル基は合成酵素の縮合ドメインの硫黄へ渡される。"));
+  return figure;
+}
+
 function sphingolipidSynthesisMap(path) {
-  return structureBranchFigure(path, [
+  const depictions = window.studyLipidComparisonVectors;
+  const figure = structureBranchFigure(path, [
     ["C00065", 209, 62, "L-セリン"],
     ["C00154", 630, 62, "パルミトイルCoA"],
     ["C02934", 420, 220, "3-ケトスフィンガニン"],
     ["C00836", 420, 369, "スフィンガニン"],
     ["C12126", 420, 518, "ジヒドロセラミド"],
     ["C00195", 420, 667, "セラミド"],
+    ["C00550", 420, 820, "スフィンゴミエリン"],
   ], [
     ["R01281-6", {
       inputs: ["M209 116 V149 H420", "M630 116 V149 H420"],
@@ -8021,8 +8194,13 @@ function sphingolipidSynthesisMap(path) {
     ["R02978-sphinganine", "M420 274 V321", 478, 304, "KDSR"],
     ["R06517-dihydroceramide", "M420 423 V470", 478, 453, "CerS"],
     ["R06519-ceramide", "M420 572 V619", 478, 602, "DEGS"],
-    [null, "M533 664 H612", 713, 670, "セラミドからの分岐", false, false, "ceramide-branches"],
-  ], 733, 211, "スフィンゴ脂質の新規合成", "-sphingolipid");
+    [null, "M533 664 H612", 713, 670, "ほかの行き先", false, false, "ceramide-branches"],
+    ["R08969-sphingomyelin", "M420 721 V766", 564, 744, "ホスホコリン転移"],
+  ], 886, 245, "スフィンゴ脂質の新規合成", "-sphingolipid",
+  {depictions:{C00154:depictions?.beta?.C00154,...depictions?.sphingolipid}});
+  figure.dataset.courseDiagram = "";
+  figure.append(element("figcaption", "長い骨格に脂肪鎖を付けてできるセラミドに、ホスファチジルコリンから頭部を移す。Rはセラミドのアミド結合につながる脂肪鎖を表す。"));
+  return figure;
 }
 
 function ceramideBranchMap(path) {

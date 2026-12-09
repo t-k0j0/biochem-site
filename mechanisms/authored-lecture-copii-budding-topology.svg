@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 500" role="img" aria-labelledby="title description">
+  <title id="title">小胞体の内腔と細胞質を出芽の前後で追う</title>
+  <desc id="description">上から下へ、小胞体膜が細胞質へふくらみ、小胞が切り離され、細胞質側のコートが外れる。緑で描いた内腔の荷物は輸送小胞の内側に残る。</desc>
+  <g fill="#f7fafc" stroke="#bccdd9">
+    <rect x="8" y="8" width="444" height="145" rx="10"/>
+    <rect x="8" y="177" width="444" height="145" rx="10"/>
+    <rect x="8" y="346" width="444" height="145" rx="10"/>
+  </g>
+  <g fill="#dceff7">
+    <path d="M20 110H103C132 110 113 73 145 58C164 48 201 48 216 61C241 83 225 110 252 110H440V142H20Z"/>
+    <path d="M20 279H440V311H20Z M143 238a40 31 0 1 1 80 0 40 31 0 1 1-80 0Z"/>
+    <path d="M20 448H440V480H20Z M143 407a40 31 0 1 1 80 0 40 31 0 1 1-80 0Z"/>
+  </g>
+  <g fill="none" stroke="#397490" stroke-width="2.1">
+    <path d="M20 110H103C132 110 113 73 145 58C164 48 201 48 216 61C241 83 225 110 252 110H440"/>
+    <path d="M20 116H103C137 116 121 78 148 64C164 54 197 54 212 66C234 87 221 116 252 116H440"/>
+    <path d="M20 279H440 M20 285H440 M20 448H440 M20 454H440"/>
+    <ellipse cx="183" cy="237" rx="40" ry="30"/>
+    <ellipse cx="183" cy="237" rx="35" ry="25"/>
+    <ellipse cx="183" cy="406" rx="40" ry="30"/>
+    <ellipse cx="183" cy="406" rx="35" ry="25"/>
+  </g>
+  <g fill="none" stroke="#72598d" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 5">
+    <path d="M112 97C113 68 132 48 156 45C178 39 205 42 221 57C233 68 240 83 239 97"/>
+    <ellipse cx="183" cy="237" rx="48" ry="37"/>
+  </g>
+  <g fill="#267055">
+    <circle cx="168" cy="82" r="4"/>
+    <circle cx="186" cy="93" r="4"/>
+    <circle cx="200" cy="77" r="4"/>
+    <circle cx="168" cy="231" r="4"/>
+    <circle cx="186" cy="242" r="4"/>
+    <circle cx="200" cy="226" r="4"/>
+    <circle cx="168" cy="400" r="4"/>
+    <circle cx="186" cy="411" r="4"/>
+    <circle cx="200" cy="395" r="4"/>
+  </g>
+  <g fill="#18394b" font-family="Yu Gothic, sans-serif">
+    <g font-size="19">
+      <text x="20" y="36">膜がふくらむ</text>
+      <text x="20" y="205">小胞の切り離し</text>
+      <text x="20" y="374">コートが外れる</text>
+    </g>
+    <g font-size="16">
+      <text x="327" y="83">細胞質</text>
+      <text x="327" y="131">小胞体内腔</text>
+      <text x="264" y="62">細胞質側のコート</text>
+      <text x="278" y="244">被覆された小胞</text>
+      <text x="327" y="300">小胞体内腔</text>
+      <text x="278" y="413">脱被覆した小胞</text>
+      <text x="327" y="469">小胞体内腔</text>
+    </g>
+  </g>
+  <g fill="none" stroke="#72598d" stroke-width="1.4">
+    <path d="M258 57L220 52 M270 239L231 239"/>
+  </g>
+  <g fill="#397490">
+    <path d="M225 156H235V165H240L230 174 220 165H225Z"/>
+    <path d="M225 325H235V334H240L230 343 220 334H225Z"/>
+  </g>
+</svg>
