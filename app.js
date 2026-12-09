@@ -2111,6 +2111,9 @@ function pathwayLandingStudy(id) {
   }
   if (id === "ox") {
     section.append(
+      element("h3", "NADHから酸素までの電子の流れ"),
+      lectureFlow(["NADHから渡された電子の経路", "NADH → 複合体I", "ユビキノン（Q） → 複合体III", "シトクロムc → 複合体IV", "酸素を還元して水を作る"]),
+      lectureText("p", "コハク酸からの電子は複合体IIを経てユビキノンに入る。電子2個あたり、複合体I・III・IVはそれぞれ4個・4個・2個のH⁺を基質から膜間腔へ移す。複合体IIはH⁺をくみ出さない。膜間腔から基質へH⁺が戻るとき、ATP合成酵素がその流れを使う。"),
       element("h3", "炭素の結合から還元当量を考える"),
       lectureText("p", "有機物を完全に酸化すると、炭素は二酸化炭素となり、酸化数は＋4になる。炭素と水素の結合が多いほど、炭素の酸化数は低くなりやすい。酸素との結合が多い炭素は、すでに酸化が進んでいる。炭素数をそろえると、より還元された物質ほど、完全酸化で電子を多く渡せる。"),
       lectureChemicalFigure("同じ2炭素でも酸素との結合の数が違う", {
@@ -2144,6 +2147,19 @@ function pathwayLandingStudy(id) {
       lectureFlow(["肝臓・血液・脳で起きる変化", "肝臓で窒素を尿素にしにくくなる", "血中のアンモニアが増えやすくなる", "脳のアストロサイトでグルタミンが増える", "グルタミンが過剰に蓄積すると細胞の浸透圧や脳の働きに影響する"]),
       lectureText("p", "アストロサイトは神経細胞を支える細胞で、グルタミンを作るときにアンモニアの窒素を取り込む。回路の働きが回復して肝臓でアンモニアを処理できるようになると、血中アンモニアを介した脳への負荷も下がると考えられる。"),
       externalLink("アンモニアの代謝と脳への影響の総説", "https://www.ncbi.nlm.nih.gov/books/NBK28036/"),
+    );
+  }
+  if (id === "neo") {
+    section.append(
+      element("h3", "NADHを使う反応と作る反応"),
+      lectureTable("リンゴ酸を介した細胞質への還元当量の移動", [
+        ["場所", "物質の変化", "NADH・NAD⁺の変化"],
+        [
+          [["ミトコンドリア基質"], ["オキサロ酢酸 → リンゴ酸"], ["NADH → NAD⁺"]],
+          [["細胞質"], ["リンゴ酸 → オキサロ酢酸"], ["NAD⁺ → NADH"]],
+        ], "内膜を越えるのはリンゴ酸。細胞質にできたNADHは、糖新生で1,3-ビスホスホグリセリン酸をグリセルアルデヒド3-リン酸に変えるときに使われる。",
+        [["糖新生でのNADHの供給をラット肝臓で調べた研究", "https://pubmed.ncbi.nlm.nih.gov/24497630/"]],
+      ], true),
     );
   }
   return section.childElementCount ? section : null;
@@ -2315,7 +2331,7 @@ function select(id, lecture = false) {
   }[id];
   if (pathNote) figure.prepend(element("p",pathNote,"path-summary"));
   const width = circularPathIds.has(id) ? Math.max(780, Math.min(1050, window.innerWidth - 45)) : 780;
-  const diagram = zoomable(figure, width, {continuous:true});
+  const diagram = zoomable(figure, width, {continuous:true, showControls:id === "ox" || id === "neo"});
   scroll.append(diagram.panel);
   const study = pathwayLandingStudy(id);
   if (study) scroll.append(study);
