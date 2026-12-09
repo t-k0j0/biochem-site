@@ -2091,6 +2091,19 @@ function pathwayCompoundPreview(compound, label) {
 function pathwayLandingStudy(id) {
   const section = element("section", "", "pathway-landing-study");
   section.dataset.pathwayStudy = id;
+  if (id === "glycogen") {
+    section.append(
+      element("h3", "分解でできた糖リン酸を解糖系へつなぐ"),
+      lectureText("p", "グリコーゲンホスホリラーゼは、グリコーゲンの鎖の端からグルコース1-リン酸を切り出す。ホスホグルコムターゼは、これをグルコース6-リン酸に変える。肝臓ではグルコース6-リン酸からリン酸基を外して血液に糖を供給でき、骨格筋では主に解糖系に入ってATPの産生に使われる。"),
+      lectureFigure("pgm-phosphate-comparison",
+        "同じ向きと縮尺で並べたグルコース1-リン酸、グルコース1,6-ビスリン酸、グルコース6-リン酸の構造式。1位のリン酸基は橙、6位のリン酸基は緑。",
+        "ホスホグルコムターゼは、自身のセリン残基から糖の6位へリン酸基を渡す。この段階では糖の1位と6位にリン酸基がある。次に、糖の1位から酵素のセリン残基へリン酸基が戻り、糖には6位のリン酸基が残る。図の橙色は1位、緑色は6位のリン酸基を示す。糖はα型で、リン酸基はイオン化した形で描いた。合成時には逆向きに進む。",
+        [["基質と生成物が結合したヒトの酵素の構造", "https://pmc.ncbi.nlm.nih.gov/articles/PMC7101342/"],
+          ["リン原子まわりの標識を使って二段階の受け渡しを確かめた実験", "https://doi.org/10.1042/bj1990693"]],
+        "mechanisms/authored-pgm-phosphate-comparison.svg",
+        "mechanisms/authored-pgm-phosphate-comparison-compact.svg"),
+    );
+  }
   if (id === "hif-oxygen-sensing") {
     section.append(
       element("h3", "酸素の不足に応答する細胞と、信号を受け取る血管"),
