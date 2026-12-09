@@ -90,6 +90,7 @@ const lectureFigures = {
        ["オキシプリノールが結合したウシ酵素の結晶構造", "https://www.rcsb.org/structure/3BDJ"]]],
   ],
   "purine-load-and-xor": [["compare", "核酸由来のプリンの行き先", ["急な細胞崩壊", "短時間にプリン分解の基質が増える", "尿酸負荷が増える"], ["酸化酵素を阻害", "ヒポキサンチン・キサンチン側に流れが残る", "尿酸の新規産生が減る"]]],
+  "ncrna-classes": [["compare", "RNAが働く場所と調節の段階を比べる", ["XIST", "核内でX染色体に沿って広がる", "その染色体上の遺伝子の転写を抑える"], ["miRNA", "Argonauteとともに標的mRNAを認識する", "翻訳やmRNAの安定性を調節する"]]],
   "mirna-nucleus-to-risc": [["compare", "区画ごとに変わるRNAの形", ["核内", "pri-miRNA → Drosha–DGCR8 → pre-miRNA"], ["核膜孔", "Exportin-5で核外へ"], ["細胞質", "Dicerで短い二本鎖へ", "ガイド鎖とArgonauteが標的RNAを認識"]]],
   "potassium-channel-selectivity": [["asset", "lecture-k-filter-coordination", "水に囲まれたカリウムイオンと、膜内の選択性フィルターでカルボニル酸素に囲まれたカリウムイオンの模式図。", "模式図。溶液では水分子の酸素が、膜内の選択性フィルターでは主鎖のカルボニル酸素がK⁺に配位する。図は一つの結合位置の断面を示す。", [["KcsAに結合するK⁺と酸素を調べた結晶構造", "https://doi.org/10.1038/35102009"], ["KcsAで結合位置とイオンの選択性を調べた実験", "https://pmc.ncbi.nlm.nih.gov/articles/PMC5602411/"]]], ["compare", "水和殻をフィルターの酸素に置き換える", ["K⁺", "カルボニル酸素が適切な距離で囲む", "脱水和の費用を補う"], ["Na⁺", "小さく、同じ位置の酸素では囲みにくい", "脱水和の費用を補いにくい"]]],
   "epithelial-tight-junction": [["asset", "lecture-tight-junction-routes", "上皮二細胞の断面図。上の管腔側近くで密着結合が細胞間の通路を選別する。別の経路は一つの細胞を通り抜ける。", "模式図。頂端側の密着結合は細胞間を通れる物質を選ぶ。矢印は輸送経路の例を示す。細胞内を通る例は[小腸上皮のグルコース輸送](membrane-protein-transport/intestine-glucose-transport)で確認できる。", [["クローディン2と陽イオン透過性を測った培養上皮の研究", "https://pubmed.ncbi.nlm.nih.gov/12432083/"], ["クローディンとZOタンパク質の結合を調べた実験", "https://doi.org/10.1083/jcb.147.6.1351"]]], ["compare", "隣り合う上皮細胞を断面で見る", ["細胞間の通路", "クローディンの連なり", "透過するイオンなどを選ぶ"], ["膜と細胞骨格", "オクルディンなど・ZO-1", "膜領域の境界を支える"]]],
@@ -258,7 +259,7 @@ const lectureFigures = {
       [["クロマチン境界をまたぐ接触を調べた原著", "https://pmc.ncbi.nlm.nih.gov/articles/PMC5538188/"]]],
     ["compare", "境界が制限する調節作用の範囲", ["同じ区画", "エンハンサーとプロモーターが接触しやすい"], ["境界を挟む", "区画をまたぐ接触が減る"]],
   ],
-  "mirna-target-recognition": [["asset", "mirna-target-recognition-1"]],
+  "mirna-target-recognition": [["asset", "mirna-target-recognition-1", "Argonaute内でmiRNAの5′側が標的mRNAと対になる模式図。", "橙の短い鎖がmiRNA、下の長い鎖が標的mRNAである。橙の鎖の左に5′端があり、そこに近いシード配列が標的と塩基対を作る。線は塩基対の範囲を示す。", [["ヒトArgonauteと標的RNAの結晶構造", "https://pubmed.ncbi.nlm.nih.gov/25359968/"]]]],
   "rna-cap-recognition": [["asset", "rna-cap-course-1"]],
   "rna-polya-function": [["asset", "rna-polya-course-1", "AAUAAAの下流で切断し、上流側RNAの新しい3′端にポリ(A)尾部が伸びる", "青のAAUAAAは認識配列、赤の縦線は切断位置である。ポリ(A)尾部は上流側断片の末端に伸びる。CPSFは切断・ポリアデニル化特異性因子、CstFは切断促進因子である。", [["哺乳類の前駆体mRNAでAAUAAAに依存する切断を再構成した研究", "https://pmc.ncbi.nlm.nih.gov/articles/PMC8887130/"]]]],
   "splicing-site-recognition": [["asset", "rna-splicing-sites-1", "スプライシングで認識されるイントロンの目印", "典型例では、RNAの5′側からGU、[分岐点](rna-splicing/splicing-lariat)、UやCに富む領域、AGの順に並ぶ。多くの場合、[分岐点](rna-splicing/splicing-lariat)の塩基はA（アデニン）である。", [["ヒトのRNAから分岐点を調べた研究", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4315302/"]]], ["asset", "splicing-snrnp-assembly-1", "前駆体RNAの5′部位の目印をU1からU6が引き継ぎ、U4が離れるまでの四段階", "青と緑はエキソン、茶色はイントロンである。丸は核内低分子リボ核タンパク質を表す。図は[投げ縄を作る反応](rna-splicing/splicing-lariat)に先立つ主な段階を示し、途中の移行をまとめている。", [["最初にU1とU2が認識する位置を確認した研究", "https://pubmed.ncbi.nlm.nih.gov/30975767/"], ["ヒトでU1からU6への交代を確認した構造", "https://www.nature.com/articles/s41422-018-0094-7"], ["ヒトの活性化段階に残る成分を確認した構造", "https://pubmed.ncbi.nlm.nih.gov/29360106/"]]]],
@@ -314,7 +315,10 @@ const lectureFigures = {
       ]]],
   "translation-nmd": [["compare", "翻訳が止まる場所によって監視経路が変わる", ["早すぎる終止コドン", "終止後に下流の接合部の目印が残る", "ナンセンス変異依存mRNA分解（NMD）"], ["終止コドンがない", "リボソームがmRNAの末端で停滞", "リボソームを救出"]]],
   "translation-mtor-4ebp1": [["compare", "4E-BP1とeIF4Gは同じeIF4Eを取り合う", ["mTORC1低活性", "4E-BP1がeIF4Eに結合", "翻訳開始複合体を組みにくい"], ["mTORC1活性化", "リン酸化4E-BP1が離れる", "eIF4GがeIF4Eに結合"]]],
-  "translation-gcn2-eif2a": [["branch", "アミノ酸不足で開始tRNAの供給が減る", "アミノ酸を持たないtRNAが増える", ["GCN2が活性化", "eIF2αをリン酸化", "開始tRNAを運ぶ複合体が減る"], ["一部のmRNA", "ATF4などは翻訳が増える"]]],
+  "translation-gcn2-eif2a": [
+    ["flow", "ストレスでeIF2–GTPを作り直しにくくなる", "アミノ酸不足ではGCN2、小胞体ストレスではPERKが活性化", "eIF2αにリン酸基が付く", "eIF2BによるGDPからGTPへの交換が抑えられる", "開始tRNAを運ぶeIF2–GTPが減る"],
+    ["asset", "lecture-atf4-upstream-reinitiation", "マウスATF4のmRNA上で、uORF1の後に再開する位置を比べた模式図。", "模式図。開始tRNAを確保する時期で、uORF2とATF4本体のどちらから再開するかが変わる。", [["マウスで翻訳の再開位置を調べた実験", "https://pmc.ncbi.nlm.nih.gov/articles/PMC509193/"]]],
+  ],
   "condensate-membrane-comparison": [["asset", "condensate-compartment-comparison-1", "脂質二重層で囲まれた膜小器官と濃度の違いがある凝縮体", "左の二重線は小器官を囲む膜である。右の点線は、分子が密に集まる領域とその周囲の境を示す。点線の内側に多い分子も周囲と入れ替わりうる。"]],
   "bilayer-permeability": [["asset", "bilayer-organization-1"], ["asset", "bilayer-permeability-1"]],
   "membrane-lipid-anchors": [
@@ -397,7 +401,10 @@ const lectureFigures = {
     cellularDegradationComparison,
   ],
   "proteolysis-turnover-roles": [["asset", "proteolysis-turnover-roles-1"]],
-  "proteolysis-scf-g1s": [["asset", "proteolysis-scf-g1s-1"]],
+  "proteolysis-scf-g1s": [
+    ["asset", "proteasome-6msk", "ヒトの26Sプロテアソームの19S調節粒子と20Sコア粒子を示した構造図。", "構造座標6MSKを使った図。基質鎖は19S調節粒子の側から20Sコア粒子に向かう。", [["基質を取り込むヒトプロテアソームの構造", "https://www.rcsb.org/structure/6MSK"]]],
+    ["asset", "proteolysis-scf-g1s-1", "SCFが認識する細胞周期の調節因子の比較。", "p27を除くとCDKへの抑制が緩む。サイクリンEが除かれると、反対にCDK2の活性化に必要な相手が減る。どの因子を除くかで分解の効果が異なる。", [["Skp2によるp27のユビキチン化を調べた実験", "https://pubmed.ncbi.nlm.nih.gov/10559916/"]]],
+  ],
   "receptor-rtk-tyrosine": [
     ["branch", "受容体のリン酸化が起きる位置", "細胞外でリガンドが結合", ["細胞膜", "受容体が二量体化または再配置"], ["細胞質側", "チロシンがリン酸化", "リン酸化部位に情報伝達因子が結合"]],
     ["flow", "細胞膜でPIにリン酸基が加わる順序",

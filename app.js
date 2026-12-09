@@ -2244,6 +2244,101 @@ function pathwayLandingStudy(id) {
       lectureText("p", "血中グルコース1分子から乳酸2分子を作ると、筋や赤血球でATPが正味2分子増える。肝が乳酸2分子からグルコース1分子を再生する過程では、ATP4分子とGTP2分子を使う。全体ではATP換算で4分子分を消費する。"),
     );
   }
+  if (id === "metabolic-overview") {
+    section.append(
+      element("h3", "脂肪とアミノ酸から糖へ入る炭素を分ける"),
+      lectureText("p", "脂肪を分解すると、グリセロールと脂肪酸ができる。グリセロールは肝でグリセロール3-リン酸を経てジヒドロキシアセトンリン酸になり、糖新生に入る。糖原性アミノ酸も、ピルビン酸やオキサロ酢酸などを経て糖に炭素を渡せる。"),
+      lectureText("p", "ヒトではアセチルCoAをピルビン酸に戻す経路がない。アセチルCoAをクエン酸回路に入れても、1周の収支では入った2炭素と同じ数がCO₂として出る。そのため、偶数鎖脂肪酸が供給するアセチルCoAから糖を正味で増やすことはできない。奇数鎖脂肪酸の末端で生じるプロピオニルCoAはスクシニルCoAを経て糖新生に炭素を渡せる。"),
+      annotationDisclosure(externalLink("糖新生に炭素を供給する物質", "https://www.ncbi.nlm.nih.gov/books/NBK544346/")),
+    );
+  }
+  if (id === "cytosolic-pla2") {
+    section.append(
+      element("h3", "リン脂質のどの結合が変わるか"),
+      lectureText("p", "グリセロールのsn-1とsn-2は、別々の炭素に付いた脂肪鎖の位置を表す。図のホスファチジルコリン（PC）は、sn-1にパルミトイル基、sn-2にアラキドノイル基を持つ。脂肪鎖が一本残ったPCを、リゾホスファチジルコリン（LPC）と呼ぶ。"),
+      lectureTable("細胞質ホスホリパーゼA₂各型で追う生成物", [
+        ["型", "図で追う結合と生成物"],
+        [
+          [["α"], ["sn-2のエステル結合を加水分解し、アラキドン酸を放す。sn-1のパルミトイル基はLPCに残る。"]],
+          [["δ"], ["図ではsn-1のエステル結合を切る。sn-2のアラキドノイル基がLPCに残る。"]],
+          [["β"], ["LPCに残った脂肪鎖を外すと、グリセロホスホコリン（GPC）が生じる。"]],
+          [["ε"], ["PCの脂肪鎖の一つをホスファチジルエタノールアミン（PE）の窒素へ移す。窒素にアシル基を持つNAPEと、脂肪鎖が一本残ったLPCが生じる。"]],
+          [["γ"], ["図ではNAPEから酸素に結合した脂肪鎖が外れる。窒素に結合した鎖が残った中間体から、N-アシルエタノールアミン（NAE）を作れる。"]],
+          [["ζ"], ["PCやPEを加水分解し、基質に応じてアラキドン酸やドコサヘキサエン酸（DHA）などを放す。"]],
+        ], "NAEには鎖の違いによる複数の分子種がある。図はパルミトイル基を持つPEAの例を示す。",
+        [["ε型のアシル基転移を調べた研究", "https://pubmed.ncbi.nlm.nih.gov/29447909/"]],
+      ], true),
+    );
+  }
+  if (id === "lipid-signaling-and-messengers") {
+    section.append(
+      element("h3", "膜に残る脂質と細胞質へ広がる分子"),
+      lectureText("p", "PLCβがPI(4,5)P₂を加水分解すると、脂肪鎖を持つジアシルグリセロール（DAG）が膜面に残り、イノシトール1,4,5-三リン酸（IP₃）は細胞質に広がる。IP₃が小胞体の受容体に結合すると、Ca²⁺が細胞質へ出る。図のCa²⁺依存性プロテインキナーゼC（PKC）には、DAGとCa²⁺の両方が作用する。"),
+      element("h3", "イノシトール環の3位にリン酸を付ける経路"),
+      lectureText("p", "PI3KはPI(4,5)P₂の環の3位にリン酸基を付ける。PI(3,4,5)P₃は膜でAktを引き寄せ、活性化に必要なリン酸化を受けやすくする。PTENは3位のリン酸基を外してPI(4,5)P₂に戻す。"),
+      lectureFigure("lipid-inositol-positions", "イノシトール環のリン酸位置によるホスホイノシチドの分類",
+        "環の3・4・5位のうち、どこがリン酸化されるかによって分類する。",
+        [["ホスホイノシチドが膜タンパク質を制御する仕組み", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4485992/"]],
+        "mechanisms/authored-lipid-inositol-positions-1.svg"),
+    );
+  }
+  if (id === "leukotrienes") {
+    section.append(
+      element("h3", "LTA₄から分かれる二つの行き先"),
+      lectureText("p", "5-リポキシゲナーゼはアラキドン酸の5位に酸素を取り込み、続いて5位と6位をつなぐエポキシ環を作る。LTA₄加水分解酵素が環を開くとLTB₄になる。もう一方では、グルタチオンのシステインの硫黄がLTA₄に結合し、LTC₄になる。"),
+      lectureText("p", "LTC₄からグルタミン酸が外れるとLTD₄になり、グリシンが外れるとLTE₄になる。三つともシステイン由来の部分が残る。LTB₄はBLT1などに作用して好中球の遊走に関わる。LTC₄などのシステイニルロイコトリエンは別の受容体を介して気道の収縮などに関わる。"),
+      annotationDisclosure(externalLink("ヒトのロイコトリエン合成", "https://reactome.org/content/detail/R-HSA-2142691")),
+    );
+  }
+  if (id === "adipocyte-lipolysis") {
+    section.append(
+      element("h3", "脂肪滴の貯蔵脂質から脂肪酸を外す"),
+      lectureText("p", "脂肪滴を覆うペリリピンは、分解酵素が貯蔵脂質に近づくのを調節する。βアドレナリン受容体が刺激されると、細胞内のサイクリックAMP（cAMP）が増え、プロテインキナーゼA（PKA）が働く。PKAはペリリピンやホルモン感受性リパーゼ（HSL）をリン酸化し、脂肪酸を動員しやすくする。"),
+      lectureText("p", "脂肪組織トリグリセリドリパーゼ（ATGL）、HSL、モノアシルグリセロールリパーゼ（MGL）の順に、エステル結合を水で一つずつ切る。トリアシルグリセロール1分子から、脂肪酸3分子とグリセロール1分子ができる。血液に出た脂肪酸はアルブミンに結合して運ばれ、グリセロールは肝臓などで利用される。"),
+      annotationDisclosure(externalLink("脂肪細胞の三段階の脂肪分解とその制御", "https://pubmed.ncbi.nlm.nih.gov/24577718/")),
+    );
+  }
+  if (id === "lipid-fates") {
+    section.append(
+      element("h3", "同じ脂肪酸が貯蔵と膜に分かれる"),
+      lectureText("p", "図のパルミトイルCoAはパルミチン酸を反応に使える形にしたものである。脂肪酸の鎖は、グリセロールにエステル結合でつながる。トリアシルグリセロール（TAG）は脂肪酸の鎖を3本持って脂肪滴にたまり、ホスファチジルコリン（PC）は鎖を2本と水になじむリン酸・コリンの頭部を持って膜の材料になる。"),
+      lectureText("p", "別の脂肪酸であるアラキドン酸は、膜のリン脂質から外れて遊離すると、シクロオキシゲナーゼ（COX）の経路に入り、プロスタグランジンE₂などの局所で働く分子になる。図の下段はこの経路を独立して示す。"),
+      element("h3", "炭素を増やす反応と二重結合を増やす反応"),
+      lectureText("p", "伸長はカルボキシ基側に炭素を2個加える。不飽和化は鎖に二重結合を一つ加える。Δはカルボキシ基側から数えた二重結合の位置、n（ω）はメチル末端に一番近い二重結合の位置である。例えば18:2 Δ9,12は18炭素の脂肪酸で、二重結合が2個あり、n-6系列に属する。"),
+      lectureTable("ヒトでの多価不飽和脂肪酸の二つの系列", [
+        ["系列", "食事から得る出発物質", "体内での変換の例"],
+        [
+          [["n-6"], ["リノール酸（18:2 Δ9,12）"], ["Δ6不飽和化で18:3、伸長で20:3、Δ5不飽和化でアラキドン酸（20:4）になる。"]],
+          [["n-3"], ["α-リノレン酸（18:3 Δ9,12,15）"], ["同じ順序でEPA（20:5）まで進む。その後、伸長と不飽和化でできた24炭素の脂肪酸をペルオキシソームで短くするとDHA（22:6）になる。"]],
+        ], "ヒトには18炭素の脂肪酸にΔ12・Δ15の二重結合を入れる酵素がないため、出発物質のリノール酸とα-リノレン酸を食事から得る。各系列の下流産物は、体内での変換量や発達段階も踏まえて食事からの供給を考える。",
+        [["哺乳類の脂質合成と不飽和化","https://pmc.ncbi.nlm.nih.gov/articles/PMC8578989/"],
+         ["DHA合成で起こる伸長と短縮","https://www.jlr.org/article/S0022-2275%2820%2931264-5/fulltext"]],
+      ], true),
+    );
+  }
+  if (id === "trna-aminoacylation") {
+    section.append(
+      element("h3", "アミノ酸を付ける部位と校正する部位"),
+      lectureText("p", "イソロイシルtRNA合成酵素（IleRS）は、ATPを使ってアミノ酸をAMPにつなぎ、活性化する。その後、アミノ酸をtRNAの3′末端にあるアデノシン（A76）へ移す。図の正しい枝では、イソロイシンを持つtRNAができる。"),
+      lectureText("p", "バリンはイソロイシンより側鎖が小さく、活性化の部位に入ることがある。誤ってバリンがtRNAに付いた場合、校正部位でアミノ酸とA76をつなぐエステル結合に水を加え、バリンを外す。このtRNAは次の反応で再び使える。"),
+      annotationDisclosure(externalLink("IleRSの活性化と校正の部位を比べた構造解析", "https://doi.org/10.1126/science.280.5363.578")),
+    );
+  }
+  if (id === "protein-posttranslational-modifications") {
+    section.append(
+      element("h3", "同じリシンに付く二種類の基"),
+      lectureChemicalFigure("リシン側鎖のアセチル化とメチル化", {
+        compounds: [
+          {compound:"literature-1308203", depiction:window.studyRegisteredLectureComparisonVectors?.["literature-1308203"], label:"修飾前のリシン", detail:"側鎖末端にアミノ基がある。"},
+          {compound:"literature-1308204", depiction:window.studyRegisteredLectureComparisonVectors?.["literature-1308204"], label:"アセチル化したリシン", detail:"側鎖の窒素にアセチル基が付き、アミドになる。"},
+          {compound:"literature-1308205", depiction:window.studyRegisteredLectureComparisonVectors?.["literature-1308205"], label:"メチル化したリシン", detail:"側鎖の窒素にメチル基が付く。"},
+        ],
+        note:"構造式には、タンパク質のうちリシンの側鎖を含む部分を示す。アセチル化とメチル化を比べるときは、同じ側鎖の末端に追加された基を追う。",
+        references:[["ヒストンでのアセチル化・メチル化と電荷の変化","https://pmc.ncbi.nlm.nih.gov/articles/PMC3193420/"]],
+      }),
+      lectureText("p", "糖鎖のN型とO型は、タンパク質側にある結合原子から区別できる。N型はアスパラギンの側鎖にある窒素につながり、O型の代表例ではセリンやトレオニンの側鎖にある酸素につながる。"),
+    );
+  }
   if (id === "membrane") {
     section.append(
       element("h3", "貯蔵脂質と膜脂質で骨格を比べる"),
@@ -2329,10 +2424,47 @@ function pathwayLandingStudy(id) {
       ),
     );
   }
+  if (id === "chol") {
+    const comparison = lectureChemicalFigure("ラノステロールとコレステロールの四環", {
+      compounds: [
+        {compound:"C01724", label:"ラノステロール（C30）", depiction:window.pathwayComparisonVectors?.C01724},
+        {compound:"C00187", label:"コレステロール（C27）", depiction:window.pathwayComparisonVectors?.C00187},
+      ],
+      note:"左からA、B、C、D環を同じ向きと縮尺で示す。ラノステロールから複数の反応を経て、環の4位に付いた二つのメチル基と14位に付いた一つのメチル基が外れる。二重結合の位置や側鎖の結合も変わる。",
+      references:[["ヒトのコレステロール合成経路", "https://www.kegg.jp/entry/hsa00100"]],
+    });
+    comparison.classList.add("sterol-skeleton-comparison");
+    section.append(comparison);
+  }
+  if (id === "steroid-hormones") {
+    section.append(
+      lectureTable("代表的なステロイドホルモンが働く受容体", [
+        ["ホルモン", "主な受容体", "作用の例"],
+        [
+          [["コルチゾール（C21）"], ["グルココルチコイド受容体（GR）"], ["肝などで糖やアミノ酸の代謝に関わる遺伝子の発現を調節する。"]],
+          [["アルドステロン（C21）"], ["ミネラルコルチコイド受容体（MR）"], ["腎臓の遠位ネフロンでNa⁺の再吸収を促す。"]],
+          [["テストステロン（C19）"], ["アンドロゲン受容体（AR）"], ["標的組織でアンドロゲンに応答する遺伝子の発現を調節する。"]],
+          [["エストラジオール（C18）"], ["エストロゲン受容体（ER）"], ["標的組織でエストロゲンに応答する遺伝子の発現を調節する。"]],
+        ], "表は細胞内の受容体を介した転写調節の例を示す。標的細胞にどの受容体があるかによって応答が変わる。腎臓の一部では、酵素がコルチゾールをコルチゾンに変え、アルドステロンによるMRの調節を助ける。",
+        [["ステロイドホルモン受容体と転写（Reactome）", "https://reactome.org/content/detail/R-HSA-3371497"],
+         ["MRの作用が組織で異なる理由を調べた研究", "https://pubmed.ncbi.nlm.nih.gov/2902493/"]],
+      ], true),
+    );
+  }
   if (id === "lipoprotein-transport") {
     section.append(
+      lectureTable("粒子の目印と、脂質や粒子を受け取る相手", [
+        ["粒子または成分", "受け渡しを担う分子", "何が移るか"],
+        [
+          [["LDL"], ["LDL上のApoB-100と細胞のLDL受容体"], ["肝や末梢の細胞に粒子ごと入り、細胞内でコレステロールが取り出される。"]],
+          [["IDLなどのレムナント（脂質を渡した後の粒子）"], ["粒子上のApoEと肝のLDL受容体など"], ["粒子の一部が肝に回収される。血液中に残るIDLの一部からLDLが生じる。"]],
+          [["脂質の少ないApoA-IからできるHDL"], ["末梢細胞のABCA1、HDL上で働くLCAT、肝のSR-BI"], ["末梢細胞が脂質を渡し、HDL上でコレステロールがエステル化される。肝のSR-BIはエステルを粒子から選択的に取り込む。"]],
+        ], "細胞への入口で粒子ごと取り込む場合と、粒子から脂質を受け取る場合がある。LPLは粒子中のトリアシルグリセロールを分解する酵素であり、細胞が粒子を受け取る受容体とは役割が異なる。",
+        [["ヒトのリポタンパク質と受容体（Endotext）", "https://www.ncbi.nlm.nih.gov/books/NBK305896/"],
+         ["SR-BIがHDLから脂質を受け取ることを示した実験", "https://pubmed.ncbi.nlm.nih.gov/8560269/"]],
+      ], true),
       element("h3", "動脈壁にたまる脂質と、組織からの回収"),
-      lectureText("p", "LDLは血液中でコレステロールを運ぶ粒子。動脈の内皮を越えて内膜に入った粒子の一部が、周囲の細胞外基質に結合してとどまる。粒子の脂質やタンパク質が酸化などで変わると、内膜のマクロファージが取り込む経路にも入る。"),
+      lectureText("p", "LDLは血液中でコレステロールを運ぶ粒子である。動脈の内皮を越えて内膜に入った粒子の一部が、周囲の細胞外基質に結合してとどまる。粒子の脂質やタンパク質が酸化などで変わると、内膜のマクロファージが取り込む経路にも入る。"),
       lectureComparison("コレステロールが移る場所と向き", [
         ["血液から動脈内膜へ",
           "内膜に残ったLDLが酸化などの変化を受ける",
@@ -2341,7 +2473,7 @@ function pathwayLandingStudy(id) {
         ["組織から血液と肝臓へ",
           "末梢組織の細胞がABCA1などを介して、遊離コレステロールをアポA-Iなどに渡す",
           "HDLが血液中を移動し、運んだコレステロールを肝臓に渡す",
-          "肝臓から胆汁へ出るコレステロールや胆汁酸は、体外への排出につながる"],
+          "肝臓から胆汁へ出たコレステロールや胆汁酸のうち、小腸で再吸収されずに便へ出た分が、体外への排出につながる"],
       ], "コレステロールは粒子や輸送体を介して移る"),
       lectureText("p", "LDL受容体による細胞の通常の取り込みもある。内膜で修飾LDLを取り込んで泡沫細胞になる経路を区別すると、血液中の運搬と、動脈壁で起こる蓄積をつなげて理解できる。HDLに含まれるコレステロール量と、細胞から肝へ実際に運ばれる速さも別の指標である。"),
       annotationDisclosure(
@@ -3098,6 +3230,15 @@ function select(id, lecture = false) {
     "leucine-degradation": "ロイシンはケト原性である。",
   }[id];
   if (pathNote) figure.prepend(element("p",pathNote,"path-summary"));
+  if (id === "chol" && !supplemental) {
+    const [, flow, explanation] = pathwayOverviews.chol;
+    const summary = pathwaySummaryFigure(flow, "コレステロールになるまでの炭素数");
+    summary.append(element("p", explanation));
+    const source = element("p");
+    source.append(externalLink("FPPの二量化を調べた研究", "https://pubmed.ncbi.nlm.nih.gov/24531458/"));
+    summary.append(source);
+    scroll.append(summary);
+  }
   const width = circularPathIds.has(id) ? Math.max(780, Math.min(1050, window.innerWidth - 45)) : 780;
   const hasPathwayZoomControls = [
     "ox", "neo", "tca", "mediator", "aa", "glycogen", "urea", "nuc", "prostanoids",
@@ -3105,6 +3246,9 @@ function select(id, lecture = false) {
     "receptor-second-messengers", "folate-sulfur", "ubiquitin-proteasome", "ferroptosis", "nitrogen-transport",
     "base-degradation", "cancer", "hif-oxygen-sensing", "biogenic-amines",
     "membrane", "beta", "fa", "ketone",
+    "adipocyte-lipolysis", "lipid-fates", "trna-aminoacylation", "protein-posttranslational-modifications",
+    "lipoprotein-transport", "sterol-homeostasis",
+    "metabolic-overview", "cytosolic-pla2", "lipid-signaling-and-messengers", "leukotrienes",
   ].includes(id);
   const textOnlyControl = id === "control" && !supplemental &&
     Array.from(figure.children).every(child => child.classList.contains("conceptual-step"));
@@ -3839,7 +3983,13 @@ function pathwayFigure(path, { includeSteps = true, includeLecture = false } = {
   if (id === "prostanoid-inactivation") figure.prepend(prostanoidInactivationMap(path));
   if (id === "prostanoid-receptors") figure.prepend(prostanoidReceptorMap(path));
   if (id === "prostanoids") figure.prepend(woundMediatorMap(path));
-  if (id === "leukotrienes") figure.prepend(leukotrieneReceptorMap(path), blt1PhenotypeMap(path));
+  if (id === "leukotrienes") {
+    const receptor = leukotrieneReceptorMap(path);
+    const phenotype = blt1PhenotypeMap(path);
+    receptor.dataset.courseDiagram = "";
+    phenotype.dataset.courseDiagram = "";
+    figure.prepend(receptor, phenotype);
+  }
   if (id === "prostanoids") figure.prepend(eicosanoidMap(path), thromboxaneProductsMap(path));
   if (id === "leukotrienes") figure.prepend(eicosanoidMap(path));
   if (["lysophosphatidic-acid", "platelet-activating-factor", "sphingosine-phosphate"].includes(id)) {
@@ -3855,7 +4005,11 @@ function pathwayFigure(path, { includeSteps = true, includeLecture = false } = {
   if (id === "gut-unsaturated-lipids" || id === "free-fatty-acid-receptors") {
     figure.prepend(gutLipidMap(path));
   }
-  if (id === "cytosolic-pla2") figure.prepend(cytosolicPlaMap(path));
+  if (id === "cytosolic-pla2") {
+    const reactions = cytosolicPlaMap(path);
+    reactions.dataset.courseDiagram = "";
+    figure.prepend(reactions);
+  }
   if (id === "tca" || id === "glyoxylate-cycle") figure.prepend(citrateCycleMap(path));
   if (id === "pdh") figure.prepend(pyruvateOxidationMap(path));
   if (id === "lactate") figure.prepend(coriCycleMap(path));
@@ -3873,8 +4027,15 @@ function pathwayFigure(path, { includeSteps = true, includeLecture = false } = {
       element("h3", "肝外組織での利用"), utilization);
   }
   if (id === "chol") figure.prepend(cholesterolPrenylMap(path));
+  if (id === "adipocyte-lipolysis") figure.prepend(adipocyteLipolysisMap(path));
   if (id === "lipid-fates") figure.prepend(lipidFatesMap(path));
-  if (id === "metabolic-overview") figure.prepend(nutrientOverviewMap(path));
+  if (id === "metabolic-overview") {
+    const metabolism = nutrientOverviewMap(path);
+    const lipidBranches = nutrientLipidBranches(path);
+    metabolism.dataset.courseDiagram = "";
+    lipidBranches.dataset.courseDiagram = "";
+    figure.prepend(metabolism, lipidBranches);
+  }
   if (id === "pufa-n3" || id === "pufa-n6") figure.prepend(polyunsaturatedFattyAcidMap(path));
   if (id === "phospholipid-acyl-selection") figure.prepend(phospholipidAcylSelectionMap(path));
   if (id === "secreted-pla2-ev") figure.prepend(secretedPlaMap(path), epidermalPlasmalogenMap(path));
@@ -4974,8 +5135,10 @@ function eicosanoidMap(path) {
     ["ltb4-omega-alcohol-oxidation","M100 729 V802",226,768,"C20アルコールを酸化"],
     ["ltb4-omega-aldehyde-oxidation","M100 896 V972",195,936,"FALDHで酸化"],
   ];
-  const figure = structureBranchFigure(path, nodes, edges, prostanoids ? 386 : 1075, prostanoids ? 155 : 190, path.title, "", {depictions:prostanoids ? window.prostanoidComparisonVectors : undefined});
-  if (prostanoids) figure.dataset.courseDiagram = "";
+  const figure = structureBranchFigure(path, nodes, edges, prostanoids ? 386 : 1075, prostanoids ? 155 : 190, path.title, "", {depictions:prostanoids ? window.prostanoidComparisonVectors : window.studyLipidSignalComparisonVectors?.lt});
+  figure.dataset.courseDiagram = "";
+  if (!prostanoids) figure.append(element("figcaption",
+    "上の三つの分子はカルボキシ基がある側をそろえて描いた。LTA₄から左へ進むとLTB₄、右へ進むとシステイン由来の部分を持つ系列になる。"));
   return figure;
 }
 
@@ -5014,7 +5177,8 @@ function leukotrieneReceptorMap(path) {
     ["blt2-knockout-phenotypes","M655 208 V277",726,248,"欠損群と比較"],
     ["blt-drug-research-directions","M273 208 V293 L410 366",284,337,"拮抗薬"],
     ["blt-drug-research-directions","M633 317 L477 366",624,352,"作動薬"],
-  ], 417, 184, "BLT1とBLT2のリガンド・組織での役割", "-blt");
+  ], 417, 190, "BLT1とBLT2のリガンド・組織での役割", "-blt",
+  {depictions:window.studyLipidSignalComparisonVectors?.lt});
 }
 
 function blt1PhenotypeMap(path) {
@@ -5254,8 +5418,9 @@ function gutLipidMap(path) {
 }
 
 function cytosolicPlaMap(path) {
-  return structureBranchFigure(path, [
+  const figure = structureBranchFigure(path, [
     ["literature-297523201",410,63,"PC（16:0/20:4）"],
+    ["literature-843373401",694,63,"PE（16:0/18:1）"],
     ["pubchem-460602",140,245,"1-パルミトイルLPC"],
     ["literature-297523202",403,245,"2-アラキドノイルLPC"],
     ["literature-843373402",694,245,"NAPE（N-パルミトイル体）"],
@@ -5265,10 +5430,15 @@ function cytosolicPlaMap(path) {
     ["literature-843373404",694,610,"GP-NAE"], ["literature-843373405",694,792,"NAE（PEA）"],
     [null,130,608,"PGD₂・LTC₄"],
   ], [
-    ["cpla-alpha-aa","M396 113 L144 195",229,152,"cPLA₂α"],
-    ["cpla-alpha-aa","M396 113 H30 V416 H53",75,177,"AAの遊離"],
+    ["cpla-alpha-aa",{
+      inputs:["M396 113 L250 146"],
+      outputs:["M250 146 L144 195","M250 146 H30 V416 H53"],
+    },210,130,"cPLA₂α"],
     ["cpla-delta-lpc","M410 115 V196",454,156,"cPLA₂δ"],
-    ["cpla-epsilon-nape","M425 111 L694 197",624,151,"cPLA₂ε（＋PE）"],
+    ["cpla-epsilon-nape",{
+      inputs:["M425 113 L527 148","M694 114 V148 H527"],
+      outputs:["M527 148 L461 203","M527 148 H694 V197"],
+    },612,133,"cPLA₂ε"],
     ["cpla-beta-gpc","M151 299 L382 375",241,337,"cPLA₂β"],
     ["cpla-delta-atx","M403 298 H506 V522 H279 V561",459,501,"オートタキシン"],
     ["cpla-gamma-lysonape","M694 298 V379",741,339,"cPLA₂γ"],
@@ -5276,7 +5446,10 @@ function cytosolicPlaMap(path) {
     ["gde-nae","M694 663 V741",732,707,"GDE"],
     ["nape-pld-nae","M771 238 H811 V782 H767",763,702,"NAPE-PLD"],
     ["cpla-alpha-mast","M130 479 V585",158,530,"COX・LOX"],
-  ], 850, 146);
+  ], 850, 172, "細胞質ホスホリパーゼA₂の生成物", "-cpla",
+  {depictions:{...window.arachidonicComparisonVectors,...window.studyLipidSignalComparisonVectors?.cpla}});
+  figure.append(element("figcaption", "上段のPCでは、α型が外す鎖とδ型が外す鎖の位置が異なる。ε型がPEへ鎖を移すと、NAPEと2-アラキドノイルLPCの両方が生じる。"));
+  return figure;
 }
 
 function inflammationTimeline() {
@@ -7029,30 +7202,47 @@ function sterolMaturationMap(path) {
 }
 
 function lipoproteinTransportMap(path) {
-  const figure = structureBranchFigure(path,[
-    [null,130,40,"小腸由来"], [null,398,40,"肝由来"], [null,680,40,"末梢組織"],
-    [null,130,155,"ApoB-48粒子"], [null,398,155,"ApoB-100粒子"], [null,680,155,"初期HDL"],
-    [null,130,283,"キロミクロン"], [null,398,283,"VLDL"], [null,680,283,"成熟HDL"],
-    [null,130,411,"キロミクロンレムナント"], [null,398,411,"IDL"], [null,680,411,"肝への取り込み"],
-    [null,398,539,"LDL"],
+  const core = structureBranchFigure(path,[
+    [null,215,40,"肝から末梢へ"], [null,648,40,"末梢から肝へ"],
+    [null,215,135,"肝が放出したVLDL"], [null,648,135,"末梢細胞と脂質の少ないApoA-I"],
+    [null,215,254,"IDL"], [null,648,254,"初期HDL（遊離コレステロール）"],
+    [null,100,403,"LDL"], [null,326,403,"肝がIDLを回収"],
+    [null,100,492,"肝・末梢細胞"],
+    [null,648,373,"成熟HDL（エステルを蓄える）"], [null,648,492,"肝がコレステロールエステルを受け取る"],
   ],[
-    ["lipo-apob-editing","M130 64 V128 M398 64 V128",259,100,"ApoB mRNA"],
-    ["lipo-cm-hdl","M130 179 V257",206,220,"ApoC-II・E"],
-    ["lipo-cm-remnant","M130 307 V385",183,348,"LPL"],
-    ["lipo-vldl-idl","M398 307 V385",449,348,"LPL"],
-    ["lipo-idl-ldl","M398 435 V513",472,475,"IDLからLDL"],
-    ["lipo-hdl-abca1","M680 64 V128",743,99,"ABCA1"],
-    ["lipo-lcat","M680 179 V257",737,220,"LCAT"],
-    ["lipo-hdl-cetp","M458 283 H620",539,267,"CETP",true],
-    ["lipo-hdl-srbi","M680 307 V385",735,348,"SR-BI"],
-  ],578,150,"順行性輸送と逆行性輸送");
-  const index = path.steps.findIndex(step => step.id === "lipo-particle");
-  const caption = element("figcaption");
-  const composition = element("a",path.steps[index].title);
-  composition.href = "#" + stageRoute(path,index);
-  caption.append(composition);
-  figure.append(caption);
-  return figure;
+    ["lipo-vldl-idl","M215 159 V228",260,199,"LPL"],
+    ["lipo-idl-ldl","M203 278 L100 377",135,325,"LDLへ変換"],
+    ["lipo-idl-ldl","M227 278 L326 377",320,325,"肝へ戻る"],
+    ["sterol-ldlr-entry","M100 427 V468",189,448,"LDL受容体",false,false,"sterol-homeostasis"],
+    ["lipo-hdl-abca1","M648 159 V228",715,199,"ABCA1"],
+    ["lipo-lcat","M648 278 V347",715,318,"LCAT"],
+    ["lipo-hdl-srbi","M648 397 V466",715,437,"SR-BI"],
+  ],525,0,"順行性輸送と逆行性輸送","-directions");
+  const caption = element("figcaption", "左のLDL受容体の矢印から、血液中のLDLを細胞が取り込む段階を開ける。右では、ABCA1の働きで末梢細胞から遊離コレステロールとリン脂質がApoA-Iへ渡る。LCATがHDL上でコレステロールをエステル化し、肝のSR-BIはHDL粒子の中からコレステロールエステルを選択的に取り込む。");
+  const composition = element("a", "リポタンパク質の構造と組成");
+  composition.href = "#lipoprotein-transport/lipo-particle";
+  const effluxRegulation = element("a", "コレステロール排出を調節するLXR");
+  effluxRegulation.href = "#sterol-homeostasis/sterol-lxr-efflux";
+  caption.append(" ", composition, " ・ ",
+    effluxRegulation, " ・ ",
+    externalLink("ApoA-IがABCA1を介して受け取る脂質を調べた実験", "https://pmc.ncbi.nlm.nih.gov/articles/PMC2311446/"), " ・ ",
+    externalLink("SR-BIによる選択的取り込みを調べた研究", "https://pubmed.ncbi.nlm.nih.gov/8560269/"));
+  core.append(caption);
+  core.dataset.courseDiagram = "";
+  const supplement = structureBranchFigure(path, [
+    [null,155,50,"小腸由来"], [null,431,50,"肝由来"],
+    [null,155,172,"ApoB-48粒子"], [null,431,172,"ApoB-100粒子"],
+    [null,155,294,"キロミクロン"], [null,431,294,"VLDL"], [null,698,294,"成熟HDL"],
+    [null,155,416,"キロミクロンレムナント"],
+  ], [
+    ["lipo-apob-editing","M155 74 V146 M431 74 V146",291,112,"ApoB mRNA"],
+    ["lipo-cm-hdl","M155 196 V268",234,233,"ApoC-II・E"],
+    ["lipo-cm-remnant","M155 318 V390",213,356,"LPL"],
+    ["lipo-hdl-cetp","M485 294 H642",564,276,"CETP",true],
+  ], 445, 0, "小腸の粒子と中性脂質の交換", "-particle-exchange");
+  const diagrams = element("div");
+  diagrams.append(core, supplement);
+  return diagrams;
 }
 
 function bileAcidMap(path) {
@@ -7431,7 +7621,20 @@ function lipoproteinComposition() {
 
 function sterolHomeostasisMap(path) {
   const figure = element("div");
-  figure.append(
+  const [entry, uptake, regulation] = [
+    structureBranchFigure(path, [
+      [null,420,42,"LDLのApoB-100と細胞表面のLDL受容体"],
+      [null,420,154,"クラスリン被覆小胞"],
+      [null,420,266,"エンドソーム"],
+      [null,195,392,"LDL受容体は細胞膜へ戻る"],
+      [null,590,392,"LDL粒子はリソソームへ進む"],
+      [null,590,504,"遊離コレステロール"],
+    ], [
+      ["sterol-ldlr-entry","M420 67 V130",506,103,"結合・取り込み"],
+      ["sterol-ldlr-entry","M420 179 V242",506,215,"脱被覆後に輸送"],
+      ["sterol-ldlr-recycling",{inputs:["M420 290 V323"],outputs:["M420 323 H195 V369","M420 323 H590 V369"],eventLabelOnInput:true},420,309,"酸性で解離"],
+      ["sterol-ldlr-recycling","M590 417 V480",590,450,"エステルを加水分解"],
+    ], 538, 0, "LDLの取り込みと遊離コレステロールの供給", "-ldl-entry"),
     structureBranchFigure(path,[
       [null,136,42,"食事・胆汁"], [null,136,189,"小腸上皮"],
       [null,420,42,"細胞表面のLDL受容体"], [null,420,189,"エンドソーム"],
@@ -7453,25 +7656,52 @@ function sterolHomeostasisMap(path) {
       [null,225,213,"ゴルジ体のSREBP"],
       [null,225,322,"内腔側を切断したSREBP"],
       [null,225,431,"核内のN末端断片"],
-      [null,225,562,"HMGCR・LDLRなどの転写"],
+      [null,125,562,"HMGCRの転写↑（合成）"],
+      [null,365,562,"LDLRの転写↑（取り込み）"],
       [null,622,33,"ステロールが多いとき"],
       [null,622,104,"コレステロール・25-ヒドロキシ体"],
       [null,622,213,"SCAP–SREBPを小胞体に保持"],
       ["C01724",622,322,"ラノステロール"],
       [null,622,431,"HMG-CoA還元酵素の分解"],
       [null,622,511,"オキシステロールでLXRが活性化"],
-      [null,485,652,"排出を促進"], [null,750,652,"LDL受容体を減らす"],
+      [null,622,652,"細胞からの排出を促進"],
     ],[
       ["sterol-srebp-transport","M225 128 V192",291,160,"COPII"],
       ["sterol-srebp-s1p","M225 237 V301",291,269,"S1P"],
       ["sterol-srebp-s2p","M225 346 V410",291,378,"S2P"],
-      ["sterol-sre","M225 455 V541",291,501,"SRE"],
+      ["sterol-sre",{inputs:["M225 455 V509"],outputs:["M225 509 H125 V541","M225 509 H365 V541"],eventLabelOnInput:true},225,483,"SREに結合"],
       ["sterol-insig-retention","M622 128 V192",702,160,"INSIG"],
       ["sterol-insig-hmgcr","M622 375 V410",702,392,"INSIG"],
-      ["sterol-lxr-efflux","M605 534 V570 H485 V630",485,556,"ABCA1など"],
-      ["sterol-lxr-idol","M638 534 V570 H750 V630",750,556,"IDOL"],
-    ],690,144,"SREBPとLXRによるコレステロールの調節","-regulation"),
-  );
+      ["sterol-lxr-efflux","M622 535 V630",716,580,"ABCA1など"],
+    ],690,144,"SREBPとLXRによるコレステロールの調節","-regulation",{depictions:window.pathwayComparisonVectors}),
+  ];
+  const uptakeCaption = element("figcaption", "LDLはエンドソームで受容体から外れる。リソソームに運ばれたLDLからは、コレステロールエステルの加水分解で遊離コレステロールが生じる。");
+  const particleOrigin = element("a", "血液中でLDLができる経路");
+  particleOrigin.href = "#lipoprotein-transport/lipo-idl-ldl";
+  uptakeCaption.append(" ", particleOrigin, " ・ ",
+    externalLink("LDL由来のコレステロールエステルの加水分解を調べた実験", "https://pubmed.ncbi.nlm.nih.gov/241998/"));
+  entry.append(uptakeCaption);
+  const regulationCaption = element("figcaption", "左の↑は転写が増えることを表す。ステロールが少ないと、核内のSREBPは合成酵素とLDL受容体の発現を増やす。右の三段は別々の応答を示す。上段ではSREBPの活性化が抑えられ、中段では合成酵素の分解が進む。下段ではLXRの働きでコレステロールの排出が進む。LXRがIDOLの発現を増やす経路では、LDL受容体の分解が促される。");
+  const cholesterolToApoAI = element("a", "ABCA1を介してApoA-Iへ脂質が渡る段階");
+  cholesterolToApoAI.href = "#lipoprotein-transport/lipo-hdl-abca1";
+  regulationCaption.append(" ", cholesterolToApoAI, " ・ ",
+    externalLink("ステロール量とSREBPの小胞体での保持を調べた実験", "https://pubmed.ncbi.nlm.nih.gov/12202038/"),
+    " ・ ", externalLink("ステロール不足と二つの遺伝子の転写調節を調べた実験", "https://pmc.ncbi.nlm.nih.gov/articles/PMC18604/"));
+  regulation.append(regulationCaption);
+  entry.dataset.courseDiagram = "";
+  regulation.dataset.courseDiagram = "";
+  figure.append(entry, uptake, regulation);
+  const idol = structureBranchFigure(path, [
+    [null,420,42,"LXRが活性化"], [null,420,154,"IDOLの発現が増える"],
+    [null,420,266,"LDL受容体の分解が進む"],
+  ], [
+    ["sterol-lxr-idol","M420 67 V130",507,103,"転写を誘導"],
+    ["sterol-lxr-idol","M420 179 V242",515,215,"受容体をユビキチン化"],
+  ], 300, 0, "IDOLによるLDL受容体の調節", "-idol");
+  const source = element("figcaption");
+  source.append(externalLink("LXRとIDOLによるLDL受容体の調節を調べた研究", "https://pubmed.ncbi.nlm.nih.gov/19520913/"));
+  idol.append(source);
+  figure.append(idol);
   return figure;
 }
 
@@ -7852,7 +8082,7 @@ function trnaAminoacylationMap(path) {
     ["ilers-val-transfer", "M628 266 V343", 707, 305, "A76へ転移"],
     ["ilers-val-edit", {inputs: ["M628 440 V475"], outputs: ["M628 475 H440 V499", "M628 475 H744 V499"]},
       584, 491, "加水分解"],
-  ], 613, 206);
+  ], 613, 206, path.title, "", {depictions:window.studyRegisteredLectureComparisonVectors});
 }
 
 function cdpDagPhospholipidMap(path) {
@@ -7908,6 +8138,31 @@ function phospholipidAcylSelectionMap(path) {
   ],620,190);
 }
 
+function adipocyteLipolysisMap(path) {
+  const figure = structureBranchFigure(path, [
+    ["literature-351084201",390,60,"トリアシルグリセロール（鎖3本）"],
+    ["literature-351084202",390,240,"ジアシルグリセロール（鎖2本）"],
+    ["literature-351084203",390,420,"モノアシルグリセロール（鎖1本）"],
+    ["C00116",390,600,"グリセロール"],
+  ], [
+    ["adipose-atgl",{
+      main:"M390 108 V185",
+      partners:{compounds:["C00001","C00249"],point:[390,152],tangent:[0,1],normal:[-1,0],partnerReach:70,labels:{C00001:"H₂O",C00249:"脂肪酸"}},
+    },470,153,"ATGL"],
+    ["adipose-hsl",{
+      main:"M390 288 V365",
+      partners:{compounds:["C00001","C00249"],point:[390,332],tangent:[0,1],normal:[-1,0],partnerReach:70,labels:{C00001:"H₂O",C00249:"脂肪酸"}},
+    },470,333,"HSL"],
+    ["adipose-mgl",{
+      main:"M390 468 V545",
+      partners:{compounds:["C00001","C00249"],point:[390,512],tangent:[0,1],normal:[-1,0],partnerReach:70,labels:{C00001:"H₂O",C00249:"脂肪酸"}},
+    },470,513,"MGL"],
+  ],659,250,"脂肪滴での三段階の加水分解","-lipolysis",{depictions:window.studyRegisteredLectureComparisonVectors});
+  figure.dataset.courseDiagram = "";
+  figure.append(element("figcaption", "各段階で水を使って脂肪酸を1分子放出する。図は3本ともパルミチン酸の場合を示し、グリセロールの骨格を上から下へ追う。"));
+  return figure;
+}
+
 function lipidFatesMap(path) {
   const figure = structureBranchFigure(path, [
     ["C00024",420,64,"アセチルCoA"],
@@ -7950,7 +8205,8 @@ function nutrientOverviewMap(path) {
     ["R00351-1",{inputs:["M420 446 V472","M244 556 H315 V472 H420"],outputs:["M420 472 V506"]},
       509,483,"クエン酸回路へ",false,false,"tca"],
     ["R00355-2","M148 610 V644 H690 V610",419,670,"アミノ基転移",true,false,"aa"],
-  ],690,139,"三大栄養素が合流する代謝物");
+  ],690,139,"三大栄養素が合流する代謝物","-carbon-hubs",
+  {depictions:window.studyLipidSignalComparisonVectors?.glycerol});
 }
 
 function nutrientLipidBranches(path) {
@@ -7969,7 +8225,8 @@ function nutrientLipidBranches(path) {
     ["R01280-1","M682 277 V335",598,309,"CoAで活性化",false,false,"beta"],
     ["R00842-6","M158 440 V499",218,472,"酸化",false,false,"neo"],
     [null,"M682 440 V499",612,472,"β酸化",false,false,"beta"],
-  ],615,156,"中性脂肪のグリセロールと脂肪酸の行き先","-triglyceride-branches");
+  ],615,156,"中性脂肪のグリセロールと脂肪酸の行き先","-triglyceride-branches",
+  {depictions:{...window.studyLipidSignalComparisonVectors?.glycerol,...window.studyLipidComparisonVectors?.beta}});
   figure.append(element("figcaption",
     "脂肪滴のトリアシルグリセロールは段階的に加水分解され、グリセロールと脂肪酸を生じる。構造式には脂肪酸が3本ともパルミチン酸の例を示す。", "subtle"));
   return figure;
@@ -8225,7 +8482,7 @@ function ceramideBranchMap(path) {
 }
 
 function lipidSignalingMap(path) {
-  return structureBranchFigure(path, [
+  const overview = structureBranchFigure(path, [
     ["pubchem-5497157",420,68,"PI(4,5)P₂"],
     ["C01245",115,307,"IP₃（細胞質）"],
     [null,230,307,"＋"],
@@ -8260,7 +8517,33 @@ function lipidSignalingMap(path) {
     },0,0,"活性化"],
     ["lipid-pi3k-akt-response","M640 360 V415",0,0,"Aktを膜へ動員"],
     ["lipid-pi3k-akt-response","M640 448 V508",0,0,"PDK1などがリン酸化"],
-  ], 674, 140);
+  ], 674, 176, path.title, "-messengers", {depictions:window.studyLipidSignalComparisonVectors?.pip});
+  const comparison = lipidInositolHeadgroupMap(path);
+  if (!comparison) return overview;
+  const diagrams = element("div");
+  diagrams.append(overview, comparison);
+  return diagrams;
+}
+
+function lipidInositolHeadgroupMap(path) {
+  const pip2 = "pubchem-5497157";
+  const pip3 = "literature-1308302";
+  const vectors = window.studyLipidSignalComparisonVectors?.pip;
+  if (!vectors?.[pip2]?.headgroup || !vectors?.[pip3]?.headgroup) return null;
+  const depictions = {
+    [pip2]: {...vectors[pip2], viewBox:vectors[pip2].headgroup},
+    [pip3]: {...vectors[pip3], viewBox:vectors[pip3].headgroup},
+  };
+  const figure = structureBranchFigure(path, [
+    [pip2,235,145,"PI(4,5)P₂",vectors[pip2].headgroupMarks],
+    [pip3,605,145,"PI(3,4,5)P₃",vectors[pip3].headgroupMarks],
+  ], [
+    ["receptor-pi3k","M361 115 H479",420,95,"PI3K",false,false,"receptor-second-messengers"],
+    ["lipid-pten-hydrolysis","M479 153 H361",420,177,"PTEN"],
+  ],209,250,"PIP₂とPIP₃の頭部の比較","-headgroups",{depictions,depictionHeight:130});
+  figure.querySelectorAll(".carbon-marks circle").forEach(mark => mark.setAttribute("r", 5));
+  figure.append(element("figcaption", "両側でイノシトール環の向きと縮尺をそろえた。橙は3位の炭素で、右ではその位置の酸素にリン酸基が結合している。脂質側の鎖は図の範囲外に続く。"));
+  return figure;
 }
 
 function structureBranchFigure(path, nodes, edges, height, moleculeWidth, labelText = path.title, markerSuffix = "",
@@ -8346,7 +8629,8 @@ function structureBranchFigure(path, nodes, edges, height, moleculeWidth, labelT
       svg.append(partners);
     }
     if (event) {
-      const eventWires = junction && d.eventLabelOnOutput ? wires.slice(d.inputs.length) : wires;
+      const eventWires = junction && d.eventLabelOnInput ? wires.slice(0, d.inputs.length)
+        : junction && d.eventLabelOnOutput ? wires.slice(d.inputs.length) : wires;
       const main = eventWires.reduce((longest, next) =>
         next.getTotalLength() > longest.getTotalLength() ? next : longest);
       const middle = main.getPointAtLength(main.getTotalLength() / 2);
@@ -8728,7 +9012,7 @@ function structureReactionSide(terms, side, active, marks) {
 }
 
 function steroidCarbonOverview() {
-  const figure = element("figure", "", "lecture-visual lecture-chemical");
+  const figure = element("figure", "", "lecture-visual lecture-chemical sterol-skeleton-comparison");
   const term = (compound, detail) => ({
     compound, count: "1", detail, showStructure: true,
     depiction: window.pathwayComparisonVectors?.[compound],
@@ -8737,13 +9021,16 @@ function steroidCarbonOverview() {
     element("figcaption", "ステロイドホルモンの炭素数と主な分岐"),
     structuralReactionDiagram([term("C00187", "C27")], [term("C01953", "C21")], null,
       {label: "CYP11A1による3段階"}),
-    element("p", "プレグネノロンから複数の反応を経て、コルチコイドやアンドロゲンができる。構造式は共通の四環を同じ向きと大きさで示す。"),
-    structureReactionSide([term("C00735", "C21のコルチコイドの例")], "コルチコイドの枝", null, new Map()),
+    element("p", "CYP11A1はコレステロールの側鎖の20位と22位の間を切り、炭素6個を含む断片を外す。プレグネノロンから複数の反応を経て、コルチコイドやアンドロゲンができる。図では共通の四環を同じ向きと縮尺で示す。"),
+    structureReactionSide([term("C00735", "C21の糖質コルチコイド"), term("C01780", "C21の鉱質コルチコイド")], "コルチコイドの例", null, new Map()),
     structuralReactionDiagram([term("C00535", "C19のアンドロゲン")],
-      [term("C00951", "C18のエストロゲン")], null, {label: "CYP19A1による芳香環化"})
+      [term("C00951", "C18のエストロゲン")], null, {label: "CYP19A1による芳香環化"}),
+    element("p", "テストステロンとエストラジオールでは、左端のA環の結合を見比べる。CYP19A1は19位の炭素を切り離し、A環を芳香環に変える。")
   );
   const source = element("p");
-  source.append(externalLink("ヒトのステロイドホルモン生合成（KEGG）", "https://www.kegg.jp/entry/hsa00140"));
+  source.append(externalLink("ヒトのステロイドホルモン生合成（KEGG）", "https://www.kegg.jp/entry/hsa00140"),
+    " ・ ", externalLink("ヒトCYP11A1の側鎖開裂を調べた研究", "https://pubmed.ncbi.nlm.nih.gov/21636783/"),
+    " ・ ", externalLink("ヒトCYP19A1の芳香環化を調べた研究", "https://pubmed.ncbi.nlm.nih.gov/19129847/"));
   figure.append(source);
   return figure;
 }

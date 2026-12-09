@@ -680,6 +680,10 @@ a .atlas-urea-nitrogen { fill: var(--link); text-decoration: underline; pointer-
 .lecture-bond-changes .structure-reaction-molecules a[href$="/C00001"] .structure-drawing {
   max-width: 4.5rem;
 }
+@media (max-width: 540px) {
+  .sterol-skeleton-comparison .structure-reaction-molecules { grid-template-columns: minmax(0, 1fr); }
+  .lecture-chemical.sterol-skeleton-comparison .structure-drawing { height: 9rem; }
+}
 .lecture-chemical .structure-reaction-symbol { color: #111; }
 .lecture-structure-comparison {
   display: grid;
