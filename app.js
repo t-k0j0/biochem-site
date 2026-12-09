@@ -2444,6 +2444,20 @@ function pathwayLandingStudy(id) {
       externalLink("PCSK9を阻害する介入の比較試験", "https://pubmed.ncbi.nlm.nih.gov/28304224/"),
     );
   }
+  if (id === "sterol-homeostasis") {
+    section.append(
+      lectureFlow(["LDLと受容体の取り込みから再利用まで",
+        "細胞表面のLDL受容体が血中のLDLを結合する",
+        "取り込まれたLDLは、酸性のエンドソームで受容体から離れる",
+        "受容体は細胞表面に戻り、LDLはリソソームへ向かう",
+        "LDL由来のコレステロールが細胞内で利用できるようになる"]),
+      lectureComparison("小胞体にあるコレステロールの量とSREBPの働き", [
+        ["少ないとき", "SCAPがSREBPを小胞体からゴルジ体へ運ぶ", "S1PとS2Pが順に切断し、SREBPの一部が核へ移る", "LDL受容体やコレステロール合成酵素の遺伝子の転写が増える"],
+        ["多いとき", "INSIGがSCAPに結合し、SCAPとSREBPを小胞体にとどめる", "ゴルジ体での切断が減り、核に届くSREBPが少なくなる"],
+      ], "細胞は、取り込みと合成の両方を調節してコレステロールの量を保つ。"),
+      externalLink("LDL受容体の取り込みとSREBPによる調節の総説", "https://pmc.ncbi.nlm.nih.gov/articles/PMC11989972/"),
+    );
+  }
   if (id === "prostanoids") {
     section.append(
       element("h3", "分娩に向けて変わる子宮の働き"),
@@ -2639,6 +2653,7 @@ function select(id, lecture = false) {
   if (detailedDiagram?.course.childElementCount) figure.prepend(detailedDiagram.course);
   else if (cycle) figure.prepend(cycle(path));
   const pathNote = {
+    aa: "セリンと葉酸の反応では、葉酸の二つの窒素をつなぐメチレン基が増える。5,10-メチレンTHFの図は、グルタミン酸側の立体配置を指定していないKEGG登録構造を使う。",
     prostanoids: "PGH₂から、トロンボキサン合成酵素（TXS）はTXA₂を作る。TXA₂が加水分解されるとTXB₂になる。同じ酵素には、PGH₂を開裂して12(S)-HHTとマロンジアルデヒドを同時に生じる反応もある。",
     tca: "1周でアセチルCoA 1分子、NAD⁺ 3分子、FAD 1分子、GDPまたはADP 1分子と無機リン酸を使い、CO₂ 2分子、NADH 3分子、FADH₂ 1分子、GTPまたはATP 1分子を生じる。",
     urea: "尿素の窒素はアンモニアとアスパラギン酸に1つずつ由来する。CPS IとOTCはミトコンドリア基質、ASS1・ASL・アルギナーゼは細胞質で働く。",
@@ -2649,7 +2664,7 @@ function select(id, lecture = false) {
   const width = circularPathIds.has(id) ? Math.max(780, Math.min(1050, window.innerWidth - 45)) : 780;
   const hasPathwayZoomControls = [
     "ox", "neo", "tca", "mediator", "aa", "glycogen", "urea", "nuc", "prostanoids",
-    "receptor-second-messengers", "folate-sulfur", "ubiquitin-proteasome", "ferroptosis",
+    "receptor-second-messengers", "folate-sulfur", "ubiquitin-proteasome", "ferroptosis", "nitrogen-transport",
   ].includes(id);
   const diagram = zoomable(figure, width, {
     continuous: true,
@@ -2658,6 +2673,7 @@ function select(id, lecture = false) {
   });
   scroll.append(diagram.panel);
   const study = pathwayLandingStudy(id);
+  if (id === "steroid-hormones") scroll.append(steroidCarbonOverview());
   if (study) scroll.append(study);
   if (abbreviations) {
     abbreviations.classList.add("pathway-abbreviations");
@@ -3377,7 +3393,9 @@ function pathwayFigure(path, { includeSteps = true, includeLecture = false } = {
   if (id === "phenylalanine-tyrosine") figure.prepend(aromaticDegradationMap(path));
   if (id === "glutathione-cycle") figure.prepend(glutathioneCycleMap(path));
   if (id === "asparagine-metabolism") figure.prepend(asparagineMap(path));
-  if (id === "nitrogen-transport") figure.prepend(nitrogenTransportMap(path));
+  if (id === "nitrogen-transport") {
+    figure.prepend(nitrogenCirculationMap(path), nitrogenDisposalMap(path), nitrogenTransportMap(path));
+  }
   if (id === "urea") figure.prepend(ureaCycleMap(path), ureaAlternateRoutesMap(path));
   if (id === "glucose-alanine") figure.prepend(glucoseAlanineMap(path));
   if (id === "tryptophan-degradation") figure.prepend(tryptophanDegradationMap(path));
@@ -5966,6 +5984,36 @@ function ureaAlternateRoutesMap(path) {
   ], 376, 138, "尿素サイクルとオロト酸・窒素排泄", "-urea-related");
 }
 
+function nitrogenCirculationMap(path) {
+  const figure = structureBranchFigure(path, [
+    [null,210,35,"末梢組織"], [null,628,35,"骨格筋"],
+    ["C00064",210,117,"グルタミン"], ["C00041",628,117,"アラニン"],
+    ["C00064",210,294,"肝のグルタミン"], ["C00041",628,294,"肝のアラニン"],
+  ], [
+    ["nitrogen-gln-transport","M210 166 V241",290,206,"血液で肝へ"],
+    ["nitrogen-ala-transport","M628 166 V241",708,206,"血液で肝へ"],
+  ], 352, 165, "アラニンとグルタミンが運ぶ窒素", "-blood");
+  figure.dataset.courseDiagram = "";
+  return figure;
+}
+
+function nitrogenDisposalMap(path) {
+  const figure = structureBranchFigure(path, [
+    [null,420,34,"肝で尿素に入る二つの窒素"],
+    ["C00014",208,121,"アンモニア／アンモニウム"],
+    ["C00049",631,121,"アスパラギン酸"],
+    ["C00086",420,315,"尿素"],
+    [null,420,445,"腎から尿へ"],
+  ], [
+    ["nitrogen-urea-inputs","M208 169 L410 262",212,213,"アンモニア由来"],
+    ["nitrogen-urea-inputs","M631 169 L430 262",635,213,"アミノ基由来"],
+    ["nitrogen-urea-excretion","M420 365 V418",501,395,"血液で腎へ"],
+  ], 479, 160, "肝での尿素合成と腎からの排泄", "-disposal");
+  figure.append(element("figcaption", "左右の矢印は、二つの別々の反応から尿素に入る窒素を示す。血液で運ばれてきたアミノ酸の窒素が、肝でこれらの分子に受け渡される。"));
+  figure.dataset.courseDiagram = "";
+  return figure;
+}
+
 function nitrogenTransportMap(path) {
   return structureBranchFigure(path, [
     [null,203,27,"末梢組織"], [null,636,27,"骨格筋"],
@@ -7620,8 +7668,10 @@ function flowFigure(path, indices = path.steps.keys(), { includeLecture = false 
     "folate-sulfur": ["C00014", "C00212", "C00037"],
   };
   const sideCompounds = new Set(pathwayPartners[path.id] || []);
-  const compoundLabels = path.id === "folate-sulfur"
-    ? { C02291: "L-シスタチオニン", C00109: "2-オキソ酪酸" } : {};
+  const compoundLabels = {
+    aa: { C00101: "テトラヒドロ葉酸（THF）", C00143: "5,10-メチレンTHF" },
+    "folate-sulfur": { C02291: "L-シスタチオニン", C00109: "2-オキソ酪酸" },
+  }[path.id] ?? {};
   const cofactorIntermediates = new Set(["C00078","C02700","C00328","C03227","C00632","C04409",
     "C03722","C00253","C01185","C00857","C00153","C00455","C00003","C00006","C00255","C00061","C00016"]);
   const backbone = terms => {
@@ -7643,7 +7693,8 @@ function flowFigure(path, indices = path.steps.keys(), { includeLecture = false 
       if (i) row.append(element("span", "＋", "compound-plus"));
       const comparisonDrawings = ["mediator", "aa", "glycogen", "urea"].includes(path.id)
         ? window.pathwayComparisonVectors : undefined;
-      const depiction = comparisonDrawings?.[term.compound] ?? (
+      const folateDepiction = path.id === "aa" ? window.shmtFolateComparisonVectors?.[term.compound] : undefined;
+      const depiction = folateDepiction ?? comparisonDrawings?.[term.compound] ?? (
         path.id === "gly" || path.id === "neo" ? window.phosphoglycerateVectors?.[term.compound] : undefined
       );
       const label = compoundLabels[term.compound];
@@ -7901,6 +7952,7 @@ function structureReactionSide(terms, side, active, marks) {
       card = molecule(term, undefined, {
         linked: term.compound !== active,
         chemicalMarks: change,
+        depiction: term.depiction,
       });
     }
     if (term.compound === active && active) card.classList.add("structure-reaction-current");
@@ -7909,6 +7961,27 @@ function structureReactionSide(terms, side, active, marks) {
   }
   group.append(element("span", side, "structure-reaction-side-label"), list);
   return group;
+}
+
+function steroidCarbonOverview() {
+  const figure = element("figure", "", "lecture-visual lecture-chemical");
+  const term = (compound, detail) => ({
+    compound, count: "1", detail, showStructure: true,
+    depiction: window.pathwayComparisonVectors?.[compound],
+  });
+  figure.append(
+    element("figcaption", "ステロイドホルモンの炭素数と主な分岐"),
+    structuralReactionDiagram([term("C00187", "C27")], [term("C01953", "C21")], null,
+      {label: "CYP11A1による3段階"}),
+    element("p", "プレグネノロンから複数の反応を経て、コルチコイドやアンドロゲンができる。構造式は共通の四環を同じ向きと大きさで示す。"),
+    structureReactionSide([term("C00735", "C21のコルチコイドの例")], "コルチコイドの枝", null, new Map()),
+    structuralReactionDiagram([term("C00535", "C19のアンドロゲン")],
+      [term("C00951", "C18のエストロゲン")], null, {label: "CYP19A1による芳香環化"})
+  );
+  const source = element("p");
+  source.append(externalLink("ヒトのステロイドホルモン生合成（KEGG）", "https://www.kegg.jp/entry/hsa00140"));
+  figure.append(source);
+  return figure;
 }
 
 function structuralReactionDiagram(before, after, active, {label, reversible, reactantMarks = new Map(), productMarks = new Map()} = {}) {
@@ -8340,9 +8413,10 @@ function appendMoleculeStructure(card, id, label, marks, chemicalMarks, depictio
   if (chemicalMarks) colorStructureSites(drawing, chemicalMarks);
   if (depiction) {
     drawing.classList.add("scaled-structure");
-    drawing.setAttribute("width", 240);
-    drawing.setAttribute("height", 168);
-    card.style.setProperty("--molecule-width", "250px");
+    const width = depiction.width ?? 240;
+    drawing.setAttribute("width", width);
+    drawing.setAttribute("height", depiction.height ?? 168);
+    card.style.setProperty("--molecule-width", (width + 10) + "px");
     card.append(drawing);
     return;
   }
