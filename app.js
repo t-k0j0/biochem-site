@@ -1601,7 +1601,7 @@ function navigate(fragment, state = null) {
   routeFromHash();
 }
 
-function zoomable(content, width = 780, { continuous = false, showControls = false } = {}) {
+function zoomable(content, width = 780, { continuous = false, showControls = false, restorePageOnFit = false } = {}) {
   const panel = element("section", "", "zoomable-panel");
   panel.classList.toggle("continuous-mechanism", continuous);
   const viewport = element("div", "", "figure-viewport");
@@ -1622,7 +1622,7 @@ function zoomable(content, width = 780, { continuous = false, showControls = fal
     replaceArtwork: (drawing) => artwork.replaceChildren(drawing),
     attach: () => {
       const view = FigureZoom.attach(viewport, stage, artwork, {
-        width, height: () => artwork.offsetHeight, continuous, showControls,
+        width, height: () => artwork.offsetHeight, continuous, showControls, restorePageOnFit,
       });
       if (view.toolbar) panel.prepend(view.toolbar);
       return view;
@@ -2447,7 +2447,12 @@ function select(id, lecture = false) {
   }[id];
   if (pathNote) figure.prepend(element("p",pathNote,"path-summary"));
   const width = circularPathIds.has(id) ? Math.max(780, Math.min(1050, window.innerWidth - 45)) : 780;
-  const diagram = zoomable(figure, width, {continuous:true, showControls:id === "ox" || id === "neo" || id === "tca"});
+  const hasPathwayZoomControls = id === "ox" || id === "neo" || id === "tca";
+  const diagram = zoomable(figure, width, {
+    continuous: true,
+    showControls: hasPathwayZoomControls,
+    restorePageOnFit: hasPathwayZoomControls,
+  });
   scroll.append(diagram.panel);
   const study = pathwayLandingStudy(id);
   if (study) scroll.append(study);
@@ -2507,6 +2512,15 @@ function select(id, lecture = false) {
   markStudyDetail(scroll, id);
   panel.replaceChildren(header, scroll);
   panelZoom = diagram.attach();
+  if (id === "tca") {
+    const structure = new Image();
+    structure.src = "structures/C00091.svg";
+    structure.alt = "サクシニルCoAの構造式";
+    const preview = FigureZoom.previewButton(structure);
+    preview.textContent = "サクシニルCoAの構造式を拡大";
+    preview.removeAttribute("aria-label");
+    panelZoom.toolbar.append(preview);
+  }
 }
 
 function lecturePriority(stars) {

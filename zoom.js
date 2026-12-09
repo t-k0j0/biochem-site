@@ -254,7 +254,7 @@ const FigureZoom = (() => {
     };
   }
 
-  function attach(viewport, stage, artwork, { width, height, continuous = false, isAtlas = false, showControls = false }) {
+  function attach(viewport, stage, artwork, { width, height, continuous = false, isAtlas = false, showControls = false, restorePageOnFit = false }) {
     let scale = 1;
     let fitted = true;
     let previousWidth = 0;
@@ -265,6 +265,23 @@ const FigureZoom = (() => {
       ?.closest(".reaction-content, .lecture-chapter-scroll");
     const pageScroll = continuous ? reactionScroll || viewport.closest(".lecture-chapter-scroll, #detail") : null;
     const outerScroll = pageScroll || reactionScroll;
+    let pagePositionBeforeZoom;
+    function rememberPagePosition() {
+      if (!restorePageOnFit || !outerScroll || !fitted || pagePositionBeforeZoom) return;
+      pagePositionBeforeZoom = {
+        detailTop: outerScroll.scrollTop,
+        windowX: window.scrollX,
+        windowY: window.scrollY,
+      };
+    }
+    function fitAndRestorePage() {
+      const saved = pagePositionBeforeZoom;
+      fit();
+      if (saved) {
+        outerScroll.scrollTop = saved.detailTop;
+        window.scrollTo({ left: saved.windowX, top: saved.windowY, behavior: "instant" });
+      }
+    }
     const fitScale = () => Math.min(viewport.clientWidth / width, 1);
     const toolbar = showControls ? document.createElement("div") : null;
     const scaleLabel = toolbar ? document.createElement("output") : null;
@@ -283,11 +300,15 @@ const FigureZoom = (() => {
       const scaleBy = (factor) => {
         const target = clamp(scale * factor, fitScale(), maxScale);
         if (target === scale) return;
+        if (restorePageOnFit && target === fitScale()) {
+          fitAndRestorePage();
+          return;
+        }
         const rect = viewport.getBoundingClientRect();
         const center = { x: rect.left + viewport.clientWidth / 2, y: rect.top + viewport.clientHeight / 2 };
         change(target, artworkPoint(center), center);
       };
-      toolbar.append(button("幅に合わせる", fit), button("縮小", () => scaleBy(1 / 1.35)),
+      toolbar.append(button("幅に合わせる", fitAndRestorePage), button("縮小", () => scaleBy(1 / 1.35)),
         button("拡大", () => scaleBy(1.35)), scaleLabel);
     }
     function reportScale(value) {
@@ -312,6 +333,11 @@ const FigureZoom = (() => {
     }
     function change(value, { x, y }, to) {
       if (!viewport.clientWidth) return;
+      if (pagePositionBeforeZoom && value <= fitScale()) {
+        fitAndRestorePage();
+        return;
+      }
+      if (value > fitScale()) rememberPagePosition();
       fitted = false;
       resize(clamp(value, fitScale(), maxScale));
       const rect = artwork.getBoundingClientRect();
@@ -328,6 +354,7 @@ const FigureZoom = (() => {
     function fit() {
       if (!viewport.clientWidth) return;
       fitted = true;
+      pagePositionBeforeZoom = undefined;
       resize(fitScale());
       viewport.scrollTo(0, 0);
     }
@@ -390,6 +417,7 @@ const FigureZoom = (() => {
         return {
           update(factor, to) {
             const value = clamp(initialScale * factor, minScale, maxScale);
+            if (value > minScale) rememberPagePosition();
             const artworkWidth = Math.ceil(width * value);
             const stageHeight = Math.ceil(artworkHeight * value);
             const rightLimit = contentLeft + Math.max(0, viewWidth - artworkWidth) / 2;
@@ -413,7 +441,9 @@ const FigureZoom = (() => {
           finish() {
             const value = pinchScale;
             pinchScale = undefined;
-            if (scrollTarget) {
+            if (scrollTarget && pagePositionBeforeZoom && value <= fitScale()) {
+              fitAndRestorePage();
+            } else if (scrollTarget) {
               fitted = false;
               resize(value);
               viewport.scrollTo(scrollTarget.left, scrollTarget.innerTop);
