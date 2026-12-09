@@ -688,9 +688,9 @@ a .atlas-urea-nitrogen { fill: var(--link); text-decoration: underline; pointer-
   text-align: center;
 }
 .lecture-structure-comparison p { margin-block: .25rem; }
-:is(.aa-pyridoxal-structures, .urea-nitrogen-structures) .structure-drawing { width: min(100%, 390px); height: auto; margin-inline: auto; }
+:is(.aa-pyridoxal-structures, .urea-nitrogen-structures, .folate-carbon-structures) .structure-drawing { width: min(100%, 390px); height: auto; margin-inline: auto; }
 @media (max-width: 620px) {
-  :is(.gly-gapdh-structures, .tca-carbon-structures, .aa-pyridoxal-structures, .urea-nitrogen-structures) .lecture-structure-comparison { grid-template-columns: 1fr; }
+  :is(.gly-gapdh-structures, .tca-carbon-structures, .aa-pyridoxal-structures, .urea-nitrogen-structures, .folate-carbon-structures) .lecture-structure-comparison { grid-template-columns: 1fr; }
 }
 .cofactor-redox-structures .lecture-structure-comparison {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));

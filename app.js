@@ -2629,7 +2629,36 @@ function pathwayLandingStudy(id) {
     );
   }
   if (id === "folate-sulfur") {
+    const folates = window.folateCycleComparisonVectors;
+    const comparison = folates && lectureChemicalFigure("THFが受け取った一炭素単位の行き先", {
+      compounds: [
+        {compound: "C00101", label: "テトラヒドロ葉酸（THF）", depiction: folates.C00101,
+          detail: "5位と10位の窒素で、一炭素単位を受け取る。"},
+        {compound: "C00143", label: "5,10-メチレンTHF", depiction: folates.C00143,
+          marks: [folates.C00143.oneCarbonSite], detail: "橙の炭素が5位と10位の窒素をつなぐ。"},
+        {compound: "C00440", label: "5-メチルTHF", depiction: folates.C00440,
+          marks: [folates.C00440.oneCarbonSite], detail: "橙の炭素は、還元されて5位の窒素に付いたメチル基になる。"},
+      ],
+      note: "共通の骨格を同じ向き・縮尺で示す。THF誘導体には、グルタミン酸側の立体配置を指定していない登録構造も使っている。",
+      references: [["ヒトSHMT1の反応", "https://reactome.org/content/detail/R-HSA-200735"],
+        ["メチレンTHF還元酵素の反応", "https://reactome.org/content/detail/R-HSA-200676"]],
+    });
+    comparison?.classList.add("folate-carbon-structures");
     section.append(
+      element("h3", "セリンの炭素をTHFが受け取る"),
+      lectureText("p", "セリンヒドロキシメチルトランスフェラーゼ（SHMT）は、セリンの側鎖にある炭素1個（3位）をテトラヒドロ葉酸（THF）に渡す。渡された炭素はメチレン基（–CH₂–）となってTHFの5位と10位の窒素をつなぐ。セリンの残りの2炭素はグリシンの骨格になる。メチレンTHF還元酵素（MTHFR）がこの一炭素単位を還元すると、5-メチルTHFになる。"),
+      ...(comparison ? [comparison] : []),
+      lectureTable("ホモシステインから分かれる反応と補酵素", [
+        ["行き先", "移るもの", "補酵素"],
+        [
+          [["メチオニンに戻る"], ["5-メチルTHFのメチル基がホモシステインの硫黄に付き、THFが再生する。"], ["ビタミンB₁₂がメチオニンシンターゼ（MTR）の中でメチル基を受け取り、ホモシステインへ渡す。"]],
+          [["システインを作る"], ["セリンの炭素骨格にホモシステイン由来の硫黄が入り、シスタチオニンを経てシステインになる。"], ["ビタミンB₆由来のピリドキサール5′-リン酸（PLP）が、シスタチオニンを作るCBSと、それを切るCTHの両方で働く。"]],
+        ], "セリンからTHFに一炭素単位を渡すSHMTでも、ビタミンB₆由来のPLPが働く。",
+        [["ヒトSHMT1の反応", "https://reactome.org/content/detail/R-HSA-200735"],
+         ["ヒトMTRのメチル基転移", "https://reactome.org/content/detail/R-HSA-3149539"],
+         ["ヒトCBSの基質と補酵素", "https://www.uniprot.org/uniprotkb/P35520/entry"],
+         ["ヒトCTHの反応", "https://reactome.org/content/detail/R-HSA-1614583"]],
+      ], true),
       element("h3", "ホモシステインからシステインへ"),
       lectureText("p", "ホモシステインはメチオニンに戻る反応と、システインの合成に使われる反応に分かれる。後者では、シスタチオニンβ-シンターゼ（CBS）がホモシステインとセリンをつなぐ。シスタチオニンγ-リアーゼ（CTH）がそのシスタチオニンを切断すると、システイン、2-オキソ酪酸、アンモニアが生じる。システインの炭素骨格はセリンから、硫黄はホモシステインから来る。"),
       element("h3", "葉酸の再生とDNA合成"),
@@ -5251,7 +5280,7 @@ function folateSulfurMap(path) {
     ["sulfur-cbs","M359 1023 V1081",420,1058,"CBS"],
     ["sulfur-cth","M359 1185 V1245",417,1221,"CTH"],
     ["sulfur-cth","M425 1185 L604 1243",530,1197,"CTH"],
-  ], 1370, 154);
+  ], 1370, 154, path.title, "", {depictions:window.folateCycleComparisonVectors});
 }
 
 function ubiquitinProteasomeMap(path) {
@@ -7351,8 +7380,9 @@ function reactionCycleFigure(path, nodes, edges, caption = path.title) {
     const [x, y] = point(start + i * delta);
     const parts = [svgElement("rect", {x:x-71,y:y-43,width:142,height:88,rx:8, class:"cycle-molecule-bg"})];
     if (compound) {
-      const depiction = path.id === "urea" ? window.pathwayComparisonVectors?.[compound]
-        : window.metabolicBackboneVectors?.[path.id]?.[compound];
+      const folateDepiction = path.id === "folate-sulfur" ? window.folateCycleComparisonVectors?.[compound] : undefined;
+      const depiction = folateDepiction ?? (path.id === "urea" ? window.pathwayComparisonVectors?.[compound]
+        : window.metabolicBackboneVectors?.[path.id]?.[compound]);
       const drawing = markCarbons(structureSvg(compound, undefined, depiction),
         path.id === "urea" ? ureaNitrogenMarks(compound) : undefined);
       if (!depiction) fitStructureBox(drawing, compound, 110, 53);
@@ -8012,7 +8042,8 @@ function flowFigure(path, indices = path.steps.keys(), { includeLecture = false 
       if (i) row.append(element("span", "＋", "compound-plus"));
       const comparisonDrawings = ["mediator", "aa", "glycogen", "urea"].includes(path.id)
         ? window.pathwayComparisonVectors : undefined;
-      const folateDepiction = path.id === "aa" ? window.shmtFolateComparisonVectors?.[term.compound] : undefined;
+      const folateDepiction = (path.id === "aa" ? window.shmtFolateComparisonVectors
+        : path.id === "folate-sulfur" ? window.folateCycleComparisonVectors : undefined)?.[term.compound];
       const backboneDepiction = window.metabolicBackboneVectors?.[path.id]?.[term.compound];
       const depiction = folateDepiction ?? comparisonDrawings?.[term.compound] ?? backboneDepiction ?? (
         path.id === "gly" || path.id === "neo" ? window.phosphoglycerateVectors?.[term.compound] : undefined
