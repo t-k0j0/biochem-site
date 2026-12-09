@@ -12,6 +12,9 @@ const reviewNucleosides = {
 
 // Assets are selected by section. Comparisons share a starting condition or a measurement axis.
 const lectureFigures = {
+  "ecm-integrin-activation": [["comparison-table", "インテグリンを介して信号が伝わる向き", ["信号の向き", "起点", "その後に起こること"], [[["細胞内 → 細胞外"], ["タリンなどがβ鎖の細胞質側に結合する"], ["細胞外の頭部の形が変わり、基質と結合しやすくなる"]], [["細胞外 → 細胞内"], ["基質がα・β鎖の作る頭部に結合する"], ["接着部位にタンパク質が集まり、細胞骨格が再編される"]]], "膜を貫く同じ分子が、接着の強さと細胞内の応答をつなぐ。", [["タリンとインテグリンの結合構造", "https://pmc.ncbi.nlm.nih.gov/articles/PMC2782098/"], ["頭部の開きと親和性を区別した実験", "https://pmc.ncbi.nlm.nih.gov/articles/PMC3359742/"]]]],
+  "transcription-translation-compartments": [["comparison-table", "RNAを写す場所とタンパク質を作る場所", ["細胞", "転写から翻訳まで", "典型的なmRNA"], [[["細菌"], ["核膜がなく、転写中のRNAでも翻訳が始まる"], ["同じmRNAに複数の翻訳領域を持つものがある"]], [["真核細胞"], ["核で転写と加工 → 細胞質へ輸送 → 翻訳"], ["核由来のmRNAは主な翻訳領域を一つ持つ"]]], "mRNAの本数と、その中にある翻訳領域の数を区別する。", [["細菌と真核細胞の転写とRNA加工", "https://www.ncbi.nlm.nih.gov/books/NBK21132/"], ["翻訳領域と開始位置の比較", "https://www.ncbi.nlm.nih.gov/books/NBK9849/"]]]],
+  "dna-uv-lesion-persistence": [["branch", "傷のあるDNAを処理する二つの仕組み", "紫外線で隣り合うピリミジン塩基が結合する", ["傷を取り除く", "ヌクレオチド除去修復が傷の両側を切る", "反対側のDNA鎖をもとに傷のあった区間を埋め直す"], ["複製時に傷をまたぐ", "複製するときに傷の位置で合成が止まりやすい", "ポリメラーゼηが二量体をまたいでDNAを合成する"]], ["comparison-table", "働きが低下した箇所で変わること", ["働き", "正常時", "低下したとき"], [[["除去修復"], ["傷を含むDNAの一区間を除く"], ["傷が残りやすい"]], [["ポリメラーゼη"], ["一部の二量体をまたいで合成する"], ["損傷部位を写すときに誤りが増えやすい"]]], "損傷を除くことと、損傷を含む鎖を鋳型に使い続けることを区別する。", [["色素性乾皮症の分子機序", "https://www.ncbi.nlm.nih.gov/books/NBK1397/"]]]],
   "polymerase-start-and-proofreading": [["compare", "開始直前にあるもの", ["DNAを複製", "プライマーの3′-OH", "dNTPを付加"], ["RNAを転写", "鋳型と二つのNTP", "最初の結合を形成"]]],
   "pol2-rna-processing-timing": [["timeline", "転写の進行に沿って起きる変化",
     ["開始付近", "伸長中", "遺伝子の末端付近"],
