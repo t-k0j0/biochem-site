@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 342" role="img" aria-labelledby="title description">
+  <title id="title">小胞体の網目と核膜を見分ける</title>
+  <desc id="description">細胞内部の小胞体の管は核の外膜につながり、細胞膜から離れている。右下に、緑の融合体と青い参照標識の信号が同じ枝に重なる位置と、緑だけが見える位置を示す。</desc>
+  <rect width="500" height="342" rx="14" fill="#f7fafc"/>
+  <g fill="#183749" font-family="Yu Gothic, sans-serif" font-size="17">
+    <text x="20" y="32">細胞内の位置とつながり</text>
+    <text x="20" y="217">同じ視野で枝の位置を照合する</text>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M59 104C59 67 122 52 202 52s158 21 158 67-84 71-158 71S59 163 59 104Z" fill="#fff" stroke="#60788d" stroke-width="2"/>
+    <ellipse cx="191" cy="120" rx="40" ry="34" stroke="#268457" stroke-width="3"/>
+    <ellipse cx="191" cy="120" rx="34" ry="28" fill="#e9eff5" stroke="#60788d" stroke-width="2"/>
+    <path d="M152 114l-27-16-18 9-17-12m35 3-6-22m6 22-12 34 17 22m22-22-39 0-24 21 M223 99l25-14 23 14 33-15m-56 1 12-21m11 35 9 24-22 23m-27-23 49 0 29 12m-51 11 28 14 27-12" stroke="#268457" stroke-width="3"/>
+    <path d="M330 84l47-22m-149 47 150-13m-72 38 72-6" stroke="#60788d" stroke-width="1.5"/>
+    <path d="M72 288l45-21 37 21 49-25m-86 4 12-25m25 46 6 25M298 288l45-21 37 21 49-25m-86 4 12-25m25 46 6 25" stroke="#268457" stroke-width="5"/>
+    <path d="M298 288l45-21 37 21m-37-21 12-25m25 46 6 25" stroke="#245c9c" stroke-width="3" stroke-dasharray="2 6"/>
+    <path d="M237 277h19m-6-6 6 6-6 6" stroke="#60788d" stroke-width="2"/>
+  </g>
+  <g fill="#183749" font-family="Yu Gothic, sans-serif" font-size="16">
+    <text x="177" y="126">核</text>
+    <text x="384" y="67">細胞膜</text>
+    <text x="384" y="101">核の外膜</text>
+    <text x="384" y="133">小胞体の管</text>
+    <text x="67" y="332">融合体（緑の実線）</text>
+    <text x="276" y="332">参照標識（青の点線）を重ねる</text>
+  </g>
+</svg>

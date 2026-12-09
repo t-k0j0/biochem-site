@@ -1498,10 +1498,10 @@ function renderLabMethod(method, byId, importance, referenceView, lesson) {
       article.append(
         node("h6", "細胞の内側で見える網目を読む"),
         labStudyFigure({
-          image: "lab/figures/er-network-live-timelapse-1.svg",
-          alt: "蛍光で標識した小胞体の管が枝分かれし、連続した網目として見える模式図。",
-        }, "模式図。小胞体の細い管は細胞内で分岐して網目を作り、核膜の外側につながる。細胞の外周に沿う信号とは、位置とつながり方が異なる。", [720, 332]),
-        node("p", "細胞内で網目状の蛍光が見えた場合、小胞体が候補になる。同じ細胞で、小胞体にあることが分かっている目印の信号を比較し、枝や分岐の位置が重なるか確かめる。形だけで区画を確定するのは難しい。", "lab-method-summary"),
+          image: "lab/figures/gfp-fusion-er-network.svg",
+          alt: "小胞体の管が核の外膜につながる。下段では緑の融合体の網目に、青の点線で描いた小胞体の参照標識が重なる枝を示す。",
+        }, "模式図。上は細胞内の小胞体と核膜の位置を示す。下は同じ視野で撮った融合体の蛍光と小胞体の参照標識を重ねた例である。", [500, 342]),
+        node("p", "網目状の蛍光が見えたら、緑と青の両方の信号がある枝や分岐を探す。右下の例では、中央の分岐とその周囲の枝で信号が重なる。片方だけが見える部分も確かめ、どの範囲まで局在が一致するかを読む。", "lab-method-summary"),
         Object.assign(node("a", "蛍光で小胞体の網目と核膜を観察した研究"), {
           href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2719565/",
         }),
@@ -1529,7 +1529,22 @@ function renderLabMethod(method, byId, importance, referenceView, lesson) {
     if (!lesson) article.append(node("p", method.summary, "lab-method-summary"));
     const additional = lesson?.additionalExample;
     const steps = additional ? method.steps.slice(0, additional.startIndex) : method.steps;
-    article.append(labProcedure(steps, method.id === "stroke-pqtl-mendelian-randomization"));
+    const previewProcedures = [
+      "stroke-pqtl-mendelian-randomization",
+      "qtl-analysis",
+      "genome-karyotype-band-review",
+      "atp-synthase-proteoliposomes",
+    ];
+    if (method.id === "atp-synthase-proteoliposomes") {
+      article.append(labStudyFigure({
+        image: "lab/figures/atp-proteoliposome-driving-force-comparison.svg",
+        alt: "上段は光で水素イオンを内側に集めるモデル。下段は外液を替えてpH差と膜電位を作る実験。どちらも水素イオンがATP合成酵素を外向きに通る。",
+      }, "模式図。二つの系はH⁺がATP合成酵素を通る向きをそろえて描いた。上段と下段で、勾配を作る操作とATP合成を検出する指標をそれぞれ比べる。", [500, 490]));
+      article.append(Object.assign(node("a", "光駆動の再構成系で酵素を用いてATP合成を追った原著"), {
+        href: "https://www.jbc.org/article/S0021925818902127/fulltext",
+      }));
+    }
+    article.append(labProcedure(steps, previewProcedures.includes(method.id)));
   }
   if (lesson) {
     article.append(labLessonParagraph("分かること", lesson.result, "lab-lesson-result"));
