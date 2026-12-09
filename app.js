@@ -2308,11 +2308,16 @@ function pathwayLandingStudy(id) {
   if (id === "nuc") {
     section.append(
       element("h3", "葉酸の再生を止める薬剤と細胞の応答"),
-      lectureText("p", "dTMPを作る反応でテトラヒドロ葉酸の誘導体を使うと、ジヒドロ葉酸（DHF）が生じる。ジヒドロ葉酸還元酵素（DHFR）はNADPHを使い、DHFをテトラヒドロ葉酸（THF）へ戻す。メトトレキサートは哺乳類の細胞でもDHFRに結合してこの還元を抑える。トリメトプリムは哺乳類のDHFRより細菌のDHFRに強く結合するため、細菌の葉酸回路を選択的に阻害しやすい。"),
+      lectureText("p", "dTMPを作る反応でテトラヒドロ葉酸の誘導体を使うと、ジヒドロ葉酸（DHF）が生じる。ジヒドロ葉酸還元酵素（DHFR）はNADPHを使い、DHFをテトラヒドロ葉酸（THF）へ戻す。再生されたTHFは一炭素単位を受け取って5,10-メチレンTHFになり、再びdTMPの合成に使われる。メトトレキサートは哺乳類の細胞でもDHFRに結合してこの還元を抑える。トリメトプリムは哺乳類のDHFRより細菌のDHFRに強く結合するため、細菌の葉酸回路を選択的に阻害しやすい。"),
       lectureFigure("nuc-dhfr-inhibition-1",
-        "DHFをTHFに戻すDHFRと、そこを阻害するメトトレキサート・トリメトプリム",
-        "DHFRが阻害されると、一炭素単位を運ぶTHF誘導体の供給が減り、dTMP合成などが進みにくくなる。",
-        [["細菌・脊椎動物のDHFRで葉酸拮抗薬の結合を比べた研究", "https://www.sciencedirect.com/science/article/pii/0167483894900531"]]),
+        "DHFとTHFを同じ向きで並べた構造式。葉酸環のN5とC6の間が二重結合から単結合へ変わる。NADPHはNADP⁺になる。",
+        "ジヒドロ葉酸還元酵素（DHFR）が行う反応の前後を示す。青は葉酸環の5位の窒素（N5）と6位の炭素（C6）の間の結合である。NADPHはニコチンアミド環の4位から葉酸側のC6に水素化物イオンを渡す。DHFRが阻害されるとTHFの再生が滞り、dTMP合成に使うTHF誘導体の供給が減る。",
+        [["ヒトDHFRで水素化物移動を調べた速度論実験", "https://pubmed.ncbi.nlm.nih.gov/33876533/"],
+         ["DHFとTHFを含む登録反応", "https://www.kegg.jp/entry/R00939"],
+         ["ヒトDHFRとメトトレキサートの複合体", "https://www.rcsb.org/structure/1U72"],
+         ["大腸菌DHFRとトリメトプリムの複合体", "https://www.rcsb.org/structure/7NAE"],
+         ["細菌・脊椎動物のDHFRで葉酸拮抗薬の結合を比べた研究", "https://www.sciencedirect.com/science/article/pii/0167483894900531"]],
+        "mechanisms/authored-nuc-dhfr-inhibition-1.svg?v=20261210-folate-redox"),
       lectureTable("同じ薬剤濃度でも阻害の効き方が変わる要因", [
         ["変わる要因", "細胞で起きる変化", "阻害への影響"],
         [
@@ -2704,6 +2709,14 @@ function select(id, lecture = false) {
     restorePageOnFit: hasPathwayZoomControls,
   });
   if (textOnlyControl) figure.classList.add("control-signal-flow");
+  if (id === "nuc") {
+    const guide = element("div", "", "pathway-landing-study");
+    guide.append(
+      lectureText("p", "経路図は上段を右へ進み、dUTPからdUMPへ下り、下段を左へ進む。橙の印は糖の2′位にあり、UDPのOHがdUDPでHになる。炭素に付くHは構造式では省いている。青緑の印は塩基の5位にあり、dUMPからdTMPになるとメチル基が付く。"),
+      lectureText("p", "リン酸基がつながる位置は糖の5′位である。MP、DP、TPはそれぞれリン酸基が1個、2個、3個であることを表す。dUTPからdUMPになるときは糖に最も近いリン酸基が残り、先端の2個は結合したままピロリン酸（PPᵢ）として離れる。"),
+    );
+    scroll.append(guide);
+  }
   scroll.append(diagram?.panel ?? figure);
   const study = pathwayLandingStudy(id);
   if (id === "steroid-hormones") scroll.append(steroidCarbonOverview());
@@ -6275,10 +6288,16 @@ function purineNucleotideMaps(path) {
 }
 
 function thymidylateSynthesisMap(path) {
+  const depictions = window.thymidylateComparisonVectors;
+  const mark = (compound, site, color) => {
+    const position = depictions?.[compound]?.sites[site];
+    return position ? [[...position, color]] : undefined;
+  };
   return structureBranchFigure(path, [
-    ["C00105", 98, 100, "UMP"], ["C00015", 312, 100, "UDP"],
-    ["C01346", 526, 100, "dUDP"], ["C00460", 740, 100, "dUTP"],
-    ["C00365", 740, 310, "dUMP"], ["C00364", 526, 310, "dTMP"],
+    ["C00105", 98, 100, "UMP"], ["C00015", 312, 100, "UDP", mark("C00015", "sugar2")],
+    ["C01346", 526, 100, "dUDP", mark("C01346", "sugar2")], ["C00460", 740, 100, "dUTP"],
+    ["C00365", 740, 310, "dUMP", mark("C00365", "base5", "gap")],
+    ["C00364", 526, 310, "dTMP", mark("C00364", "base5", "gap")],
     ["C00363", 312, 310, "dTDP"], ["C00459", 98, 310, "dTTP"],
   ], [
     ["R00158-7", "M157 95 H253", 205, 77, "リン酸化", false, false, "pyr"],
@@ -6288,7 +6307,7 @@ function thymidylateSynthesisMap(path) {
     ["R02101-6", "M681 305 H585", 633, 287, "C5をメチル化"],
     ["nuc-dtmp-phosphorylation", "M467 305 H371", 419, 287, "リン酸化", true],
     ["nuc-dtdp-phosphorylation", "M253 305 H157", 205, 287, "リン酸化", true],
-  ], 365, 113, "UMPからdTTPへ", "-thymidylate");
+  ], 365, depictions ? 154 : 113, "UMPからdTTPへ", "-thymidylate", {depictions});
 }
 
 function cytidineNucleotideMap(path) {
