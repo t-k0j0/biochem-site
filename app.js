@@ -2476,6 +2476,41 @@ function pathwayLandingStudy(id) {
       lectureText("p", "細胞質でできたグルコース6-リン酸は、小胞体の内腔に取り込まれる。グルコース6-ホスファターゼが水を使ってリン酸基を外すと、グルコースと無機リン酸が生じる。肝細胞では、内腔から細胞質へ戻ったグルコースを血液へ放出できる。"),
     );
   }
+  if (id === "tca") {
+    const backbone = window.metabolicBackboneVectors?.tca;
+    const comparison = lectureChemicalFigure("コハク酸からオキサロ酢酸までの構造式", {
+      compounds: [
+        {compound: "C00042", label: "コハク酸", depiction: backbone?.C00042, marks: backbone?.C00042?.carbonPositions.slice(1, 3)},
+        {compound: "C00122", label: "フマル酸", depiction: backbone?.C00122, marks: backbone?.C00122?.carbonPositions.slice(1, 3)},
+        {compound: "C00149", label: "L-リンゴ酸", depiction: backbone?.C00149, marks: backbone?.C00149?.carbonPositions.slice(1, 3)},
+        {compound: "C00036", label: "オキサロ酢酸", depiction: backbone?.C00036, marks: backbone?.C00036?.carbonPositions.slice(1, 3)},
+      ],
+      note: "橙は4炭素の骨格の中央にある二つの炭素を示す。コハク酸からフマル酸になると中央に二重結合ができる。水が付加するとL-リンゴ酸になり、そのOHが付いた炭素が酸化されるとオキサロ酢酸になる。",
+      references: [["ヒトのクエン酸回路と各反応", "https://www.reactome.org/content/detail/R-HSA-71403"]],
+    });
+    comparison.classList.add("tca-carbon-structures");
+    section.append(
+      element("h3", "円形図でCO₂の放出とオキサロ酢酸の再生を追う"),
+      lectureText("p", "クエン酸シンターゼ（CS）が、4炭素のオキサロ酢酸にアセチルCoAの2炭素をつないで6炭素のクエン酸を作る。アコニターゼは炭素数を保ったままクエン酸をイソクエン酸へ変える。続く2回の脱炭酸で1炭素ずつ外れ、後半の反応で4炭素のオキサロ酢酸が再生する。"),
+      lectureTable("反応の矢印と物質の変化", [
+        ["円形図の反応名", "その段階で起こること"],
+        [
+          [["IDH（イソクエン酸デヒドロゲナーゼ3）"], ["イソクエン酸（炭素6個）からα-ケトグルタル酸（炭素5個）ができ、CO₂を1分子放出する。"]],
+          [["α-KGDH（α-ケトグルタル酸デヒドロゲナーゼ複合体）"], ["α-ケトグルタル酸の炭素のうち4個がサクシニルCoAのサクシニル基に入り、CO₂をもう1分子放出する。"]],
+          [["SCS（サクシニルCoAシンテターゼ）"], ["サクシニルCoAからコハク酸とCoAが生じる。GTP型はGDPと無機リン酸（Pi）を使ってGTPを作る。ATP型はADPと無機リン酸を使ってATPを作る。"]],
+          [["SDH（コハク酸デヒドロゲナーゼ、複合体II）"], ["コハク酸から水素を取り除くと、中央の炭素間に二重結合ができ、フマル酸になる。"]],
+          [["フマラーゼ、MDH（リンゴ酸デヒドロゲナーゼ）"], ["フマラーゼがフマル酸に水を加えてL-リンゴ酸を作る。MDHがL-リンゴ酸を酸化するとオキサロ酢酸に戻り、次の周回でアセチルCoAと反応できる。"]],
+        ], "SCSではサクシニルCoAの結合のエネルギーを使ってGTPまたはATPを直接作る。この作り方を基質レベルのリン酸化という。",
+        [["ヒトのクエン酸回路と各反応", "https://www.reactome.org/content/detail/R-HSA-71403"],
+         ["GTP型の反応", "https://www.reactome.org/content/detail/R-HSA-71775"],
+         ["ATP型の反応", "https://www.reactome.org/content/detail/R-HSA-70997"],
+         ["複合体IIがコハク酸の電子をユビキノンに渡す反応", "https://reactome.org/content/detail/R-HSA-70994"]],
+      ], true),
+      comparison,
+      lectureText("p", "1周で直接できるのはGTPまたはATPの1分子である。呼吸鎖でNADHから約2.5 ATP、QH₂から約1.5 ATPを得る換算を使うと、NADH 3分子とQH₂ 1分子はそれぞれ約7.5 ATPと約1.5 ATPに相当する。直接できる1分子分を合わせると、回路1周で約10 ATP相当になる。"),
+      annotationDisclosure(externalLink("ミトコンドリアでのATP収量の換算を調べた総説", "https://pubmed.ncbi.nlm.nih.gov/15620362/")),
+    );
+  }
   if (id === "gly") {
     const gapdhStructures = lectureChemicalFigure("GAPDHの反応前後の構造式", {
       compounds: [
@@ -2777,7 +2812,7 @@ function select(id, lecture = false) {
   const pathNote = {
     aa: "セリンと葉酸の反応では、葉酸の二つの窒素をつなぐメチレン基が増える。5,10-メチレンTHFの図は、グルタミン酸側の立体配置を指定していないKEGG登録構造を使う。",
     prostanoids: "PGH₂から、トロンボキサン合成酵素（TXS）はTXA₂を作る。TXA₂が加水分解されるとTXB₂になる。同じ酵素には、PGH₂を開裂して12(S)-HHTとマロンジアルデヒドを同時に生じる反応もある。",
-    tca: "1周でアセチルCoA 1分子、NAD⁺ 3分子、FAD 1分子、GDPまたはADP 1分子と無機リン酸を使い、CO₂ 2分子、NADH 3分子、FADH₂ 1分子、GTPまたはATP 1分子を生じる。",
+    tca: "アセチルCoA 1分子を受け入れるごとに、回路はCO₂を2分子放出し、NAD⁺ 3分子をNADHに変える。コハク酸の酸化で複合体IIに結合したFADが還元される。電子はユビキノン（Q）に渡り、ユビキノール（QH₂）が1分子できる。無機リン酸とGDPまたはADPから、GTPまたはATPが1分子できる。",
     urea: "尿素の窒素はアンモニアとアスパラギン酸に1つずつ由来する。CPS IとOTCはミトコンドリア基質、ASS1・ASL・アルギナーゼは細胞質で働く。",
     "isoleucine-valine-degradation": "イソロイシンは糖原性・ケト原性、バリンは糖原性である。",
     "leucine-degradation": "ロイシンはケト原性である。",
@@ -7196,8 +7231,8 @@ function reactionCycleFigure(path, nodes, edges, caption = path.title) {
     const inputs = overrides.inputs || (step?.substrates || []).filter(term => term.compound !== compound);
     const outputs = overrides.outputs || (step?.products || []).filter(term => term.compound !== next);
     if (key === "R00432-6") {
-      inputs.push("または ADP");
-      outputs.push("または ATP");
+      inputs[inputs.findIndex(term => term.compound === "C00035")] = "GDP／ADP";
+      outputs[outputs.findIndex(term => term.compound === "C00044")] = "GTP／ATP";
     }
     sideBranch(svg, inputs, true, mid, outputs.length > 0);
     sideBranch(svg, outputs, false, mid, inputs.length > 0);
@@ -7206,7 +7241,8 @@ function reactionCycleFigure(path, nodes, edges, caption = path.title) {
       (/[^\x00-\x7F]/.test(character) ? 17 : 10), 0);
     const labelDepth = Math.max(57, 21 + Math.abs(Math.cos(mid)) * width / 2);
     const [lx, ly] = point(mid, radius - labelDepth);
-    const caption = label(lx, ly + 5, title, "cycle-enzyme");
+    const labelOffset = { "R01325-2": -26, "R00432-6": 28 }[key] ?? 0;
+    const caption = label(lx + labelOffset, ly + 5, title, "cycle-enzyme");
     if (route) {
       const link = svgElement("a", {href:"#" + route, "aria-label":step?.title || title, class:"cycle-reaction"});
       if (!step && targetId) {
@@ -7227,7 +7263,7 @@ function reactionCycleFigure(path, nodes, edges, caption = path.title) {
       const atp = svgElement("a", {href:"#" + stageRoute(target, alternate), class:"cycle-reaction",
         "aria-label":"サクシニルCoAシンテターゼ（ATP型）"});
       const [x, y] = point(mid, radius - 100);
-      atp.append(label(x, y + 5, "SCS（ATP型）", "cycle-enzyme"));
+      atp.append(label(x + 12, y + 5, "SCS（ATP型）", "cycle-enzyme"));
       svg.append(atp);
     }
 

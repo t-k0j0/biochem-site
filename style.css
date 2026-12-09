@@ -689,7 +689,7 @@ a .atlas-urea-nitrogen { fill: var(--link); text-decoration: underline; pointer-
 }
 .lecture-structure-comparison p { margin-block: .25rem; }
 @media (max-width: 620px) {
-  .gly-gapdh-structures .lecture-structure-comparison { grid-template-columns: 1fr; }
+  :is(.gly-gapdh-structures, .tca-carbon-structures) .lecture-structure-comparison { grid-template-columns: 1fr; }
 }
 .cofactor-redox-structures .lecture-structure-comparison {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
