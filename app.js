@@ -2413,6 +2413,18 @@ function lectureAsset(asset, label) {
   return image;
 }
 
+function lectureFigure(asset, label, caption, sources = []) {
+  const figure = element("figure", "", "lecture-asset-figure");
+  const image = lectureAsset(asset, label);
+  const details = caption ? lectureText("figcaption", caption, "subtle") : null;
+  if (details) {
+    for (const [title, url] of sources) details.append(" ", externalLink(title, url));
+  }
+  figure.append(image, FigureZoom.previewButton(image, details));
+  if (details) figure.append(details);
+  return figure;
+}
+
 function lectureComparison(caption, groups, start) {
   const figure = element("figure", "", "lecture-visual");
   figure.append(lectureText("figcaption", caption));
@@ -2566,7 +2578,8 @@ function lectureNucleotides() {
 
 function lectureVisual([kind, title, ...parts], topic) {
   switch (kind) {
-    case "asset": return lectureAsset(title, topic + "の模式図");
+    case "asset": return lectureFigure(title, parts[0] ?? topic + "の模式図", parts[1], parts[2]);
+    case "comparison-table": return energyComparison(title, parts[0], parts[1]);
     case "branch": return lectureComparison(title, parts.slice(1), parts[0]);
     case "tree": return lectureTree(title, parts[0]);
     case "compare": return lectureComparison(title, parts);
@@ -2629,7 +2642,7 @@ function renderLectureChapter(path, panel) {
     const heading = element("h3", topic);
     heading.tabIndex = -1;
     section.append(heading);
-    if (diagram) section.append(lectureAsset(diagram, topic + "の模式図"));
+    if (diagram) section.append(lectureFigure(diagram, topic + "の模式図"));
     for (const visual of lectureFigures[id] ?? []) section.append(lectureVisual(visual, topic));
     for (const text of explanation.split("\n")) {
       section.append(lectureText("p", text, "lecture-explanation"));

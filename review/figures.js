@@ -117,6 +117,17 @@ const lectureFigures = {
   "translation-gcn2-eif2a": [["branch", "アミノ酸不足で開始tRNAの供給が減る", "アミノ酸を持たないtRNAが増える", ["GCN2が活性化", "eIF2αをリン酸化", "開始tRNAを運ぶ複合体が減る"], ["一部のmRNA", "ATF4などは翻訳が増える"]]],
   "condensate-membrane-comparison": [["asset", "condensate-compartment-comparison-1"]],
   "bilayer-permeability": [["asset", "bilayer-organization-1"], ["asset", "bilayer-permeability-1"]],
+  "membrane-lipid-anchors": [
+    ["asset", "membrane-lipid-anchors-1", "脂質二重層の断面。GPIにつながったタンパク質は小胞体で内腔側、細胞膜では細胞外側にある。", "縮尺をそろえていない膜断面の概念図。小胞体でGPIが付く側を起点に、膜の同じ面が細胞表面のどちらを向くかを追う。", [
+      ["ヒトGPI結合酵素の基質・生成物構造", "https://pubmed.ncbi.nlm.nih.gov/37684232/"],
+    ]],
+    ["asset", "membrane-lipid-anchors-2", "四つの脂質アンカー。青線はタンパク質側と脂質アンカー側の間にある共有結合を示す。", "Gly（グリシン）・Cys（システイン）は脂質化した遊離アミノ酸の登録構造を使った。GPIの結合部ではR₁がタンパク質、R₂がGPIの糖鎖につながる。", [
+      ["ミリストイル化Glyの登録構造", "https://pubchem.ncbi.nlm.nih.gov/compound/72348"],
+      ["パルミトイル化Cysの登録構造", "https://www.rcsb.org/ligand/P1L"],
+      ["ファルネシル化Cysの登録構造", "https://pubchem.ncbi.nlm.nih.gov/compound/6438372"],
+      ["GPIが結合したヒトタンパク質の構造", "https://www.rcsb.org/structure/8IMX"],
+    ]],
+  ],
   "membrane-carrier-coupling": [["asset", "membrane-carrier-coupling-1"], ["asset", "membrane-carrier-coupling-2"]],
   "intestine-glucose-transport": [["branch", "小腸上皮を横切る向きと駆動力", "小腸上皮細胞内のグルコース", ["腸腔側：SGLT1", "Na⁺とともに入る"], ["血液側：GLUT2", "濃度差に従って出る"], ["Na⁺/K⁺ポンプ", "細胞内Na⁺を低く保つ"]]],
   "sorting-er-entry": [["branch", "タンパク質のシグナルによって異なる行き先", "細胞質で合成されるタンパク質", ["小胞体シグナル", "[小胞体への取り込み](er-protein-entry/er-srp-recognition)"], ["核局在化シグナル", "核膜孔を通って核へ"], ["選別シグナルなし", "細胞質に残る例"]]],
@@ -135,7 +146,11 @@ const lectureFigures = {
   "proteolysis-scf-g1s": [["asset", "proteolysis-scf-g1s-1"]],
   "receptor-rtk-tyrosine": [["branch", "受容体のリン酸化が起きる位置", "細胞外でリガンドが結合", ["細胞膜", "受容体が二量体化または再配置"], ["細胞質側", "チロシンがリン酸化", "リン酸化部位に情報伝達因子が結合"]]],
   "receptor-gs-gi": [["asset", "receptor-gs-gi-camp-control-1"]],
-  "receptor-gq-plc": [["branch", "PIP₂の切断で二つのシグナルが生じる", "GqがPLCβを活性化", ["IP₃：細胞質へ", "小胞体の受容体に結合", "Ca²⁺を放出"], ["DAG：膜に残る", "一部のPKCを活性化"]]],
+  "receptor-gq-plc": [["comparison-table", "PKCの型と応答する信号",
+    ["PKCの型", "膜のDAG", "Ca²⁺上昇"], [
+      ["古典型", "活性化を助ける", "膜への結合を助ける"],
+      ["新規型", "活性化を助ける", "必要としない"],
+    ]]],
   "gpcr-desensitization": [["asset", "gpcr-desensitization-1"]],
   "gpcr-ligand-pharmacology": [["compare", "受容体の基礎活性を基準にした薬の作用", ["作動薬", "基礎活性より上がる"], ["中性拮抗薬", "基礎活性は同じ・作動薬の結合を妨げる"], ["逆作動薬", "基礎活性より下がる"]]],
   "popgen-hardy-weinberg": [["asset", "popgen-hardy-weinberg-1"]],

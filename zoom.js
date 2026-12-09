@@ -446,5 +446,100 @@ const FigureZoom = (() => {
       disconnect() { observer.disconnect(); gesture.disconnect(); },
     };
   }
-  return { attach, gestures, scrollPan };
+  function previewButton(source, description = "") {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "figure-preview-button";
+    button.textContent = "図を拡大";
+    const figureName = source.alt.trim();
+    if (figureName) button.setAttribute("aria-label", `図を拡大（${figureName}）`);
+    button.setAttribute("aria-haspopup", "dialog");
+    button.addEventListener("click", () => openImagePreview(source, button, description));
+    return button;
+  }
+
+  function openImagePreview(source, trigger, description) {
+    const dialog = document.createElement("dialog");
+    dialog.className = "figure-preview-dialog";
+    dialog.setAttribute("aria-label", source.alt || "教材の図");
+    const title = document.createElement("h2");
+    title.textContent = "図の拡大表示";
+    const control = (label, onClick) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = label;
+      button.addEventListener("click", onClick);
+      return button;
+    };
+    const header = document.createElement("header");
+    header.className = "dialog-top";
+    header.append(title, control("閉じる", () => dialog.close()));
+    const status = document.createElement("p");
+    status.className = "figure-preview-status";
+    status.setAttribute("role", "status");
+    status.textContent = "図を読み込み中";
+    dialog.append(header);
+    let followedFigureLink = false;
+    if (description) {
+      const caption = document.createElement("p");
+      caption.id = "figure-preview-description";
+      caption.className = "figure-preview-description";
+      if (typeof description === "string") {
+        caption.textContent = description;
+      } else {
+        caption.append(...Array.from(description.childNodes, node => node.cloneNode(true)));
+        caption.addEventListener("click", event => {
+          const link = event.target.closest('a[href^="#"]');
+          if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          followedFigureLink = true;
+          dialog.close();
+        });
+      }
+      dialog.setAttribute("aria-describedby", caption.id);
+      dialog.append(caption);
+    }
+    dialog.append(status);
+    document.body.append(dialog);
+    dialog.showModal();
+
+    let viewer;
+    dialog.addEventListener("close", () => {
+      viewer?.disconnect();
+      dialog.remove();
+      if (!followedFigureLink && trigger.isConnected) trigger.focus({ preventScroll: true });
+    }, { once: true });
+
+    const image = new Image();
+    image.src = source.currentSrc || source.src;
+    image.alt = source.alt;
+    image.decode().then(() => {
+      if (!dialog.open) return;
+      const frame = document.createElement("section");
+      frame.className = "zoomable-panel";
+      const viewport = document.createElement("div");
+      viewport.className = "figure-viewport";
+      viewport.tabIndex = 0;
+      viewport.setAttribute("role", "region");
+      viewport.setAttribute("aria-label", "拡大した図の表示範囲");
+      const stage = document.createElement("div");
+      stage.className = "figure-stage";
+      const artwork = document.createElement("div");
+      artwork.className = "figure-artwork";
+      const vector = /\.svg(?:$|[?#])/i.test(image.src);
+      const width = Math.max(image.naturalWidth, vector ? 720 : 1);
+      artwork.style.width = width + "px";
+      artwork.append(image);
+      stage.append(artwork);
+      viewport.append(stage);
+      frame.append(viewport);
+
+      status.replaceWith(frame);
+      viewer = attach(viewport, stage, artwork, {width, height: () => artwork.offsetHeight, showControls: true});
+      frame.before(viewer.toolbar);
+    }, () => {
+      if (dialog.open) status.textContent = "図を読み込めませんでした。";
+    });
+  }
+
+  return { attach, gestures, scrollPan, previewButton };
 })();
