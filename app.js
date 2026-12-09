@@ -447,10 +447,10 @@ function fitStructureBox(drawing, id, width, height, bondSize = 15) {
   drawing.style.setProperty("--structure-stroke-scale", Math.max(1,.5 / scale));
 }
 
-function structureSvg(id, label) {
+function structureSvg(id, label, depiction) {
   const formula = atlasMolecularFormulas[id];
-  if (formula) return molecularFormulaGraphic(formula,{width:196,height:58,decorative:!label});
-  const drawing = window.structureVectors[id];
+  if (formula && !depiction) return molecularFormulaGraphic(formula,{width:196,height:58,decorative:!label});
+  const drawing = depiction || window.structureVectors[id];
   if (!drawing) return svgElement("svg", { viewBox: "0 0 390 240", "aria-hidden": "true" });
   const attrs = {viewBox:drawing.viewBox, class:"structure-drawing"};
   if (label) {
@@ -6991,7 +6991,7 @@ function gluconeogenesisMap(path) {
         625, row + 71, label];
     });
     return structureBranchFigure(path, [...compounds, ...branchNodes], [...edges, ...branchEdges],
-      height, 146, title, "-" + suffix, {bondSizes:{C00022:24}});
+      height, 146, title, "-" + suffix, {bondSizes:{C00022:24}, depictions:window.phosphoglycerateVectors});
   }
   const glycerolBalance = element("a", "グリセロールからグルコースまでの収支");
   glycerolBalance.href = "#neo/neo-glycerol-balance";
@@ -7150,7 +7150,7 @@ function lipidSignalingMap(path) {
 }
 
 function structureBranchFigure(path, nodes, edges, height, moleculeWidth, labelText = path.title, markerSuffix = "",
-  {bondSizes = {}} = {}) {
+  {bondSizes = {}, depictions} = {}) {
   const figure = element("figure", "", "cofactor-map");
   const arrowId = path.id + markerSuffix + "-arrow";
   const svg = svgElement("svg", {viewBox:"0 0 840 " + height,
@@ -7170,9 +7170,10 @@ function structureBranchFigure(path, nodes, edges, height, moleculeWidth, labelT
     const name = caption || termName({ compound });
     const text = label(x,y+(compound ? 42 : 5),name);
     if (compound) {
-      const drawing = markCarbons(structureSvg(compound), marks);
-      fitStructureBox(drawing, compound, moleculeWidth, 75, bondSizes[compound]);
-      for (const [key,value] of Object.entries({x:x-moleculeWidth/2,y:y-47,width:moleculeWidth,height:75})) {
+      const depiction = depictions?.[compound];
+      const drawing = markCarbons(structureSvg(compound, undefined, depiction), marks);
+      if (!depiction) fitStructureBox(drawing, compound, moleculeWidth, 75, bondSizes[compound]);
+      for (const [key,value] of Object.entries({x:x-moleculeWidth/2,y:y-(depiction ? 55 : 47),width:moleculeWidth,height:depiction ? 85 : 75})) {
         drawing.setAttribute(key,value);
       }
       svg.append(linkedCompoundDrawing(compound, name, drawing, text));
@@ -7318,7 +7319,9 @@ function flowFigure(path, indices = path.steps.keys(), { includeLecture = false 
     const row = element("div", "", "flow-compounds");
     terms.forEach((term, i) => {
       if (i) row.append(element("span", "＋", "compound-plus"));
-      row.append(molecule(term, marks?.[term.compound]));
+      const depiction = path.id === "gly" || path.id === "neo"
+        ? window.phosphoglycerateVectors?.[term.compound] : undefined;
+      row.append(molecule(term, marks?.[term.compound], {depiction}));
     });
     figure.append(row);
   }
@@ -7407,7 +7410,7 @@ const representationNotes = new Map([
   ["2 [H]", "外れた水素2個分の還元当量"],
 ]);
 
-function molecule(term, marks, {linked = true, chemicalMarks} = {}) {
+function molecule(term, marks, {linked = true, chemicalMarks, depiction} = {}) {
   const route = linked && compoundRoute(term.compound);
   const card = element(route ? "a" : "div", "", "molecule");
   if (route) card.href = "#" + route;
@@ -7443,7 +7446,7 @@ function molecule(term, marks, {linked = true, chemicalMarks} = {}) {
   if (cmp?.image) {
     const alt = termName(term) + "の構造";
     if (window.structureVectors[cmp.id]?.paths.length) {
-      appendMoleculeStructure(card, cmp.id, alt, marks, chemicalMarks);
+      appendMoleculeStructure(card, cmp.id, alt, marks, chemicalMarks, depiction);
     } else {
       const image = element("img", "", "structure-drawing");
       image.src = cmp.image;
@@ -8006,9 +8009,17 @@ function compoundExplanation(id) {
   return section;
 }
 
-function appendMoleculeStructure(card, id, label, marks, chemicalMarks) {
-  const drawing = markCarbons(structureSvg(id, label), marks);
+function appendMoleculeStructure(card, id, label, marks, chemicalMarks, depiction) {
+  const drawing = markCarbons(structureSvg(id, label, depiction), marks);
   if (chemicalMarks) colorStructureSites(drawing, chemicalMarks);
+  if (depiction) {
+    drawing.classList.add("scaled-structure");
+    drawing.setAttribute("width", 240);
+    drawing.setAttribute("height", 168);
+    card.style.setProperty("--molecule-width", "250px");
+    card.append(drawing);
+    return;
+  }
   const bounds = measureStructure(id);
   if (bounds) {
     const scale = Math.min(1.45, 24 / bounds.bond);
