@@ -8909,6 +8909,50 @@ function compoundOverview(id) {
     if (span.textContent === label) span.remove();
   }
   section.append(card);
+  if (id === "C00003") {
+    const figure = lectureFigure("nad-hydride-transfer",
+      "エタノールの炭素に結合した水素がニコチンアミド環のC4へ移り、NADHが生成する模式図",
+      "青は移る水素とその結合を示す。C4の水素が1個から2個に増え、環の二重結合の位置が変わり、窒素の正電荷が消える。Rは窒素につながるリボース側の骨格を表す。脱プロトン化に関わる酵素の残基や金属は省略した。",
+      [
+        ["アルコールデヒドロゲナーゼの構造とヒドリド移動", "https://pmc.ncbi.nlm.nih.gov/articles/PMC9527765/"],
+        ["GAPDHの構造と反応機構", "https://www.mdpi.com/2218-273X/11/11/1565"],
+      ]);
+    figure.querySelector("img").style.maxWidth = "540px";
+    section.append(element("h3", "NAD⁺がヒドリドを受け取る仕組み"),
+      lectureText("p", "アルコールデヒドロゲナーゼがエタノールをアセトアルデヒドへ酸化する例を示す。酸素に結合した水素はプロトンとして外れ、炭素に結合した水素1個は電子2個とともにヒドリドとしてNAD⁺のニコチンアミド環のC4へ直接移る。"),
+      figure,
+      lectureText("p", "還元の半反応式は、NAD⁺が受け取る水素と電子の収支を示す。図の酵素反応では、その水素1個と電子2個が基質からひとまとまりで移る。"),
+      lectureText("p", String.raw`\[\text{NAD}^{+} + \text{H}^{+} + 2\text{e}^{-} \mathrel{\substack{\text{→}\\\text{←}}} \text{NADH}\]`),
+      lectureText("p", "解糖系の[グリセルアルデヒド3-リン酸（GAP）の酸化](gly/R01061-6)でも、酵素上にできたGAP由来の中間体からNAD⁺のC4へヒドリドが移り、[NADH](compound/C00004)ができる。"),
+      lectureText("p", "関連項目　[FADとFADH₂で水素が付く位置](compound/C00016)"));
+  }
+  if (id === "C00016") {
+    section.append(element("h3", "FADの還元で水素が付く位置"),
+      lectureText("p", "FADのイソアロキサジン環は、完全還元型の[FADH₂](compound/C01352)ではN1とN5で水素を1個ずつ受け取る。NAD⁺はニコチンアミド環のC4でヒドリドを受け取り、そこに水素が1個増える。"),
+      lectureFigure("fad-nad-reduction-sites",
+        "FADH₂のN1とN5のN–H結合と、NADHのC4に増えたC–H結合を比較した構造図",
+        "青は還元で増えた水素と結合を示す。RとR′はそれぞれの環につながる側鎖を表す。上段右はイソアロキサジン環が電荷を持たない完全還元型を示す。",
+        [
+          ["FADとFADH₂の登録構造", "https://www.kegg.jp/entry/C00016+C01352"],
+          ["フラビン環のプロトン化", "https://pubs.rsc.org/en/content/articlehtml/2014/cp/c4cp01450b"],
+        ]),
+      lectureText("p", "どちらも電子2個を受け取る。図の還元型を作る半反応式では、FADは水素2個分、NAD⁺は1個分を受け取る。フラビン環がどの程度プロトン化するかや、電子とプロトンを受け取る順序は、酵素や周囲の条件で変わる。"),
+      lectureText("p", String.raw`\[\text{FAD} + 2\text{H}^{+} + 2\text{e}^{-} \mathrel{\substack{\text{→}\\\text{←}}} \text{FADH}_2\]`),
+      lectureText("p", String.raw`\[\text{NAD}^{+} + \text{H}^{+} + 2\text{e}^{-} \mathrel{\substack{\text{→}\\\text{←}}} \text{NADH}\]`),
+      lectureText("p", "関連項目　[NAD⁺がヒドリドを受け取る仕組み](compound/C00003)"));
+  }
+  if (id === "C00010") {
+    const figure = lectureFigure("coa-acyl-transfer-general",
+      "CoA末端の硫黄がカルボニル炭素を攻撃し、四面体中間体を経てアシルCoAが生じる模式図",
+      "Rはアシル基の炭化水素部分、Xは脱離基、S–CoAのCoAは硫黄を除いた残りの骨格を表す。酵素がCoAの末端チオールを脱プロトン化したところから描いた。四面体中間体は電子の流れを示すための模式表現で、脱離後のプロトン移動は省略した。",
+      [
+        ["ピルビン酸デヒドロゲナーゼ複合体E2の構造と反応機構", "https://pmc.ncbi.nlm.nih.gov/articles/PMC8421416/"],
+        ["アシルCoA合成酵素の二段階反応", "https://pmc.ncbi.nlm.nih.gov/articles/PMC2769252/"],
+      ]);
+    figure.querySelector("img").style.maxWidth = "490px";
+    section.append(element("h3", "CoAへのアシル基転移"), figure,
+      lectureText("p", "解糖系の後に働く[ピルビン酸デヒドロゲナーゼ複合体](pdh/R00209-1)では、E2がアセチル化ジヒドロリポアミドからCoAにアセチル基を移す。この転移自体にATPは要らない。一方、[脂肪酸の活性化](beta)では、アシルCoA合成酵素がATPを使って脂肪酸からアシルAMPを作り、そのアシル基をCoAに移す。"));
+  }
   const example = papsTransferFigure(id) ?? compoundRoleFigure(id) ?? (Object.hasOwn(compoundSymbolFigures, id) ? compoundContextFigure(id)
     : compoundReactionFigure(id) ?? compoundContextFigure(id));
   if (example) section.append(example);
