@@ -17,3 +17,16 @@
 :root {
   --study-japanese-font: "Study Yu Gothic", "Hiragino Sans", Meiryo, sans-serif;
 }
+
+.study-math {
+  display: inline-block;
+  height: auto;
+  max-width: 100%;
+  vertical-align: middle;
+  margin-inline: .12em;
+}
+
+.study-math-display {
+  display: block;
+  margin: .65em auto;
+}

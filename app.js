@@ -9456,6 +9456,7 @@ function compoundExplanation(id) {
   for (const text of [description, ...roles].filter(Boolean)) {
     const p = element("p");
     appendStudyText(p, text);
+    if (id === "C00009") window.studyMath.render(p);
     section.append(p);
   }
   return section;
