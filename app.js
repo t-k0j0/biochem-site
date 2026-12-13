@@ -8922,7 +8922,7 @@ function compoundOverview(id) {
       lectureText("p", "アルコールデヒドロゲナーゼがエタノールをアセトアルデヒドへ酸化する例を示す。酸素に結合した水素はプロトンとして外れ、炭素に結合した水素1個は電子2個とともにヒドリドとしてNAD⁺のニコチンアミド環のC4へ直接移る。"),
       figure,
       lectureText("p", "還元の半反応式は、NAD⁺が受け取る水素と電子の収支を示す。図の酵素反応では、その水素1個と電子2個が基質からひとまとまりで移る。"),
-      lectureText("p", String.raw`\[\text{NAD}^{+} + \text{H}^{+} + 2\text{e}^{-} \mathrel{\substack{\text{→}\\\text{←}}} \text{NADH}\]`),
+      window.studyMath.display(String.raw`\text{NAD}^{+} + \text{H}^{+} + 2\text{e}^{-} \mathrel{\substack{\text{→}\\\text{←}}} \text{NADH}`),
       lectureText("p", "解糖系の[グリセルアルデヒド3-リン酸（GAP）の酸化](gly/R01061-6)でも、酵素上にできたGAP由来の中間体からNAD⁺のC4へヒドリドが移り、[NADH](compound/C00004)ができる。"),
       lectureText("p", "関連項目　[FADとFADH₂で水素が付く位置](compound/C00016)"));
   }
@@ -8937,8 +8937,8 @@ function compoundOverview(id) {
           ["フラビン環のプロトン化", "https://pubs.rsc.org/en/content/articlehtml/2014/cp/c4cp01450b"],
         ]),
       lectureText("p", "どちらも電子2個を受け取る。図の還元型を作る半反応式では、FADは水素2個分、NAD⁺は1個分を受け取る。フラビン環がどの程度プロトン化するかや、電子とプロトンを受け取る順序は、酵素や周囲の条件で変わる。"),
-      lectureText("p", String.raw`\[\text{FAD} + 2\text{H}^{+} + 2\text{e}^{-} \mathrel{\substack{\text{→}\\\text{←}}} \text{FADH}_2\]`),
-      lectureText("p", String.raw`\[\text{NAD}^{+} + \text{H}^{+} + 2\text{e}^{-} \mathrel{\substack{\text{→}\\\text{←}}} \text{NADH}\]`),
+      window.studyMath.display(String.raw`\text{FAD} + 2\text{H}^{+} + 2\text{e}^{-} \mathrel{\substack{\text{→}\\\text{←}}} \text{FADH}_2`),
+      window.studyMath.display(String.raw`\text{NAD}^{+} + \text{H}^{+} + 2\text{e}^{-} \mathrel{\substack{\text{→}\\\text{←}}} \text{NADH}`),
       lectureText("p", "関連項目　[NAD⁺がヒドリドを受け取る仕組み](compound/C00003)"));
   }
   if (id === "C00010") {
